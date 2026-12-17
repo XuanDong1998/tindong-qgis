@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tín Đông — Guia do usuário</title>
+<style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
+--line:#2c3830;--card:#1b231e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans",
+"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+header{border-bottom:3px solid var(--acc);background:var(--card)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:18px;padding-bottom:14px}
+h1{margin:0 0 4px;font-size:1.7em;color:var(--acc)}
+.sub{margin:0;color:var(--mut)}
+nav.langs{margin-top:10px;font-size:.92em}
+nav.langs a,nav.langs b{display:inline-block;margin:2px 10px 2px 0}
+nav.langs b{color:var(--acc2)}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:22px 0}
+.toc h2{margin:0 0 6px;font-size:1.05em;border:0;padding:0}
+.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;margin:1px 0}
+section{padding-top:6px}
+h2{font-size:1.28em;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:1.3em}
+li{margin:4px 0}
+.top{font-size:.85em;text-align:right;margin:6px 0 0}
+footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+@media (max-width:640px){.toc ol{columns:1}}
+@media print{.toc,.top,nav.langs{display:none}body{background:#fff;color:#000}section{break-inside:avoid-page}}</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<h1>Tín Đông — Guia do usuário</h1>
+<p class="sub">Complemento do QGIS para mapas de talhões florestais e parcelas: coordenadas VN-2000, texto TCVN3, tabelas de atributos, trabalho de campo, verificação de camadas.</p>
+<nav class="langs" aria-label="Idioma"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <a href="guide_en.html" hreflang="en">English</a> <a href="guide_es.html" hreflang="es">Español</a> <a href="guide_fr.html" hreflang="fr">Français</a> <b>Português</b> <a href="guide_zh.html" hreflang="zh-Hans">中文</a></nav>
+</div></header>
+<main class="wrap">
+<div class="toc"><h2>Sumário</h2><ol>
+<li><a href="#gioi-thieu">Primeiros passos</a></li>
+<li><a href="#ngon-ngu">Idioma</a></li>
+<li><a href="#lop-ban-do">Camadas do mapa: cores e rótulos</a></li>
+<li><a href="#to-mau-truong">Colorir por campo</a></li>
+<li><a href="#nhan-dien-lop">Identificar camada</a></li>
+<li><a href="#thong-tin-lo">Informações do talhão selecionado</a></li>
+<li><a href="#truong-hien-them">Campos adicionais na caixa de informações</a></li>
+<li><a href="#chuyen-ma">Codificação do texto (TCVN3, VNI…) e Salvar como</a></li>
+<li><a href="#bang">Ferramentas da tabela de atributos</a></li>
+<li><a href="#bang-tong-hop">Tabela-resumo de áreas</a></li>
+<li><a href="#quan-ly-truong">Gerenciador de campos</a></li>
+<li><a href="#quan-ly-truong-mapinfo">Tabelas MapInfo</a></li>
+<li><a href="#danh-so-lo">Numeração de talhões</a></li>
+<li><a href="#stt-moi">Numeração STT_moi</a></li>
+<li><a href="#cnbd-hau-to">Sufixos CNBD</a></li>
+<li><a href="#don-lop">Limpar camada (como Pack Table)</a></li>
+<li><a href="#tim-lo">Procurar talhões em todas as camadas</a></li>
+<li><a href="#tim-va-thay">Localizar e substituir</a></li>
+<li><a href="#choi-thuoc-tinh">Pincel de atributos</a></li>
+<li><a href="#goi-y-dien">Sugestões de preenchimento nos formulários</a></li>
+<li><a href="#thuc-dia">Campo e coordenadas</a></li>
+<li><a href="#goc-canh">Rumos – distâncias e vértices por números</a></li>
+<li><a href="#anh-thuc-dia">Fotos de campo</a></li>
+<li><a href="#bat-diem">Aderência</a></li>
+<li><a href="#lam-noi-lop">Destaque da camada de trabalho e indicador de camada</a></li>
+<li><a href="#kiem-tra-lop">Verificação de camadas e estatísticas</a></li>
+<li><a href="#cai-dat">Configurações</a></li>
+<li><a href="#loi">Erros e diagnóstico</a></li>
+<li><a href="#lien-he">Contato e licença</a></li>
+</ol></div>
+<section id="gioi-thieu">
+<h2>Primeiros passos</h2>
+<p>O Tín Đông acrescenta ferramentas do dia a dia para trabalhar com mapas de talhões florestais e parcelas no QGIS. Tudo roda no seu computador: o complemento não envia seus dados para lugar nenhum e não exige conta nem chave.</p>
+<ul><li><b>Menu Tín Đông</b> (na barra de menus, antes de Ajuda): quatro grupos — CAMADAS DO MAPA, CAMPO · COORDENADAS, TABELA DE ATRIBUTOS, VERIFICAÇÃO · ESTATÍSTICAS — além de Idioma, Configurações, Guia do usuário e Sobre.</li><li><b>Barra de ferramentas Tín Đông</b>: acesso rápido às ferramentas de campo, à aderência, à seleção em todas as camadas, ao menu da camada, às informações do talhão selecionado, à verificação de camadas, ao idioma e às configurações.</li><li><b>Botões na barra do painel Camadas</b>: Cores ▾, Rótulos ▾, Talhões selecionados ▾, Selecionar em todas as camadas, Converter a codificação do texto, Abrir pasta ▾, Aderência apenas a esta camada (mais botões em Configurações).</li><li><b>Clique direito numa camada ▸ Tín Đông</b>: todos os comandos dessa camada num só lugar.</li><li><b>Barra da tabela de atributos</b>: TCVN3 → Unicode, filtro estilo Excel, zoom automático, destacar talhões filtrados, exportar / importar Excel, limpar camada.</li></ul>
+<p>A maioria dos comandos age sobre a camada selecionada no painel Camadas. As alterações de dados são feitas na sessão de edição da camada (Ctrl+Z funciona), salvo indicação em contrário; lembre-se de salvar a camada.</p>
+<p>Requisitos: QGIS 3.34 ou mais recente (QGIS 4 compatível).</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="ngon-ngu">
+<h2>Idioma</h2>
+<p>Menu <b>Tín Đông ▸ Idioma</b>: vietnamita, inglês, espanhol, francês, português, chinês (simplificado) ou <b>Seguir o idioma do QGIS</b>. A interface muda na hora, sem reiniciar o QGIS.</p>
+<ul><li>Textos ainda não traduzidos no idioma escolhido aparecem em inglês.</li><li>Seus dados (nomes de campo, valores, nomes de camada) nunca são traduzidos nem alterados.</li><li>Os números aparecem no formato vietnamita (1.234,56). As coordenadas podem usar ponto decimal (Configurações ▸ Coordenadas).</li><li>Algumas planilhas de relatório do Excel (estatísticas detalhadas) são escritas em vietnamita.</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="lop-ban-do">
+<h2>Camadas do mapa: cores e rótulos</h2>
+<ul><li><b>Cor de contorno automática (camada ativa)</b>: uma cor de contorno distinta com preenchimento transparente, para a imagem continuar visível. O estilo anterior é mantido (Estilo original).</li><li><b>Contorno em todas as camadas abertas</b>, <b>Personalizar contorno</b> (cor, espessura, estilo de linha, halo, preenchimento — aplicado na hora e lembrado por arquivo), <b>Restaurar os estilos originais de todas as camadas</b>.</li><li><b>Rótulos rápidos</b>: rótulos sugeridos pelos dados da camada (código do talhão, espécie – ano de plantio, área…), com limites de escala calculados pelo tamanho dos talhões. Podem ser desfeitos.</li><li><b>Rótulos inteligentes…</b>: escolha o campo de cada linha, o tamanho da fonte, o buffer, as escalas de rótulo completo / só código, e salve modelos para reutilizar em camadas com a mesma estrutura. Campos pessoais nunca vão para os rótulos sem a sua permissão.</li></ul>
+<p>As cores podem ser aplicadas automaticamente ao adicionar uma camada (Configurações ▸ Camadas do mapa).</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="to-mau-truong">
+<h2>Colorir por campo</h2>
+<p><b>Cores ▾ ▸ Colorir por campo (escolha inteligente)</b> escolhe um campo significativo (situação, espécie, ano de plantio, classe de idade…), a classificação e as cores; as mudanças aparecem no mapa na hora.</p>
+<ul><li>Classificar por cada valor, por intervalos (iguais, números redondos, quantis) ou pelo significado dos códigos de situação.</li><li>Estilo de preenchimento: preenchimento translúcido + contorno, ou só contorno (uma cor por grupo, preenchimento transparente).</li><li>O número de talhões de cada grupo pode aparecer no painel Camadas. Copie a tabela de grupos para o Excel.</li><li><b>Estilo original</b> devolve os símbolos anteriores da camada (rótulos mantidos).</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="nhan-dien-lop">
+<h2>Identificar camada</h2>
+<p>Informa que tipo de mapa é a camada (talhões florestais, parcelas, parcelas amostrais, estradas, rios, pontos / tabela de coordenadas…) e o que cada campo contém (código do talhão, espécie, ano de plantio, área, proprietário…), com os motivos e um nível de confiança.</p>
+<ul><li>Corrija a função de um campo se estiver errada; a correção é lembrada para todas as camadas com o mesmo conjunto de nomes de campo.</li><li>Mostra os campos de texto TCVN3, os campos de dados pessoais e o sistema de coordenadas.</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="thong-tin-lo">
+<h2>Informações do talhão selecionado</h2>
+<p>Ao selecionar talhões (por qualquer método de seleção do QGIS), o complemento desenha no mapa — sem adicionar camadas nem alterar dados:</p>
+<ul><li>um contorno vivo em outra cor, os vértices, seus números (como num extrato cadastral, começando perto do canto noroeste), os comprimentos dos lados e, opcionalmente, os rumos;</li><li>uma caixa de informações: código do talhão, espécie, ano de plantio, área calculada da geometria e área registrada, perímetro, número de vértices;</li><li>a partir de 2 talhões, uma tabela-resumo (número de talhões, área total, grupos) num canto do mapa.</li></ul>
+<p><b>Talhões selecionados ▾</b> liga ou desliga e copia a tabela de coordenadas dos vértices ou a tabela-resumo (para colar no Excel). Medição: camadas VN-2000 / UTM são medidas no plano de projeção (como nos registros cadastrais); camadas em longitude–latitude, no elipsoide.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="truong-hien-them">
+<h2>Campos adicionais na caixa de informações</h2>
+<p>Escolha os campos que quer ver na caixa de informações para cada estrutura de camada (botão Sugerir, Acima / Abaixo para ordenar). Os nomes seguem os alias dos campos; o texto TCVN3 é convertido; campos pessoais só aparecem se você ativar. Campos exibidos em todas as camadas pelo nome (ex.: XA, THON) são definidos em Configurações.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="chuyen-ma">
+<h2>Codificação do texto (TCVN3, VNI…) e Salvar como</h2>
+<p><b>Converter a codificação do texto e Salvar como…</b> detecta a codificação de cada campo de texto (TCVN3, VNI, VIQR, Windows-1258, Unicode combinado, UTF-8 lido errado) e converte para a forma escolhida (Unicode pré-composto, TCVN3, VNI, sem acentos…), com mudança opcional de maiúsculas / minúsculas.</p>
+<ul><li><b>Alterar no local</b>: um passo de desfazer; você salva a camada.</li><li><b>Salvar como arquivo novo</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… A camada original não é alterada. Os nomes de campo podem ser encurtados para Shapefile.</li><li>Para apenas <i>exibir</i> TCVN3 como Unicode (dados inalterados), use a caixa <b>TCVN3 → Unicode</b> da tabela de atributos.</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="bang">
+<h2>Ferramentas da tabela de atributos</h2>
+<ul><li><b>TCVN3 → Unicode</b>: mostra o texto TCVN3 como Unicode na tabela, nos formulários e nos rótulos. Você pode digitar em Unicode; ele é salvo na codificação TCVN3 da coluna. O botão ▾ escolhe colunas e copia linhas em Unicode.</li><li><b>Filtro estilo Excel</b>: uma seta ▾ em cada cabeçalho de coluna — pesquisa (acentos opcionais), marcar valores, filtros de texto / número / data, 10 primeiros, acima / abaixo da média, ordenação. Várias colunas se combinam.</li><li><b>Zoom automático</b>: selecionar linhas leva o mapa até os talhões (enquadrar com margem, manter a escala ou escala fixa; piscar opcional).</li><li><b>Destacar talhões filtrados</b>: enquanto a tabela está filtrada, os talhões restantes ficam destacados no mapa (sobreposição temporária).</li><li><b>Exportar ▾</b>: exportar para o Excel exatamente como exibido, as linhas selecionadas ou tudo; <b>Importar do Excel</b> atualiza atributos a partir de uma planilha editada (pré-visualização de cada célula alterada, um passo de desfazer, registro de alterações); <b>Tabela-resumo de áreas</b>.</li><li><b>Limpar camada</b>: veja abaixo.</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="bang-tong-hop">
+<h2>Tabela-resumo de áreas</h2>
+<p>Agrupe os talhões por uma ou mais colunas (comuna, espécie, ano de plantio…) e obtenha o número de talhões e a área de cada grupo, com subtotais e total geral; opcionalmente some uma coluna numérica. A área vem de um campo ou é calculada da geometria. Exportação para o Excel.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="quan-ly-truong">
+<h2>Gerenciador de campos</h2>
+<p>Renomeie campos, altere tipo e comprimento, defina alias e widgets de entrada (lista de códigos, lista de valores, caixa de seleção…), adicione, duplique (copiando valores) e exclua campos — primeiro a pré-visualização, depois a aplicação de uma só vez. Os nomes podem ser padronizados (nomes do Manual de Inventário Florestal, nomes seguros para Shapefile). Avisos mostram valores que seriam cortados ou perdidos.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="quan-ly-truong-mapinfo">
+<h2>Tabelas MapInfo</h2>
+<p>Nas tabelas MapInfo TAB, o complemento edita uma cópia, verifica cada talhão e só então substitui os arquivos; um backup fica na pasta _td_saoluu ao lado da tabela. <b>Backups…</b> lista-os e restaura uma tabela danificada ou uma cópia anterior. Feche a tabela no MapInfo antes de aplicar.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="danh-so-lo">
+<h2>Numeração de talhões</h2>
+<p><b>Numerar talhões (códigos de talhão)…</b> numera os talhões na ordem de leitura (cima → baixo, esquerda → direita) dentro de cada grupo (compartimento, subcompartimento…): manter os códigos existentes e preencher lacunas, ou renumerar tudo; talhões divididos mantêm o código na maior parte e as outras recebem letras ou números novos. Os códigos novos são pré-visualizados no mapa antes da gravação.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="stt-moi">
+<h2>Numeração STT_moi</h2>
+<p>Numera um novo campo de ordem a partir de STT e CNBD, em ordenação natural (2 &lt; 10, 2a &lt; 2b), a partir de um valor inicial com um passo.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="cnbd-hau-to">
+<h2>Sufixos CNBD</h2>
+<p>Copia os códigos para um campo de destino; códigos usados mais de uma vez recebem a, b, c… (ordenados por posição ou FID). Pré-visualize e grave de uma só vez.</p>
+<p><b>Numerar talhões em sequência (vários critérios)…</b> ordena como a Classificação do Excel (campos, posição no mapa, área), opcionalmente por grupo, e grava números de ordem (preenchimento com zeros, prefixo e sufixo em campos de texto).</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="don-lop">
+<h2>Limpar camada (como Pack Table)</h2>
+<p>Remove linhas vazias, linhas sem geometria, lascas que sobram após cortes, e compacta o arquivo para que as linhas excluídas sumam de vez e o fid fique contínuo (GeoPackage, Shapefile, MapInfo TAB). As linhas a excluir são salvas em backup antes. <b>Corrigir erros ao salvar a camada</b> resgata as edições quando o QGIS informa "feature … not found".</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="tim-lo">
+<h2>Procurar talhões em todas as camadas</h2>
+<p>Digite um código de talhão, nome ou número (acentos opcionais); os resultados de todas as camadas visíveis aparecem na hora. Clique numa linha para dar zoom, clique duplo para selecionar. Exporte a lista para o Excel.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="tim-va-thay">
+<h2>Localizar e substituir</h2>
+<p>Localize e substitua texto nos campos de texto marcados de uma camada (maiúsculas, célula inteira, expressões regulares, ignorar acentos), com limpezas rápidas (remover espaços, maiúsculas / minúsculas, normalizar acentos). Pré-visualize e aplique num passo de desfazer.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="choi-thuoc-tinh">
+<h2>Pincel de atributos</h2>
+<p>Escolha um talhão de origem e cole seus valores (campos escolhidos) em outros talhões clicando neles no mapa, ou atribua rapidamente um valor a todos os talhões selecionados. Um passo de desfazer por colagem.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="goi-y-dien">
+<h2>Sugestões de preenchimento nos formulários</h2>
+<p>Nos formulários de atributos, um botão ▾ ao lado de cada caixa sugere valores: da lista de códigos, do talhão vizinho, da última entrada, de outras camadas abertas (compartimento, comuna…), valores calculados (área, coordenadas). <b>Preencher as certas</b> preenche as caixas vazias que têm sugestão certa. Ligue ou desligue no menu Camadas do mapa.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="thuc-dia">
+<h2>Campo e coordenadas</h2>
+<ul><li><b>Capturar coordenadas</b>: clique no mapa para ler VN-2000 (meridiano central da província), WGS 84 (decimal, graus-minutos-segundos) e UTM; copie em qualquer formato; histórico dos últimos pontos.</li><li><b>Ir para coordenadas</b>: digite coordenadas em qualquer um desses sistemas e vá até lá (opcionalmente adicione um ponto).</li><li><b>Tabela de coordenadas…</b>: cole ou abra uma tabela (CSV / Excel) de pontos e construa pontos e polígonos; as áreas são calculadas e comparadas com os registros.</li><li><b>Ler coordenadas de uma foto</b>: lê uma tabela de coordenadas de uma imagem no seu computador (Windows OCR, Tesseract se instalado, ou o leitor de dígitos integrado) — nenhuma imagem é enviada. Células duvidosas ficam em amarelo; confira sempre com o original.</li><li><b>Gravar coordenadas na camada</b>: X (norte), Y (leste) VN-2000 e longitude, latitude WGS 84 do centro de cada talhão em campos, de uma vez (pré-visualize e grave; os valores anteriores podem ser restaurados).</li><li><b>Sistemas de coordenadas VN-2000</b>: detecta VN-2000 ao abrir camadas e usa os sistemas VN-2000 integrados do QGIS (códigos EPSG) no lugar de definições personalizadas; o arquivo não é alterado e o original pode ser restaurado.</li></ul>
+<p>Os meridianos centrais seguem a tabela oficial da Circular 26/2024, alterada pela Circular 23/2025; as transformações usam os 7 parâmetros da Decisão 05/2007.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="goc-canh">
+<h2>Rumos – distâncias e vértices por números</h2>
+<p>Construa uma parcela a partir de uma lista de rumos e distâncias (colada do Excel), com o erro de fechamento e ajuste opcional, ou edite as coordenadas dos vértices do talhão selecionado como números (X norte, Y leste, como nos registros cadastrais).</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="anh-thuc-dia">
+<h2>Fotos de campo</h2>
+<ul><li><b>Importar fotos de campo</b>: lê a posição GPS e a hora das fotos (EXIF); fotos sem GPS podem ser posicionadas com uma trilha GPX (diferença do relógio da câmera e fuso horário suportados). As fotos são vinculadas aos talhões em que caem.</li><li><b>Painel de fotos de campo</b>: veja as fotos do ponto selecionado, ◀ ▶ por hora da captura, escreva notas, imprima uma foto.</li><li><b>Exportar para KMZ</b> (Google Earth, com miniaturas) e <b>álbum de fotos (HTML)</b>; <b>Corrigir caminhos das fotos</b> após mover a pasta.</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="bat-diem">
+<h2>Aderência</h2>
+<ul><li><b>Aderência apenas a esta camada</b>: vértices + segmentos da camada selecionada, aderência a outras camadas desligada.</li><li><b>Por que a aderência não funciona?</b>: verifica as causas comuns (aderência desligada, camada não marcada, camada oculta, limites de escala, tolerância, nenhuma camada em edição) e corrige com um clique; predefinições para desenhar um talhão junto aos vizinhos ou vetorizar sobre imagens.</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="lam-noi-lop">
+<h2>Destaque da camada de trabalho e indicador de camada</h2>
+<ul><li><b>Destacar a camada de trabalho</b> no painel Camadas (fundo, texto em negrito, barra esquerda; camadas em edição marcadas).</li><li><b>Selecionar em todas as camadas (como no MapInfo)</b>: clique numa feição de qualquer camada visível; um novo clique no mesmo lugar alcança a camada de baixo.</li><li><b>Camada sob o cursor</b> na barra de status, e <b>destacar a camada</b> no painel Camadas quando feições são selecionadas.</li></ul>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="kiem-tra-lop">
+<h2>Verificação de camadas e estatísticas</h2>
+<p><b>Verificação completa da camada…</b> confere a geometria (inválida, vazia, picos, vértices duplicados, lascas, buracos, sobreposições, lacunas), os atributos (campos vazios ou com um só valor, códigos fora da lista, ano de plantio, área registrada vs. calculada), o arquivo e o formato (limites do Shapefile, codificação, sistema de coordenadas, regras do EUDR) e os dados pessoais. Cada achado tem seu nível, uma explicação, botões de zoom / seleção e uma correção segura quando possível. Uma pontuação de saúde resume a camada; os resultados podem ser exportados.</p>
+<p><b>Estatísticas detalhadas → Excel</b> grava uma pasta de trabalho: visão geral, talhões, por comuna – aldeia, por ano de plantio – espécie, desvios.</p>
+<p>Este complemento não inclui limites administrativos, por isso as verificações que dependem deles são ignoradas.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="cai-dat">
+<h2>Configurações</h2>
+<p>Menu <b>Tín Đông ▸ Configurações…</b> (páginas: Idioma · Tabela de atributos · Camadas do mapa · Talhões selecionados e painel Camadas · Coordenadas, fotos de campo e aderência · Formulários, numeração de talhões e proteção de edição · Destaque da camada de trabalho). Pesquise opções pelo nome; <b>Padrões desta página</b> redefine a página exibida; nada é salvo até você clicar em Salvar.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="loi">
+<h2>Erros e diagnóstico</h2>
+<p>Todo comando roda com uma proteção contra erros: se algo falhar, o QGIS continua funcionando e aparece uma mensagem curta; os detalhes completos estão em <b>Exibir ▸ Painéis ▸ Mensagens de log ▸ Tín Đông</b>. Ao relatar um problema, inclua esse texto e a sua versão do QGIS.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<section id="lien-he">
+<h2>Contato e licença</h2>
+<p>Tín Đông — telefone 0911 590 969 · 0328 874 774.</p>
+<p>Software livre sob a Licença Pública Geral GNU v2 ou posterior. O complemento não envia seus dados para lugar nenhum; os links de mapa (Google Maps / Google Earth / OpenStreetMap) só abrem o navegador quando você clica.</p>
+<p class="top"><a href="#top">↑ Voltar ao topo</a></p>
+</section>
+<footer>Tín Đông · Versão 1.0.0</footer>
+</main>
+</body>
+</html>

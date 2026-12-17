@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tín Đông — Guía del usuario</title>
+<style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
+--line:#2c3830;--card:#1b231e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans",
+"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+header{border-bottom:3px solid var(--acc);background:var(--card)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:18px;padding-bottom:14px}
+h1{margin:0 0 4px;font-size:1.7em;color:var(--acc)}
+.sub{margin:0;color:var(--mut)}
+nav.langs{margin-top:10px;font-size:.92em}
+nav.langs a,nav.langs b{display:inline-block;margin:2px 10px 2px 0}
+nav.langs b{color:var(--acc2)}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:22px 0}
+.toc h2{margin:0 0 6px;font-size:1.05em;border:0;padding:0}
+.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;margin:1px 0}
+section{padding-top:6px}
+h2{font-size:1.28em;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:1.3em}
+li{margin:4px 0}
+.top{font-size:.85em;text-align:right;margin:6px 0 0}
+footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+@media (max-width:640px){.toc ol{columns:1}}
+@media print{.toc,.top,nav.langs{display:none}body{background:#fff;color:#000}section{break-inside:avoid-page}}</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<h1>Tín Đông — Guía del usuario</h1>
+<p class="sub">Complemento de QGIS para mapas de rodales forestales y parcelas: coordenadas VN-2000, texto TCVN3, tablas de atributos, trabajo de campo, comprobación de capas.</p>
+<nav class="langs" aria-label="Idioma"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <a href="guide_en.html" hreflang="en">English</a> <b>Español</b> <a href="guide_fr.html" hreflang="fr">Français</a> <a href="guide_pt.html" hreflang="pt">Português</a> <a href="guide_zh.html" hreflang="zh-Hans">中文</a></nav>
+</div></header>
+<main class="wrap">
+<div class="toc"><h2>Contenido</h2><ol>
+<li><a href="#gioi-thieu">Primeros pasos</a></li>
+<li><a href="#ngon-ngu">Idioma</a></li>
+<li><a href="#lop-ban-do">Capas del mapa: colores y etiquetas</a></li>
+<li><a href="#to-mau-truong">Colorear por campo</a></li>
+<li><a href="#nhan-dien-lop">Identificar capa</a></li>
+<li><a href="#thong-tin-lo">Información del rodal seleccionado</a></li>
+<li><a href="#truong-hien-them">Campos adicionales en el recuadro de información</a></li>
+<li><a href="#chuyen-ma">Codificación del texto (TCVN3, VNI…) y Guardar como</a></li>
+<li><a href="#bang">Herramientas de la tabla de atributos</a></li>
+<li><a href="#bang-tong-hop">Tabla resumen de superficies</a></li>
+<li><a href="#quan-ly-truong">Gestor de campos</a></li>
+<li><a href="#quan-ly-truong-mapinfo">Tablas MapInfo</a></li>
+<li><a href="#danh-so-lo">Numeración de rodales</a></li>
+<li><a href="#stt-moi">Numeración STT_moi</a></li>
+<li><a href="#cnbd-hau-to">Sufijos CNBD</a></li>
+<li><a href="#don-lop">Limpiar capa (como Pack Table)</a></li>
+<li><a href="#tim-lo">Buscar rodales en todas las capas</a></li>
+<li><a href="#tim-va-thay">Buscar y reemplazar</a></li>
+<li><a href="#choi-thuoc-tinh">Pincel de atributos</a></li>
+<li><a href="#goi-y-dien">Sugerencias de relleno en formularios</a></li>
+<li><a href="#thuc-dia">Trabajo de campo y coordenadas</a></li>
+<li><a href="#goc-canh">Rumbos – distancias y vértices por números</a></li>
+<li><a href="#anh-thuc-dia">Fotos de campo</a></li>
+<li><a href="#bat-diem">Autoensamblado</a></li>
+<li><a href="#lam-noi-lop">Resaltado de la capa de trabajo e indicador de capa</a></li>
+<li><a href="#kiem-tra-lop">Comprobación de capas y estadísticas</a></li>
+<li><a href="#cai-dat">Configuración</a></li>
+<li><a href="#loi">Errores y diagnóstico</a></li>
+<li><a href="#lien-he">Contacto y licencia</a></li>
+</ol></div>
+<section id="gioi-thieu">
+<h2>Primeros pasos</h2>
+<p>Tín Đông añade herramientas de uso diario para trabajar con mapas de rodales forestales y parcelas en QGIS. Todo se ejecuta en su equipo: el complemento no envía sus datos a ninguna parte y no necesita cuenta ni clave.</p>
+<ul><li><b>Menú Tín Đông</b> (en la barra de menús, antes de Ayuda): cuatro grupos — CAPAS DEL MAPA, CAMPO · COORDENADAS, TABLA DE ATRIBUTOS, COMPROBACIÓN · ESTADÍSTICAS — además de Idioma, Configuración, Guía del usuario y Acerca de.</li><li><b>Barra de herramientas Tín Đông</b>: acceso rápido a las herramientas de campo, el autoensamblado, seleccionar en todas las capas, el menú de capa, la información del rodal seleccionado, la comprobación de capas, el idioma y la configuración.</li><li><b>Botones en la barra del panel Capas</b>: Colores ▾, Etiquetas ▾, Rodales seleccionados ▾, Seleccionar en todas las capas, Convertir la codificación del texto, Abrir carpeta ▾, Autoensamblado solo a esta capa (se pueden añadir más en Configuración).</li><li><b>Clic derecho en una capa ▸ Tín Đông</b>: todos los comandos para esa capa en un solo lugar.</li><li><b>Barra de la tabla de atributos</b>: TCVN3 → Unicode, filtro estilo Excel, zoom automático, resaltar rodales filtrados, exportar / importar Excel, limpiar capa.</li></ul>
+<p>La mayoría de los comandos trabajan sobre la capa seleccionada en el panel Capas. Los cambios de datos se hacen en la sesión de edición de la capa (Ctrl+Z funciona) salvo que el cuadro de diálogo indique otra cosa; recuerde guardar la capa.</p>
+<p>Requisitos: QGIS 3.34 o posterior (compatible con QGIS 4).</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="ngon-ngu">
+<h2>Idioma</h2>
+<p>Menú <b>Tín Đông ▸ Idioma</b>: vietnamita, inglés, español, francés, portugués, chino (simplificado) o <b>Seguir el idioma de QGIS</b>. La interfaz cambia al instante, sin reiniciar QGIS.</p>
+<ul><li>Los textos aún no traducidos al idioma elegido se muestran en inglés.</li><li>Sus datos (nombres de campo, valores, nombres de capa) nunca se traducen ni se modifican.</li><li>Los números se muestran al estilo vietnamita (1.234,56). Las coordenadas pueden usar punto decimal (Configuración ▸ Coordenadas).</li><li>Algunas hojas de informes de Excel (estadísticas detalladas) se escriben en vietnamita.</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="lop-ban-do">
+<h2>Capas del mapa: colores y etiquetas</h2>
+<ul><li><b>Color de contorno automático (capa activa)</b>: un color de contorno distinto con relleno transparente, para que la imagen siga visible. Se conserva el estilo anterior (Estilo original).</li><li><b>Contorno en todas las capas abiertas</b>, <b>Personalizar contorno</b> (color, grosor, estilo de línea, halo, relleno — se aplica al instante y se recuerda por archivo), <b>Restaurar los estilos originales de todas las capas</b>.</li><li><b>Etiquetas rápidas</b>: etiquetas sugeridas según los datos de la capa (código de rodal, especie – año de plantación, superficie…), con umbrales de escala calculados según el tamaño de los rodales. Se pueden deshacer.</li><li><b>Etiquetas inteligentes…</b>: elija el campo de cada línea, el tamaño de letra, el halo, las escalas de etiqueta completa / solo código, y guarde plantillas para reutilizarlas en capas con la misma estructura. Los campos personales nunca se ponen en las etiquetas salvo que usted lo permita.</li></ul>
+<p>Los colores pueden aplicarse automáticamente al añadir una capa (Configuración ▸ Capas del mapa).</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="to-mau-truong">
+<h2>Colorear por campo</h2>
+<p><b>Colores ▾ ▸ Colorear por campo (elección inteligente)</b> elige un campo significativo (estado, especie, año de plantación, clase de edad…), la clasificación y los colores; los cambios se aplican al mapa al instante.</p>
+<ul><li>Clasificar por cada valor, por intervalos (iguales, números redondos, cuantiles) o por el significado de los códigos de estado.</li><li>Estilo de relleno: relleno translúcido + contorno, o solo contorno (un color por grupo, relleno transparente).</li><li>El número de rodales de cada grupo puede mostrarse en el panel Capas. Copie la tabla de grupos a Excel.</li><li><b>Estilo original</b> devuelve los símbolos anteriores de la capa (las etiquetas se mantienen).</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="nhan-dien-lop">
+<h2>Identificar capa</h2>
+<p>Indica qué tipo de mapa es una capa (rodales forestales, parcelas, parcelas de muestreo, caminos, ríos, puntos / tabla de coordenadas…) y qué contiene cada campo (código de rodal, especie, año de plantación, superficie, propietario…), con los motivos y un nivel de confianza.</p>
+<ul><li>Corrija la función de un campo si es errónea; la corrección se recuerda para todas las capas con el mismo conjunto de nombres de campo.</li><li>Muestra los campos de texto TCVN3, los campos de datos personales y el sistema de coordenadas.</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="thong-tin-lo">
+<h2>Información del rodal seleccionado</h2>
+<p>Al seleccionar rodales (con cualquier método de selección de QGIS), el complemento dibuja en el mapa — sin añadir capas ni modificar datos:</p>
+<ul><li>un contorno brillante de otro color, los vértices, sus números (como en un extracto catastral, empezando cerca de la esquina noroeste), las longitudes de los lados y, opcionalmente, los rumbos;</li><li>un recuadro de información: código de rodal, especie, año de plantación, superficie calculada de la geometría y superficie registrada, perímetro, número de vértices;</li><li>a partir de 2 rodales, una tabla resumen (número de rodales, superficie total, grupos) en una esquina del mapa.</li></ul>
+<p><b>Rodales seleccionados ▾</b> lo activa o desactiva y copia la tabla de coordenadas de vértices o la tabla resumen (para pegar en Excel). Medición: las capas VN-2000 / UTM se miden en el plano de proyección (como en los registros catastrales); las capas en longitud–latitud, sobre el elipsoide.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="truong-hien-them">
+<h2>Campos adicionales en el recuadro de información</h2>
+<p>Elija los campos que desea ver en el recuadro de información para cada estructura de capa (botón Sugerir, Arriba / Abajo para ordenar). Los nombres siguen los alias de los campos; el texto TCVN3 se convierte; los campos personales solo se muestran si los activa. Los campos que se muestran en todas las capas por su nombre (p. ej. XA, THON) se definen en Configuración.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="chuyen-ma">
+<h2>Codificación del texto (TCVN3, VNI…) y Guardar como</h2>
+<p><b>Convertir la codificación del texto y Guardar como…</b> detecta la codificación de cada campo de texto (TCVN3, VNI, VIQR, Windows-1258, Unicode combinado, UTF-8 mal leído) y la convierte a la forma elegida (Unicode precompuesto, TCVN3, VNI, sin diacríticos…), con cambio opcional de mayúsculas / minúsculas.</p>
+<ul><li><b>Cambiar en el sitio</b>: un paso de deshacer; usted guarda la capa.</li><li><b>Guardar como archivo nuevo</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… La capa original no se toca. Los nombres de campo pueden acortarse para Shapefile.</li><li>Para solo <i>mostrar</i> TCVN3 como Unicode (datos sin cambios), use la casilla <b>TCVN3 → Unicode</b> de la tabla de atributos.</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="bang">
+<h2>Herramientas de la tabla de atributos</h2>
+<ul><li><b>TCVN3 → Unicode</b>: muestra el texto TCVN3 como Unicode en la tabla, los formularios y las etiquetas. Puede escribir en Unicode; se guarda en la codificación TCVN3 de la columna. El botón ▾ elige columnas y copia filas en Unicode.</li><li><b>Filtro estilo Excel</b>: una flecha ▾ en cada encabezado de columna — búsqueda (acentos opcionales), marcar valores, filtros de texto / número / fecha, diez mejores, por encima / por debajo del promedio, ordenar. Se combinan varias columnas.</li><li><b>Zoom automático</b>: al seleccionar filas el mapa se desplaza a los rodales (encajar con margen, mantener la escala o escala fija; destello opcional).</li><li><b>Resaltar rodales filtrados</b>: mientras la tabla está filtrada, los rodales restantes se resaltan en el mapa (superposición temporal).</li><li><b>Exportar ▾</b>: exportar a Excel tal como se muestra, las filas seleccionadas o todo; <b>Importar desde Excel</b> actualiza atributos desde una hoja editada (vista previa de cada celda modificada, un paso de deshacer, registro de cambios); <b>Tabla resumen de superficies</b>.</li><li><b>Limpiar capa</b>: vea más abajo.</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="bang-tong-hop">
+<h2>Tabla resumen de superficies</h2>
+<p>Agrupe los rodales por una o varias columnas (comuna, especie, año de plantación…) y obtenga el número de rodales y la superficie de cada grupo, con subtotales y total general; opcionalmente sume una columna numérica. La superficie se toma de un campo o se calcula de la geometría. Exportación a Excel.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="quan-ly-truong">
+<h2>Gestor de campos</h2>
+<p>Renombre campos, cambie el tipo y la longitud, defina alias y widgets de entrada (lista de códigos, lista de valores, casilla…), añada, duplique (copiando valores) y elimine campos — primero la vista previa, luego se aplica en un solo paso. Los nombres pueden normalizarse (nombres del Manual de Inventario Forestal, nombres seguros para Shapefile). Las advertencias muestran los valores que se recortarían o perderían.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="quan-ly-truong-mapinfo">
+<h2>Tablas MapInfo</h2>
+<p>En las tablas MapInfo TAB, el complemento edita una copia, comprueba cada rodal y luego reemplaza los archivos; se guarda un respaldo en la carpeta _td_saoluu junto a la tabla. <b>Respaldos…</b> los lista y restaura una tabla dañada o una copia anterior. Cierre la tabla en MapInfo antes de aplicar.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="danh-so-lo">
+<h2>Numeración de rodales</h2>
+<p><b>Numerar rodales (códigos de rodal)…</b> numera los rodales en orden de lectura (arriba → abajo, izquierda → derecha) dentro de cada grupo (compartimento, subcompartimento…): mantener los códigos existentes y llenar huecos, o renumerar todo; los rodales divididos conservan el código en la pieza más grande y las demás reciben letras o números nuevos. Previsualice los códigos nuevos en el mapa antes de escribir.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="stt-moi">
+<h2>Numeración STT_moi</h2>
+<p>Numera un nuevo campo de orden a partir de STT y CNBD, con orden natural (2 &lt; 10, 2a &lt; 2b), desde un valor inicial con un paso.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="cnbd-hau-to">
+<h2>Sufijos CNBD</h2>
+<p>Copia los códigos a un campo de destino; los códigos usados más de una vez reciben a, b, c… (ordenados por posición o FID). Vista previa y escritura en un solo paso.</p>
+<p><b>Numerar rodales en secuencia (varios criterios)…</b> ordena como Ordenar de Excel (campos, posición en el mapa, superficie), opcionalmente por grupo, y escribe números de orden (relleno con ceros, prefijo y sufijo en campos de texto).</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="don-lop">
+<h2>Limpiar capa (como Pack Table)</h2>
+<p>Elimina filas vacías, filas sin geometría, astillas que quedan tras cortar, y empaqueta el archivo para que las filas eliminadas desaparezcan definitivamente y el fid sea continuo (GeoPackage, Shapefile, MapInfo TAB). Las filas a eliminar se respaldan primero. <b>Corregir errores al guardar la capa</b> rescata las ediciones cuando QGIS informa "feature … not found".</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="tim-lo">
+<h2>Buscar rodales en todas las capas</h2>
+<p>Escriba un código de rodal, un nombre o un número (acentos opcionales); los resultados de todas las capas visibles aparecen al instante. Clic en una fila para hacer zoom, doble clic para seleccionar. Exporte la lista a Excel.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="tim-va-thay">
+<h2>Buscar y reemplazar</h2>
+<p>Busque y reemplace texto en los campos de texto marcados de una capa (mayúsculas, celda completa, expresiones regulares, ignorar acentos), con limpiezas rápidas (quitar espacios, mayúsculas / minúsculas, normalizar acentos). Vista previa y luego aplicación en un paso de deshacer.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="choi-thuoc-tinh">
+<h2>Pincel de atributos</h2>
+<p>Tome un rodal de origen y pegue sus valores (campos elegidos) en otros rodales haciendo clic en el mapa, o asigne rápidamente un valor a todos los rodales seleccionados. Un paso de deshacer por pegado.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="goi-y-dien">
+<h2>Sugerencias de relleno en formularios</h2>
+<p>En los formularios de atributos, un botón ▾ junto a cada casilla sugiere valores: de la lista de códigos, del rodal vecino, de la última entrada, de otras capas abiertas (compartimento, comuna…), valores calculados (superficie, coordenadas). <b>Rellenar las seguras</b> rellena las casillas vacías con sugerencia segura. Se activa o desactiva en el menú Capas del mapa.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="thuc-dia">
+<h2>Trabajo de campo y coordenadas</h2>
+<ul><li><b>Capturar coordenadas</b>: haga clic en el mapa para leer VN-2000 (meridiano central de la provincia), WGS 84 (decimal, grados-minutos-segundos) y UTM; copie en cualquier formato; historial de los últimos puntos.</li><li><b>Ir a coordenadas</b>: escriba coordenadas en cualquiera de estos sistemas y salte allí (opcionalmente añada un punto).</li><li><b>Tabla de coordenadas…</b>: pegue o abra una tabla (CSV / Excel) de puntos y construya puntos y polígonos; las superficies se calculan y se comparan con los registros.</li><li><b>Leer coordenadas de una foto</b>: lee una tabla de coordenadas de una imagen en su equipo (Windows OCR, Tesseract si está instalado, o el lector de dígitos integrado) — no se envía ninguna imagen. Las celdas dudosas se marcan en amarillo; compruebe siempre con el original.</li><li><b>Escribir coordenadas en la capa</b>: X (norte), Y (este) VN-2000 y longitud, latitud WGS 84 del centro de cada rodal en campos, de una vez (vista previa y escritura; los valores anteriores pueden restaurarse).</li><li><b>Sistemas de coordenadas VN-2000</b>: detecta VN-2000 al abrir capas y usa los sistemas VN-2000 integrados de QGIS (códigos EPSG) en lugar de definiciones personalizadas; el archivo no se modifica y el original puede restaurarse.</li></ul>
+<p>Los meridianos centrales siguen la tabla oficial de la Circular 26/2024, modificada por la Circular 23/2025; las transformaciones usan los 7 parámetros de la Decisión 05/2007.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="goc-canh">
+<h2>Rumbos – distancias y vértices por números</h2>
+<p>Construya una parcela a partir de una lista de rumbos y distancias (pegada desde Excel), con el error de cierre y ajuste opcional, o edite las coordenadas de los vértices del rodal seleccionado como números (X norte, Y este, como en los registros catastrales).</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="anh-thuc-dia">
+<h2>Fotos de campo</h2>
+<ul><li><b>Importar fotos de campo</b>: lee la posición GPS y la hora de las fotos (EXIF); las fotos sin GPS pueden ubicarse con un track GPX (se admiten el desfase del reloj de la cámara y la zona horaria). Las fotos se vinculan a los rodales en los que caen.</li><li><b>Panel de fotos de campo</b>: vea las fotos del punto seleccionado, ◀ ▶ por hora de captura, escriba notas, imprima una foto.</li><li><b>Exportar a KMZ</b> (Google Earth, con miniaturas) y <b>álbum de fotos (HTML)</b>; <b>Corregir rutas de fotos</b> tras mover la carpeta.</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="bat-diem">
+<h2>Autoensamblado</h2>
+<ul><li><b>Autoensamblado solo a esta capa</b>: vértices + segmentos de la capa seleccionada, autoensamblado a otras capas desactivado.</li><li><b>¿Por qué no funciona el autoensamblado?</b>: comprueba las causas habituales (autoensamblado desactivado, capa no marcada, capa oculta, límites de escala, tolerancia, ninguna capa en edición) y las corrige con un clic; ajustes predefinidos para dibujar un rodal junto a sus vecinos o digitalizar sobre imágenes.</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="lam-noi-lop">
+<h2>Resaltado de la capa de trabajo e indicador de capa</h2>
+<ul><li><b>Resaltar la capa de trabajo</b> en el panel Capas (fondo, texto en negrita, barra izquierda; capas en edición marcadas).</li><li><b>Seleccionar en todas las capas (como MapInfo)</b>: haga clic en un objeto de cualquier capa visible; otro clic en el mismo lugar alcanza la capa de debajo.</li><li><b>Capa bajo el cursor</b> en la barra de estado, y <b>resaltar la capa</b> en el panel Capas cuando se seleccionan objetos.</li></ul>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="kiem-tra-lop">
+<h2>Comprobación de capas y estadísticas</h2>
+<p><b>Comprobación completa de la capa…</b> revisa la geometría (no válida, vacía, picos, vértices duplicados, astillas, huecos, superposiciones, espacios), los atributos (campos vacíos o con un solo valor, códigos fuera de la lista, año de plantación, superficie registrada frente a calculada), el archivo y el formato (límites de Shapefile, codificación, sistema de coordenadas, reglas EUDR) y los datos personales. Cada hallazgo tiene su nivel, una explicación, botones de zoom / selección y una corrección segura cuando es posible. Una puntuación de salud resume la capa; los resultados pueden exportarse.</p>
+<p><b>Estadísticas detalladas → Excel</b> escribe un libro: resumen, rodales, por comuna – aldea, por año de plantación – especie, desviaciones.</p>
+<p>Este complemento no incluye límites administrativos, por lo que las comprobaciones que los necesitan se omiten.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="cai-dat">
+<h2>Configuración</h2>
+<p>Menú <b>Tín Đông ▸ Configuración…</b> (páginas: Idioma · Tabla de atributos · Capas del mapa · Rodales seleccionados y panel Capas · Coordenadas, fotos de campo y autoensamblado · Formularios, numeración de rodales y protección de edición · Resaltado de la capa de trabajo). Busque opciones por nombre; <b>Valores predeterminados de esta página</b> restablece la página mostrada; nada se guarda hasta que haga clic en Guardar.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="loi">
+<h2>Errores y diagnóstico</h2>
+<p>Cada comando se ejecuta con una protección de errores: si algo falla, QGIS sigue funcionando y aparece un mensaje breve; los detalles completos están en <b>Ver ▸ Paneles ▸ Mensajes de registro ▸ Tín Đông</b>. Al informar de un problema, incluya ese texto y su versión de QGIS.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<section id="lien-he">
+<h2>Contacto y licencia</h2>
+<p>Tín Đông — teléfono 0911 590 969 · 0328 874 774.</p>
+<p>Software libre bajo la Licencia Pública General GNU v2 o posterior. El complemento no envía sus datos a ninguna parte; los enlaces de mapas (Google Maps / Google Earth / OpenStreetMap) solo abren su navegador cuando usted hace clic.</p>
+<p class="top"><a href="#top">↑ Volver arriba</a></p>
+</section>
+<footer>Tín Đông · Versión 1.0.0</footer>
+</main>
+</body>
+</html>

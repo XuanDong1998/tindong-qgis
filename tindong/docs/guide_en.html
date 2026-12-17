@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tín Đông — User guide</title>
+<style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
+--line:#2c3830;--card:#1b231e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans",
+"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+header{border-bottom:3px solid var(--acc);background:var(--card)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:18px;padding-bottom:14px}
+h1{margin:0 0 4px;font-size:1.7em;color:var(--acc)}
+.sub{margin:0;color:var(--mut)}
+nav.langs{margin-top:10px;font-size:.92em}
+nav.langs a,nav.langs b{display:inline-block;margin:2px 10px 2px 0}
+nav.langs b{color:var(--acc2)}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:22px 0}
+.toc h2{margin:0 0 6px;font-size:1.05em;border:0;padding:0}
+.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;margin:1px 0}
+section{padding-top:6px}
+h2{font-size:1.28em;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:1.3em}
+li{margin:4px 0}
+.top{font-size:.85em;text-align:right;margin:6px 0 0}
+footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+@media (max-width:640px){.toc ol{columns:1}}
+@media print{.toc,.top,nav.langs{display:none}body{background:#fff;color:#000}section{break-inside:avoid-page}}</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<h1>Tín Đông — User guide</h1>
+<p class="sub">QGIS plugin for forest and land-parcel maps: VN-2000 coordinates, TCVN3 text, attribute tables, field work, layer checks.</p>
+<nav class="langs" aria-label="Language"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <b>English</b> <a href="guide_es.html" hreflang="es">Español</a> <a href="guide_fr.html" hreflang="fr">Français</a> <a href="guide_pt.html" hreflang="pt">Português</a> <a href="guide_zh.html" hreflang="zh-Hans">中文</a></nav>
+</div></header>
+<main class="wrap">
+<div class="toc"><h2>Contents</h2><ol>
+<li><a href="#gioi-thieu">Getting started</a></li>
+<li><a href="#ngon-ngu">Language</a></li>
+<li><a href="#lop-ban-do">Map layers: colors and labels</a></li>
+<li><a href="#to-mau-truong">Color by field</a></li>
+<li><a href="#nhan-dien-lop">Identify layer</a></li>
+<li><a href="#thong-tin-lo">Selected-lot information</a></li>
+<li><a href="#truong-hien-them">Extra fields in the information box</a></li>
+<li><a href="#chuyen-ma">Text encoding (TCVN3, VNI…) and Save as</a></li>
+<li><a href="#bang">Attribute table tools</a></li>
+<li><a href="#bang-tong-hop">Area summary table</a></li>
+<li><a href="#quan-ly-truong">Field manager</a></li>
+<li><a href="#quan-ly-truong-mapinfo">MapInfo tables</a></li>
+<li><a href="#danh-so-lo">Lot numbering</a></li>
+<li><a href="#stt-moi">STT_moi numbering</a></li>
+<li><a href="#cnbd-hau-to">CNBD suffixes</a></li>
+<li><a href="#don-lop">Tidy layer (like Pack Table)</a></li>
+<li><a href="#tim-lo">Find lots in all layers</a></li>
+<li><a href="#tim-va-thay">Find and replace</a></li>
+<li><a href="#choi-thuoc-tinh">Attribute brush</a></li>
+<li><a href="#goi-y-dien">Form fill suggestions</a></li>
+<li><a href="#thuc-dia">Field work and coordinates</a></li>
+<li><a href="#goc-canh">Bearings – distances and vertices by numbers</a></li>
+<li><a href="#anh-thuc-dia">Field photos</a></li>
+<li><a href="#bat-diem">Snapping</a></li>
+<li><a href="#lam-noi-lop">Working layer highlight and layer pointer</a></li>
+<li><a href="#kiem-tra-lop">Layer check and statistics</a></li>
+<li><a href="#cai-dat">Settings</a></li>
+<li><a href="#loi">Errors and diagnostics</a></li>
+<li><a href="#lien-he">Contact and license</a></li>
+</ol></div>
+<section id="gioi-thieu">
+<h2>Getting started</h2>
+<p>Tín Đông adds everyday tools for working with forest-lot and land-parcel maps in QGIS. Everything runs on your computer: the plugin does not send your data anywhere and needs no account or key.</p>
+<ul><li><b>Main menu Tín Đông</b> (in the menu bar, before Help): four groups — MAP LAYERS, FIELD · COORDINATES, ATTRIBUTE TABLE, CHECK · STATISTICS — plus Language, Settings, User guide and About.</li><li><b>Tín Đông toolbar</b>: quick access to field tools, snapping, select-in-all-layers, the layer menu, selected-lot information, layer check, language and settings.</li><li><b>Buttons on the Layers panel toolbar</b>: Colors ▾, Labels ▾, Selected lots ▾, Select in all layers, Convert text encoding, Open folder ▾, Snap to this layer only (more can be added in Settings).</li><li><b>Right-click a layer ▸ Tín Đông</b>: every command for that layer in one place.</li><li><b>Attribute table toolbar</b>: TCVN3 → Unicode, Excel-style filter, Auto zoom, Highlight filtered lots, Excel export / import, Tidy layer.</li></ul>
+<p>Most commands work on the layer selected in the Layers panel. Changes to data are made in the layer's edit session (Ctrl+Z works) unless a dialog says otherwise; remember to save the layer.</p>
+<p>Requirements: QGIS 3.34 or newer (QGIS 4 supported).</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="ngon-ngu">
+<h2>Language</h2>
+<p>Menu <b>Tín Đông ▸ Language</b>: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified), or <b>Follow the QGIS language</b>. The interface changes at once, without restarting QGIS.</p>
+<ul><li>Texts that are not yet translated in the chosen language are shown in English.</li><li>Your data (field names, values, layer names) is never translated or changed.</li><li>Numbers are shown in the Vietnamese style (1.234,56). Coordinates can use a decimal point instead (Settings ▸ Coordinates).</li><li>Some Excel report sheets (detailed statistics) are written in Vietnamese.</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="lop-ban-do">
+<h2>Map layers: colors and labels</h2>
+<ul><li><b>Automatic outline color (active layer)</b>: a distinct outline color with a transparent fill, so the imagery stays visible. The old style is kept (Original style).</li><li><b>Outline all open layers</b>, <b>Customize outline</b> (color, width, line style, halo, fill — applied at once and remembered per file), <b>Restore original styles of all layers</b>.</li><li><b>Quick labels</b>: labels as suggested for the layer's data (lot code, species – planting year, area…), with scale thresholds computed from the lot size. Can be undone.</li><li><b>Smart labels…</b>: choose the field of each label line, font size, text buffer, the scales for full labels / code only, and save label templates to reuse on layers with the same structure. Personal fields are never put in labels unless you allow it.</li></ul>
+<p>Colors can be applied automatically when a layer is added (Settings ▸ Map layers).</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="to-mau-truong">
+<h2>Color by field</h2>
+<p><b>Colors ▾ ▸ Color by field (smart choice)</b> picks a meaningful field (status, species, planting year, age class…), the classification and the colors; changes apply to the map at once.</p>
+<ul><li>Classify by each value, by range (equal intervals, round numbers, quantiles) or by the meaning of status codes.</li><li>Fill style: translucent fill + outline, or outline only (one color per group, transparent fill).</li><li>The number of lots in each group can be shown in the Layers panel. Copy the group table to Excel.</li><li><b>Original style</b> puts the layer's symbols back as before (labels kept).</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="nhan-dien-lop">
+<h2>Identify layer</h2>
+<p>Tells what kind of map a layer is (forest lots, land parcels, sample plots, roads, rivers, points / coordinate table…) and what each field holds (lot code, species, planting year, area, owner…), with the reasons and a confidence level.</p>
+<ul><li>Correct a field's role if it is wrong; the correction is remembered for every layer with the same set of field names.</li><li>Shows TCVN3 text fields, personal data fields and the coordinate system.</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="thong-tin-lo">
+<h2>Selected-lot information</h2>
+<p>When lots are selected (any QGIS selection method), the plugin draws on the map — without adding a layer or changing data:</p>
+<ul><li>a bright outline in a separate color, the vertices, vertex numbers (as in a cadastral extract, starting near the north-west corner), edge lengths and optionally bearings;</li><li>an information box: lot code, species, planting year, area computed from the geometry and the recorded area, perimeter, number of vertices;</li><li>from 2 selected lots, a summary table (number of lots, total area, groups) in a corner of the map.</li></ul>
+<p><b>Selected lots ▾</b> turns it on or off, copies the vertex coordinate table or the summary table (paste into Excel). Measurement: VN-2000 / UTM layers are measured on the projected plane (as in cadastral records); longitude–latitude layers on the ellipsoid.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="truong-hien-them">
+<h2>Extra fields in the information box</h2>
+<p>Choose the fields you want to see in the information box for each layer structure (Suggest button, Up / Down to order). Names follow the field aliases; TCVN3 text is converted; personal fields are only shown when you turn them on. Fields to show for every layer by name (e.g. XA, THON) are set in Settings.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="chuyen-ma">
+<h2>Text encoding (TCVN3, VNI…) and Save as</h2>
+<p><b>Convert text encoding &amp; Save as…</b> detects the encoding of each text field (TCVN3, VNI, VIQR, Windows-1258, combining Unicode, misread UTF-8) and converts it to the form you choose (precomposed Unicode, TCVN3, VNI, no diacritics…), with optional upper / lower case.</p>
+<ul><li><b>Change in place</b>: one undo step; save the layer yourself.</li><li><b>Save as a new file</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… The original layer is untouched. Field names can be shortened for Shapefile.</li><li>To only <i>display</i> TCVN3 as Unicode (data unchanged), use the <b>TCVN3 → Unicode</b> box of the attribute table.</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="bang">
+<h2>Attribute table tools</h2>
+<ul><li><b>TCVN3 → Unicode</b>: shows TCVN3 text as Unicode in the table, forms and labels. You can type Unicode; it is saved in the column's TCVN3 encoding. The ▾ button chooses columns, copies rows as Unicode.</li><li><b>Excel-style filter</b>: a ▾ arrow in each column header — search (diacritics optional), tick values, text / number / date filters, top 10, above / below average, sort. Several columns combine.</li><li><b>Auto zoom</b>: selecting rows moves the map to the lots (fit with padding, keep the scale, or a fixed scale; optional flash).</li><li><b>Highlight filtered lots</b>: while the table is filtered, the remaining lots are highlighted on the map (temporary overlay).</li><li><b>Export ▾</b>: export to Excel exactly as shown, the selected rows or everything; <b>Import from Excel</b> updates attributes from an edited sheet (preview of every changed cell, one undo step, change log); <b>Area summary table</b>.</li><li><b>Tidy layer</b>: see below.</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="bang-tong-hop">
+<h2>Area summary table</h2>
+<p>Group the lots by one or more columns (commune, species, planting year…) and get the number of lots and the area of each group, with subtotals and a grand total; optionally sum a number column. The area comes from a field or is computed from the geometry. Export to Excel.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="quan-ly-truong">
+<h2>Field manager</h2>
+<p>Rename fields, change type and length, set aliases and input widgets (code list, value list, checkbox…), add, duplicate (copy values) and delete fields — preview first, then apply in one step. Names can be standardized (Forest Inventory Handbook names, Shapefile-safe names). Warnings show values that would be cut or lost.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="quan-ly-truong-mapinfo">
+<h2>MapInfo tables</h2>
+<p>For MapInfo TAB tables, the plugin edits a copy, checks every lot, then replaces the files; a backup is kept in the _td_saoluu folder next to the table. <b>Backups…</b> lists them and restores a broken table or an older copy. Close the table in MapInfo before applying.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="danh-so-lo">
+<h2>Lot numbering</h2>
+<p><b>Number lots (lot codes)…</b> numbers lots in reading order (top → bottom, left → right) within each group (compartment, sub-compartment…): keep existing codes and fill gaps, or renumber everything; split lots keep the code on the largest piece and the others get letters or new numbers. Preview the new codes on the map before writing.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="stt-moi">
+<h2>STT_moi numbering</h2>
+<p>Numbers a new sequence field from STT and CNBD, sorted naturally (2 &lt; 10, 2a &lt; 2b), from a start value with a step.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="cnbd-hau-to">
+<h2>CNBD suffixes</h2>
+<p>Copies codes to a target field; codes used more than once get a, b, c… (ordered by position or FID). Preview, then write in one step.</p>
+<p><b>Number lots in sequence (multiple criteria)…</b> sorts like Excel's Sort (fields, map position, area), optionally per group, and writes sequence numbers (with zero padding, prefix, suffix for text fields).</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="don-lop">
+<h2>Tidy layer (like Pack Table)</h2>
+<p>Removes empty rows, rows without geometry, slivers left after cutting, and packs the file so deleted rows are gone for good and fid becomes continuous (GeoPackage, Shapefile, MapInfo TAB). The rows to delete are backed up first. <b>Fix layer save errors</b> rescues edits when QGIS reports "feature … not found".</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="tim-lo">
+<h2>Find lots in all layers</h2>
+<p>Type a lot code, name or number (diacritics optional); results from every visible layer appear at once. Click a row to zoom, double-click to select. Export the list to Excel.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="tim-va-thay">
+<h2>Find and replace</h2>
+<p>Find and replace text in the ticked text fields of a layer (match case, whole cell, regular expressions, ignore accents), with quick clean-ups (trim spaces, upper / lower case, normalize accents). Preview, then apply in one undo step.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="choi-thuoc-tinh">
+<h2>Attribute brush</h2>
+<p>Take a source lot and paste its values (chosen fields) into other lots by clicking them on the map, or assign a value quickly to all selected lots. One undo step per paste.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="goi-y-dien">
+<h2>Form fill suggestions</h2>
+<p>In attribute forms, a ▾ button next to each box suggests values: from the code list, the neighboring lot, the last entry, other open layers (compartment, commune…), computed values (area, coordinates). <b>Fill certain</b> fills the empty boxes that have a sure suggestion. Turn it on or off in the Map layers menu.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="thuc-dia">
+<h2>Field work and coordinates</h2>
+<ul><li><b>Capture coordinates</b>: click on the map to read VN-2000 (central meridian of the province), WGS 84 (decimal, degrees-minutes-seconds) and UTM; copy in any format; history of the last points.</li><li><b>Go to coordinates</b>: type coordinates in any of these systems and jump there (optionally add a point).</li><li><b>Coordinate table…</b>: paste or open a table (CSV / Excel) of points and build points and polygons; areas are computed and compared with the records.</li><li><b>Read coordinates from a photo</b>: reads a coordinate table from a picture on your computer (Windows OCR, Tesseract if installed, or the built-in digit reader) — no image is sent anywhere. Doubtful cells are marked in yellow; always check against the original.</li><li><b>Write coordinates to the layer</b>: VN-2000 X (north), Y (east) and WGS 84 longitude, latitude of each lot's center into fields, in one go (preview, then write; old values can be restored).</li><li><b>VN-2000 coordinate systems</b>: detect VN-2000 when opening layers and use QGIS's built-in VN-2000 systems (EPSG codes) instead of custom definitions; the file is not changed and the original can be restored.</li></ul>
+<p>Central meridians follow the official table of Circular 26/2024 as amended by Circular 23/2025; transformations use the 7 parameters of Decision 05/2007.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="goc-canh">
+<h2>Bearings – distances and vertices by numbers</h2>
+<p>Build a parcel from a list of bearings and distances (paste from Excel), with the closing error and optional adjustment, or edit the vertex coordinates of a selected lot as numbers (X north, Y east as in cadastral records).</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="anh-thuc-dia">
+<h2>Field photos</h2>
+<ul><li><b>Import field photos</b>: reads the GPS position and time in the photos (EXIF); photos without GPS can be placed using a GPX track (camera clock offset and time zone supported). Photos are linked to the lots they fall in.</li><li><b>Field photo panel</b>: view the photos of the selected point, ◀ ▶ by capture time, write notes, print a photo.</li><li><b>Export to KMZ</b> (Google Earth, with thumbnails) and <b>photo album (HTML)</b>; <b>Fix photo paths</b> after moving the folder.</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="bat-diem">
+<h2>Snapping</h2>
+<ul><li><b>Snap to this layer only</b>: vertices + segments of the selected layer, snapping to other layers off.</li><li><b>Why can't I snap?</b>: checks the usual causes (snapping off, layer not ticked, hidden layer, scale limits, tolerance, no layer in edit mode) and fixes them with one click; presets for drawing a lot against its neighbors or tracing imagery.</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="lam-noi-lop">
+<h2>Working layer highlight and layer pointer</h2>
+<ul><li><b>Highlight the working layer</b> in the Layers panel (background, bold text, left bar; layers in edit mode marked).</li><li><b>Select in all layers (like MapInfo)</b>: click a feature in any visible layer; click again at the same spot to reach the layer below.</li><li><b>Layer under the cursor</b> in the status bar, and <b>highlight the layer</b> in the Layers panel when features get selected.</li></ul>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="kiem-tra-lop">
+<h2>Layer check and statistics</h2>
+<p><b>Full layer check…</b> checks the geometry (invalid, empty, spikes, duplicate vertices, slivers, holes, overlaps, gaps), attributes (empty or single-value fields, codes outside the list, planting year, area recorded vs computed), file and format (Shapefile limits, encoding, coordinate system, EUDR rules) and personal data. Each finding has its level, an explanation, zoom / select buttons and a safe fix when possible. A health score summarizes the layer; results can be exported.</p>
+<p><b>Detailed statistics → Excel</b> writes a workbook: overview, lots, by commune – village, by planting year – species, deviations.</p>
+<p>Administrative boundaries are not included in this plugin, so checks that need them are skipped.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="cai-dat">
+<h2>Settings</h2>
+<p>Menu <b>Tín Đông ▸ Settings…</b> (pages: Language · Attribute table · Map layers · Selected lots and Layers panel · Coordinates, field photos and snapping · Forms, lot numbering and edit protection · Working layer highlight). Search settings by name; <b>Defaults for this page</b> resets the page shown; nothing is saved until you click Save.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="loi">
+<h2>Errors and diagnostics</h2>
+<p>Every command runs through an error guard: if something fails, QGIS keeps working and a short message appears; full details are in <b>View ▸ Panels ▸ Log Messages ▸ Tín Đông</b>. When reporting a problem, include that text and your QGIS version.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<section id="lien-he">
+<h2>Contact and license</h2>
+<p>Tín Đông — phone 0911 590 969 · 0328 874 774.</p>
+<p>Free software under the GNU General Public License v2 or later. The plugin does not send your data anywhere; map links (Google Maps / Google Earth / OpenStreetMap) only open your browser when you click them.</p>
+<p class="top"><a href="#top">↑ Back to top</a></p>
+</section>
+<footer>Tín Đông · Version 1.0.0</footer>
+</main>
+</body>
+</html>

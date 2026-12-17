@@ -1,0 +1,35 @@
+[general]
+name=Tín Đông
+qgisMinimumVersion=3.34
+qgisMaximumVersion=4.99
+supportsQt6=True
+version=1.0.0
+author=Tín Đông
+email=xuandong08@gmail.com
+description=Everyday tools for forest-lot and land-parcel maps: VN-2000 coordinates, TCVN3 text, Excel-style attribute table, field photos and layer checks, in six languages.
+about=Tín Đông adds everyday tools for forest-lot (stand) and land-parcel maps. It is built for Vietnamese forestry and cadastral data (VN-2000 coordinates, TCVN3 and VNI text) and works with any polygon layer.
+    - Attribute table: show and type TCVN3 text as Unicode, Excel-style column filters, auto zoom, highlight filtered features, export to and import from Excel, area summary table, tidy layer (pack).
+    - Layers panel: quick outline colors, smart labels, color by field, layer identification, selected-lot information on the map (vertices, side lengths, areas), text-encoding conversion and Save As, open folder, snapping to the working layer.
+    - Data tools: field manager (safe for MapInfo TAB), lot numbering, sequence numbering, find lots in all layers, find and replace, attribute brush, form fill suggestions.
+    - Field work: capture and jump to coordinates (VN-2000 provincial meridians, WGS 84, UTM), coordinate tables, reading coordinate tables from photos on your computer (Windows OCR or Tesseract), writing centroid coordinates, VN-2000 CRS detection, bearings and distances (COGO), geotagged field photos (dock, KMZ, HTML album).
+    - Checks: full layer check (geometry, attributes, file format, personal data) and detailed statistics to Excel.
+    Interface languages: Vietnamese, English, Spanish, French, Portuguese and Chinese (Simplified), switched instantly from the Tín Đông menu.
+    No account, key or internet connection is needed and the plugin sends no data anywhere. Excel files are read and written without extra Python packages. Optional: Tesseract OCR for reading coordinates from photos where Windows OCR is not available.
+    Contact: Tín Đông, phone +84 911 590 969 or +84 328 874 774.
+tracker=https://github.com/XuanDong1998/tindong-qgis/issues
+repository=https://github.com/XuanDong1998/tindong-qgis
+homepage=https://github.com/XuanDong1998/tindong-qgis
+changelog=1.0.0
+    - First public release.
+    - Attribute table toolbar: TCVN3 to Unicode, Excel-style filter, auto zoom, highlight filtered lots, Excel export and import, area summary table, tidy layer.
+    - Layers panel buttons, layer menu and layer context menu: colors, labels, color by field, layer identification, selected-lot information, text-encoding conversion, open folder, snapping, field manager, lot numbering, find and replace, attribute brush, form suggestions.
+    - Field work: coordinates (VN-2000, WGS 84, UTM), coordinate tables, coordinates from photos, COGO, field photos.
+    - Layer check and statistics to Excel.
+    - Six interface languages with instant switching; user guide in each language.
+tags=forestry,forest,cadastre,land parcel,vietnam,vn-2000,tcvn3,attribute table,excel,filter,labels,symbology,coordinates,cogo,ocr,photos,gps,snapping,quality,statistics
+category=Vector
+icon=icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+server=False

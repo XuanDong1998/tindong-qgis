@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tín Đông — 用户指南</title>
+<style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
+--line:#2c3830;--card:#1b231e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans",
+"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+header{border-bottom:3px solid var(--acc);background:var(--card)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:18px;padding-bottom:14px}
+h1{margin:0 0 4px;font-size:1.7em;color:var(--acc)}
+.sub{margin:0;color:var(--mut)}
+nav.langs{margin-top:10px;font-size:.92em}
+nav.langs a,nav.langs b{display:inline-block;margin:2px 10px 2px 0}
+nav.langs b{color:var(--acc2)}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:22px 0}
+.toc h2{margin:0 0 6px;font-size:1.05em;border:0;padding:0}
+.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;margin:1px 0}
+section{padding-top:6px}
+h2{font-size:1.28em;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:1.3em}
+li{margin:4px 0}
+.top{font-size:.85em;text-align:right;margin:6px 0 0}
+footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+@media (max-width:640px){.toc ol{columns:1}}
+@media print{.toc,.top,nav.langs{display:none}body{background:#fff;color:#000}section{break-inside:avoid-page}}</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<h1>Tín Đông — 用户指南</h1>
+<p class="sub">用于林地小班和宗地地图的 QGIS 插件：VN-2000 坐标、TCVN3 文本、属性表、野外工作、图层检查。</p>
+<nav class="langs" aria-label="语言"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <a href="guide_en.html" hreflang="en">English</a> <a href="guide_es.html" hreflang="es">Español</a> <a href="guide_fr.html" hreflang="fr">Français</a> <a href="guide_pt.html" hreflang="pt">Português</a> <b>中文</b></nav>
+</div></header>
+<main class="wrap">
+<div class="toc"><h2>目录</h2><ol>
+<li><a href="#gioi-thieu">入门</a></li>
+<li><a href="#ngon-ngu">语言</a></li>
+<li><a href="#lop-ban-do">地图图层：颜色和标注</a></li>
+<li><a href="#to-mau-truong">按字段着色</a></li>
+<li><a href="#nhan-dien-lop">识别图层</a></li>
+<li><a href="#thong-tin-lo">所选小班信息</a></li>
+<li><a href="#truong-hien-them">信息框中的附加字段</a></li>
+<li><a href="#chuyen-ma">文本编码（TCVN3、VNI……）与另存为</a></li>
+<li><a href="#bang">属性表工具</a></li>
+<li><a href="#bang-tong-hop">面积汇总表</a></li>
+<li><a href="#quan-ly-truong">字段管理器</a></li>
+<li><a href="#quan-ly-truong-mapinfo">MapInfo 表</a></li>
+<li><a href="#danh-so-lo">小班编号</a></li>
+<li><a href="#stt-moi">STT_moi 编号</a></li>
+<li><a href="#cnbd-hau-to">CNBD 后缀</a></li>
+<li><a href="#don-lop">整理图层（类似 Pack Table）</a></li>
+<li><a href="#tim-lo">在所有图层中查找小班</a></li>
+<li><a href="#tim-va-thay">查找和替换</a></li>
+<li><a href="#choi-thuoc-tinh">属性刷</a></li>
+<li><a href="#goi-y-dien">表单填写建议</a></li>
+<li><a href="#thuc-dia">野外与坐标</a></li>
+<li><a href="#goc-canh">方位角 – 距离与数字编辑顶点</a></li>
+<li><a href="#anh-thuc-dia">野外照片</a></li>
+<li><a href="#bat-diem">捕捉</a></li>
+<li><a href="#lam-noi-lop">工作图层高亮与图层指示</a></li>
+<li><a href="#kiem-tra-lop">图层检查与统计</a></li>
+<li><a href="#cai-dat">设置</a></li>
+<li><a href="#loi">错误与诊断</a></li>
+<li><a href="#lien-he">联系与许可</a></li>
+</ol></div>
+<section id="gioi-thieu">
+<h2>入门</h2>
+<p>Tín Đông 为在 QGIS 中处理林地小班和宗地地图提供日常工具。所有操作都在您的电脑上运行：插件不会把您的数据发送到任何地方，也不需要账号或密钥。</p>
+<ul><li><b>Tín Đông 菜单</b>（菜单栏中“帮助”之前）：四个分组 — 地图图层、野外 · 坐标、属性表、检查 · 统计 — 以及语言、设置、用户指南和关于。</li><li><b>Tín Đông 工具栏</b>：快速使用野外工具、捕捉、在所有图层中选择、图层菜单、所选小班信息、图层检查、语言和设置。</li><li><b>图层面板工具条上的按钮</b>：颜色 ▾、标注 ▾、所选小班 ▾、在所有图层中选择、转换文本编码、打开文件夹 ▾、仅捕捉到此图层（可在“设置”中添加更多按钮）。</li><li><b>右键单击图层 ▸ Tín Đông</b>：该图层的所有命令集中在一处。</li><li><b>属性表工具条</b>：TCVN3 → Unicode、Excel 式筛选、自动缩放、高亮筛选出的小班、导出 / 导入 Excel、整理图层。</li></ul>
+<p>大多数命令作用于图层面板中选中的图层。除非对话框另有说明，数据修改都在图层的编辑会话中进行（可用 Ctrl+Z 撤销）；请记得保存图层。</p>
+<p>要求：QGIS 3.34 或更高版本（支持 QGIS 4）。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="ngon-ngu">
+<h2>语言</h2>
+<p>菜单 <b>Tín Đông ▸ 语言</b>：越南语、英语、西班牙语、法语、葡萄牙语、简体中文，或 <b>跟随 QGIS 语言</b>。界面立即切换，无需重启 QGIS。</p>
+<ul><li>尚未译成所选语言的文字以英文显示。</li><li>您的数据（字段名、属性值、图层名）不会被翻译或修改。</li><li>数字按越南习惯显示（1.234,56）。坐标可改用小数点（设置 ▸ 坐标）。</li><li>部分 Excel 报表工作表（详细统计）以越南语写出。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="lop-ban-do">
+<h2>地图图层：颜色和标注</h2>
+<ul><li><b>自动边线颜色（当前图层）</b>：使用醒目的边线颜色和透明填充，影像仍然可见。原来的样式会被保留（原始样式）。</li><li><b>为所有已打开图层设置边线</b>、<b>自定义边线</b>（颜色、粗细、线型、光晕、填充 — 立即生效并按文件记住）、<b>恢复所有图层的原始样式</b>。</li><li><b>快速标注</b>：根据图层数据建议标注（小班编号、树种 – 造林年份、面积……），并按小班大小计算比例尺阈值。可以撤销。</li><li><b>智能标注…</b>：选择每一行显示的字段、字号、光晕、完整标注 / 仅编号的比例尺，并保存模板以便在结构相同的图层上重复使用。未经您允许，个人字段不会出现在标注中。</li></ul>
+<p>添加图层时可自动设置颜色（设置 ▸ 地图图层）。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="to-mau-truong">
+<h2>按字段着色</h2>
+<p><b>颜色 ▾ ▸ 按字段着色（智能选择）</b> 会挑选有意义的字段（状态、树种、造林年份、龄级……）、分类方式和颜色；修改立即反映在地图上。</p>
+<ul><li>按每个值、按区间（等间距、整数、分位数）或按状态代码的含义分类。</li><li>填充样式：半透明填充 + 边线，或仅边线（每组一种颜色，填充透明）。</li><li>每组的小班数量可显示在图层面板中。可将分组表复制到 Excel。</li><li><b>原始样式</b> 恢复图层原来的符号（标注保留）。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="nhan-dien-lop">
+<h2>识别图层</h2>
+<p>判断图层属于哪类地图（林地小班、宗地、样地、道路、河流、点 / 坐标表……）以及每个字段的含义（小班编号、树种、造林年份、面积、所有者……），并给出理由和可信度。</p>
+<ul><li>如果字段角色判断错误可以更正；更正会对所有字段名集合相同的图层生效。</li><li>显示 TCVN3 文本字段、个人数据字段和坐标系。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="thong-tin-lo">
+<h2>所选小班信息</h2>
+<p>选中小班时（任何 QGIS 选择方式均可），插件会在地图上绘制 — 不添加图层，也不修改数据：</p>
+<ul><li>另一种颜色的醒目边线、顶点及其编号（与地籍摘录一致，从西北角附近开始）、边长，以及可选的方位角；</li><li>信息框：小班编号、树种、造林年份、由几何计算的面积与登记面积、周长、顶点数；</li><li>选中 2 个及以上小班时，在地图一角显示汇总表（小班数、总面积、分组）。</li></ul>
+<p><b>所选小班 ▾</b> 用于开关此功能，并复制顶点坐标表或汇总表（粘贴到 Excel）。量算方式：VN-2000 / UTM 图层在投影平面上量算（与地籍记录一致）；经纬度图层在椭球面上量算。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="truong-hien-them">
+<h2>信息框中的附加字段</h2>
+<p>为每种图层结构选择要在信息框中显示的字段（“建议”按钮，“上移 / 下移”调整顺序）。名称采用字段别名；TCVN3 文本会被转换；个人字段只有在您开启后才显示。按字段名在所有图层中显示的字段（例如 XA、THON）在“设置”中指定。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="chuyen-ma">
+<h2>文本编码（TCVN3、VNI……）与另存为</h2>
+<p><b>转换文本编码并另存为…</b> 检测每个文本字段的编码（TCVN3、VNI、VIQR、Windows-1258、组合式 Unicode、被误读的 UTF-8），并转换为所选形式（预组合 Unicode、TCVN3、VNI、无声调……），可选转换大小写。</p>
+<ul><li><b>就地修改</b>：一次撤销即可还原；由您保存图层。</li><li><b>另存为新文件</b>：GeoPackage、Shapefile、MapInfo TAB、GeoJSON、KML、CSV、Excel、DXF…… 原图层不受影响。字段名可为 Shapefile 缩短。</li><li>如只想把 TCVN3 <i>显示</i> 为 Unicode（数据不变），请使用属性表中的 <b>TCVN3 → Unicode</b> 复选框。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="bang">
+<h2>属性表工具</h2>
+<ul><li><b>TCVN3 → Unicode</b>：在表格、表单和标注中把 TCVN3 文本显示为 Unicode。可以直接输入 Unicode，保存时按该列的 TCVN3 编码写入。▾ 按钮可选择列并以 Unicode 复制行。</li><li><b>Excel 式筛选</b>：每个列标题上有 ▾ 箭头 — 搜索（可忽略声调）、勾选值、文本 / 数字 / 日期筛选、前 10 项、高于 / 低于平均值、排序。多列筛选可以组合。</li><li><b>自动缩放</b>：选择行时地图移动到相应小班（留边适配、保持比例尺或固定比例尺；可选闪烁）。</li><li><b>高亮筛选出的小班</b>：表格处于筛选状态时，剩余小班在地图上高亮（临时叠加）。</li><li><b>导出 ▾</b>：按当前显示、所选行或全部导出到 Excel；<b>从 Excel 导入</b> 用编辑后的工作表更新属性（逐个预览修改的单元格，一次撤销，记录修改日志）；<b>面积汇总表</b>。</li><li><b>整理图层</b>：见下文。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="bang-tong-hop">
+<h2>面积汇总表</h2>
+<p>按一列或多列（乡、树种、造林年份……）对小班分组，得到每组的小班数和面积，含小计和总计；可选对某个数值列求和。面积取自字段或由几何计算。可导出到 Excel。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="quan-ly-truong">
+<h2>字段管理器</h2>
+<p>重命名字段、修改类型和长度、设置别名和输入控件（代码列表、值列表、复选框……）、添加、复制（连同数值）和删除字段 — 先预览，再一次性应用。字段名可标准化（森林调查手册名称、Shapefile 安全名称）。警告会列出将被截断或丢失的值。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="quan-ly-truong-mapinfo">
+<h2>MapInfo 表</h2>
+<p>对于 MapInfo TAB 表，插件先编辑副本，逐个检查小班，再替换文件；备份保存在表旁边的 _td_saoluu 文件夹中。<b>备份…</b> 列出这些备份，可恢复损坏的表或较早的副本。应用前请在 MapInfo 中关闭该表。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="danh-so-lo">
+<h2>小班编号</h2>
+<p><b>小班编号（小班代码）…</b> 在每个分组（林班、子林班……）内按阅读顺序（上 → 下，左 → 右）为小班编号：保留现有编号并填补空缺，或全部重新编号；被分割的小班由最大的一块保留原编号，其余部分获得字母或新编号。写入前可在地图上预览新编号。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="stt-moi">
+<h2>STT_moi 编号</h2>
+<p>根据 STT 和 CNBD 为新的序号字段编号，采用自然排序（2 &lt; 10，2a &lt; 2b），从起始值按步长递增。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="cnbd-hau-to">
+<h2>CNBD 后缀</h2>
+<p>把代码复制到目标字段；出现多次的代码依次加上 a、b、c……（按位置或 FID 排序）。先预览，再一次性写入。</p>
+<p><b>按顺序为小班编号（多条件）…</b> 类似 Excel 的排序（字段、地图位置、面积），可按组排序，并写入序号（补零，文本字段可加前缀和后缀）。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="don-lop">
+<h2>整理图层（类似 Pack Table）</h2>
+<p>删除空行、无几何的行、切割后残留的碎片，并压缩文件，使已删除的行彻底消失、fid 连续（GeoPackage、Shapefile、MapInfo TAB）。待删除的行会先备份。<b>修复图层保存错误</b> 可在 QGIS 报告 "feature … not found" 时挽救编辑内容。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="tim-lo">
+<h2>在所有图层中查找小班</h2>
+<p>输入小班编号、名称或数字（可忽略声调）；所有可见图层的结果立即显示。单击一行缩放到该处，双击选中。可将列表导出到 Excel。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="tim-va-thay">
+<h2>查找和替换</h2>
+<p>在图层中勾选的文本字段里查找并替换文字（区分大小写、整个单元格、正则表达式、忽略声调），并提供快速清理（删除多余空格、大小写、规范化声调）。先预览，再以一次撤销应用。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="choi-thuoc-tinh">
+<h2>属性刷</h2>
+<p>选取一个源小班，在地图上单击其他小班即可粘贴其值（所选字段），或快速为所有选中的小班赋同一个值。每次粘贴可单独撤销。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="goi-y-dien">
+<h2>表单填写建议</h2>
+<p>在属性表单中，每个输入框旁的 ▾ 按钮会给出建议值：来自代码列表、相邻小班、上一次输入、其他已打开图层（林班、乡……），以及计算值（面积、坐标）。<b>填写确定项</b> 会填入有确定建议的空白框。可在“地图图层”菜单中开启或关闭。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="thuc-dia">
+<h2>野外与坐标</h2>
+<ul><li><b>拾取坐标</b>：在地图上单击，读取 VN-2000（省份中央子午线）、WGS 84（十进制、度分秒）和 UTM 坐标；可按任意格式复制；保留最近点位的历史。</li><li><b>跳转到坐标</b>：输入上述任一坐标系的坐标并跳转（可选添加一个点）。</li><li><b>坐标表…</b>：粘贴或打开点位表（CSV / Excel），生成点和多边形；面积会被计算并与登记值比较。</li><li><b>从照片读取坐标</b>：在您的电脑上从图片中读取坐标表（Windows OCR、已安装的 Tesseract 或内置数字识别器）— 不会发送任何图片。存疑的单元格标为黄色；务必与原件核对。</li><li><b>把坐标写入图层</b>：一次性把每个小班中心的 VN-2000 X（北）、Y（东）和 WGS 84 经度、纬度写入字段（先预览再写入；可恢复原值）。</li><li><b>VN-2000 坐标系</b>：打开图层时识别 VN-2000，并使用 QGIS 内置的 VN-2000 坐标系（EPSG 代码）代替自定义定义；文件本身不被修改，可恢复原状。</li></ul>
+<p>中央子午线采用第 26/2024 号通知（经第 23/2025 号通知修订）的官方表；坐标转换采用第 05/2007 号决定的 7 参数。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="goc-canh">
+<h2>方位角 – 距离与数字编辑顶点</h2>
+<p>根据方位角和距离列表（从 Excel 粘贴）生成宗地，显示闭合差并可选平差；或以数字方式编辑所选小班的顶点坐标（X 北、Y 东，与地籍记录一致）。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="anh-thuc-dia">
+<h2>野外照片</h2>
+<ul><li><b>导入野外照片</b>：读取照片的 GPS 位置和拍摄时间（EXIF）；无 GPS 的照片可借助 GPX 轨迹定位（支持相机时钟偏差和时区）。照片会关联到其所在的小班。</li><li><b>野外照片面板</b>：查看所选点的照片，按拍摄时间 ◀ ▶ 翻看，写备注，打印照片。</li><li><b>导出为 KMZ</b>（Google Earth，含缩略图）和 <b>照片相册（HTML）</b>；移动文件夹后可用 <b>修复照片路径</b>。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="bat-diem">
+<h2>捕捉</h2>
+<ul><li><b>仅捕捉到此图层</b>：捕捉所选图层的顶点 + 线段，关闭对其他图层的捕捉。</li><li><b>为什么捕捉不起作用？</b>：检查常见原因（捕捉已关闭、图层未勾选、图层被隐藏、比例尺限制、容差、没有图层处于编辑状态），一键修复；提供沿相邻小班绘制或在影像上数字化的预设。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="lam-noi-lop">
+<h2>工作图层高亮与图层指示</h2>
+<ul><li><b>在图层面板中高亮工作图层</b>（背景、粗体文字、左侧色条；标记正在编辑的图层）。</li><li><b>在所有图层中选择（类似 MapInfo）</b>：单击任何可见图层上的要素；在同一位置再次单击可选中下一层。</li><li>状态栏显示 <b>光标下的图层</b>，选中要素时在图层面板中 <b>高亮该图层</b>。</li></ul>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="kiem-tra-lop">
+<h2>图层检查与统计</h2>
+<p><b>全面检查图层…</b> 检查几何（无效、空、尖刺、重复顶点、碎片、孔洞、重叠、缝隙）、属性（空字段或单一值字段、不在列表中的代码、造林年份、登记面积与计算面积）、文件和格式（Shapefile 限制、编码、坐标系、EUDR 规则）以及个人数据。每个问题都有级别、说明、缩放 / 选择按钮，并在可能时提供安全修复。健康分数概括图层状况；结果可以导出。</p>
+<p><b>详细统计 → Excel</b> 生成一个工作簿：概况、小班、按乡 – 村、按造林年份 – 树种、偏差。</p>
+<p>本插件不包含行政边界，因此需要行政边界的检查会被跳过。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="cai-dat">
+<h2>设置</h2>
+<p>菜单 <b>Tín Đông ▸ 设置…</b>（页面：语言 · 属性表 · 地图图层 · 所选小班与图层面板 · 坐标、野外照片与捕捉 · 表单、小班编号与编辑保护 · 工作图层高亮）。可按名称搜索选项；<b>本页默认值</b> 重置当前页面；点击“保存”之前不会保存任何内容。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="loi">
+<h2>错误与诊断</h2>
+<p>每个命令都在错误保护下运行：如果出错，QGIS 继续工作并显示简短提示；完整细节见 <b>视图 ▸ 面板 ▸ 日志消息 ▸ Tín Đông</b>。报告问题时请附上该文本和您的 QGIS 版本。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<section id="lien-he">
+<h2>联系与许可</h2>
+<p>Tín Đông — 电话 0911 590 969 · 0328 874 774。</p>
+<p>本软件为自由软件，采用 GNU 通用公共许可证第 2 版或更高版本。插件不会把您的数据发送到任何地方；地图链接（Google Maps / Google Earth / OpenStreetMap）只有在您单击时才会打开浏览器。</p>
+<p class="top"><a href="#top">↑ 返回顶部</a></p>
+</section>
+<footer>Tín Đông · 版本 1.0.0</footer>
+</main>
+</body>
+</html>

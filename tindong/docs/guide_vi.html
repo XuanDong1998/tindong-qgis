@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tín Đông — Hướng dẫn sử dụng</title>
+<style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
+--line:#2c3830;--card:#1b231e}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 "Segoe UI",system-ui,-apple-system,"Noto Sans",
+"Helvetica Neue",Arial,"Microsoft YaHei","PingFang SC",sans-serif}
+header{border-bottom:3px solid var(--acc);background:var(--card)}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header .wrap{padding-top:18px;padding-bottom:14px}
+h1{margin:0 0 4px;font-size:1.7em;color:var(--acc)}
+.sub{margin:0;color:var(--mut)}
+nav.langs{margin-top:10px;font-size:.92em}
+nav.langs a,nav.langs b{display:inline-block;margin:2px 10px 2px 0}
+nav.langs b{color:var(--acc2)}
+a{color:var(--acc)}
+a:hover{color:var(--acc2)}
+.toc{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:22px 0}
+.toc h2{margin:0 0 6px;font-size:1.05em;border:0;padding:0}
+.toc ol{margin:0;padding-left:1.4em;columns:2;column-gap:28px}
+.toc li{break-inside:avoid;margin:1px 0}
+section{padding-top:6px}
+h2{font-size:1.28em;margin:28px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--line)}
+p{margin:8px 0}
+ul{margin:8px 0;padding-left:1.3em}
+li{margin:4px 0}
+.top{font-size:.85em;text-align:right;margin:6px 0 0}
+footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);color:var(--mut);font-size:.9em}
+@media (max-width:640px){.toc ol{columns:1}}
+@media print{.toc,.top,nav.langs{display:none}body{background:#fff;color:#000}section{break-inside:avoid-page}}</style>
+</head>
+<body id="top">
+<header><div class="wrap">
+<h1>Tín Đông — Hướng dẫn sử dụng</h1>
+<p class="sub">Plugin QGIS cho bản đồ lô rừng và thửa đất: tọa độ VN-2000, chữ TCVN3, bảng thuộc tính, thực địa, kiểm tra lớp.</p>
+<nav class="langs" aria-label="Ngôn ngữ"><b>Tiếng Việt</b> <a href="guide_en.html" hreflang="en">English</a> <a href="guide_es.html" hreflang="es">Español</a> <a href="guide_fr.html" hreflang="fr">Français</a> <a href="guide_pt.html" hreflang="pt">Português</a> <a href="guide_zh.html" hreflang="zh-Hans">中文</a></nav>
+</div></header>
+<main class="wrap">
+<div class="toc"><h2>Mục lục</h2><ol>
+<li><a href="#gioi-thieu">Bắt đầu</a></li>
+<li><a href="#ngon-ngu">Ngôn ngữ</a></li>
+<li><a href="#lop-ban-do">Lớp bản đồ: màu và nhãn</a></li>
+<li><a href="#to-mau-truong">Tô màu theo trường</a></li>
+<li><a href="#nhan-dien-lop">Nhận diện lớp</a></li>
+<li><a href="#thong-tin-lo">Thông tin lô đang chọn</a></li>
+<li><a href="#truong-hien-them">Trường hiện thêm trong ô thông tin</a></li>
+<li><a href="#chuyen-ma">Chuyển mã chữ (TCVN3, VNI…) và Lưu thành</a></li>
+<li><a href="#bang">Công cụ bảng thuộc tính</a></li>
+<li><a href="#bang-tong-hop">Bảng tổng hợp diện tích</a></li>
+<li><a href="#quan-ly-truong">Quản lý trường</a></li>
+<li><a href="#quan-ly-truong-mapinfo">Bảng MapInfo</a></li>
+<li><a href="#danh-so-lo">Đánh số lô</a></li>
+<li><a href="#stt-moi">Đánh STT_moi</a></li>
+<li><a href="#cnbd-hau-to">Cập nhật CNBD (thêm a/b/c)</a></li>
+<li><a href="#don-lop">Dọn lớp (như Pack Table)</a></li>
+<li><a href="#tim-lo">Tìm lô trên mọi lớp</a></li>
+<li><a href="#tim-va-thay">Tìm và thay</a></li>
+<li><a href="#choi-thuoc-tinh">Chổi thuộc tính</a></li>
+<li><a href="#goi-y-dien">Gợi ý điền thuộc tính</a></li>
+<li><a href="#thuc-dia">Thực địa và tọa độ</a></li>
+<li><a href="#goc-canh">Góc – cạnh và đỉnh bằng số</a></li>
+<li><a href="#anh-thuc-dia">Ảnh thực địa</a></li>
+<li><a href="#bat-diem">Bắt điểm</a></li>
+<li><a href="#lam-noi-lop">Làm nổi lớp đang làm việc và chỉ lớp</a></li>
+<li><a href="#kiem-tra-lop">Kiểm tra lớp và thống kê</a></li>
+<li><a href="#cai-dat">Cài đặt</a></li>
+<li><a href="#loi">Lỗi và chẩn đoán</a></li>
+<li><a href="#lien-he">Liên hệ và giấy phép</a></li>
+</ol></div>
+<section id="gioi-thieu">
+<h2>Bắt đầu</h2>
+<p>Tín Đông bổ sung các công cụ dùng hằng ngày khi làm bản đồ lô rừng, thửa đất trên QGIS. Mọi việc chạy trên máy của bạn: plugin không gửi dữ liệu đi đâu, không cần tài khoản hay khóa.</p>
+<ul><li><b>Menu Tín Đông</b> (trên thanh menu, trước Help): bốn nhóm — LỚP BẢN ĐỒ, THỰC ĐỊA · TỌA ĐỘ, BẢNG THUỘC TÍNH, KIỂM TRA · THỐNG KÊ — cùng Ngôn ngữ, Cài đặt, Hướng dẫn và Giới thiệu.</li><li><b>Thanh công cụ Tín Đông</b>: mở nhanh công cụ thực địa, bắt điểm, chọn ở mọi lớp, menu lớp, thông tin lô đang chọn, kiểm tra lớp, ngôn ngữ, cài đặt.</li><li><b>Nút trên thanh công cụ bảng Lớp</b>: Màu ▾, Nhãn ▾, Lô đang chọn ▾, Chọn ở mọi lớp, Chuyển mã chữ, Mở thư mục ▾, Chỉ bắt vào lớp này (thêm nút khác trong Cài đặt).</li><li><b>Chuột phải vào lớp ▸ Tín Đông</b>: mọi lệnh cho lớp đó ở một chỗ.</li><li><b>Thanh công cụ bảng thuộc tính</b>: TCVN3 → Unicode, Lọc kiểu Excel, Tự zoom, Tô lô lọc, Xuất / nhập Excel, Dọn lớp.</li></ul>
+<p>Phần lớn lệnh làm việc với lớp đang chọn ở bảng Lớp. Thay đổi dữ liệu được ghi trong phiên sửa của lớp (Ctrl+Z được) trừ khi hộp thoại nói khác; nhớ Lưu lớp.</p>
+<p>Yêu cầu: QGIS 3.34 trở lên (có hỗ trợ QGIS 4).</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="ngon-ngu">
+<h2>Ngôn ngữ</h2>
+<p>Menu <b>Tín Đông ▸ Ngôn ngữ</b>: Tiếng Việt, English, Español, Français, Português, 中文（简体）, hoặc <b>Theo ngôn ngữ của QGIS</b>. Giao diện đổi ngay, không cần khởi động lại QGIS.</p>
+<ul><li>Chữ chưa dịch ở ngôn ngữ đã chọn sẽ hiện bằng tiếng Anh.</li><li>Dữ liệu của bạn (tên trường, giá trị, tên lớp) không bao giờ bị dịch hay thay đổi.</li><li>Số hiện theo kiểu Việt Nam (1.234,56); tọa độ có thể dùng dấu chấm thập phân (Cài đặt ▸ Tọa độ).</li><li>Một số trang báo cáo Excel (thống kê chi tiết) ghi bằng tiếng Việt.</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="lop-ban-do">
+<h2>Lớp bản đồ: màu và nhãn</h2>
+<ul><li><b>Tô màu viền tự động (lớp đang chọn)</b>: viền màu riêng dễ phân biệt, nền trong suốt để thấy ảnh bên dưới. Kiểu cũ được giữ (Kiểu gốc).</li><li><b>Tô viền mọi lớp đang mở</b>, <b>Tùy chỉnh viền</b> (màu, độ dày, nét, quầng, tô nền — áp ngay, nhớ theo tệp), <b>Trả kiểu gốc mọi lớp</b>.</li><li><b>Nhãn nhanh</b>: nhãn theo gợi ý từ dữ liệu của lớp (mã lô, loài – năm trồng, diện tích…), ngưỡng tỷ lệ tính theo cỡ lô. Hoàn tác được.</li><li><b>Nhãn thông minh…</b>: chọn trường cho từng dòng nhãn, cỡ chữ, viền chữ, tỷ lệ hiện đủ dòng / chỉ mã, lưu mẫu nhãn để dùng lại cho lớp cùng cấu trúc. Trường cá nhân không bao giờ đưa vào nhãn trừ khi bạn cho phép.</li></ul>
+<p>Có thể tự tô màu khi thêm lớp (Cài đặt ▸ Lớp bản đồ).</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="to-mau-truong">
+<h2>Tô màu theo trường</h2>
+<p><b>Màu ▾ ▸ Tô màu theo trường (tự chọn thông minh)</b> chọn trường có ý nghĩa (trạng thái, loài, năm trồng, cấp tuổi…), cách phân lớp và màu; thay đổi áp ngay lên bản đồ.</p>
+<ul><li>Phân theo từng giá trị, theo khoảng (khoảng đều, số tròn, phân vị) hoặc theo nhóm nghĩa của mã trạng thái.</li><li>Kiểu tô: tô nền mờ + viền, hoặc chỉ viền (mỗi nhóm một màu, nền trong suốt).</li><li>Có thể hiện số lô của mỗi nhóm trên bảng Lớp. Chép bảng nhóm sang Excel.</li><li><b>Kiểu gốc</b> trả lại ký hiệu cũ của lớp (giữ nhãn).</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="nhan-dien-lop">
+<h2>Nhận diện lớp</h2>
+<p>Cho biết lớp là loại bản đồ gì (lô rừng, thửa đất, ô tiêu chuẩn, đường, sông suối, điểm / bảng tọa độ…) và mỗi trường chứa gì (mã lô, loài, năm trồng, diện tích, chủ rừng…), kèm lý do và độ tin cậy.</p>
+<ul><li>Sửa vai trò của trường nếu sai; lần sửa được nhớ cho mọi lớp có cùng bộ tên trường.</li><li>Hiện các trường chữ TCVN3, trường dữ liệu cá nhân và hệ tọa độ.</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="thong-tin-lo">
+<h2>Thông tin lô đang chọn</h2>
+<p>Khi chọn lô (bằng mọi cách chọn của QGIS), plugin vẽ trên bản đồ — không thêm lớp, không đổi dữ liệu:</p>
+<ul><li>viền sáng màu riêng, các đỉnh, số đỉnh (như Trích lục, bắt đầu gần góc Tây Bắc), độ dài cạnh và góc phương vị (tùy chọn);</li><li>ô thông tin: mã lô, loài, năm trồng, diện tích tính từ hình và diện tích hồ sơ, chu vi, số đỉnh;</li><li>từ 2 lô: bảng tổng hợp (số lô, tổng diện tích, các nhóm) ở góc bản đồ.</li></ul>
+<p><b>Lô đang chọn ▾</b> bật / tắt, chép bảng tọa độ đỉnh hoặc bảng tổng hợp (dán vào Excel). Cách đo: lớp VN-2000 / UTM đo trên mặt phẳng chiếu (như hồ sơ địa chính); lớp kinh – vĩ độ đo trên ellipsoid.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="truong-hien-them">
+<h2>Trường hiện thêm trong ô thông tin</h2>
+<p>Chọn các trường muốn xem trong ô thông tin cho từng cấu trúc lớp (nút Gợi ý, Lên / Xuống để sắp). Tên theo bí danh của trường; chữ TCVN3 tự đổi; trường cá nhân chỉ hiện khi bạn bật. Trường hiện cho mọi lớp theo tên (vd XA, THON) đặt trong Cài đặt.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="chuyen-ma">
+<h2>Chuyển mã chữ (TCVN3, VNI…) và Lưu thành</h2>
+<p><b>Chuyển mã chữ &amp; Lưu thành…</b> tự nhận bảng mã của từng trường chữ (TCVN3, VNI, VIQR, Windows-1258, Unicode tổ hợp, UTF-8 đọc nhầm) và đổi sang dạng bạn chọn (Unicode dựng sẵn, TCVN3, VNI, không dấu…), kèm đổi hoa / thường.</p>
+<ul><li><b>Sửa tại chỗ</b>: một bước hoàn tác; bạn tự Lưu lớp.</li><li><b>Lưu thành tệp mới</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… Lớp gốc giữ nguyên. Tên trường có thể rút gọn cho Shapefile.</li><li>Chỉ muốn <i>hiển thị</i> TCVN3 thành Unicode (dữ liệu không đổi): dùng ô <b>TCVN3 → Unicode</b> của bảng thuộc tính.</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="bang">
+<h2>Công cụ bảng thuộc tính</h2>
+<ul><li><b>TCVN3 → Unicode</b>: hiện chữ TCVN3 thành Unicode trong bảng, biểu mẫu và nhãn. Gõ Unicode được; plugin ghi lại đúng bảng mã TCVN3 của cột. Nút ▾ chọn cột, chép dòng dạng Unicode.</li><li><b>Lọc kiểu Excel</b>: mũi tên ▾ ở tiêu đề mỗi cột — tìm (không cần gõ dấu), tích giá trị, lọc chữ / số / ngày, 10 giá trị đầu, trên / dưới trung bình, sắp xếp. Lọc nhiều cột cùng lúc.</li><li><b>Tự zoom</b>: chọn dòng là bản đồ chạy tới lô (vừa lô có lề, giữ tỷ lệ, hoặc tỷ lệ cố định; nháy sáng tùy chọn).</li><li><b>Tô lô lọc</b>: khi bảng đang lọc, các lô còn lại được tô nổi trên bản đồ (lớp phủ tạm).</li><li><b>Xuất ▾</b>: xuất Excel đúng như bảng đang hiện, các dòng đang chọn hoặc toàn bộ; <b>Nhập từ Excel</b> cập nhật thuộc tính từ bảng đã sửa (xem trước từng ô đổi, một bước hoàn tác, nhật ký); <b>Bảng tổng hợp diện tích</b>.</li><li><b>Dọn lớp</b>: xem dưới.</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="bang-tong-hop">
+<h2>Bảng tổng hợp diện tích</h2>
+<p>Chia nhóm lô theo một hay nhiều cột (xã, loài, năm trồng…), cho số lô và diện tích từng nhóm, có tổng phụ và tổng cộng; có thể cộng thêm một cột số. Diện tích lấy từ trường hoặc tính từ hình. Xuất Excel.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="quan-ly-truong">
+<h2>Quản lý trường</h2>
+<p>Đổi tên, đổi kiểu và độ dài, đặt bí danh và kiểu nhập (danh mục mã, danh sách giá trị, ô tích…), thêm, nhân bản (chép giá trị) và xóa trường — xem trước rồi áp một lần. Chuẩn hóa tên (theo Sổ tay điều tra rừng, tên an toàn cho Shapefile). Cảnh báo giá trị sẽ bị cắt hoặc mất.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="quan-ly-truong-mapinfo">
+<h2>Bảng MapInfo</h2>
+<p>Với bảng MapInfo TAB, plugin sửa trên bản chép, kiểm từng lô rồi mới thay tệp; bản sao lưu để trong thư mục _td_saoluu cạnh bảng. <b>Bản sao lưu…</b> liệt kê và khôi phục bảng hỏng hoặc bản cũ hơn. Đóng bảng ở MapInfo trước khi áp dụng.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="danh-so-lo">
+<h2>Đánh số lô</h2>
+<p><b>Đánh số lô (mã lô)…</b> đánh số theo thứ tự đọc (trên → dưới, trái → phải) trong từng nhóm (tiểu khu, khoảnh…): giữ mã đã có và lấp chỗ trống, hoặc đánh lại toàn bộ; lô bị tách giữ mã ở mảnh lớn nhất, các mảnh khác thêm chữ hoặc nhận số mới. Xem trước mã mới trên bản đồ rồi mới ghi.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="stt-moi">
+<h2>Đánh STT_moi</h2>
+<p>Đánh trường số thứ tự mới từ STT và CNBD, sắp tự nhiên (2 &lt; 10, 2a &lt; 2b), từ giá trị đầu với bước nhảy.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="cnbd-hau-to">
+<h2>Cập nhật CNBD (thêm a/b/c)</h2>
+<p>Chép mã sang trường đích; mã dùng nhiều lần được thêm a, b, c… (theo vị trí hoặc FID). Xem trước rồi ghi một lần.</p>
+<p><b>Đánh số thứ tự lô (nhiều tiêu chí)…</b> sắp như Sắp xếp của Excel (trường, vị trí trên bản đồ, diện tích), có thể theo nhóm, rồi ghi số thứ tự (trường chữ: thêm số 0, tiền tố, hậu tố).</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="don-lop">
+<h2>Dọn lớp (như Pack Table)</h2>
+<p>Xóa hàng trống, hàng không hình, mảnh vụn sau khi cắt, và đóng gói tệp để hàng đã xóa mất hẳn, fid liền mạch (GeoPackage, Shapefile, MapInfo TAB). Hàng sắp xóa được sao lưu trước. <b>Sửa lỗi lưu lớp</b> cứu phần đã sửa khi QGIS báo "feature … not found".</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="tim-lo">
+<h2>Tìm lô trên mọi lớp</h2>
+<p>Gõ mã lô, tên hay số (không cần dấu); kết quả từ mọi lớp đang hiện ra ngay. Nhấp dòng để phóng tới, nhấp đúp để chọn. Xuất danh sách ra Excel.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="tim-va-thay">
+<h2>Tìm và thay</h2>
+<p>Tìm và thay chữ trong các trường chữ đã tích của lớp (phân biệt hoa thường, khớp cả ô, biểu thức chính quy, bỏ qua dấu), kèm dọn chữ nhanh (bỏ khoảng trắng thừa, hoa / thường, chuẩn hóa dấu). Xem trước rồi áp một bước hoàn tác.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="choi-thuoc-tinh">
+<h2>Chổi thuộc tính</h2>
+<p>Lấy một lô nguồn rồi dán giá trị (các trường đã chọn) sang lô khác bằng cách nhấp trên bản đồ, hoặc gán nhanh một giá trị cho mọi lô đang chọn. Mỗi lần dán là một bước hoàn tác.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="goi-y-dien">
+<h2>Gợi ý điền thuộc tính</h2>
+<p>Trên biểu mẫu thuộc tính, nút ▾ cạnh mỗi ô gợi ý giá trị: từ danh mục mã, lô bên cạnh, lần nhập trước, các lớp khác đang mở (tiểu khu, xã…), giá trị tính được (diện tích, tọa độ). <b>Điền chắc chắn</b> điền các ô trống có gợi ý chắc chắn. Bật / tắt trong menu Lớp bản đồ.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="thuc-dia">
+<h2>Thực địa và tọa độ</h2>
+<ul><li><b>Bắt tọa độ</b>: nhấp trên bản đồ để đọc VN-2000 (kinh tuyến trục của tỉnh), WGS 84 (độ thập phân, độ-phút-giây) và UTM; chép theo mọi định dạng; lưu các điểm gần nhất.</li><li><b>Nhảy tới tọa độ</b>: gõ tọa độ theo các hệ trên rồi nhảy tới (có thể thêm điểm).</li><li><b>Bảng tọa độ…</b>: dán hoặc mở bảng (CSV / Excel) các điểm để dựng điểm và vùng; tính diện tích và so với hồ sơ.</li><li><b>Đọc tọa độ từ ảnh chụp</b>: đọc bảng tọa độ từ ảnh ngay trên máy (Windows OCR, Tesseract nếu đã cài, hoặc bộ đọc số tích hợp) — không gửi ảnh đi đâu. Ô nghi ngờ tô vàng; luôn đối chiếu với bản gốc.</li><li><b>Cập nhật tọa độ vào lớp</b>: ghi một lần VN-2000 X (bắc), Y (đông) và kinh độ, vĩ độ WGS 84 của tâm mỗi lô vào trường (xem trước rồi ghi; trả lại giá trị cũ được).</li><li><b>Hệ tọa độ VN-2000</b>: tự nhận VN-2000 khi mở lớp và dùng hệ VN-2000 có sẵn của QGIS (mã EPSG) thay cho khai báo tùy biến; tệp không bị sửa, trả lại hệ gốc được.</li></ul>
+<p>Kinh tuyến trục theo bảng chính thức của Thông tư 26/2024, sửa bởi Thông tư 23/2025; phép chuyển dùng 7 tham số của Quyết định 05/2007.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="goc-canh">
+<h2>Góc – cạnh và đỉnh bằng số</h2>
+<p>Dựng thửa từ danh sách góc phương vị và chiều dài cạnh (dán từ Excel), có sai số khép và bình sai tùy chọn; hoặc sửa tọa độ đỉnh của lô đang chọn bằng số (X bắc, Y đông như hồ sơ địa chính).</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="anh-thuc-dia">
+<h2>Ảnh thực địa</h2>
+<ul><li><b>Nhập ảnh thực địa</b>: đọc vị trí GPS và thời gian trong ảnh (EXIF); ảnh không có GPS có thể đặt theo vết GPX (hỗ trợ lệch đồng hồ máy ảnh và múi giờ). Ảnh được gắn với lô chứa nó.</li><li><b>Khung ảnh thực địa</b>: xem ảnh của điểm đang chọn, ◀ ▶ theo thời gian chụp, ghi chú, in ảnh.</li><li><b>Xuất KMZ</b> (Google Earth, có ảnh thu nhỏ) và <b>album ảnh (HTML)</b>; <b>Sửa đường dẫn ảnh</b> sau khi chuyển thư mục.</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="bat-diem">
+<h2>Bắt điểm</h2>
+<ul><li><b>Chỉ bắt vào lớp này</b>: đỉnh + cạnh của lớp đang chọn, tắt bắt vào các lớp khác.</li><li><b>Vì sao không bắt được điểm?</b>: kiểm các nguyên nhân thường gặp (bắt điểm đang tắt, lớp chưa tích, lớp đang ẩn, giới hạn tỷ lệ, dung sai, chưa lớp nào ở chế độ sửa) và sửa bằng một nhấp; có sẵn cách đặt để vẽ lô sát lô bên cạnh hoặc vẽ theo ảnh.</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="lam-noi-lop">
+<h2>Làm nổi lớp đang làm việc và chỉ lớp</h2>
+<ul><li><b>Làm nổi lớp đang làm việc</b> trên bảng Lớp (nền, chữ đậm, vạch trái; đánh dấu lớp đang sửa).</li><li><b>Chọn ở mọi lớp (như MapInfo)</b>: nhấp đối tượng ở bất kỳ lớp đang hiện nào; nhấp lại đúng chỗ để tới lớp bên dưới.</li><li><b>Lớp dưới con trỏ</b> ở thanh trạng thái, và <b>tự sáng lớp</b> trên bảng Lớp khi chọn đối tượng.</li></ul>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="kiem-tra-lop">
+<h2>Kiểm tra lớp và thống kê</h2>
+<p><b>Kiểm tra toàn diện lớp…</b> kiểm hình học (hình lỗi, rỗng, gai nhọn, đỉnh trùng, mảnh vụn, lỗ thủng, chồng lấn, khe hở), thuộc tính (trường trống hoặc một giá trị, mã ngoài danh mục, năm trồng, diện tích hồ sơ so với tính), tệp và định dạng (giới hạn Shapefile, bảng mã, hệ tọa độ, quy định EUDR) và dữ liệu cá nhân. Mỗi lỗi có mức, giải thích, nút phóng tới / chọn và cách sửa an toàn khi có thể. Điểm sức khỏe tóm tắt lớp; xuất được kết quả.</p>
+<p><b>Thống kê chi tiết → Excel</b> ghi sổ: tổng quan, lô, theo xã – thôn, theo năm trồng – loài, sai lệch.</p>
+<p>Plugin không kèm ranh giới hành chính nên các mục cần ranh giới sẽ bỏ qua.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="cai-dat">
+<h2>Cài đặt</h2>
+<p>Menu <b>Tín Đông ▸ Cài đặt…</b> (các trang: Ngôn ngữ · Bảng thuộc tính · Lớp bản đồ · Lô đang chọn và bảng Lớp · Tọa độ, ảnh thực địa và bắt điểm · Biểu mẫu, đánh số lô và bảo vệ khi sửa · Làm nổi lớp đang làm việc). Tìm tùy chọn theo tên; <b>Mặc định trang này</b> đặt lại trang đang xem; chỉ lưu khi bấm Lưu.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="loi">
+<h2>Lỗi và chẩn đoán</h2>
+<p>Mọi lệnh chạy qua lớp bảo vệ lỗi: nếu có trục trặc, QGIS vẫn chạy và hiện thông báo ngắn; chi tiết đầy đủ ở <b>View ▸ Panels ▸ Log Messages ▸ Tín Đông</b>. Khi báo lỗi, gửi kèm nội dung đó và phiên bản QGIS.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<section id="lien-he">
+<h2>Liên hệ và giấy phép</h2>
+<p>Tín Đông — điện thoại 0911 590 969 · 0328 874 774.</p>
+<p>Phần mềm tự do theo Giấy phép Công cộng GNU (GPL) phiên bản 2 trở lên. Plugin không gửi dữ liệu của bạn đi đâu; các liên kết bản đồ (Google Maps / Google Earth / OpenStreetMap) chỉ mở trình duyệt khi bạn bấm.</p>
+<p class="top"><a href="#top">↑ Về đầu trang</a></p>
+</section>
+<footer>Tín Đông · Phiên bản 1.0.0</footer>
+</main>
+</body>
+</html>
