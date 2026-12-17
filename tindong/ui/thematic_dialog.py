@@ -27,7 +27,7 @@ class ThematicDialog(_td_QDialog):
         super().__init__(parent or (iface.mainWindow() if iface is not None else None))
         from ..core import layer_ident as LI
 
-        self.setWindowTitle("Tô màu theo trường — Tín Đông")
+        self.setWindowTitle("Tô màu theo trường — Forest and Parcel Toolkit")
         self.iface = iface
         self.layer = layer
         self.idn = LI.identify(layer)
@@ -326,7 +326,7 @@ def open_dialog(iface, layer, keep: list, field_name: str | None = None):
         return None
     if layer.fields().count() == 0:
         if iface is not None:
-            _tdbar(iface.messageBar()).pushWarning("Tín Đông", f"Lớp “{layer.name()}” không có trường nào để tô theo.")
+            _tdbar(iface.messageBar()).pushWarning("Forest and Parcel Toolkit", f"Lớp “{layer.name()}” không có trường nào để tô theo.")
         return None
     d = ThematicDialog(iface, layer, field_name=field_name)
     keep.append(d)

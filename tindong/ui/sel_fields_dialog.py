@@ -53,7 +53,7 @@ class SelFieldsDialog(_td_QDialog):
         from ..core import layer_ident as LI
         from . import thematic as TM
 
-        self.setWindowTitle("Trường hiện thêm khi chọn lô — Tín Đông")
+        self.setWindowTitle("Trường hiện thêm khi chọn lô — Forest and Parcel Toolkit")
         self.iface = iface
         self.layer = layer
         self.on_saved = on_saved

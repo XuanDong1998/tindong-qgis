@@ -33,7 +33,7 @@ from . import tcvn_forms as TF
 from ..i18n.qtx import QAction as _td_QAction, QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QToolButton as _td_QToolButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
 MARK = "tdpub_form_assist"
 BTN = "tdpub_fa_btn"
 BAR = "tdpub_fa_bar"
@@ -379,7 +379,7 @@ class FormHelper(QObject):
                 TF.drop_from_corner(o)
             cb = _td_QCheckBox(TOGGLE_TEXT)
             cb.setObjectName(TOGGLE)
-            cb.setToolTip("Tín Đông: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi "
+            cb.setToolTip("Forest and Parcel Toolkit: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi "
                           "biểu mẫu.\nTắt: hộp như QGIS gốc, không tính gì thêm. Bật lại ngay tại đây.\nẨn ô này: Cài đặt ▸ "
                           "Biểu mẫu · Mã lô · Kiểu mẫu.")
             cb.setChecked(bool(S.opt("fa_on")))
@@ -579,7 +579,7 @@ class FormHelper(QObject):
         hl.setContentsMargins(4, 1, 4, 1)
         hl.setSpacing(2)
         lab = _td_QLabel("<b>Gợi ý</b>")
-        lab.setToolTip("Tín Đông: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục "
+        lab.setToolTip("Forest and Parcel Toolkit: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục "
                        "mã và giá trị hay dùng. Bấm ▾ cạnh từng ô để chọn.")
         hl.addWidget(lab)
         self.cert_btn = self._tb(hl, "Điền chắc chắn", self.fill_certain,
@@ -756,7 +756,7 @@ class FormHelper(QObject):
         from ..core import edit_guard as EG
 
         alive = set(EG.existing_fids(lyr, list(sug.per)))     # không ghi vào lô không còn trong lớp
-        lyr.beginEditCommand(f"Tín Đông: điền {name} cho từng lô")
+        lyr.beginEditCommand(f"Forest and Parcel Toolkit: điền {name} cho từng lô")
         try:
             n = 0
             for fid, v in sug.per.items():

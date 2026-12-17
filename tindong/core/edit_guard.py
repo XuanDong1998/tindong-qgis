@@ -290,7 +290,7 @@ def salvage(layer, backup: bool = True) -> dict:
     if not layer.startEditing():
         out["why"] = "QGIS không mở lại được chế độ sửa (lô mới đã sao lưu: " + (out["backup"] or "không có") + ")"
         return out
-    layer.beginEditCommand("Tín Đông: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)")
+    layer.beginEditCommand("Forest and Parcel Toolkit: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)")
     try:
         ok_del = [f for f in dels if f in found]
         if ok_del and layer.deleteFeatures(ok_del):

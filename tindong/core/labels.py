@@ -550,23 +550,23 @@ def apply(layer, cfg: dict, on_imagery: bool = True, size_pt: float = 8.0, full_
     e = 1.0 + 1e-6
     if not full_until:
         r = QgsRuleBasedLabeling.Rule(_settings(layer, cfg["full"], size_pt, on_imagery, geom, **look))
-        r.setDescription("Tín Đông: đủ dòng")
+        r.setDescription("Forest and Parcel Toolkit: đủ dòng")
         root.appendChild(r)
     else:
         # Rule(settings, maximumScale (gần nhất), minimumScale (xa nhất)): hiện từ 1:0 tới 1:full_until
         r1 = QgsRuleBasedLabeling.Rule(_settings(layer, cfg["full"], size_pt, on_imagery, geom, **look), 0,
                                        full_until * e)
-        r1.setDescription(f"Tín Đông: đủ dòng (gần hơn {fmt_scale(full_until)})")
+        r1.setDescription(f"Forest and Parcel Toolkit: đủ dòng (gần hơn {fmt_scale(full_until)})")
         root.appendChild(r1)
         if code_until and code_until > full_until and cfg.get("short"):
             r2 = QgsRuleBasedLabeling.Rule(_settings(layer, cfg["short"], size_pt * 0.9, on_imagery, geom, **look),
                                            full_until * e, code_until * e)
-            r2.setDescription(f"Tín Đông: chỉ mã ({fmt_scale(full_until)}–{fmt_scale(code_until)})")
+            r2.setDescription(f"Forest and Parcel Toolkit: chỉ mã ({fmt_scale(full_until)}–{fmt_scale(code_until)})")
             root.appendChild(r2)
             if far_until and far_until > code_until and geom == "polygon":
                 r3 = QgsRuleBasedLabeling.Rule(_settings(layer, cfg["short"], size_pt * 0.85, on_imagery, geom,
                                                          min_mm=FAR_MIN_MM, **look), code_until * e, far_until * e)
-                r3.setDescription(f"Tín Đông: mã ở lô đủ lớn ({fmt_scale(code_until)}–{fmt_scale(far_until)})")
+                r3.setDescription(f"Forest and Parcel Toolkit: mã ở lô đủ lớn ({fmt_scale(code_until)}–{fmt_scale(far_until)})")
                 root.appendChild(r3)
     layer.setLabeling(QgsRuleBasedLabeling(root))
     layer.setLabelsEnabled(True)

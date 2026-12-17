@@ -21,7 +21,7 @@ from .common import distance_area
 from ..core.log import note as _log_note
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton
 
-TITLE = "Bảng tổng hợp diện tích — Tín Đông"
+TITLE = "Bảng tổng hợp diện tích — Forest and Parcel Toolkit"
 NONE = "__none__"
 
 
@@ -259,8 +259,8 @@ class PivotDialog(_td_QDialog):
             path, note = write_atomic(lambda p: X.write(p, [X.Sheet("Tổng hợp", cols, rows, filter=False),
                                                       X.Sheet("Thông tin", [X.Col("Mục", "s"), X.Col("Nội dung", "s")],
                                                               info, filter=False)],
-                                                  title="Bảng tổng hợp diện tích", creator="Tín Đông",
-                                                  app="QGIS · Tín Đông"), path)
+                                                  title="Bảng tổng hợp diện tích", creator="Forest and Parcel Toolkit",
+                                                  app="QGIS · Forest and Parcel Toolkit"), path)
         except Exception as e:  # noqa: BLE001
             _td_QMessageBox.warning(self, TITLE, f"Không ghi được tệp:\n{e}")
             return

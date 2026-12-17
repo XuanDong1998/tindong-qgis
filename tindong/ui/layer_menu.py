@@ -1,4 +1,4 @@
-"""Right-click a layer ▸ “Tín Đông ▸”: one entry that gathers every command of the plugin for that layer.
+"""Right-click a layer ▸ “Forest and Parcel Toolkit ▸”: one entry that gathers every command of the plugin for that layer.
 
 Items are rebuilt each time the menu opens, by layer type: open the folder / copy the file path; colours, labels, layer
 identification, text encoding, snapping; fields and lot numbering; coordinates; save fix, pack; selected lots; layer
@@ -17,7 +17,7 @@ from ..i18n.qtx import QMenu as _td_QMenu
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICON = os.path.join(HERE, "icon.png")
-TITLE = "Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
 
 
 def _layer_types():

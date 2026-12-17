@@ -15,7 +15,7 @@ from ..core.log import note as _note
 from ..i18n.qtx import QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
 WAIT_ADD_MS = 5 * 60 * 1000
 
 
@@ -53,7 +53,7 @@ def candidates(pred) -> list:
 class _Pick(_td_QDialog):
     def __init__(self, layers, what: str, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Chọn lớp — Tín Đông")
+        self.setWindowTitle("Chọn lớp — Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         v.addWidget(_td_QLabel(f"Lệnh cần {what}. Chọn lớp (Enter hoặc nhấp đúp):"))
         self.list = QListWidget()

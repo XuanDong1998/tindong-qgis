@@ -379,7 +379,7 @@ def delete_rows(layer, fids: list, kind: str = "delete_empty", command: bool = T
             if not layer.startEditing():
                 raise RuntimeError("Lớp không cho sửa (chỉ đọc hoặc định dạng không hỗ trợ ghi)")
             out["started_editing"] = True
-        layer.beginEditCommand("Tín Đông: xóa hàng trống" if kind == "delete_empty" else "Tín Đông: xóa hàng không có hình")
+        layer.beginEditCommand("Forest and Parcel Toolkit: xóa hàng trống" if kind == "delete_empty" else "Forest and Parcel Toolkit: xóa hàng không có hình")
     try:
         if not layer.deleteFeatures(ok):
             raise RuntimeError("Lớp không cho xóa đối tượng")
@@ -478,7 +478,7 @@ def apply_fixes(layer, issues: list, kinds: set, decimals: int | None = None) ->
         if not layer.startEditing():
             raise RuntimeError("Lớp không cho sửa (chỉ đọc hoặc định dạng không hỗ trợ ghi)")
         started = True
-    layer.beginEditCommand("Tín Đông: sửa lỗi an toàn")
+    layer.beginEditCommand("Forest and Parcel Toolkit: sửa lỗi an toàn")
     try:
         by_fid = defaultdict(set)
         for i in issues:

@@ -1,4 +1,4 @@
-"""Settings of the public Tín Đông plugin: language, attribute table, map layers and layer check, selected lots and the
+"""Settings of the public Forest and Parcel Toolkit plugin: language, attribute table, map layers and layer check, selected lots and the
 Layers panel, coordinates – field photos – snapping, forms and lot numbering, working-layer highlight.
 
 Pages are listed on the left (with a search box, like the Options dialog of QGIS); "Defaults for this page" puts every
@@ -526,7 +526,7 @@ class SelPage(QWidget):
         v.addWidget(g4)
         g3 = _td_QGroupBox("Nút nhanh trên thanh nút của bảng Lớp")
         f3 = QVBoxLayout(g3)
-        self.lt_on = _td_QCheckBox("Hiện nút Tín Đông trên thanh nút của bảng Lớp")
+        self.lt_on = _td_QCheckBox("Hiện nút Forest and Parcel Toolkit trên thanh nút của bảng Lớp")
         self.lt_on.setChecked(bool(S.opt("lt_on")))
         self.lt_row = _td_QCheckBox("Đặt thành hàng riêng dưới thanh nút của QGIS (bảng Lớp hẹp, nút bị khuất)")
         self.lt_row.setChecked(bool(S.opt("lt_row")))
@@ -552,7 +552,7 @@ class SelPage(QWidget):
         self.lp_reveal.setChecked(bool(S.opt("lp_reveal")))
         for b in (self.lp_on, self.lp_hover, self.lp_reveal):
             f5.addWidget(b)
-        f5.addWidget(_hint("Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Tín Đông, nút trên bảng Lớp, menu "
+        f5.addWidget(_hint("Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Forest and Parcel Toolkit, nút trên bảng Lớp, menu "
                            "Lớp bản đồ. Nhấp lại đúng chỗ: chọn lớp bên dưới; Shift: thêm / bớt; kéo khung: chọn ở "
                            "mọi lớp."))
         v.addWidget(g5)
@@ -572,7 +572,7 @@ class SelPage(QWidget):
         if lyr is None:
             from ..i18n.qtx import QMessageBox
 
-            QMessageBox.information(self, "Tín Đông", "Chọn một lớp vùng / đường trong bảng Lớp rồi bấm lại (hoặc dùng "
+            QMessageBox.information(self, "Forest and Parcel Toolkit", "Chọn một lớp vùng / đường trong bảng Lớp rồi bấm lại (hoặc dùng "
                                                       "nút Lô đang chọn ▾ ▸ Chọn trường hiện thêm…).")
             return None
         from .sel_fields_dialog import SelFieldsDialog
@@ -830,7 +830,7 @@ class SettingsDialog(QDialog):
     def __init__(self, parent=None, tab: str | None = None, plugin=None):
         super().__init__(parent)
         self.setObjectName("tdpub_settings")
-        self.setWindowTitle("Cài đặt — Tín Đông")
+        self.setWindowTitle("Cài đặt — Forest and Parcel Toolkit")
         self.plugin = plugin
         self.tabs = QTabWidget()
         self.p_lang = LangPage(dialog=self)

@@ -146,7 +146,7 @@ def render(lang: str, title: str, sub: str, sections, version: str) -> str:
                 out.append("<ul>" + "".join(f"<li>{inline(i)}</li>" for i in val) + "</ul>")
         out.append(f'<p class="top"><a href="#top">↑ {html.escape(top_t)}</a></p>')
         out.append("</section>")
-    out.append(f"<footer>Tín Đông · {html.escape(ver_t)} {html.escape(version)}</footer>")
+    out.append(f"<footer>Forest and Parcel Toolkit · {html.escape(ver_t)} {html.escape(version)}</footer>")
     out.append("</main>")
     out.append("</body>")
     out.append("</html>")

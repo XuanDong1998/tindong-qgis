@@ -16,7 +16,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QAction as _td_QAction, QDialog as _td_QDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Bắt điểm — Tín Đông"
+TITLE = "Bắt điểm — Forest and Parcel Toolkit"
 
 
 def _dpi() -> float:
@@ -172,7 +172,7 @@ class DiagnoseDialog(_td_QDialog):
         super().__init__(parent or (iface.mainWindow() if iface is not None else None))
         self.iface = iface
         self.layer = layer
-        self.setWindowTitle("Vì sao không bắt được điểm? — Tín Đông")
+        self.setWindowTitle("Vì sao không bắt được điểm? — Forest and Parcel Toolkit")
         self.v = QVBoxLayout(self)
         self.body = QWidget()
         self.bv = QVBoxLayout(self.body)
@@ -234,7 +234,7 @@ class DiagnoseDialog(_td_QDialog):
     def _fix(self, key):
         msg = SN.apply_fix(key, self._layer(), dpi=_dpi())
         if self.iface is not None and msg:
-            _tdbar(self.iface.messageBar()).pushSuccess("Tín Đông", msg)
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", msg)
         self.run()
 
 
@@ -320,7 +320,7 @@ class SnapManager(QObject):
             from qgis.gui import QgsMessageBarItem
 
             mb = _tdbar(self.iface.messageBar())
-            w = QgsMessageBarItem("Tín Đông — Bắt điểm", fs[0].text)
+            w = QgsMessageBarItem("Forest and Parcel Toolkit — Bắt điểm", fs[0].text)
             key = "lo_sat_lo" if ival(lyr.geometryType()) == 2 else "bat_dinh"
             b1 = _td_QPushButton(f"Đặt mẫu “{SN.PRESETS[key][0]}”")
             b1.clicked.connect(lambda _c=False, k=key, ly=lyr: (self.preset(k, ly), mb.popWidget(w)))
@@ -349,10 +349,10 @@ class SnapManager(QObject):
         S.set_opt("snap_last", key)
         if self.iface is not None:
             if not r["enabled"]:
-                _tdbar(self.iface.messageBar()).pushInfo("Tín Đông", "Đã tắt bắt điểm (vẽ tự do theo ảnh). Phím S để bật lại.")
+                _tdbar(self.iface.messageBar()).pushInfo("Forest and Parcel Toolkit", "Đã tắt bắt điểm (vẽ tự do theo ảnh). Phím S để bật lại.")
             else:
                 _tdbar(self.iface.messageBar()).pushSuccess(
-                    "Tín Đông", f"Bắt điểm “{SN.PRESETS[key][0]}”: lớp {', '.join(r['layers']) or '(chưa chọn lớp)'}; "
+                    "Forest and Parcel Toolkit", f"Bắt điểm “{SN.PRESETS[key][0]}”: lớp {', '.join(r['layers']) or '(chưa chọn lớp)'}; "
                                 f"dung sai {r['tolerance']} điểm ảnh; " + ("đỉnh + cạnh" if r["segment"] else "chỉ đỉnh")
                     + ("; sửa topo bật" if r["topo"] else "; sửa topo tắt"))
         return r
@@ -363,7 +363,7 @@ class SnapManager(QObject):
             return None
         SN.only_layer(lyr, dpi=_dpi())
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushSuccess("Tín Đông", f"Chỉ bắt điểm vào “{lyr.name()}”.")
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Chỉ bắt điểm vào “{lyr.name()}”.")
         return lyr
 
     def tolerance(self, px: int):

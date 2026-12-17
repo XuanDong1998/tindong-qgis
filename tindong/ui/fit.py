@@ -146,7 +146,7 @@ def prepare(dlg, modal: bool = False) -> None:
         from ..core.log import note as _log_note
 
         _log_note("ui.fit:i18n", e)
-    try:  # (G3, G4): tiêu đề “X — Tín Đông”, chữ nút Việt, nút “?” + F1, “ⓘ Giải thích” cho chữ dài
+    try:  # (G3, G4): tiêu đề “X — Forest and Parcel Toolkit”, chữ nút Việt, nút “?” + F1, “ⓘ Giải thích” cho chữ dài
         from .dlg450 import standardize
 
         standardize(dlg)

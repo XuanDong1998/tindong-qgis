@@ -24,7 +24,7 @@ from ..compat import T_DBL, T_STR  # kiểu trường hợp QGIS 3 / 4
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QDockWidget as _td_QDockWidget, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton, QgsTask as _td_QgsTask
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Ảnh thực địa — Tín Đông"
+TITLE = "Ảnh thực địa — Forest and Parcel Toolkit"
 OUT_FORMATS = {"gpkg": ("GPKG", ".gpkg", "GeoPackage"), "shp": ("ESRI Shapefile", ".shp", "Shapefile"),
                "geojson": ("GeoJSON", ".geojson", "GeoJSON"), "csv": ("CSV", ".csv", "CSV"),
                "kml": ("KML", ".kml", "KML"), "tab": ("MapInfo File", ".tab", "MapInfo TAB")}
@@ -61,7 +61,7 @@ def style_layer(lyr):
 
 class ImportTask(_td_QgsTask):
     def __init__(self, folder, recursive, lot_layer, gpx, tz, offset, max_gap):
-        super().__init__("Tín Đông: nhập ảnh thực địa", QgsTask.Flag.CanCancel)
+        super().__init__("Forest and Parcel Toolkit: nhập ảnh thực địa", QgsTask.Flag.CanCancel)
         self.folder, self.recursive, self.gpx = folder, recursive, gpx
         self.tz, self.offset, self.max_gap = tz, offset, max_gap
         self.lot_src = QgsVectorLayerFeatureSource(lot_layer) if lot_layer is not None else None
@@ -179,7 +179,7 @@ class ImportDialog(_td_QDialog):
         self.keep = keep if keep is not None else []
         self.task = None
         self.result_layer = None
-        self.setWindowTitle("Nhập ảnh thực địa — Tín Đông")
+        self.setWindowTitle("Nhập ảnh thực địa — Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         intro = _td_QLabel("Ảnh có GPS thành lớp điểm có mũi tên hướng chụp, tự gắn lô và xã. Ảnh gốc giữ nguyên chỗ cũ, "
                        "plugin chỉ đọc thông tin EXIF. Ảnh không có GPS có thể lấy tọa độ từ vết GPX của máy định vị "
@@ -350,7 +350,7 @@ class PhotoDock(_td_QDockWidget):
     """Khung xem ảnh: theo đối tượng đang chọn của lớp ảnh; ◀ ▶ theo giờ chụp; lọc theo lô đang chọn."""
 
     def __init__(self, iface):
-        super().__init__("Ảnh thực địa — Tín Đông", iface.mainWindow() if iface is not None else None)
+        super().__init__("Ảnh thực địa — Forest and Parcel Toolkit", iface.mainWindow() if iface is not None else None)
         self.setObjectName("TinDongPhotoDock")
         from .dlg450 import later_dock_help  # (G3)
 
@@ -537,7 +537,7 @@ class PhotoDock(_td_QDockWidget):
             lyr.startEditing()
         ok = lyr.changeAttributeValue(f.id(), idx, self.note.toPlainText())
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushInfo("Tín Đông", "Đã ghi chú — nhớ Lưu lớp ảnh.")
+            _tdbar(self.iface.messageBar()).pushInfo("Forest and Parcel Toolkit", "Đã ghi chú — nhớ Lưu lớp ảnh.")
         return ok
 
 
@@ -576,7 +576,7 @@ def relink_layer(lyr, new_root: str) -> int:
         return 0
     if not lyr.isEditable():
         lyr.startEditing()
-    lyr.beginEditCommand("Tín Đông: tìm lại thư mục ảnh")
+    lyr.beginEditCommand("Forest and Parcel Toolkit: tìm lại thư mục ảnh")
     n = 0
     for fid, old in paths.items():
         if old in mp and mp[old] != old:
@@ -594,19 +594,19 @@ def export_kmz(iface, lyr, path: str | None = None) -> str | None:
             return None
     n = P.write_kmz(path, items_of(lyr), lyr.name())
     if iface is not None:
-        _tdbar(iface.messageBar()).pushSuccess("Tín Đông", f"Đã xuất KMZ {n} ảnh: {path}")
+        _tdbar(iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã xuất KMZ {n} ảnh: {path}")
     return path
 
 
 def export_album(iface, lyr, folder: str | None = None) -> str | None:
     if folder is None:
-        folder = _td_QFileDialog.getExistingDirectory(iface.mainWindow() if iface else None, "Thư mục album — Tín Đông")
+        folder = _td_QFileDialog.getExistingDirectory(iface.mainWindow() if iface else None, "Thư mục album — Forest and Parcel Toolkit")
         if not folder:
             return None
         folder = os.path.join(folder, f"album_anh_{dt.date.today():%Y%m%d}")
     out = P.write_album(folder, items_of(lyr), lyr.name())
     if iface is not None:
-        _tdbar(iface.messageBar()).pushSuccess("Tín Đông", f"Đã lập album: {out}")
+        _tdbar(iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã lập album: {out}")
     return out
 
 

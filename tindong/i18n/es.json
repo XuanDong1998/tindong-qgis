@@ -93,7 +93,7 @@
 "% chiều dài": "% de la longitud",
 "% diện tích": "% de superficie",
 "% số lô": "% de rodales",
-"&Tín Đông": "&Tín Đông",
+"&Forest and Parcel Toolkit": "&Forest and Parcel Toolkit",
 "(Chọn tất cả kết quả tìm kiếm)": "(Seleccionar todos los resultados de búsqueda)",
 "(Chọn tất cả)": "(Seleccionar todo)",
 "(Ctrl+Z trước khi Lưu lớp để lấy lại)": "(Ctrl+Z antes de guardar la capa para recuperarlo)",
@@ -178,7 +178,7 @@
 "Bước nhảy": "Paso",
 "Bước nhảy phải khác 0": "El paso no puede ser 0",
 "BẢNG THUỘC TÍNH": "TABLA DE ATRIBUTOS",
-"Bản sao lưu bảng MapInfo — Tín Đông": "Respaldos de tablas MapInfo — Tín Đông",
+"Bản sao lưu bảng MapInfo — Forest and Parcel Toolkit": "Respaldos de tablas MapInfo — Forest and Parcel Toolkit",
 "Bản sao lưu này không đọc được — chọn bản khác.": "Este respaldo no se puede leer — elija otro.",
 "Bản sao lưu…": "Respaldos…",
 "Bảng (*.csv *.txt *.xlsx *.xls)": "Tabla (*.csv *.txt *.xlsx *.xls)",
@@ -197,11 +197,11 @@
 "Bảng tính (*.xlsx *.csv *.txt)": "Hojas de cálculo (*.xlsx *.csv *.txt)",
 "Bảng tạm không có dòng “góc – cạnh” nào (mỗi dòng hai ô: góc, chiều dài).": "El portapapeles no tiene filas «rumbo – distancia» (cada fila tiene dos celdas: rumbo, longitud).",
 "Bảng tọa độ → vùng…": "Tabla de coordenadas → polígonos…",
-"Bảng tọa độ → điểm và vùng — Tín Đông": "Tabla de coordenadas → puntos y polígonos — Tín Đông",
+"Bảng tọa độ → điểm và vùng — Forest and Parcel Toolkit": "Tabla de coordenadas → puntos y polígonos — Forest and Parcel Toolkit",
 "Bảng tọa độ…": "Tabla de coordenadas…",
 "Bảng tổng hợp diện tích": "Tabla resumen de superficies",
 "Bảng tổng hợp diện tích dùng cho lớp vùng (lô).": "La tabla resumen de superficies es para capas de polígonos (rodales).",
-"Bảng tổng hợp diện tích — Tín Đông": "Tabla resumen de superficies — Tín Đông",
+"Bảng tổng hợp diện tích — Forest and Parcel Toolkit": "Tabla resumen de superficies — Forest and Parcel Toolkit",
 "Bảng tổng hợp diện tích → Excel…": "Tabla resumen de superficies → Excel…",
 "Bảng tổng hợp khi chọn nhiều lô": "Tabla resumen cuando se seleccionan varios rodales",
 "Bảo vệ khi lưu: lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp → đề nghị cứu lô mới và lưu lại; lưu xong làm mới lớp cùng tệp": "Protección al guardar: cuando guardar falla porque hay cambios que apuntan a rodales que ya no están en el archivo → ofrece rescatar los rodales nuevos y guardar de nuevo; tras guardar, actualiza las capas del mismo archivo",
@@ -237,7 +237,7 @@
 "Bắt điểm": "Autoensamblado",
 "Bắt điểm bị giới hạn tỷ lệ toàn cục — tỷ lệ đang xem nằm ngoài.": "El autoensamblado está limitado por un rango de escala global — la escala actual está fuera de él.",
 "Bắt điểm đang TẮT (nút nam châm trên thanh Snapping; phím tắt S).": "El autoensamblado está DESACTIVADO (botón del imán en la barra de autoensamblado; atajo S).",
-"Bắt điểm — Tín Đông": "Autoensamblado — Tín Đông",
+"Bắt điểm — Forest and Parcel Toolkit": "Autoensamblado — Forest and Parcel Toolkit",
 "Bắt điểm — mẫu theo việc, chỉ bắt lớp đang chọn, dung sai, “Vì sao không bắt được điểm?”": "Autoensamblado: ajustes predefinidos por tarea, ajustar solo a la capa seleccionada, tolerancia, “¿Por qué no funciona el autoensamblado?”",
 "Bắt đầu bằng": "Empieza por",
 "Bắt đầu bằng…": "Comienza por…",
@@ -293,7 +293,7 @@
 "Chiều dài (km)": "Longitud (km)",
 "Chiều dài cạnh (m)": "Longitud del lado (m)",
 "Chuyển mã chữ": "Convertir la codificación del texto",
-"Chuyển mã chữ & Lưu thành — Tín Đông": "Convertir la codificación del texto y Guardar como — Tín Đông",
+"Chuyển mã chữ & Lưu thành — Forest and Parcel Toolkit": "Convertir la codificación del texto y Guardar como — Forest and Parcel Toolkit",
 "Chuyển mã chữ & Lưu thành… (TCVN3, VNI… ↔ Unicode) cho lớp đang chọn": "Convertir la codificación del texto y Guardar como… (TCVN3, VNI… ↔ Unicode) para la capa seleccionada",
 "Chuyển mã chữ && Lưu thành…": "Convertir la codificación del texto && Guardar como…",
 "Chuẩn EUDR: WGS84, ít nhất 6 chữ số thập phân": "Estándar EUDR: WGS84, al menos 6 decimales",
@@ -389,7 +389,7 @@
 "Chọn lô trên bản đồ trước (lớp vùng hoặc đường).": "Seleccione primero rodales en el mapa (capa de polígonos o de líneas).",
 "Chọn lớp rồi bấm Kiểm tra.": "Elija una capa y haga clic en Comprobar.",
 "Chọn lớp trong danh sách — lệnh chạy tiếp ngay, không phải bấm lại": "Elija una capa en la lista — el comando continúa enseguida, no hace falta volver a hacer clic",
-"Chọn lớp — Tín Đông": "Elegir una capa — Tín Đông",
+"Chọn lớp — Forest and Parcel Toolkit": "Elegir una capa — Forest and Parcel Toolkit",
 "Chọn lớp…": "Elegir capa…",
 "Chọn mọi kết quả của lớp": "Seleccionar todos los resultados de la capa",
 "Chọn một lô trên bản đồ trước (bật Thông tin lô đang chọn).": "Seleccione primero un rodal en el mapa (active Información del rodal seleccionado).",
@@ -452,7 +452,7 @@
 "Cài đặt": "Configuración",
 "Cài đặt làm nổi lớp đang làm việc…": "Configuración del resaltado de la capa de trabajo…",
 "Cài đặt đã đổi": "La configuración ha cambiado",
-"Cài đặt — Tín Đông": "Configuración — Tín Đông",
+"Cài đặt — Forest and Parcel Toolkit": "Configuración — Forest and Parcel Toolkit",
 "Cài đặt…": "Configuración…",
 "Các bản sao lưu của bảng trong _td_saoluu — khôi phục bảng hỏng / trả về bản cũ": "Respaldos de la tabla en _td_saoluu — restaurar una tabla dañada / volver a una copia anterior",
 "Các dòng đang chọn": "Filas seleccionadas",
@@ -483,7 +483,7 @@
 "Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (thành trống). Tệp trước khi sửa vẫn giữ lại (nút Hoàn lại).\n\n": "Se eliminan campos / se recortan celdas / hay celdas que no pueden cambiar de tipo (quedan vacías). El archivo anterior al cambio se sigue conservando (botón Deshacer).\n\n",
 "Có xóa trường / ô không chuyển được kiểu (sẽ thành trống).\n\n": "Se eliminan campos / celdas que no pueden cambiar de tipo (quedarán vacías).\n\n",
 "Công cụ cho người làm bản đồ lâm nghiệp, đất đai trên QGIS: bảng thuộc tính (chữ TCVN3 → Unicode, lọc kiểu Excel, tự zoom, tô lô lọc, xuất – nhập Excel, dọn lớp), tô màu và nhãn thông minh, thông tin lô đang chọn, quản lý trường và đánh số lô, tọa độ VN-2000, ảnh thực địa, bắt điểm, kiểm tra và thống kê lớp.": "Herramientas para cartografía forestal y de tierras en QGIS: tabla de atributos (texto TCVN3 → Unicode, filtro estilo Excel, zoom automático, resaltar rodales filtrados, exportar – importar Excel, limpiar capa), colores y etiquetas inteligentes, información del rodal seleccionado, gestor de campos y numeración de rodales, coordenadas VN-2000, fotos de campo, autoensamblado, comprobación de capas y estadísticas.",
-"Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Tín Đông, nút trên bảng Lớp, menu Lớp bản đồ. Nhấp lại đúng chỗ: chọn lớp bên dưới; Shift: thêm / bớt; kéo khung: chọn ở mọi lớp.": "La herramienta “Seleccionar en todas las capas (como MapInfo)”: barra de herramientas Tín Đông, botón en el panel Capas, menú Capas del mapa. Clic de nuevo en el mismo lugar: seleccionar la capa de debajo; Mayús: añadir / quitar; arrastrar un rectángulo: seleccionar en todas las capas.",
+"Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Forest and Parcel Toolkit, nút trên bảng Lớp, menu Lớp bản đồ. Nhấp lại đúng chỗ: chọn lớp bên dưới; Shift: thêm / bớt; kéo khung: chọn ở mọi lớp.": "La herramienta “Seleccionar en todas las capas (como MapInfo)”: barra de herramientas Forest and Parcel Toolkit, botón en el panel Capas, menú Capas del mapa. Clic de nuevo en el mismo lugar: seleccionar la capa de debajo; Mayús: añadir / quitar; arrastrar un rectángulo: seleccionar en todas las capas.",
 "Cùng giá trị cùng số (1, 1, 2…)": "Mismo valor, mismo número (1, 1, 2…)",
 "Cùng giá trị cùng số, số sau nhảy như xếp hạng (1, 1, 3…)": "Mismo valor, mismo número, luego saltar como en una clasificación (1, 1, 3…)",
 "Cũng hiện các trường cùng tên ở mọi lớp khác (Cài đặt ▸ Lô đang chọn · Bảng Lớp)": "Mostrar también los campos del mismo nombre en todas las demás capas (Configuración ▸ Rodales seleccionados · Panel Capas)",
@@ -556,7 +556,7 @@
 "Dùng ? thay một ký tự bất kỳ, * thay một chuỗi ký tự bất kỳ. Không phân biệt chữ hoa / thường.": "Use ? para un carácter cualquiera y * para cualquier secuencia de caracteres. No distingue mayúsculas.",
 "Dùng bảng này": "Usar esta tabla",
 "Dùng hệ VN-2000 có sẵn của QGIS cho các lớp đang mở…": "Usar el SRC VN-2000 integrado de QGIS en las capas abiertas…",
-"Dùng hệ VN-2000 có sẵn của QGIS — Tín Đông": "Usar el sistema VN-2000 integrado de QGIS — Tín Đông",
+"Dùng hệ VN-2000 có sẵn của QGIS — Forest and Parcel Toolkit": "Usar el sistema VN-2000 integrado de QGIS — Forest and Parcel Toolkit",
 "Dùng lớp khác đang mở để gợi ý (ranh tiểu khu, khoảnh, xã…)": "Usar otras capas abiertas para las sugerencias (límites de compartimento, subcompartimento, comuna…)",
 "Dùng tỷ lệ bản đồ đang xem": "Usar la escala actual del mapa",
 "Dưới con trỏ (lớp vẽ trên cùng trước):": "Bajo el cursor (capa superior primero):",
@@ -568,7 +568,7 @@
 "Dọn": "Limpiar",
 "Dọn chữ: ": "Limpiar texto: ",
 "Dọn lớp": "Limpiar capa",
-"Dọn lớp (như Pack Table) — Tín Đông": "Limpiar capa (como Pack Table) — Tín Đông",
+"Dọn lớp (như Pack Table) — Forest and Parcel Toolkit": "Limpiar capa (como Pack Table) — Forest and Parcel Toolkit",
 "Dọn lớp (như Pack Table)…": "Limpiar capa (como Pack Table)…",
 "Dọn nhanh:": "Limpieza rápida:",
 "Dừng": "Detener",
@@ -641,8 +641,8 @@
 "Giảm dần": "Descendente",
 "Giảm dần (lớn → nhỏ, Z → A)": "Descendente (grande → pequeño, Z → A)",
 "Giới hạn Shapefile": "Límites de Shapefile",
-"Giới thiệu Tín Đông": "Acerca de Tín Đông",
-"Giới thiệu Tín Đông…": "Acerca de Tín Đông…",
+"Giới thiệu Forest and Parcel Toolkit": "Acerca de Forest and Parcel Toolkit",
+"Giới thiệu Forest and Parcel Toolkit…": "Acerca de Forest and Parcel Toolkit…",
 "Giờ chụp": "Hora de captura",
 "Giờ máy ảnh": "Reloj de la cámara",
 "Giờ máy ảnh so với UTC": "Reloj de la cámara respecto a UTC",
@@ -668,7 +668,7 @@
 "Góc phương vị cạnh": "Rumbos de los lados",
 "Góc phương vị của từng cạnh": "Rumbo de cada lado",
 "Góc đặt bảng": "Esquina de la tabla",
-"Góc – cạnh và đỉnh bằng số — Tín Đông": "Rumbos – distancias y vértices por números — Tín Đông",
+"Góc – cạnh và đỉnh bằng số — Forest and Parcel Toolkit": "Rumbos – distancias y vértices por números — Forest and Parcel Toolkit",
 "Góc – cạnh và đỉnh bằng số…": "Rumbos – distancias y vértices por números…",
 "Gõ chữ Unicode (có thể không dấu). Plugin đổi sang TCVN3 đúng như dữ liệu đang lưu để QGIS tìm.": "Escriba texto Unicode (acentos opcionales). El complemento lo convierte a TCVN3 exactamente como los datos guardados para que QGIS pueda encontrarlo.",
 "Gõ chữ Unicode, có thể không dấu": "Escriba texto Unicode, diacríticos opcionales",
@@ -711,7 +711,7 @@
 "Hiện lớp dưới con trỏ khi rê chuột": "Mostrar la capa bajo el puntero al pasar el ratón",
 "Hiện mã mới trên bản đồ": "Mostrar los códigos nuevos en el mapa",
 "Hiện mũi tên lọc trên tiêu đề cột": "Mostrar las flechas de filtro en los encabezados de columna",
-"Hiện nút Tín Đông trên thanh nút của bảng Lớp": "Mostrar los botones de Tín Đông en la barra de herramientas del panel Capas",
+"Hiện nút Forest and Parcel Toolkit trên thanh nút của bảng Lớp": "Mostrar los botones de Forest and Parcel Toolkit en la barra de herramientas del panel Capas",
 "Hiện nút ▾ cạnh từng ô": "Mostrar el botón ▾ junto a cada casilla",
 "Hiện sẵn mũi tên khi mở bảng (tắt thì bấm nút “Lọc kiểu Excel” trên thanh công cụ bảng để hiện)": "Mostrar las flechas al abrir la tabla (si está desactivado, pulse el botón “Filtro estilo Excel” de la barra de la tabla para mostrarlas)",
 "Hiện số lô mỗi nhóm trong bảng Lớp (QGIS tự đếm)": "Mostrar el número de rodales de cada grupo en el panel Capas (contado por QGIS)",
@@ -766,7 +766,7 @@
 "Hủy": "Cancelar",
 "In cả tên chủ rừng (chỉ dùng nội bộ; không in CCCD, SĐT)": "Imprimir también el nombre del propietario forestal (solo uso interno; el documento de identidad y el teléfono nunca se imprimen)",
 "In ảnh đang xem: xem trước, chọn máy in / khổ giấy / hướng giấy, vừa trang hoặc lấp đầy, chú thích dưới ảnh (in ra PDF: chọn máy in Microsoft Print to PDF)": "Imprimir la foto mostrada: vista previa, elegir impresora / tamaño de papel / orientación, ajustar o llenar la página, pie de foto (a PDF: elija la impresora Microsoft Print to PDF)",
-"In ảnh — Tín Đông": "Imprimir imagen — Tín Đông",
+"In ảnh — Forest and Parcel Toolkit": "Imprimir imagen — Forest and Parcel Toolkit",
 "In ảnh…": "Imprimir imagen…",
 "KIỂM TRA · THỐNG KÊ": "COMPROBACIÓN · ESTADÍSTICAS",
 "Khe hở / vùng trống giữa các lô nhỏ hơn mức này mới báo là khe số hóa (mặc định 1 ha); lớn hơn coi là đất ngoài lô.": "Los huecos / áreas vacías entre rodales menores que esto se informan como huecos de digitalización (por defecto 1 ha); los mayores cuentan como terreno fuera de los rodales.",
@@ -774,7 +774,7 @@
 "Khe hở, vùng trống giữa các lô": "Huecos, zonas vacías entre rodales",
 "Khi chọn lô trong bảng, bản đồ sẽ:": "Al seleccionar rodales en la tabla, el mapa:",
 "Khi sửa ô: gõ chữ Unicode, plugin lưu lại đúng bảng mã TCVN3 của cột": "Al editar una celda: escriba texto Unicode, el complemento lo guarda en la codificación TCVN3 de la columna",
-"Khi thêm / xóa / đổi kiểu trường của bảng MapInfo, GDAL ghi tệp .DAT mới (….dat.tmp), xóa tệp .DAT cũ rồi đổi tên tệp mới — không kiểm hai bước đó. Windows không cho xóa / đổi tên tệp đang mở (QGIS mở nhiều kết nối tới cùng tệp, MapInfo, phần mềm đồng bộ…): tệp .TAB đã khai cấu trúc mới mà .DAT vẫn cấu trúc cũ → không đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Tín Đông ▸ Quản lý trường: sửa trên bản chép, kiểm từng lô rồi mới thay tệp, có nút Hoàn lại.": "Cuando se añaden / eliminan / cambian de tipo campos de una tabla MapInfo, GDAL escribe un archivo .DAT nuevo (….dat.tmp), elimina el .DAT antiguo y renombra el nuevo, sin comprobar esos dos pasos. Windows no permite eliminar / renombrar un archivo abierto (QGIS abre varias conexiones al mismo archivo, MapInfo, programas de sincronización…): el .TAB declara la estructura nueva mientras el .DAT conserva la antigua → la tabla no se puede leer.\n\nCambie los campos de las tablas MapInfo con Tín Đông ▸ Gestor de campos: trabaja sobre una copia, comprueba cada rodal antes de reemplazar los archivos y tiene un botón Deshacer.",
+"Khi thêm / xóa / đổi kiểu trường của bảng MapInfo, GDAL ghi tệp .DAT mới (….dat.tmp), xóa tệp .DAT cũ rồi đổi tên tệp mới — không kiểm hai bước đó. Windows không cho xóa / đổi tên tệp đang mở (QGIS mở nhiều kết nối tới cùng tệp, MapInfo, phần mềm đồng bộ…): tệp .TAB đã khai cấu trúc mới mà .DAT vẫn cấu trúc cũ → không đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Forest and Parcel Toolkit ▸ Quản lý trường: sửa trên bản chép, kiểm từng lô rồi mới thay tệp, có nút Hoàn lại.": "Cuando se añaden / eliminan / cambian de tipo campos de una tabla MapInfo, GDAL escribe un archivo .DAT nuevo (….dat.tmp), elimina el .DAT antiguo y renombra el nuevo, sin comprobar esos dos pasos. Windows no permite eliminar / renombrar un archivo abierto (QGIS abre varias conexiones al mismo archivo, MapInfo, programas de sincronización…): el .TAB declara la estructura nueva mientras el .DAT conserva la antigua → la tabla no se puede leer.\n\nCambie los campos de las tablas MapInfo con Forest and Parcel Toolkit ▸ Gestor de campos: trabaja sobre una copia, comprueba cada rodal antes de reemplazar los archivos y tiene un botón Deshacer.",
 "Khoảng chừa quanh lô, tính theo cạnh dài của lô. 25%: lô chiếm khoảng 2/3 khung; 100%: khoảng 1/3.": "Espacio alrededor del rodal, relativo al lado largo del rodal. 25 %: el rodal ocupa unos 2/3 de la vista; 100 %: aproximadamente 1/3.",
 "Khoảng chừa quanh lô, tính theo cạnh dài của lô: kéo sang trái để zoom gần hơn, sang phải để thấy rộng hơn. Áp ngay cho lô đang chọn.": "Espacio alrededor del rodal, relativo al lado largo del rodal: arrastre a la izquierda para acercar y a la derecha para ver más amplio. Se aplica al instante al rodal seleccionado.",
 "Khoảng trắng thừa, hoa thường lẫn lộn": "Espacios de más, mayúsculas / minúsculas mezcladas",
@@ -853,7 +853,7 @@
 "Kiểm tra không xong: ": "La comprobación no terminó: ",
 "Kiểm tra lại": "Comprobar de nuevo",
 "Kiểm tra lớp": "Comprobar capa",
-"Kiểm tra lớp — Tín Đông": "Comprobar capa — Tín Đông",
+"Kiểm tra lớp — Forest and Parcel Toolkit": "Comprobar capa — Forest and Parcel Toolkit",
 "Kiểm tra lớp ▾": "Comprobar capa ▾",
 "Kiểm tra toàn diện lớp": "Comprobación completa de la capa",
 "Kiểm tra toàn diện lớp đang chọn. Mũi tên: nhận diện lớp, thống kê chi tiết": "Comprobación completa de la capa seleccionada. Flecha: identificar la capa, estadísticas detalladas",
@@ -872,7 +872,7 @@
 "Kiểu tô:": "Estilo:",
 "Ký tự nối": "Separador",
 "Kết quả": "Resultado",
-"Kết quả rà soát Tín Đông": "Resultados de revisión de Tín Đông",
+"Kết quả rà soát Forest and Parcel Toolkit": "Resultados de revisión de Forest and Parcel Toolkit",
 "Kết quả tìm": "Resultados de la búsqueda",
 "Kết thúc bằng…": "Termina con…",
 "Liên hệ": "Contacto",
@@ -943,7 +943,7 @@
 "Lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp: sao lưu lô mới ra tệp, bỏ phần hỏng, giữ thay đổi hợp lệ rồi lưu; báo lớp nào cùng tệp đang nạp hai lần": "Guardar falla porque hay ediciones que apuntan a rodales que ya no están en el archivo: respalda los rodales nuevos en un archivo, descarta la parte rota, conserva las ediciones válidas y guarda; informa de capas cargadas dos veces desde el mismo archivo",
 "Lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp: sao lưu lô mới, bỏ phần hỏng, lưu lại; báo lớp cùng tệp đang nạp hai lần": "Guardar falla porque hay cambios que apuntan a rodales que ya no están en el archivo: respaldar los rodales nuevos, descartar la parte rota y guardar de nuevo; informa de un archivo cargado dos veces como dos capas",
 "Lưu lớp ngay sau khi ghi": "Guardar la capa justo después de escribir",
-"Lưu mẫu nhãn — Tín Đông": "Guardar plantilla de etiquetas — Tín Đông",
+"Lưu mẫu nhãn — Forest and Parcel Toolkit": "Guardar plantilla de etiquetas — Forest and Parcel Toolkit",
 "Lưu nhãn lớp này thành mẫu…": "Guardar las etiquetas de esta capa como plantilla…",
 "Lưu thành": "Guardar como",
 "Lưu thành mẫu…": "Guardar como plantilla…",
@@ -984,7 +984,7 @@
 "Lớp chưa có hệ tọa độ": "La capa no tiene sistema de coordenadas",
 "Lớp chưa có hệ tọa độ (hoặc hệ không đọc được): chọn đúng hệ VN-2000 / kinh tuyến trục theo hồ sơ trước khi làm việc khác": "La capa no tiene sistema de coordenadas (o no se puede leer): elija el sistema VN-2000 / meridiano central correcto según los registros antes de hacer nada más",
 "Lớp chưa có hệ tọa độ (hoặc hệ “Non-Earth”)": "La capa no tiene sistema de coordenadas (o tiene uno «No terrestre»)",
-"Lớp chưa có hệ tọa độ — gán hệ tọa độ trước (chuột phải lớp ▸ Tín Đông ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý).": "La capa no tiene sistema de coordenadas; asigne uno primero (clic derecho en la capa ▸ Tín Đông ▸ Usar el sistema VN-2000 integrado de QGIS, o la barra de sugerencias).",
+"Lớp chưa có hệ tọa độ — gán hệ tọa độ trước (chuột phải lớp ▸ Forest and Parcel Toolkit ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý).": "La capa no tiene sistema de coordenadas; asigne uno primero (clic derecho en la capa ▸ Forest and Parcel Toolkit ▸ Usar el sistema VN-2000 integrado de QGIS, o la barra de sugerencias).",
 "Lớp chưa có hệ tọa độ: tự gán VN-2000 khi xác định chắc chắn được tỉnh": "Capas sin SRC: asignar VN-2000 cuando la provincia es segura",
 "Lớp chỉ bắt điểm trong một khoảng tỷ lệ — tỷ lệ đang xem nằm ngoài khoảng đó.": "La capa solo se ajusta dentro de un rango de escala — la escala actual está fuera de él.",
 "Lớp còn thay đổi chưa lưu — lưu (hoặc bỏ) các thay đổi đó trước khi sửa cấu trúc trường": "La capa tiene cambios sin guardar; guárdelos (o descártelos) antes de cambiar la estructura de campos",
@@ -1072,7 +1072,7 @@
 "Mẫu nhãn": "Plantilla de etiquetas",
 "Mẫu nhãn bạn đã lưu: chọn để nạp (loại bản đồ, mẫu dòng, trường, cỡ / màu chữ…) rồi bấm Áp dụng. Trường khác tên ở lớp này: plugin khớp tên gần, không có thì tự nhận theo nghĩa dòng và báo.": "Plantillas de etiquetas que guardó: elija una para cargarla (tipo de mapa, plantilla de líneas, campos, tamaño / color del texto…) y pulse Aplicar. Campos con otro nombre en esta capa: el complemento busca nombres parecidos; si no, elige uno según el significado de la línea y se lo indica.",
 "Mẫu nhãn của bạn": "Mis plantillas de etiquetas",
-"Mẫu nhãn của bạn — Tín Đông": "Mis plantillas de etiquetas — Tín Đông",
+"Mẫu nhãn của bạn — Forest and Parcel Toolkit": "Mis plantillas de etiquetas — Forest and Parcel Toolkit",
 "Mẫu trước → sau": "Muestra antes → después",
 "Mặc định": "Predeterminado",
 "Mặc định cho mọi lớp. Từng lớp chọn riêng được: nút Lô đang chọn ▾ ▸ Chia nhóm bảng tổng hợp theo (nhớ theo cấu trúc lớp)": "Valor predeterminado para todas las capas. Cada capa puede tener el suyo: botón Rodales seleccionados ▾ ▸ Agrupar la tabla resumen por (se recuerda por estructura de capa)",
@@ -1086,7 +1086,7 @@
 "Mọi lớp, kể cả lớp tô phân loại (trạng thái, loài…)": "Todas las capas, incluidas las categorizadas (estado, especie…)",
 "Mọi mảnh thêm chữ: 5A, 5B, 5C…": "Cada pieza recibe una letra: 5A, 5B, 5C…",
 "Mọi trường": "Todos los campos",
-"Mọi việc của Tín Đông cho lớp đang chọn (như chuột phải lớp ▸ Tín Đông)": "Todos los comandos de Tín Đông para la capa seleccionada (como clic derecho en la capa ▸ Tín Đông)",
+"Mọi việc của Forest and Parcel Toolkit cho lớp đang chọn (như chuột phải lớp ▸ Forest and Parcel Toolkit)": "Todos los comandos de Forest and Parcel Toolkit para la capa seleccionada (como clic derecho en la capa ▸ Forest and Parcel Toolkit)",
 "Mỗi loại tọa độ cần một trường riêng (đang trùng tên trường).": "Cada coordenada necesita su propio campo (los nombres coinciden).",
 "Mỗi lô một số (1, 2, 3…)": "Un número por rodal (1, 2, 3…)",
 "Mỗi lần ghi một tệp .csv: FID, trường, giá trị cũ, giá trị mới, thời điểm — trong thư mục TinDong_NhatKy cạnh kho ảnh": "Un archivo .csv por cada escritura: FID, campo, valor anterior, valor nuevo, hora; en la carpeta TinDong_NhatKy junto al almacén de imágenes",
@@ -1152,7 +1152,7 @@
 "Nhãn nhanh (gắn theo gợi ý)": "Etiquetas rápidas (según la sugerencia)",
 "Nhãn nhanh (lớp đang chọn)": "Etiquetas rápidas (capa activa)",
 "Nhãn thông minh chỉ dùng trường có dữ liệu ở ít nhất mức này số lô.": "Las etiquetas inteligentes solo usan campos que tienen datos en al menos esta proporción de rodales.",
-"Nhãn thông minh — Tín Đông": "Etiquetas inteligentes — Tín Đông",
+"Nhãn thông minh — Forest and Parcel Toolkit": "Etiquetas inteligentes — Forest and Parcel Toolkit",
 "Nhãn thông minh…": "Etiquetas inteligentes…",
 "Nhãn đang hiện trường cá nhân: ": "Las etiquetas muestran ahora campos personales: ",
 "Nhãn đủ các dòng khi bản đồ gần hơn tỷ lệ này (mặc định 1:10.000); xa hơn chỉ hiện mã. 0 = luôn đủ dòng.": "Las etiquetas muestran todas las líneas cuando el mapa está más cerca que esta escala (por defecto 1:10.000); más lejos, solo el código. 0 = siempre todas las líneas.",
@@ -1175,7 +1175,7 @@
 "Như lô bên cạnh": "Como el rodal vecino",
 "Như lần trước": "Como la última vez",
 "Như đánh số lô kiểm kê rừng: từ trên xuống dưới, từ trái sang phải": "Como la numeración de rodales del inventario forestal: de arriba abajo, de izquierda a derecha",
-"Nhảy tới tọa độ — Tín Đông": "Ir a coordenadas — Tín Đông",
+"Nhảy tới tọa độ — Forest and Parcel Toolkit": "Ir a coordenadas — Forest and Parcel Toolkit",
 "Nhảy tới tọa độ…": "Ir a coordenadas…",
 "Nhấp lô nguồn trên bản đồ": "Haga clic en el rodal de origen en el mapa",
 "Nhấp lô đích để dán": "Haga clic en un rodal de destino para pegar",
@@ -1190,7 +1190,7 @@
 "Nhận chữ ngay trong máy, không gửi ảnh đi đâu. Có sẵn: ": "El texto se reconoce en este equipo, no se envía ninguna imagen. Disponibles: ",
 "Nhận diện lớp": "Identificar capa",
 "Nhận diện lớp (loại bản đồ, trường)…": "Identificar capa (tipo de mapa, campos)…",
-"Nhận diện lớp — Tín Đông": "Identificar capa — Tín Đông",
+"Nhận diện lớp — Forest and Parcel Toolkit": "Identificar capa — Forest and Parcel Toolkit",
 "Nhận diện lớp: loại bản đồ, trường nào là gì (sửa nếu sai, nhớ theo cấu trúc)": "Identificar capa: tipo de mapa, qué es cada campo (corríjalo si está mal, se recuerda por estructura)",
 "Nhận được": "Detectado",
 "Nhập": "Importar",
@@ -1198,11 +1198,11 @@
 "Nhập tên trường kết quả.": "Introduzca el nombre del campo de resultado.",
 "Nhập tên trường đích.": "Introduzca el nombre del campo de destino.",
 "Nhập từ Excel": "Importar desde Excel",
-"Nhập từ Excel để cập nhật thuộc tính — Tín Đông": "Importar desde Excel para actualizar atributos — Tín Đông",
+"Nhập từ Excel để cập nhật thuộc tính — Forest and Parcel Toolkit": "Importar desde Excel para actualizar atributos — Forest and Parcel Toolkit",
 "Nhập từ Excel để cập nhật thuộc tính…": "Importar desde Excel para actualizar atributos…",
 "Nhập đủ tên các trường ghi tọa độ.": "Introduzca todos los nombres de los campos de coordenadas.",
 "Nhập ảnh thực địa (EXIF, ghép vết GPX)…": "Importar fotos de campo (EXIF, correspondencia con track GPX)…",
-"Nhập ảnh thực địa — Tín Đông": "Importar fotos de campo — Tín Đông",
+"Nhập ảnh thực địa — Forest and Parcel Toolkit": "Importar fotos de campo — Forest and Parcel Toolkit",
 "Nhật ký nhập từ Excel": "Registro de importación de Excel",
 "Nhỏ hơn hoặc bằng…": "Menor o igual que…",
 "Nhỏ hơn…": "Menor que…",
@@ -1264,7 +1264,7 @@
 "QGIS không nhận đối tượng mới": "QGIS no aceptó el objeto nuevo",
 "QGIS lưu theo thứ tự: đổi hình → đổi thuộc tính → xóa → THÊM lô mới. Một thay đổi trỏ tới lô mà tệp không còn (mã fid đã lệch) làm QGIS dừng ngay ở bước đầu, nên lô mới chưa được ghi.\n\nNguyên nhân thường gặp: cùng một tệp nạp thành hai lớp trong dự án (sửa / xóa ở lớp này, lớp kia vẫn giữ mã cũ); tệp bị chương trình khác sửa hoặc đồng bộ (OneDrive, Google Drive) khi đang mở; Shapefile / GeoJSON đánh lại số fid sau khi xóa.\n\n“Cứu lô mới và lưu lại”: sao lưu lô mới ra một tệp GeoPackage riêng, bỏ các thay đổi hỏng, giữ các thay đổi hợp lệ và lô mới, rồi lưu. Lịch sử hoàn tác của phiên cũ không còn.": "QGIS guarda en este orden: cambios de geometría → cambios de atributos → eliminaciones → AÑADIR rodales nuevos. Un cambio que apunta a un rodal que el archivo ya no tiene (fid desplazado) detiene QGIS en el primer paso, así que los rodales nuevos no se escriben.\n\nCausas habituales: el mismo archivo cargado como dos capas en el proyecto (editado / eliminado en una capa mientras la otra conserva los id antiguos); el archivo cambiado por otro programa o sincronizado (OneDrive, Google Drive) mientras estaba abierto; Shapefile / GeoJSON que renumeran el fid tras eliminar.\n\n“Rescatar los rodales nuevos y guardar de nuevo”: respalda los rodales nuevos en un archivo GeoPackage aparte, descarta los cambios rotos, conserva los cambios válidos y los rodales nuevos y luego guarda. Se pierde el historial de deshacer de la sesión anterior.",
 "QGIS thường tự đóng gói Shapefile khi lưu; còn hàng đã xóa là lần đó không đóng gói được (thường do chương trình khác đang mở tệp). Ghi tệp mới cùng bảng mã, kiểm từng hàng rồi thay tệp gốc tại chỗ; bản tệp gốc cũ vào _td_saoluu.": "QGIS suele empaquetar los Shapefile al guardar; si quedan filas eliminadas es que esa vez no pudo (normalmente otro programa tenía el archivo abierto). Escribe un archivo nuevo con el mismo juego de caracteres, comprueba cada fila y luego reemplaza el archivo original en su sitio; el original anterior va a _td_saoluu.",
-"QGIS · Tín Đông": "QGIS · Tín Đông",
+"QGIS · Forest and Parcel Toolkit": "QGIS · Forest and Parcel Toolkit",
 "Quay lại kiểu trước khi tô": "Volver al estilo anterior al coloreado",
 "Quy hoạch / phân loại rừng (3 loại rừng)": "Planificación / clasificación forestal (3 tipos de bosque)",
 "Quy ước trục": "Convención de ejes",
@@ -1274,7 +1274,7 @@
 "Quý tới": "Trimestre próximo",
 "Quản lý mẫu nhãn…": "Gestionar plantillas de etiquetas…",
 "Quản lý trường": "Gestionar campos",
-"Quản lý trường — Tín Đông": "Gestor de campos — Tín Đông",
+"Quản lý trường — Forest and Parcel Toolkit": "Gestor de campos — Forest and Parcel Toolkit",
 "Quản lý trường…": "Gestionar campos…",
 "Quản lý…": "Gestionar…",
 "Ranh gần không chạm (D04) dưới": "Límites cercanos sin tocarse (D04) por debajo de",
@@ -1431,11 +1431,11 @@
 "Thông tin": "Información",
 "Thông tin lô đang chọn trên bản đồ": "Información del rodal seleccionado en el mapa",
 "Thư mục": "Carpeta",
-"Thư mục album — Tín Đông": "Carpeta del álbum — Tín Đông",
+"Thư mục album — Forest and Parcel Toolkit": "Carpeta del álbum — Forest and Parcel Toolkit",
 "Thư mục ghi tệp mới (tên tệp = tên lớp + đuôi định dạng)": "Carpeta para los archivos nuevos (nombre = nombre de la capa + extensión del formato)",
 "Thư mục ảnh": "Carpeta de fotos",
 "Thư mục ảnh mặc định": "Carpeta de fotos predeterminada",
-"Thư mục ảnh mới — Tín Đông": "Nueva carpeta de fotos — Tín Đông",
+"Thư mục ảnh mới — Forest and Parcel Toolkit": "Nueva carpeta de fotos — Forest and Parcel Toolkit",
 "Thư mục ảnh → lớp điểm có hướng chụp, giờ, lô, xã; ảnh không GPS ghép theo vết GPX": "Carpeta de fotos → capa de puntos con dirección, hora, rodal, comuna; fotos sin GPS emparejadas con un track GPX",
 "Thống kê": "Estadísticas",
 "Thống kê chi tiết lớp → Excel": "Estadísticas detalladas de la capa → Excel",
@@ -1470,8 +1470,8 @@
 "Trùng mã không liền nhau": "Mismo código, no contiguos",
 "Trùng mã, không liền nhau": "Mismo código, no contiguos",
 "Trước": "Antes",
-"Trước khi sửa lỗi (Tín Đông)": "Antes de corregir errores (Tín Đông)",
-"Trước khi tô (Tín Đông)": "Antes de colorear (Tín Đông)",
+"Trước khi sửa lỗi (Forest and Parcel Toolkit)": "Antes de corregir errores (Forest and Parcel Toolkit)",
+"Trước khi tô (Forest and Parcel Toolkit)": "Antes de colorear (Forest and Parcel Toolkit)",
 "Trước…": "Antes de…",
 "Trường": "Campo",
 "Trường X": "Campo X",
@@ -1488,7 +1488,7 @@
 "Trường dữ liệu": "Campos de datos",
 "Trường ghi số thứ tự": "Campo para el número",
 "Trường hiện thêm": "Campos adicionales",
-"Trường hiện thêm khi chọn lô — Tín Đông": "Campos adicionales mostrados para los rodales seleccionados — Tín Đông",
+"Trường hiện thêm khi chọn lô — Forest and Parcel Toolkit": "Campos adicionales mostrados para los rodales seleccionados — Forest and Parcel Toolkit",
 "Trường khác": "Otros campos",
 "Trường khác…": "Otro campo…",
 "Trường kinh độ": "Campo de longitud",
@@ -1565,7 +1565,7 @@
 "Tìm lô, đối tượng trên mọi lớp": "Buscar rodales, objetos en todas las capas",
 "Tìm và thay trong bảng thuộc tính…": "Buscar y reemplazar en la tabla de atributos…",
 "Tìm và thay trong trường": "Buscar y reemplazar en los campos",
-"Tìm và thay trong trường — Tín Đông": "Buscar y reemplazar en los campos — Tín Đông",
+"Tìm và thay trong trường — Forest and Parcel Toolkit": "Buscar y reemplazar en los campos — Forest and Parcel Toolkit",
 "Tìm và thay — xem trước": "Buscar y reemplazar — vista previa",
 "Tìm – thay chữ trên nhiều trường, có xem trước từng ô; chuẩn hóa khoảng trắng, hoa thường; một bước hoàn tác": "Buscar – reemplazar texto en varios campos, con vista previa por celda; limpiar espacios y mayúsculas / minúsculas; un paso de deshacer",
 "Tình trạng": "Estado",
@@ -1580,31 +1580,31 @@
 "Tím nhạt": "Morado claro",
 "Tím nhạt → đậm": "Morado claro → oscuro",
 "Tím than": "Morado oscuro",
-"Tín Đông": "Tín Đông",
-"Tín Đông · chẩn đoán": "Tín Đông · diagnóstico",
-"Tín Đông đã sẵn sàng: menu Tín Đông trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, chuột phải lớp ▸ Tín Đông. Ngôn ngữ: ": "Tín Đông está listo: el menú Tín Đông en la barra de menús, botones en la tabla de atributos y en el panel Capas, clic derecho en una capa ▸ Tín Đông. Idioma: ",
-"Tín Đông – Xuất Excel": "Tín Đông – Exportar a Excel",
-"Tín Đông — Bắt điểm": "Tín Đông — Autoensamblado",
-"Tín Đông — tìm lô, đối tượng trên các lớp đang bật": "Tín Đông — buscar rodales y objetos en las capas visibles",
-"Tín Đông — which layer the feature under the pointer belongs to, which layers have selected features. Click: highlight the layer in the Layers panel. Right-click: options.": "Tín Đông: a qué capa pertenece el objeto bajo el cursor y qué capas tienen objetos seleccionados. Clic: resaltar la capa en el panel Capas. Clic derecho: opciones.",
-"Tín Đông — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: sáng lớp trong bảng Lớp. Chuột phải: tùy chọn.": "Tín Đông: a qué capa pertenece el objeto bajo el cursor y qué capas tienen objetos seleccionados. Clic: resaltar la capa en el panel Capas. Clic derecho: opciones.",
-"Tín Đông ▾ (đủ mục chuột phải)": "Tín Đông ▾ (todos los elementos del clic derecho)",
-"Tín Đông: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi biểu mẫu.\nTắt: hộp như QGIS gốc, không tính gì thêm. Bật lại ngay tại đây.\nẨn ô này: Cài đặt ▸ Biểu mẫu · Mã lô · Kiểu mẫu.": "Tín Đông: activar / desactivar las sugerencias de relleno de atributos (la barra “Rellenar seguras…” y los botones ▾ junto a las casillas) en todos los formularios.\nDesactivado: el cuadro es como en QGIS estándar, no se calcula nada extra. Vuelva a activarlo aquí mismo.\nOcultar esta casilla: Configuración ▸ Formularios · Numeración de rodales · Protección de edición.",
-"Tín Đông: chuyển mã chữ": "Tín Đông: convertir la codificación del texto",
-"Tín Đông: chuyển mã chữ và lưu": "Tín Đông: convertir la codificación del texto y guardar",
-"Tín Đông: chữ Unicode → TCVN3 (khớp lớp)": "Tín Đông: texto Unicode → TCVN3 (para coincidir con la capa)",
-"Tín Đông: dọn lớp (như Pack Table)": "Tín Đông: limpiar capa (como Pack Table)",
-"Tín Đông: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)": "Tín Đông: reconstruir la sesión de edición tras un error al guardar (descartar cambios que apuntan a objetos que ya no existen)",
-"Tín Đông: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục mã và giá trị hay dùng. Bấm ▾ cạnh từng ô để chọn.": "Tín Đông: sugerencias de relleno de atributos a partir de la geometría del rodal, los límites comunales, otras capas abiertas, el rodal vecino, listas de códigos y valores frecuentes. Pulse ▾ junto a cada casilla para elegir.",
-"Tín Đông: nhập ảnh thực địa": "Tín Đông: importar fotos de campo",
-"Tín Đông: sửa cấu trúc trường": "Tín Đông: cambiar la estructura de campos",
-"Tín Đông: sửa lỗi an toàn": "Tín Đông: corrección segura",
-"Tín Đông: tìm lại thư mục ảnh": "Tín Đông: volver a encontrar la carpeta de fotos",
-"Tín Đông: xóa hàng không có hình": "Tín Đông: eliminar filas sin geometría",
-"Tín Đông: xóa hàng trống": "Tín Đông: eliminar filas vacías",
-"Tín Đông: đánh số lô": "Tín Đông: numerar rodales",
-"Tín Đông: đọc bảng tọa độ từ ảnh": "Tín Đông: leer una tabla de coordenadas desde una imagen",
-"Tín Đông: đủ dòng": "Tín Đông: todas las líneas",
+"Forest and Parcel Toolkit": "Forest and Parcel Toolkit",
+"Forest and Parcel Toolkit · chẩn đoán": "Forest and Parcel Toolkit · diagnóstico",
+"Forest and Parcel Toolkit đã sẵn sàng: menu Forest and Parcel Toolkit trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, chuột phải lớp ▸ Forest and Parcel Toolkit. Ngôn ngữ: ": "Forest and Parcel Toolkit está listo: el menú Forest and Parcel Toolkit en la barra de menús, botones en la tabla de atributos y en el panel Capas, clic derecho en una capa ▸ Forest and Parcel Toolkit. Idioma: ",
+"Forest and Parcel Toolkit – Xuất Excel": "Forest and Parcel Toolkit – Exportar a Excel",
+"Forest and Parcel Toolkit — Bắt điểm": "Forest and Parcel Toolkit — Autoensamblado",
+"Forest and Parcel Toolkit — tìm lô, đối tượng trên các lớp đang bật": "Forest and Parcel Toolkit — buscar rodales y objetos en las capas visibles",
+"Forest and Parcel Toolkit — which layer the feature under the pointer belongs to, which layers have selected features. Click: highlight the layer in the Layers panel. Right-click: options.": "Forest and Parcel Toolkit: a qué capa pertenece el objeto bajo el cursor y qué capas tienen objetos seleccionados. Clic: resaltar la capa en el panel Capas. Clic derecho: opciones.",
+"Forest and Parcel Toolkit — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: sáng lớp trong bảng Lớp. Chuột phải: tùy chọn.": "Forest and Parcel Toolkit: a qué capa pertenece el objeto bajo el cursor y qué capas tienen objetos seleccionados. Clic: resaltar la capa en el panel Capas. Clic derecho: opciones.",
+"Forest and Parcel Toolkit ▾ (đủ mục chuột phải)": "Forest and Parcel Toolkit ▾ (todos los elementos del clic derecho)",
+"Forest and Parcel Toolkit: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi biểu mẫu.\nTắt: hộp như QGIS gốc, không tính gì thêm. Bật lại ngay tại đây.\nẨn ô này: Cài đặt ▸ Biểu mẫu · Mã lô · Kiểu mẫu.": "Forest and Parcel Toolkit: activar / desactivar las sugerencias de relleno de atributos (la barra “Rellenar seguras…” y los botones ▾ junto a las casillas) en todos los formularios.\nDesactivado: el cuadro es como en QGIS estándar, no se calcula nada extra. Vuelva a activarlo aquí mismo.\nOcultar esta casilla: Configuración ▸ Formularios · Numeración de rodales · Protección de edición.",
+"Forest and Parcel Toolkit: chuyển mã chữ": "Forest and Parcel Toolkit: convertir la codificación del texto",
+"Forest and Parcel Toolkit: chuyển mã chữ và lưu": "Forest and Parcel Toolkit: convertir la codificación del texto y guardar",
+"Forest and Parcel Toolkit: chữ Unicode → TCVN3 (khớp lớp)": "Forest and Parcel Toolkit: texto Unicode → TCVN3 (para coincidir con la capa)",
+"Forest and Parcel Toolkit: dọn lớp (như Pack Table)": "Forest and Parcel Toolkit: limpiar capa (como Pack Table)",
+"Forest and Parcel Toolkit: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)": "Forest and Parcel Toolkit: reconstruir la sesión de edición tras un error al guardar (descartar cambios que apuntan a objetos que ya no existen)",
+"Forest and Parcel Toolkit: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục mã và giá trị hay dùng. Bấm ▾ cạnh từng ô để chọn.": "Forest and Parcel Toolkit: sugerencias de relleno de atributos a partir de la geometría del rodal, los límites comunales, otras capas abiertas, el rodal vecino, listas de códigos y valores frecuentes. Pulse ▾ junto a cada casilla para elegir.",
+"Forest and Parcel Toolkit: nhập ảnh thực địa": "Forest and Parcel Toolkit: importar fotos de campo",
+"Forest and Parcel Toolkit: sửa cấu trúc trường": "Forest and Parcel Toolkit: cambiar la estructura de campos",
+"Forest and Parcel Toolkit: sửa lỗi an toàn": "Forest and Parcel Toolkit: corrección segura",
+"Forest and Parcel Toolkit: tìm lại thư mục ảnh": "Forest and Parcel Toolkit: volver a encontrar la carpeta de fotos",
+"Forest and Parcel Toolkit: xóa hàng không có hình": "Forest and Parcel Toolkit: eliminar filas sin geometría",
+"Forest and Parcel Toolkit: xóa hàng trống": "Forest and Parcel Toolkit: eliminar filas vacías",
+"Forest and Parcel Toolkit: đánh số lô": "Forest and Parcel Toolkit: numerar rodales",
+"Forest and Parcel Toolkit: đọc bảng tọa độ từ ảnh": "Forest and Parcel Toolkit: leer una tabla de coordenadas desde una imagen",
+"Forest and Parcel Toolkit: đủ dòng": "Forest and Parcel Toolkit: todas las líneas",
 "Tính kết quả trên lớp, hiện bảng các ô sẽ đổi (chưa ghi gì)": "Calcular el resultado sobre la capa y mostrar las celdas que cambiarán (todavía no se escribe nada)",
 "Tính lại (hỏi)": "Recalcular (preguntar)",
 "Tính theo độ rộng bạn đặt": "Calculado con el ancho que usted definió",
@@ -1617,7 +1617,7 @@
 "Tô màu lớp đang chọn: theo trường đáng tô (trạng thái, loài, năm trồng…) hoặc viền, theo Cài đặt (bấm lại: màu khác). Mũi tên: tô theo trường, kiểu gốc, tùy chỉnh, mọi lớp đang mở": "Colorear la capa seleccionada: por el campo que más vale la pena colorear (estado, especie, año de plantación…) o con contornos, según Configuración (clic de nuevo: otros colores). Flecha: colorear por campo, estilo original, personalizar, todas las capas abiertas",
 "Tô màu theo trường (tự chọn thông minh)": "Colorear por campo (elección inteligente)",
 "Tô màu theo trường (tự chọn thông minh)…": "Colorear por campo (elección inteligente)…",
-"Tô màu theo trường — Tín Đông": "Colorear por campo — Tín Đông",
+"Tô màu theo trường — Forest and Parcel Toolkit": "Colorear por campo — Forest and Parcel Toolkit",
 "Tô màu theo trường…": "Colorear por campo…",
 "Tô màu theo trạng thái, loài cây, năm trồng, cấp tuổi… — plugin chọn trường đáng tô, chia nhóm, chọn màu; đổi gì áp ngay; kiểu cũ cất để quay lại": "Colorear por estado, especie, año de plantación, clase de edad…; el complemento elige el campo, las clases y los colores; los cambios se aplican al instante; se conserva el estilo anterior para volver",
 "Tô màu viền lớp đang chọn": "Contorno de la capa seleccionada",
@@ -1632,7 +1632,7 @@
 "Tô theo trường": "Colorear por campo",
 "Tô viền mọi lớp đang mở": "Contorno en todas las capas abiertas",
 "Tùy chỉnh viền (màu, độ dày, nét)…": "Personalizar contorno (color, grosor, estilo de línea)…",
-"Tùy chỉnh viền — Tín Đông": "Personalizar contorno — Tín Đông",
+"Tùy chỉnh viền — Forest and Parcel Toolkit": "Personalizar contorno — Forest and Parcel Toolkit",
 "Tùy chỉnh viền…": "Personalizar contorno…",
 "Tùy chỉnh…": "Personalizado…",
 "Tùy chọn bảng thuộc tính (tự zoom, tô lô lọc)…": "Opciones de la tabla de atributos (zoom automático, resaltar rodales filtrados)…",
@@ -1671,7 +1671,7 @@
 "Tọa độ · Ảnh thực địa · Bắt điểm": "Coordenadas · Fotos de campo · Autoensamblado",
 "Tọa độ đo VN-2000 mà tệp ghi nhầm datum: vị trí trên bản đồ dời ≈ 225 m về đúng chỗ. Bỏ tích nếu bạn có lớp số hóa theo WGS 84 trên phép chiếu TM-3.": "Coordenadas VN-2000 cuyo archivo declara un datum erróneo: la posición en el mapa se desplaza ≈ 225 m al lugar correcto. Desmarque si tiene capas digitalizadas en WGS 84 sobre una proyección TM-3.",
 "Tọa độ đỉnh": "Coordenadas de los vértices",
-"Tọa độ — Tín Đông": "Coordenadas — Tín Đông",
+"Tọa độ — Forest and Parcel Toolkit": "Coordenadas — Forest and Parcel Toolkit",
 "Tổng cộng": "Total general",
 "Tổng diện tích: ": "Superficie total: ",
 "Tổng hợp": "Resumen",
@@ -1752,7 +1752,7 @@
 "VÀ": "Y",
 "Vàng": "Amarillo",
 "Vàng → cam → nâu": "Amarillo → naranja → marrón",
-"Vì sao không bắt được điểm? — Tín Đông": "¿Por qué no se ajusta? — Tín Đông",
+"Vì sao không bắt được điểm? — Forest and Parcel Toolkit": "¿Por qué no se ajusta? — Forest and Parcel Toolkit",
 "Vì sao không bắt được điểm?…": "¿Por qué no funciona el autoensamblado?…",
 "Vì sao?": "¿Por qué?",
 "Vì sao…": "¿Por qué…",
@@ -2327,7 +2327,7 @@
 "Đánh số lô": "Numeración de rodales",
 "Đánh số lô (mã lô)…": "Numerar rodales (códigos de rodal)…",
 "Đánh số lô cho cả lớp…": "Numerar los rodales de toda la capa…",
-"Đánh số lô — Tín Đông": "Numerar rodales — Tín Đông",
+"Đánh số lô — Forest and Parcel Toolkit": "Numerar rodales — Forest and Parcel Toolkit",
 "Đánh số lô — mặc định": "Numeración de rodales — valores predeterminados",
 "Đánh số lô…": "Numerar rodales…",
 "Đánh số thứ tự lô (nhiều tiêu chí)": "Numerar rodales en secuencia (varios criterios)",
@@ -2403,7 +2403,7 @@
 "Định dạng / nguồn của lớp không cho đổi tên trường (lưu thành GeoPackage trước)": "El formato / origen de la capa no permite renombrar campos (guarde primero como GeoPackage)",
 "Định dạng, dung lượng, số đối tượng": "Formato, tamaño, número de objetos",
 "Đọc": "Leer",
-"Đọc bảng tọa độ từ ảnh — Tín Đông": "Leer una tabla de coordenadas desde una imagen — Tín Đông",
+"Đọc bảng tọa độ từ ảnh — Forest and Parcel Toolkit": "Leer una tabla de coordenadas desde una imagen — Forest and Parcel Toolkit",
 "Đọc theo": "Leer como",
 "Đọc tọa độ từ ảnh": "Leer coordenadas desde una imagen",
 "Đọc tọa độ từ ảnh chụp (không dùng AI)…": "Leer coordenadas de una foto (sin IA)…",
@@ -2471,7 +2471,7 @@
 "Ảnh chụp cách điểm vết GPX gần nhất quá mức này thì không gán tọa độ (mặc định 300 giây). Tăng → gán được nhiều ảnh hơn nhưng có thể sai vị trí.": "Las fotos tomadas a más de esto del punto GPX más cercano no reciben coordenadas (por defecto 300 segundos). Mayor → más fotos ubicadas, pero quizá en una posición errónea.",
 "Ảnh có GPS thành lớp điểm có mũi tên hướng chụp, tự gắn lô và xã. Ảnh gốc giữ nguyên chỗ cũ, plugin chỉ đọc thông tin EXIF. Ảnh không có GPS có thể lấy tọa độ từ vết GPX của máy định vị theo giờ chụp.": "Las fotos con GPS se convierten en una capa de puntos con flechas que muestran la dirección de la toma, vinculadas automáticamente a rodales y comunas. Las fotos originales se quedan donde están; el complemento solo lee su información EXIF. Las fotos sin GPS pueden obtener coordenadas del track GPX de un receptor GPS según la hora de captura.",
 "Ảnh thực địa": "Fotos de campo",
-"Ảnh thực địa — Tín Đông": "Fotos de campo — Tín Đông",
+"Ảnh thực địa — Forest and Parcel Toolkit": "Fotos de campo — Forest and Parcel Toolkit",
 "ảnh": "fotos",
 "ảnh không có tọa độ GPS": "la foto no tiene coordenadas GPS",
 "ảnh thực địa": "fotos de campo",
@@ -2488,8 +2488,8 @@
 "lang": "es",
 "mau": [
 [
-"Tín Đông cần QGIS {0} trở lên; máy này đang chạy QGIS {1} (Python {2}). Một số chức năng và hộp thoại có thể lỗi. Nên cài QGIS bản LTR mới từ qgis.org rồi cài lại plugin.",
-"Tín Đông necesita QGIS {0} o posterior; este equipo usa QGIS {1} (Python {2}). Algunas funciones y cuadros de diálogo pueden fallar. Instale una versión LTR reciente de QGIS desde qgis.org y vuelva a instalar el complemento."
+"Forest and Parcel Toolkit cần QGIS {0} trở lên; máy này đang chạy QGIS {1} (Python {2}). Một số chức năng và hộp thoại có thể lỗi. Nên cài QGIS bản LTR mới từ qgis.org rồi cài lại plugin.",
+"Forest and Parcel Toolkit necesita QGIS {0} o posterior; este equipo usa QGIS {1} (Python {2}). Algunas funciones y cuadros de diálogo pueden fallar. Instale una versión LTR reciente de QGIS desde qgis.org y vuelva a instalar el complemento."
 ],
 [
 "Diện tích: tính phẳng trên hệ tọa độ chiếu của lớp, {0}.",
@@ -3048,8 +3048,8 @@
 " (GDAL instalado con NumPy {0})"
 ],
 [
-"NumPy {0} ở {1} được nạp trước NumPy {2} cài cùng GDAL của QGIS; phần nối NumPy của GDAL (gdal_array) hỏng, công cụ QGIS hay plugin khác dùng nó sẽ hiện hộp lỗi \"AttributeError … 'write'\". Tín Đông không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, đổi tên thư mục {3} (vd thêm _cu) cùng thư mục numpy-*.dist-info, numpy.libs bên cạnh nếu có, rồi mở lại QGIS",
-"NumPy {0} en {1} se carga antes que NumPy {2} instalado con el GDAL de QGIS; el puente NumPy de GDAL (gdal_array) queda roto y las herramientas de QGIS u otros complementos que lo usan muestran un error \"AttributeError … 'write'\". Tín Đông no usa gdal_array, así que sigue funcionando. Para corregirlo: cierre QGIS, cambie el nombre de la carpeta {3} (p. ej. añada _old) junto con las carpetas numpy-*.dist-info y numpy.libs contiguas si existen, y vuelva a abrir QGIS"
+"NumPy {0} ở {1} được nạp trước NumPy {2} cài cùng GDAL của QGIS; phần nối NumPy của GDAL (gdal_array) hỏng, công cụ QGIS hay plugin khác dùng nó sẽ hiện hộp lỗi \"AttributeError … 'write'\". Forest and Parcel Toolkit không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, đổi tên thư mục {3} (vd thêm _cu) cùng thư mục numpy-*.dist-info, numpy.libs bên cạnh nếu có, rồi mở lại QGIS",
+"NumPy {0} en {1} se carga antes que NumPy {2} instalado con el GDAL de QGIS; el puente NumPy de GDAL (gdal_array) queda roto y las herramientas de QGIS u otros complementos que lo usan muestran un error \"AttributeError … 'write'\". Forest and Parcel Toolkit no usa gdal_array, así que sigue funcionando. Para corregirlo: cierre QGIS, cambie el nombre de la carpeta {3} (p. ej. añada _old) junto con las carpetas numpy-*.dist-info y numpy.libs contiguas si existen, y vuelva a abrir QGIS"
 ],
 [
 "Hệ tùy biến Transverse Mercator kinh tuyến trục {0} – không có mã EPSG VN-2000 / TM-3 tương ứng",
@@ -3100,16 +3100,16 @@
 "El campo {0} es un dato personal ({1}): no se pone en las etiquetas"
 ],
 [
-"Tín Đông: chỉ mã ({0}–{1})",
-"Tín Đông: solo el código ({0}–{1})"
+"Forest and Parcel Toolkit: chỉ mã ({0}–{1})",
+"Forest and Parcel Toolkit: solo el código ({0}–{1})"
 ],
 [
-"Tín Đông: mã ở lô đủ lớn ({0}–{1})",
-"Tín Đông: código en rodales suficientemente grandes ({0}–{1})"
+"Forest and Parcel Toolkit: mã ở lô đủ lớn ({0}–{1})",
+"Forest and Parcel Toolkit: código en rodales suficientemente grandes ({0}–{1})"
 ],
 [
-"Tín Đông: đủ dòng (gần hơn {0})",
-"Tín Đông: todas las líneas (más cerca que {0})"
+"Forest and Parcel Toolkit: đủ dòng (gần hơn {0})",
+"Forest and Parcel Toolkit: todas las líneas (más cerca que {0})"
 ],
 [
 "chỉ mã tới {0}",
@@ -3776,16 +3776,16 @@
 "Filtro estilo Excel en la tabla de atributos: {0}"
 ],
 [
-": Tín Đông — {0} · {1}",
-": Tín Đông — {0} · {1}"
+": Forest and Parcel Toolkit — {0} · {1}",
+": Forest and Parcel Toolkit — {0} · {1}"
 ],
 [
-"<b style='font-size:15pt'>Tín Đông</b><br>{0} {1}",
-"<b style='font-size:15pt'>Tín Đông</b><br>{0} {1}"
+"<b style='font-size:15pt'>Forest and Parcel Toolkit</b><br>{0} {1}",
+"<b style='font-size:15pt'>Forest and Parcel Toolkit</b><br>{0} {1}"
 ],
 [
-"{0}: Tín Đông — {1} · {2}",
-"{0}: Tín Đông — {1} · {2}"
+"{0}: Forest and Parcel Toolkit — {1} · {2}",
+"{0}: Forest and Parcel Toolkit — {1} · {2}"
 ],
 [
 "Lô fid {0} đã có đúng các giá trị này.",
@@ -4452,8 +4452,8 @@
 "No se pudo rescatar: {0}."
 ],
 [
-"Chưa khôi phục được: {0}. Mở Tín Đông ▸ Quản lý trường (hoặc Bản sao lưu…) để chọn bản khác.",
-"No se pudo restaurar: {0}. Abra Tín Đông ▸ Gestor de campos (o Respaldos…) para elegir otra copia."
+"Chưa khôi phục được: {0}. Mở Forest and Parcel Toolkit ▸ Quản lý trường (hoặc Bản sao lưu…) để chọn bản khác.",
+"No se pudo restaurar: {0}. Abra Forest and Parcel Toolkit ▸ Gestor de campos (o Respaldos…) para elegir otra copia."
 ],
 [
 "Chưa làm được (đang có thay đổi chưa lưu): {0}",
@@ -4764,8 +4764,8 @@
 "Buscar entre {0} valores existentes…"
 ],
 [
-"Tín Đông: điền {0} cho từng lô",
-"Tín Đông: rellenar {0} para cada rodal"
+"Forest and Parcel Toolkit: điền {0} cho từng lô",
+"Forest and Parcel Toolkit: rellenar {0} para cada rodal"
 ],
 [
 "Tự điền: {0} ({1}). Bấm để chọn giá trị khác.",
@@ -4840,8 +4840,8 @@
 "Error — {0}"
 ],
 [
-"“{0}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Tín Đông”.",
-"«{0}» encontró un error. Los detalles completos están en Registro ▸ pestaña «Tín Đông»."
+"“{0}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Forest and Parcel Toolkit”.",
+"«{0}» encontró un error. Los detalles completos están en Registro ▸ pestaña «Forest and Parcel Toolkit»."
 ],
 [
 "“{0}” gặp lỗi: {1}",
@@ -5076,8 +5076,8 @@
 "la expresión personalizada falla en esta capa ({0}) → añadido con una plantilla de líneas"
 ],
 [
-"{0} chưa làm được: {1} — chi tiết ở Nhật ký ▸ Tín Đông.",
-"{0} no se pudo realizar: {1} — detalles en Registro ▸ Tín Đông."
+"{0} chưa làm được: {1} — chi tiết ở Nhật ký ▸ Forest and Parcel Toolkit.",
+"{0} no se pudo realizar: {1} — detalles en Registro ▸ Forest and Parcel Toolkit."
 ],
 [
 "{0} lỗi: {1}\n{2}",
@@ -5176,8 +5176,8 @@
 "Deseleccionado en {0} capas visibles."
 ],
 [
-"Tín Đông — {0}",
-"Tín Đông — {0}"
+"Forest and Parcel Toolkit — {0}",
+"Forest and Parcel Toolkit — {0}"
 ],
 [
 "{0}. Nhớ làm kiểu mặc định khi tô theo trường.",
@@ -5788,12 +5788,12 @@
 "No se pudo escribir el archivo Excel:\n{0}\n\n{1}"
 ],
 [
-"QGIS {0} · plugin Tín Đông {1}",
-"QGIS {0} · complemento Tín Đông {1}"
+"QGIS {0} · plugin Forest and Parcel Toolkit {1}",
+"QGIS {0} · complemento Forest and Parcel Toolkit {1}"
 ],
 [
-"Tín Đông {0}",
-"Tín Đông {0}"
+"Forest and Parcel Toolkit {0}",
+"Forest and Parcel Toolkit {0}"
 ],
 [
 "Tệp “{0}” đang mở (Excel khóa tệp) nên đã ghi sang “{1}”.",

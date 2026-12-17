@@ -629,7 +629,7 @@ def write_book(path: str, book: Book, st: dict, changes: list | None = None, reg
     s_meta = X.Sheet("_meta", [X.Col("khoa"), X.Col("gia_tri", width=60)], [list(x) for x in meta], filter=False)
     tmp = path + ".tmp.xlsx"
     res = X.write(tmp, [s_ov, s_tv, s_lo, s_xt, s_ny, s_bd, s_sl, s_nk, s_meta], title="Sổ nhóm",
-                  creator="Tín Đông", app="QGIS")
+                  creator="Forest and Parcel Toolkit", app="QGIS")
     os.replace(tmp, path)
     return res
 

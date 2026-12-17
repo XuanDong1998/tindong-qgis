@@ -23,7 +23,7 @@ from ..compat import T_DBL, T_LL, T_STR  # kiểu trường hợp QGIS 3 / 4
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QDockWidget as _td_QDockWidget, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QToolButton as _td_QToolButton, QgsTask as _td_QgsTask
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Kiểm tra lớp — Tín Đông"
+TITLE = "Kiểm tra lớp — Forest and Parcel Toolkit"
 IGN = "qa_ignore"
 SEV_COLOR = {Q.LOI: "#c62828", Q.CB: "#ef6c00", Q.TT: "#1565c0"}
 ROLE_ISSUE = Qt.ItemDataRole.UserRole + 1
@@ -446,7 +446,7 @@ class QADock(_td_QDockWidget):
             return None
         if do_snap and self.hub is not None:
             try:
-                self.hub.snapshot(lyr, "Trước khi sửa lỗi (Tín Đông)", kind="truoc_sua", quiet=True)
+                self.hub.snapshot(lyr, "Trước khi sửa lỗi (Forest and Parcel Toolkit)", kind="truoc_sua", quiet=True)
             except Exception as e:  # noqa: BLE001
                 if auto is None and _td_QMessageBox.question(
                         self, TITLE, f"Không chụp lưu được ({e}). Vẫn sửa?") != QMessageBox.StandardButton.Yes:
@@ -478,7 +478,7 @@ class QADock(_td_QDockWidget):
         if res.get("skipped"):
             msg += f"; giữ lại {len(res['skipped'])} mục đã đổi sau lần kiểm tra"
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushInfo("Tín Đông", f"Đã sửa ({msg}). Lớp đang ở chế độ sửa: Lưu để ghi, Ctrl+Z để "
+            _tdbar(self.iface.messageBar()).pushInfo("Forest and Parcel Toolkit", f"Đã sửa ({msg}). Lớp đang ở chế độ sửa: Lưu để ghi, Ctrl+Z để "
                                                          "bỏ cả đợt." if lyr.isEditable() else f"Đã sửa ({msg}).")
         return res
 
@@ -527,7 +527,7 @@ class QADock(_td_QDockWidget):
                 return None
         write_excel(path, r)
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushSuccess("Tín Đông", f"Đã xuất kết quả kiểm tra: {path}")
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã xuất kết quả kiểm tra: {path}")
         return path
 
 
@@ -561,4 +561,4 @@ def write_excel(path: str, r) -> dict:
     s4 = X.Sheet("Trường dữ liệu", [X.Col("Trường"), X.Col("Kiểu"), X.Col("Số ô trống", "i"),
                                     X.Col("Số giá trị khác nhau", "i"), X.Col("Bảng mã chữ"), X.Col("Dữ liệu cá nhân")],
                  [list(p) for p in r.profile])
-    return X.write(path, [s1, s2, s3, s4], title="Kiểm tra lớp", creator="Tín Đông", app="QGIS")
+    return X.write(path, [s1, s2, s3, s4], title="Kiểm tra lớp", creator="Forest and Parcel Toolkit", app="QGIS")

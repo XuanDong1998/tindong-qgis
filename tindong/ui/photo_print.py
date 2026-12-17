@@ -18,7 +18,7 @@ from ..compat import ival
 from ..core.log import note as _log_note
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QLabel as _td_QLabel
 
-TITLE = "In ảnh — Tín Đông"
+TITLE = "In ảnh — Forest and Parcel Toolkit"
 PAPERS = {"A4": QPageSize.PageSizeId.A4, "A3": QPageSize.PageSizeId.A3, "A5": QPageSize.PageSizeId.A5,
           "Letter": QPageSize.PageSizeId.Letter}
 DEFAULT = {"mode": "fit", "caption": True, "paper": "A4"}

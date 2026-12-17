@@ -1,20 +1,20 @@
-% Tín Đông — Guia do usuário
+% Forest and Parcel Toolkit — Guia do usuário
 % Complemento do QGIS para mapas de talhões florestais e parcelas: coordenadas VN-2000, texto TCVN3, tabelas de atributos, trabalho de campo, verificação de camadas.
 
 @gioi-thieu
 ## Primeiros passos
-O Tín Đông acrescenta ferramentas do dia a dia para trabalhar com mapas de talhões florestais e parcelas no QGIS. Tudo roda no seu computador: o complemento não envia seus dados para lugar nenhum e não exige conta nem chave.
-- **Menu Tín Đông** (na barra de menus, antes de Ajuda): quatro grupos — CAMADAS DO MAPA, CAMPO · COORDENADAS, TABELA DE ATRIBUTOS, VERIFICAÇÃO · ESTATÍSTICAS — além de Idioma, Configurações, Guia do usuário e Sobre.
-- **Barra de ferramentas Tín Đông**: acesso rápido às ferramentas de campo, à aderência, à seleção em todas as camadas, ao menu da camada, às informações do talhão selecionado, à verificação de camadas, ao idioma e às configurações.
+O Forest and Parcel Toolkit acrescenta ferramentas do dia a dia para trabalhar com mapas de talhões florestais e parcelas no QGIS. Tudo roda no seu computador: o complemento não envia seus dados para lugar nenhum e não exige conta nem chave.
+- **Menu Forest and Parcel Toolkit** (na barra de menus, antes de Ajuda): quatro grupos — CAMADAS DO MAPA, CAMPO · COORDENADAS, TABELA DE ATRIBUTOS, VERIFICAÇÃO · ESTATÍSTICAS — além de Idioma, Configurações, Guia do usuário e Sobre.
+- **Barra de ferramentas Forest and Parcel Toolkit**: acesso rápido às ferramentas de campo, à aderência, à seleção em todas as camadas, ao menu da camada, às informações do talhão selecionado, à verificação de camadas, ao idioma e às configurações.
 - **Botões na barra do painel Camadas**: Cores ▾, Rótulos ▾, Talhões selecionados ▾, Selecionar em todas as camadas, Converter a codificação do texto, Abrir pasta ▾, Aderência apenas a esta camada (mais botões em Configurações).
-- **Clique direito numa camada ▸ Tín Đông**: todos os comandos dessa camada num só lugar.
+- **Clique direito numa camada ▸ Forest and Parcel Toolkit**: todos os comandos dessa camada num só lugar.
 - **Barra da tabela de atributos**: TCVN3 → Unicode, filtro estilo Excel, zoom automático, destacar talhões filtrados, exportar / importar Excel, limpar camada.
 A maioria dos comandos age sobre a camada selecionada no painel Camadas. As alterações de dados são feitas na sessão de edição da camada (Ctrl+Z funciona), salvo indicação em contrário; lembre-se de salvar a camada.
 Requisitos: QGIS 3.34 ou mais recente (QGIS 4 compatível).
 
 @ngon-ngu
 ## Idioma
-Menu **Tín Đông ▸ Idioma**: vietnamita, inglês, espanhol, francês, português, chinês (simplificado) ou **Seguir o idioma do QGIS**. A interface muda na hora, sem reiniciar o QGIS.
+Menu **Forest and Parcel Toolkit ▸ Idioma**: vietnamita, inglês, espanhol, francês, português, chinês (simplificado) ou **Seguir o idioma do QGIS**. A interface muda na hora, sem reiniciar o QGIS.
 - Textos ainda não traduzidos no idioma escolhido aparecem em inglês.
 - Seus dados (nomes de campo, valores, nomes de camada) nunca são traduzidos nem alterados.
 - Os números aparecem no formato vietnamita (1.234,56). As coordenadas podem usar ponto decimal (Configurações ▸ Coordenadas).
@@ -155,11 +155,11 @@ Este complemento não inclui limites administrativos, por isso as verificações
 
 @cai-dat
 ## Configurações
-Menu **Tín Đông ▸ Configurações…** (páginas: Idioma · Tabela de atributos · Camadas do mapa · Talhões selecionados e painel Camadas · Coordenadas, fotos de campo e aderência · Formulários, numeração de talhões e proteção de edição · Destaque da camada de trabalho). Pesquise opções pelo nome; **Padrões desta página** redefine a página exibida; nada é salvo até você clicar em Salvar.
+Menu **Forest and Parcel Toolkit ▸ Configurações…** (páginas: Idioma · Tabela de atributos · Camadas do mapa · Talhões selecionados e painel Camadas · Coordenadas, fotos de campo e aderência · Formulários, numeração de talhões e proteção de edição · Destaque da camada de trabalho). Pesquise opções pelo nome; **Padrões desta página** redefine a página exibida; nada é salvo até você clicar em Salvar.
 
 @loi
 ## Erros e diagnóstico
-Todo comando roda com uma proteção contra erros: se algo falhar, o QGIS continua funcionando e aparece uma mensagem curta; os detalhes completos estão em **Exibir ▸ Painéis ▸ Mensagens de log ▸ Tín Đông**. Ao relatar um problema, inclua esse texto e a sua versão do QGIS.
+Todo comando roda com uma proteção contra erros: se algo falhar, o QGIS continua funcionando e aparece uma mensagem curta; os detalhes completos estão em **Exibir ▸ Painéis ▸ Mensagens de log ▸ Forest and Parcel Toolkit**. Ao relatar um problema, inclua esse texto e a sua versão do QGIS.
 
 @lien-he
 ## Contato e licença

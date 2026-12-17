@@ -1,7 +1,7 @@
 """Quick buttons on the toolbar of the Layers panel.
 
 Default: Colours ▾ · Labels ▾ · Selected lots ▾ (on / off) · Select in all layers · Convert text encoding · Open folder ▾
-· Snap to this layer only; more can be added (Check layer ▾, Identify layer, Tín Đông ▾ with every right-click item)
+· Snap to this layer only; more can be added (Check layer ▾, Identify layer, Forest and Parcel Toolkit ▾ with every right-click item)
 and the buttons can be put on their own row (narrow Layers panel) in Settings ▸ Selected lots · Layers panel.
 Every button works on the layer selected in the Layers panel and runs through the error guard; all is removed when the
 plugin is unloaded.
@@ -25,7 +25,7 @@ OBJ = "TinDongPubLayersBar"
 ALL = ("style", "labels", "selinfo", "pick", "textconv", "folder", "snap", "qa", "ident", "menu")
 NAMES = {"style": "Tô màu ▾", "labels": "Nhãn ▾", "selinfo": "Lô đang chọn ▾", "pick": "Chọn ở mọi lớp (như MapInfo)",
          "qa": "Kiểm tra lớp ▾", "textconv": "Chuyển mã chữ", "folder": "Mở thư mục ▾", "snap": "Chỉ bắt điểm lớp này",
-         "ident": "Nhận diện lớp", "menu": "Tín Đông ▾ (đủ mục chuột phải)"}
+         "ident": "Nhận diện lớp", "menu": "Forest and Parcel Toolkit ▾ (đủ mục chuột phải)"}
 ICON = {"style": "layerstyle.svg", "labels": "label.svg", "selinfo": "selinfo.svg", "pick": "pick.svg", "qa": "check.svg",
         "textconv": "textconv.svg", "folder": "folder.svg", "snap": "snap.svg", "ident": "ident.svg"}
 DEFAULT = ["style", "labels", "selinfo", "pick", "textconv", "folder", "snap"]
@@ -279,7 +279,7 @@ class LayerToolbar(QObject):
             main = lambda: h.open_ident(self.layer())  # noqa: E731
             tip = "Nhận diện lớp: loại bản đồ, trường nào là gì (sửa nếu sai, nhớ theo cấu trúc)"
             m = None
-        elif k == "pick":  # cùng lệnh (bật / tắt công cụ) với menu Lớp bản đồ và thanh công cụ Tín Đông
+        elif k == "pick":  # cùng lệnh (bật / tắt công cụ) với menu Lớp bản đồ và thanh công cụ Forest and Parcel Toolkit
             a = getattr(h, "a", {}).get("lp_pick")
             if a is None:
                 b.deleteLater()
@@ -292,15 +292,15 @@ class LayerToolbar(QObject):
             lm = getattr(h, "layer_menu", None)
             if lm is None:
                 return None
-            m = lm.menu  # dùng chung menu chuột phải ▸ Tín Đông (tự dựng lại theo lớp mỗi lần mở)
-            tip = "Mọi việc của Tín Đông cho lớp đang chọn (như chuột phải lớp ▸ Tín Đông)"
+            m = lm.menu  # dùng chung menu chuột phải ▸ Forest and Parcel Toolkit (tự dựng lại theo lớp mỗi lần mở)
+            tip = "Mọi việc của Forest and Parcel Toolkit cho lớp đang chọn (như chuột phải lớp ▸ Forest and Parcel Toolkit)"
         if main is not None:
             b.clicked.connect(lambda _c=False, f=guard(self.iface, NAMES[k].rstrip(" ▾"), main): f())
         if m is not None:
             b.setMenu(m)
             b.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup if (main is not None or k == "selinfo")
                            else QToolButton.ToolButtonPopupMode.InstantPopup)
-        b.setToolTip(f"Tín Đông — {tip}")
+        b.setToolTip(f"Forest and Parcel Toolkit — {tip}")
         return b
 
     def _toggle_labels(self):

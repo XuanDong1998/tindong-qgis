@@ -10,7 +10,7 @@ Phần tính (nhóm, khoảng, màu, chọn trường) ở core/thematic.py; ở
   tối (lớp ảnh đang hiện): tự tăng độ đục thêm 20 điểm (tối đa 85 %) và viền trắng mảnh — trên ảnh xanh, màu nhạt
   45 % bị ảnh nuốt, các nhóm gần như không phân biệt được (đo trên ảnh mẫu); độ đục bạn tự đặt trong hộp thì giữ đúng.
 - Số lô mỗi nhóm: QGIS tự đếm trong bảng Lớp (luôn đúng khi sửa dữ liệu), không ghi cứng vào chú giải.
-- Kiểu cũ cất vào Kiểu (Styles) “Trước khi tô (Tín Đông)” như tô viền — Kiểu gốc trả lại đúng ký hiệu cũ.
+- Kiểu cũ cất vào Kiểu (Styles) “Trước khi tô (Forest and Parcel Toolkit)” như tô viền — Kiểu gốc trả lại đúng ký hiệu cũ.
 """
 from __future__ import annotations
 

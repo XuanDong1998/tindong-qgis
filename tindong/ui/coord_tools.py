@@ -33,7 +33,7 @@ from ..core.log import note as _log_note
 from ..compat import T_BOOL, T_DBL, T_INT, T_STR  # kiểu trường hợp QGIS 3 / 4
 
 WGS = QgsCoordinateReferenceSystem("EPSG:4326")
-TITLE = "Tọa độ — Tín Đông"
+TITLE = "Tọa độ — Forest and Parcel Toolkit"
 FMT_ORDER = ("vn2000", "dd", "dms", "dm", "utm", "mgrs")
 
 
@@ -143,7 +143,7 @@ class CaptureTool(QgsMapTool):
 
 class CoordDock(_td_QDockWidget):
     def __init__(self, iface, hub=None):
-        super().__init__("Tọa độ — Tín Đông", iface.mainWindow() if iface is not None else None)
+        super().__init__("Tọa độ — Forest and Parcel Toolkit", iface.mainWindow() if iface is not None else None)
         self.setObjectName("TinDongCoordDock")
         from .dlg450 import later_dock_help  # (G3)
 
@@ -303,7 +303,7 @@ class CoordDock(_td_QDockWidget):
         t = C.copy_text(key, self.last["lat"], self.last["lon"], self.last["ktt"], self.vn_cb.isChecked())
         QGuiApplication.clipboard().setText(t)
         if not quiet and self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushInfo("Tín Đông", f"Đã chép: {t}")
+            _tdbar(self.iface.messageBar()).pushInfo("Forest and Parcel Toolkit", f"Đã chép: {t}")
         return t
 
     def open_link(self, name: str):
@@ -394,7 +394,7 @@ def export_excel(path: str, points: list, ktt_of: dict | None = None, ktt: float
         z, _h, E, N = C.latlon_to_utm(p.lat, p.lon)
         rows.append([p.group, p.name, Xn, Ye, k, p.lat, p.lon, C.to_dms(p.lat, "N", "S"), C.to_dms(p.lon, "E", "W"),
                      z, E, N, C.to_mgrs(p.lat, p.lon), (extra or {}).get(i, p.note)])
-    X.write(path, [X.Sheet("Tọa độ", cols, rows)], title="Tọa độ — Tín Đông", app="Tín Đông")
+    X.write(path, [X.Sheet("Tọa độ", cols, rows)], title="Tọa độ — Forest and Parcel Toolkit", app="Forest and Parcel Toolkit")
     return path
 
 
@@ -404,7 +404,7 @@ class JumpDialog(_td_QDialog):
         super().__init__(parent or (iface.mainWindow() if iface is not None else None))
         self.iface = iface
         self.dock = dock
-        self.setWindowTitle("Nhảy tới tọa độ — Tín Đông")
+        self.setWindowTitle("Nhảy tới tọa độ — Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         v.addWidget(_td_QLabel("Dán hoặc gõ tọa độ: “21,0345 105,8512”, “21°02'04\"N 105°51'04\"E”, "
                            "“X=1.234.567,89 Y=567.890,12”, “48Q 588123 2325456”, “48QWJ 88123 25456”…"))
@@ -511,7 +511,7 @@ class CoordTableDialog(_td_QDialog):
         self.iface = iface
         self.keep = keep if keep is not None else []
         self.doubt: set = set()
-        self.setWindowTitle("Bảng tọa độ → điểm và vùng — Tín Đông")
+        self.setWindowTitle("Bảng tọa độ → điểm và vùng — Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         intro = _td_QLabel("Dán bảng từ Excel (Ctrl+V), mở CSV / Excel, hoặc đọc từ ảnh chụp. Cột Vùng để trống nếu chỉ "
                        "một vùng. Ô tô vàng là ô máy đọc chưa chắc — soát trước khi tạo vùng.")
@@ -758,7 +758,7 @@ class OcrDialog(_td_QDialog):
         self.image = None
         self.result = None
         self.task = None
-        self.setWindowTitle("Đọc bảng tọa độ từ ảnh — Tín Đông")
+        self.setWindowTitle("Đọc bảng tọa độ từ ảnh — Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         av = E.available()
         note = _td_QLabel("Nhận chữ ngay trong máy, không gửi ảnh đi đâu. Có sẵn: "
@@ -880,7 +880,7 @@ class OcrDialog(_td_QDialog):
 
         class T(_td_QgsTask):
             def __init__(self):
-                super().__init__("Tín Đông: đọc bảng tọa độ từ ảnh", QgsTask.Flag.CanCancel)
+                super().__init__("Forest and Parcel Toolkit: đọc bảng tọa độ từ ảnh", QgsTask.Flag.CanCancel)
                 self.res = None
 
             def run(self):

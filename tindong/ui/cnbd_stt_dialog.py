@@ -39,7 +39,7 @@ try:
 except AttributeError:  # QGIS < 3.36
     NO_GEOM = QgsFeatureRequest.Flag.NoGeometry
 
-APP = "Tín Đông"
+APP = "Forest and Parcel Toolkit"
 NONE = "(không)"
 WHOLE = "(toàn lớp)"
 CHUNK = 500

@@ -1,4 +1,4 @@
-"""Settings of the public Tín Đông plugin (QgsSettings under "tindong/"). Same functions and defaults as the full
+"""Settings of the public Forest and Parcel Toolkit plugin (QgsSettings under "tindong/"). Same functions and defaults as the full
 build for the features this build has; options of features that are not in this build are not here."""
 from __future__ import annotations
 

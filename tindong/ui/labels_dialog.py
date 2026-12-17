@@ -22,7 +22,7 @@ from ..i18n.qtx import tbar as _tdbar
 MEM = "lbl_mem"
 AUTO = "lbl_auto"
 NEVER = "lbl_never"
-TITLE = "Nhãn thông minh — Tín Đông"
+TITLE = "Nhãn thông minh — Forest and Parcel Toolkit"
 OFFER_TYPES = ("lo_rung", "thua_dat", "hanh_chinh", "otc")
 HIDE_KINDS = ("cccd", "sdt", "email", "ngaycap")  # không bao giờ cho chọn làm nhãn
 
@@ -223,7 +223,7 @@ class TemplateManager(_td_QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("Mẫu nhãn của bạn — Tín Đông")
+        self.setWindowTitle("Mẫu nhãn của bạn — Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         self.hint = _td_QLabel("Thứ tự ở đây là thứ tự trong nút Nhãn ▸ Mẫu nhãn của bạn. Lưu mẫu mới: hộp Nhãn thông minh ▸ "
                            "Lưu thành mẫu…, hoặc nút Nhãn ▸ Lưu nhãn lớp này thành mẫu….")
@@ -735,7 +735,7 @@ class LabelsDialog(_td_QDialog):
 PROMPT_SECONDS = 60      # thanh hỏi gắn nhãn: đủ thời gian đọc
 DONE_SECONDS = 20        # thanh báo đã gắn (có Hoàn tác)
 GATHER_MS = 400          # gộp các lớp thêm liền nhau (kéo thả nhiều tệp) vào một thanh
-LOG_TAG = "Tín Đông"
+LOG_TAG = "Forest and Parcel Toolkit"
 LABEL_PROP = "tindong/labels"
 _KEEP: list = []         # giữ tham chiếu thanh khi người gọi không đưa danh sách riêng
 # thanh đang hiện [(ô thông báo, QuickBar)] và các thanh thông báo QGIS đã nối widgetRemoved.  mỗi
@@ -765,7 +765,7 @@ def _level(name: str = "Info"):
 
 
 def _log(text: str, warn: bool = False) -> None:
-    """Ghi vào Nhật ký thông báo (thẻ “Tín Đông”) để tra khi thanh hỏi không làm như mong đợi."""
+    """Ghi vào Nhật ký thông báo (thẻ “Forest and Parcel Toolkit”) để tra khi thanh hỏi không làm như mong đợi."""
     try:
         from qgis.core import QgsMessageLog
 
@@ -860,7 +860,7 @@ class QuickBar(QObject):
         lay = QHBoxLayout(self.widget)
         lay.setContentsMargins(0, 0, 0, 0)
         lay.setSpacing(4)
-        lay.addWidget(_td_QLabel("<b>Tín Đông:</b>"))
+        lay.addWidget(_td_QLabel("<b>Forest and Parcel Toolkit:</b>"))
         self.label = _ElideLabel(text, tip)
         lay.addWidget(self.label, 1)
         self.buttons = []
@@ -982,7 +982,7 @@ def run_safely(iface, fn, what: str = "Gắn nhãn"):
     except Exception as e:  # noqa: BLE001
         _log(f"{what} lỗi: {e}\n{traceback.format_exc()}", warn=True)
         try:
-            _tdbar(iface.messageBar()).pushWarning("Tín Đông", f"{what} chưa làm được: {e} — chi tiết ở Nhật ký ▸ Tín Đông.")
+            _tdbar(iface.messageBar()).pushWarning("Forest and Parcel Toolkit", f"{what} chưa làm được: {e} — chi tiết ở Nhật ký ▸ Forest and Parcel Toolkit.")
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.labels_dialog:run_safely", _td_e)
         return None
@@ -1091,7 +1091,7 @@ class LabelAsk(QObject):
     - lớp lô rừng / thửa / ranh hành chính / OTC chưa có nhãn → một thanh: Gắn nhãn · Luôn tự gắn · Tùy chỉnh… ·
       Không hỏi lại ▾. Làm lại 1.16.1: chữ gọn một dòng, nói trước nhãn sẽ ghi gì; bấm là gắn ngay bằng gợi ý
       đã tính sẵn; nhiều lớp thêm cùng lúc gộp một thanh; sau khi gắn báo tỷ lệ thấy nhãn + nút phóng tới, Hoàn tác;
-      lỗi ghi Nhật ký ▸ Tín Đông và báo rõ (trước đây im lặng)."""
+      lỗi ghi Nhật ký ▸ Forest and Parcel Toolkit và báo rõ (trước đây im lặng)."""
 
     def __init__(self, iface, project=None):
         super().__init__()
@@ -1366,7 +1366,7 @@ class LabelAsk(QObject):
             S.set_opt("lbl_offer", False)
             S.set_opt("lbl_offer_auto", False)
             _tdbar(self.iface.messageBar()).pushInfo(
-                "Tín Đông", "Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm.")
+                "Forest and Parcel Toolkit", "Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm.")
 
         return {"ids": ids, "text": text, "tip": tip, "go": go, "label": label_now, "always": always,
                 "custom": lambda lid=None: self._custom(lid or ids[0]), "never_struct": never_struct,

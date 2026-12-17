@@ -1,4 +1,4 @@
-"""Hàm biểu thức của plugin (nhóm "Tín Đông"): dùng khi lọc, sắp xếp, gắn nhãn, Field Calculator, layout in. Không sửa
+"""Hàm biểu thức của plugin (nhóm "Forest and Parcel Toolkit"): dùng khi lọc, sắp xếp, gắn nhãn, Field Calculator, layout in. Không sửa
 dữ liệu.
 
 - tcvn3_unicode / unicode_tcvn3: chữ TCVN3 ↔ Unicode (1.6).
@@ -14,7 +14,7 @@ from qgis.core import QgsExpression, QgsProject, qgsfunction
 from .core import vnenc as V
 from .core.log import note as _log_note
 
-GROUP = "Tín Đông"
+GROUP = "Forest and Parcel Toolkit"
 NAMES = ("tcvn3_unicode", "unicode_tcvn3", "td_che_so", "td_cccd", "vn_doi_ma", "vn_khong_dau")
 SHARE_VAR = "td_ban_chia_se"  # biến project: 1 = đang in bản chia sẻ (td_cccd che số)
 FORCE_SHARE = False  # tiến trình xuất bản chia sẻ đặt True (chắc chắn che dù bản QGIS cũ không truyền ngữ cảnh)

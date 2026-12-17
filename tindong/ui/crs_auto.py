@@ -5,7 +5,7 @@ không phải gán tay “VN-2000 / TM-3 zone …” nữa. Bảng các trườn
   readProject), lớp do plugin tạo, lớp đã có mã EPSG. Lớp trong project cũ: lệnh “Dùng hệ VN-2000 có sẵn của QGIS cho các
   lớp đang mở…” (hỏi trước khi đổi).
 - Chỉ đổi trong QGIS (setCrs), không ghi vào tệp; hệ gốc cất ở thuộc tính lớp → “Hoàn lại” (trên thanh thông báo, chuột
-  phải lớp ▸ Tín Đông) trả đúng hệ cũ và không tự đổi lớp đó nữa.
+  phải lớp ▸ Forest and Parcel Toolkit) trả đúng hệ cũ và không tự đổi lớp đó nữa.
 - Một thanh thông báo cho mỗi lần thêm lớp (gộp nhiều lớp), nói rõ lớp nào, hệ nào, vị trí dời bao nhiêu mét.
 - Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm: bật / tắt; có coi tệp TM-3 khai datum WGS 84 (MapInfo datum 104) là VN-2000 không; có
   tự gán cho lớp chưa có hệ tọa độ khi xác định chắc chắn được tỉnh không; có hiện thông báo không."""
@@ -22,7 +22,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-APP = "Tín Đông"
+APP = "Forest and Parcel Toolkit"
 P_OLD = "tindong/crs_goc"       # WKT hệ gốc của tệp ("" = tệp chưa có hệ)
 P_NEW = "tindong/crs_470"       # mã hệ plugin đã gán
 P_KEEP = "tindong/crs_giu"      # bạn đã Hoàn lại: không tự đổi lớp này nữa
@@ -304,7 +304,7 @@ class CrsAuto(QObject):
             if len(todo) > 20:
                 lines.append(f"… và {len(todo) - 20} lớp khác")
             parent = self.iface.mainWindow() if self.iface is not None else None
-            r = _td_QMessageBox.question(parent, "Dùng hệ VN-2000 có sẵn của QGIS — Tín Đông",
+            r = _td_QMessageBox.question(parent, "Dùng hệ VN-2000 có sẵn của QGIS — Forest and Parcel Toolkit",
                                      f"Đổi hệ tọa độ (chỉ trong QGIS, không ghi vào tệp) cho {len(todo)} lớp:\n\n"
                                      + "\n".join(lines) + "\n\nĐổi xong vẫn Hoàn lại được.",
                                      QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)

@@ -31,7 +31,7 @@ from . import fit
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QToolButton as _td_QToolButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Quản lý trường — Tín Đông"
+TITLE = "Quản lý trường — Forest and Parcel Toolkit"
 C_NAME, C_ALIAS, C_KIND, C_LEN, C_PREC, C_WIDGET, C_DEL, C_SAMPLE = range(8)
 HEAD = ["Tên trường", "Bí danh (tên hiện)", "Kiểu", "Độ dài", "Số lẻ", "Kiểu nhập", "Xóa", "Ví dụ giá trị"]
 KIND_ORDER = ["text", "int", "int64", "real", "date", "bool"]
@@ -521,7 +521,7 @@ class FieldManagerDialog(_td_QDialog):
                            + "Lỗi: " + "; ".join(c["errors"][:4]))
         self.prev.setPlainText("\n".join(msg))
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushInfo("Tín Đông", msg[0])
+            _tdbar(self.iface.messageBar()).pushInfo("Forest and Parcel Toolkit", msg[0])
         self.load_keep_text()
         return res
 
@@ -569,7 +569,7 @@ class FieldManagerDialog(_td_QDialog):
         self.b_undo.setEnabled(self.last_safe is not None)
         self.prev.setPlainText("\n".join(msg))
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushSuccess("Tín Đông", msg[0])
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", msg[0])
         self.load_keep_text()
         return res
 

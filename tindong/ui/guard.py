@@ -1,5 +1,5 @@
 """Lớp bảo vệ lệnh menu / nút: lỗi trong một lệnh hiện MỘT dòng trên thanh thông báo kèm nút “Chi tiết”, ghi
-đầy đủ vào thẻ nhật ký “Tín Đông” — không bật hộp lỗi Python, không làm hỏng các lệnh khác."""
+đầy đủ vào thẻ nhật ký “Forest and Parcel Toolkit” — không bật hộp lỗi Python, không làm hỏng các lệnh khác."""
 from __future__ import annotations
 
 import traceback
@@ -9,7 +9,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-LOG_TAG = "Tín Đông"
+LOG_TAG = "Forest and Parcel Toolkit"
 last_error: dict = {}
 
 
@@ -23,13 +23,13 @@ def report(iface, label: str, exc: BaseException) -> str:
         from qgis.gui import QgsMessageBarItem
 
         mb = _tdbar(iface.messageBar())
-        w = QgsMessageBarItem("Tín Đông", f"“{label}” gặp lỗi: {exc}")
+        w = QgsMessageBarItem("Forest and Parcel Toolkit", f"“{label}” gặp lỗi: {exc}")
         b = _td_QPushButton("Chi tiết")
 
         def show():
             box = _td_QMessageBox(iface.mainWindow())
             box.setWindowTitle(f"Lỗi — {label}")
-            box.setText(f"“{label}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Tín Đông”.")
+            box.setText(f"“{label}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Forest and Parcel Toolkit”.")
             box.setDetailedText(tb)
             box.exec()
 

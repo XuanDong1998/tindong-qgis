@@ -1,4 +1,6 @@
-# Tín Đông — QGIS plugin
+# Forest and Parcel Toolkit — QGIS plugin
+
+*by Tín Đông (formerly published as “Tín Đông”)*
 
 Everyday tools for forest-lot (stand) and land-parcel maps in QGIS. Built for Vietnamese forestry and
 cadastral data (VN-2000 coordinates, TCVN3 / VNI text) and usable with any polygon layer.
@@ -22,7 +24,7 @@ cadastral data (VN-2000 coordinates, TCVN3 / VNI text) and usable with any polyg
   Excel.
 
 Interface languages: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified) — switch instantly
-from **Tín Đông ▸ Language**. The user guide (`tindong/docs/guide_<lang>.html`) opens with F1 or the **?**
+from **Forest and Parcel Toolkit ▸ Language**. The user guide (`tindong/docs/guide_<lang>.html`) opens with F1 or the **?**
 button of each dialog.
 
 ## Requirements and privacy
@@ -36,7 +38,7 @@ button of each dialog.
 
 ## Install
 
-From QGIS: **Plugins ▸ Manage and Install Plugins…**, search for *Tín Đông* (after publication), or
+From QGIS: **Plugins ▸ Manage and Install Plugins…**, search for *Forest and Parcel Toolkit* (after publication), or
 **Install from ZIP** with a release zip whose top folder is `tindong/`.
 
 ## Development
@@ -75,7 +77,7 @@ bảng thuộc tính kiểu Excel, thực địa (tọa độ, ảnh hiện trư
   hệ VN-2000, góc – cạnh (COGO), ảnh hiện trường.
 - **Kiểm tra**: kiểm tra toàn diện lớp và thống kê chi tiết ra Excel.
 
-Giao diện 6 ngôn ngữ (Việt, Anh, Tây Ban Nha, Pháp, Bồ Đào Nha, Trung giản thể), đổi ngay ở **Tín Đông ▸ Ngôn
+Giao diện 6 ngôn ngữ (Việt, Anh, Tây Ban Nha, Pháp, Bồ Đào Nha, Trung giản thể), đổi ngay ở **Forest and Parcel Toolkit ▸ Ngôn
 ngữ**. Không cần tài khoản, khóa hay Internet; plugin không gửi dữ liệu đi đâu.
 
 Liên hệ: Tín Đông — 0911 590 969 · 0328 874 774. Phần mềm tự do theo giấy phép GNU GPL phiên bản 2 trở lên.

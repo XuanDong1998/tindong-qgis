@@ -149,6 +149,6 @@ def numpy_note() -> tuple[bool, str]:
         return True, f"NumPy {st['numpy']}" + (f" (GDAL cài cùng NumPy {st['gdal_numpy']})" if st["gdal_numpy"] else "")
     return False, (f"NumPy {st['numpy']} ở {st['numpy_dir']} được nạp trước NumPy {st['gdal_numpy']} cài cùng GDAL của "
                    "QGIS; phần nối NumPy của GDAL (gdal_array) hỏng, công cụ QGIS hay plugin khác dùng nó sẽ hiện hộp "
-                   "lỗi \"AttributeError … 'write'\". Tín Đông không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, "
+                   "lỗi \"AttributeError … 'write'\". Forest and Parcel Toolkit không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, "
                    f"đổi tên thư mục {st['numpy_dir']} (vd thêm _cu) cùng thư mục numpy-*.dist-info, numpy.libs bên "
                    "cạnh nếu có, rồi mở lại QGIS")

@@ -17,7 +17,7 @@ import time
 
 MAX_KEYS = 400          # số (nơi, loại lỗi) tối đa được nhớ
 ECHO_FIRST = 3          # chế độ chẩn đoán: chỉ đưa 3 lần đầu của mỗi nơi ra bảng nhật ký của QGIS
-TAG = "Tín Đông · chẩn đoán"
+TAG = "Forest and Parcel Toolkit · chẩn đoán"
 _LOCK = threading.Lock()
 _NOTES: dict = {}       # (nơi, loại) → [số lần, lần đầu, lần cuối, chữ]
 _DIAG = [None]          # None = chưa đọc cài đặt; True / False
@@ -35,7 +35,7 @@ def _diag_on() -> bool:
 
 
 def set_diag(on: bool) -> None:
-    """Bật / tắt việc đưa lỗi bị bắt ra bảng nhật ký của QGIS (thẻ “Tín Đông · chẩn đoán”)."""
+    """Bật / tắt việc đưa lỗi bị bắt ra bảng nhật ký của QGIS (thẻ “Forest and Parcel Toolkit · chẩn đoán”)."""
     _DIAG[0] = bool(on)
     with contextlib.suppress(Exception):  # im lặng có chủ ý: chạy ngoài QGIS thì chỉ đổi trong bộ nhớ
         from .. import settings

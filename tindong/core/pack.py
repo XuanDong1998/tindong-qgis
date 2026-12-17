@@ -272,7 +272,7 @@ def apply(layer, sc: dict, opts: dict) -> dict:
         if not layer.startEditing():
             raise RuntimeError("lớp không cho sửa (chỉ đọc hoặc định dạng không ghi được)")
         started = True
-    layer.beginEditCommand("Tín Đông: dọn lớp (như Pack Table)")
+    layer.beginEditCommand("Forest and Parcel Toolkit: dọn lớp (như Pack Table)")
     try:
         if dels and not layer.deleteFeatures([f.id() for f in dels]):
             raise RuntimeError("lớp không cho xóa đối tượng")

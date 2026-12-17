@@ -32,7 +32,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QMenu as _td_QMenu, QMessageBox as _td_QMessageBox, QProgressDialog as _td_QProgressDialog, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton, QToolButton as _td_QToolButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Tín Đông – Xuất Excel"
+TITLE = "Forest and Parcel Toolkit – Xuất Excel"
 REPRESENT_TYPES = {"ValueMap", "ValueRelation", "RelationReference", "CheckBox", "Classification"}
 HEADER_MODES = (("name", "Tên trường"), ("alias", "Bí danh (alias) nếu có, không có thì tên trường"),
                 ("both", "Tên trường (bí danh)"))
@@ -375,8 +375,8 @@ def export(layer, spec: ExcelSpec, path: str, ids: list | None = None, unicode_m
         sheets.append(X.Sheet("Thông tin", [X.Col("Mục", "s", width=34), X.Col("Nội dung", "s", width=100)],
                               _info_rows(layer, spec, cols, count, crs, tcvn_desc, rep, extras, fields, version),
                               filter=False))
-    res = X.write(path, sheets, title=layer.name(), creator="Tín Đông",
-                  app=f"Tín Đông {version}".strip(), progress=progress, cancel=cancel,
+    res = X.write(path, sheets, title=layer.name(), creator="Forest and Parcel Toolkit",
+                  app=f"Forest and Parcel Toolkit {version}".strip(), progress=progress, cancel=cancel,
                   big=total * max(1, len(cols)) > 4_000_000)
     res.update(cols=len(cols), tcvn=tcvn_desc, represent=sorted(fields.at(i).name() for i in rep), expected=total)
     return res
@@ -402,7 +402,7 @@ def _info_rows(layer, spec, cols, count, crs, tcvn_desc, rep, extras, fields, ve
     for n in spec.notes:
         info.append(["Ghi chú", n])
     info += [["Thời điểm xuất", dt.datetime.now().strftime("%d/%m/%Y %H:%M")],
-             ["Phần mềm", f"QGIS {Qgis.version()} · plugin Tín Đông {version}".strip()]]
+             ["Phần mềm", f"QGIS {Qgis.version()} · plugin Forest and Parcel Toolkit {version}".strip()]]
     for r in info:
         yield [str(r[0]), str(r[1])]
 
@@ -786,7 +786,7 @@ class ExcelButton:
             from qgis.core import QgsWkbTypes
 
             if self.layer.geometryType() != QgsWkbTypes.GeometryType.PolygonGeometry:
-                _td_QMessageBox.information(self.dlg, "Tín Đông", "Bảng tổng hợp diện tích dùng cho lớp vùng (lô).")
+                _td_QMessageBox.information(self.dlg, "Forest and Parcel Toolkit", "Bảng tổng hợp diện tích dùng cho lớp vùng (lô).")
                 return None
         except RuntimeError:
             return None

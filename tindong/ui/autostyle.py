@@ -7,7 +7,7 @@
 - Màu: bảng SÁNG khi dưới có ảnh vệ tinh / nền tối, bảng ĐẬM khi nền sáng (OSM, nền trắng); chọn màu xa nhất với các
   lớp đang hiện (ΔE2000); hết màu thì đổi kiểu nét. Nhớ màu theo tệp: mở lại cùng tệp được cùng màu.
 - Viền 0,6 mm + nét lót 1,0 mm mờ 50% (đen trên nền ảnh, trắng trên nền sáng); nền trong suốt (tùy chọn tô nhạt).
-- Kiểu cũ được cất vào Kiểu (Styles) “Trước khi tô (Tín Đông)” — chuột phải lớp ▸ Styles để quay lại.
+- Kiểu cũ được cất vào Kiểu (Styles) “Trước khi tô (Forest and Parcel Toolkit)” — chuột phải lớp ▸ Styles để quay lại.
 - 2.0.1 (bạn yêu cầu “tô màu tự động thêm … theo các thông tin trong trường và tùy biến tự động thông minh”): cách tô
   khi thêm lớp mặc định là THÔNG MINH — lớp có trường đáng tô (trạng thái, loài cây, năm trồng, cấp tuổi, xã…) được
   tô màu theo trường (ui/thematic.py); lớp không có trường nào đủ điểm vẫn tô viền như cũ. Cài đặt ▸ Lớp bản đồ ▸
@@ -32,7 +32,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import tbar as _tdbar
 
 PROP = "tindong/autostyle"
-PREV_STYLE = "Trước khi tô (Tín Đông)"
+PREV_STYLE = "Trước khi tô (Forest and Parcel Toolkit)"
 MEM = "as_mem"
 DEFAULT_STROKE = (35, 35, 35)
 DASH_QT = {"solid": Qt.PenStyle.SolidLine, "dash": Qt.PenStyle.DashLine, "dot": Qt.PenStyle.DotLine}
@@ -456,7 +456,7 @@ class AutoStyler(QObject):
                                                                   n > len(themed) else "")) if themed else \
                     f"Đã tô màu viền {n} lớp mới (nền trong suốt)"
                 _tdbar(self.iface.messageBar()).pushInfo(
-                    "Tín Đông", f"{what}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{PREV_STYLE}”. Đổi cách tô: Cài đặt ▸ "
+                    "Forest and Parcel Toolkit", f"{what}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{PREV_STYLE}”. Đổi cách tô: Cài đặt ▸ "
                                 f"Lớp bản đồ.")
             except Exception as _td_e:  # noqa: BLE001
                 _log_note("ui.autostyle:AutoStyler._style_later", _td_e)

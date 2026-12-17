@@ -150,7 +150,7 @@ def convert_in_place(layer, plans: list, rename: bool = False) -> dict:
     flds = layer.fields()
     idx = {p.name: flds.indexOf(p.name) for p in act}
     counts = {p.name: 0 for p in act}
-    layer.beginEditCommand("Tín Đông: chuyển mã chữ")
+    layer.beginEditCommand("Forest and Parcel Toolkit: chuyển mã chữ")
     try:
         req = QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry).setSubsetOfAttributes(
             [i for i in idx.values() if i >= 0])

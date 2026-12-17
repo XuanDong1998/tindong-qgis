@@ -1,4 +1,4 @@
-"""Multi-language user interface of Tín Đông.
+"""Multi-language user interface of Forest and Parcel Toolkit.
 
 The source text in the code is Vietnamese. Catalogs i18n/<lang>.json map each Vietnamese text to the other languages:
   "cau": {Vietnamese text: translation}            exact texts
@@ -33,7 +33,7 @@ _VI_LAT = re.compile(r"[ăđơưĂĐƠƯĩũĨŨ\u1EA0-\u1EF9]")     # letters o
 def _vi_left(text: str, chain: tuple) -> list:
     """Vietnamese letters left in a translation — for es / fr / pt only the letters no other language uses."""
     rx = _VI_LAT if chain and chain[0] in ("es", "fr", "pt") else _VI
-    return rx.findall(text.replace("Tín Đông", ""))
+    return rx.findall(text.replace("Forest and Parcel Toolkit", ""))
 _LETTER = re.compile(r"[A-Za-zÀ-ỹĐđ]")
 _EDGE = re.compile(r"^[\s,;·—–，；、]+|[\s,;·—–…:，；、：]+$")   # also full-width marks of zh translations
 _EDGE_T = re.compile(r"^[\s,;·—–，；、]+|[\s,;·—–，；、]+$")

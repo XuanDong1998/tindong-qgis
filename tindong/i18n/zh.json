@@ -93,7 +93,7 @@
 "% chiều dài": "长度占比 %",
 "% diện tích": "面积占比 %",
 "% số lô": "小班占比 %",
-"&Tín Đông": "&Tín Đông",
+"&Forest and Parcel Toolkit": "&Forest and Parcel Toolkit",
 "(Chọn tất cả kết quả tìm kiếm)": "（选择所有搜索结果）",
 "(Chọn tất cả)": "（全选）",
 "(Ctrl+Z trước khi Lưu lớp để lấy lại)": "（保存图层前按 Ctrl+Z 可恢复）",
@@ -178,7 +178,7 @@
 "Bước nhảy": "步长",
 "Bước nhảy phải khác 0": "步长不能为 0",
 "BẢNG THUỘC TÍNH": "属性表",
-"Bản sao lưu bảng MapInfo — Tín Đông": "MapInfo 表备份 — Tín Đông",
+"Bản sao lưu bảng MapInfo — Forest and Parcel Toolkit": "MapInfo 表备份 — Forest and Parcel Toolkit",
 "Bản sao lưu này không đọc được — chọn bản khác.": "此备份无法读取 — 请另选一个。",
 "Bản sao lưu…": "备份…",
 "Bảng (*.csv *.txt *.xlsx *.xls)": "表格（*.csv *.txt *.xlsx *.xls）",
@@ -197,11 +197,11 @@
 "Bảng tính (*.xlsx *.csv *.txt)": "电子表格（*.xlsx *.csv *.txt）",
 "Bảng tạm không có dòng “góc – cạnh” nào (mỗi dòng hai ô: góc, chiều dài).": "剪贴板中没有“方位角 – 距离”行（每行两个单元格：方位角、长度）。",
 "Bảng tọa độ → vùng…": "坐标表 → 多边形…",
-"Bảng tọa độ → điểm và vùng — Tín Đông": "坐标表 → 点和多边形 — Tín Đông",
+"Bảng tọa độ → điểm và vùng — Forest and Parcel Toolkit": "坐标表 → 点和多边形 — Forest and Parcel Toolkit",
 "Bảng tọa độ…": "坐标表…",
 "Bảng tổng hợp diện tích": "面积汇总表",
 "Bảng tổng hợp diện tích dùng cho lớp vùng (lô).": "面积汇总表适用于面（小班）图层。",
-"Bảng tổng hợp diện tích — Tín Đông": "面积汇总表 — Tín Đông",
+"Bảng tổng hợp diện tích — Forest and Parcel Toolkit": "面积汇总表 — Forest and Parcel Toolkit",
 "Bảng tổng hợp diện tích → Excel…": "面积汇总表 → Excel…",
 "Bảng tổng hợp khi chọn nhiều lô": "选中多个小班时的汇总表",
 "Bảo vệ khi lưu: lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp → đề nghị cứu lô mới và lưu lại; lưu xong làm mới lớp cùng tệp": "保存保护：若因修改指向文件中已不存在的小班而保存失败 → 提供挽救新小班并重新保存；保存后刷新同一文件的图层",
@@ -237,7 +237,7 @@
 "Bắt điểm": "捕捉",
 "Bắt điểm bị giới hạn tỷ lệ toàn cục — tỷ lệ đang xem nằm ngoài.": "捕捉受全局比例尺范围限制 — 当前比例尺在范围外。",
 "Bắt điểm đang TẮT (nút nam châm trên thanh Snapping; phím tắt S).": "捕捉已关闭（捕捉工具栏上的磁铁按钮；快捷键 S）。",
-"Bắt điểm — Tín Đông": "捕捉 — Tín Đông",
+"Bắt điểm — Forest and Parcel Toolkit": "捕捉 — Forest and Parcel Toolkit",
 "Bắt điểm — mẫu theo việc, chỉ bắt lớp đang chọn, dung sai, “Vì sao không bắt được điểm?”": "捕捉 — 按任务预设、仅捕捉所选图层、容差、“为什么捕捉不起作用？”",
 "Bắt đầu bằng": "开头为",
 "Bắt đầu bằng…": "开头是…",
@@ -293,7 +293,7 @@
 "Chiều dài (km)": "长度（km）",
 "Chiều dài cạnh (m)": "边长（m）",
 "Chuyển mã chữ": "转换文字编码",
-"Chuyển mã chữ & Lưu thành — Tín Đông": "转换文字编码并另存为 — Tín Đông",
+"Chuyển mã chữ & Lưu thành — Forest and Parcel Toolkit": "转换文字编码并另存为 — Forest and Parcel Toolkit",
 "Chuyển mã chữ & Lưu thành… (TCVN3, VNI… ↔ Unicode) cho lớp đang chọn": "为所选图层转换文字编码并另存为…（TCVN3、VNI… ↔ Unicode）",
 "Chuyển mã chữ && Lưu thành…": "转换文字编码 && 另存为…",
 "Chuẩn EUDR: WGS84, ít nhất 6 chữ số thập phân": "EUDR 标准：WGS84，至少 6 位小数",
@@ -389,7 +389,7 @@
 "Chọn lô trên bản đồ trước (lớp vùng hoặc đường).": "请先在地图上选择小班（面或线图层）。",
 "Chọn lớp rồi bấm Kiểm tra.": "请选择图层，然后点击“检查”。",
 "Chọn lớp trong danh sách — lệnh chạy tiếp ngay, không phải bấm lại": "在列表中选择图层 — 命令立即继续，无需再次点击",
-"Chọn lớp — Tín Đông": "选择图层 — Tín Đông",
+"Chọn lớp — Forest and Parcel Toolkit": "选择图层 — Forest and Parcel Toolkit",
 "Chọn lớp…": "选择图层…",
 "Chọn mọi kết quả của lớp": "选择该图层的所有结果",
 "Chọn một lô trên bản đồ trước (bật Thông tin lô đang chọn).": "请先在地图上选择一个小班（开启“所选小班信息”）。",
@@ -452,7 +452,7 @@
 "Cài đặt": "设置",
 "Cài đặt làm nổi lớp đang làm việc…": "工作图层高亮设置…",
 "Cài đặt đã đổi": "设置已变化",
-"Cài đặt — Tín Đông": "设置 — Tín Đông",
+"Cài đặt — Forest and Parcel Toolkit": "设置 — Forest and Parcel Toolkit",
 "Cài đặt…": "设置…",
 "Các bản sao lưu của bảng trong _td_saoluu — khôi phục bảng hỏng / trả về bản cũ": "_td_saoluu 中的表备份 — 恢复损坏的表 / 回到旧副本",
 "Các dòng đang chọn": "所选行",
@@ -483,7 +483,7 @@
 "Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (thành trống). Tệp trước khi sửa vẫn giữ lại (nút Hoàn lại).\n\n": "将删除字段 / 截断单元格 / 有单元格无法改变类型（会变为空）。修改前的文件仍会保留（撤销按钮）。\n\n",
 "Có xóa trường / ô không chuyển được kiểu (sẽ thành trống).\n\n": "将删除字段 / 有单元格无法转换类型（将置空）。\n\n",
 "Công cụ cho người làm bản đồ lâm nghiệp, đất đai trên QGIS: bảng thuộc tính (chữ TCVN3 → Unicode, lọc kiểu Excel, tự zoom, tô lô lọc, xuất – nhập Excel, dọn lớp), tô màu và nhãn thông minh, thông tin lô đang chọn, quản lý trường và đánh số lô, tọa độ VN-2000, ảnh thực địa, bắt điểm, kiểm tra và thống kê lớp.": "QGIS 中的林业与土地制图工具：属性表（TCVN3 → Unicode 文本、Excel 式筛选、自动缩放、高亮筛选出的小班、导出 – 导入 Excel、清理图层）、智能颜色与标注、所选小班信息、字段管理器与小班编号、VN-2000 坐标、野外照片、捕捉、图层检查与统计。",
-"Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Tín Đông, nút trên bảng Lớp, menu Lớp bản đồ. Nhấp lại đúng chỗ: chọn lớp bên dưới; Shift: thêm / bớt; kéo khung: chọn ở mọi lớp.": "“在所有图层中选择（类似 MapInfo）”工具：位于 Tín Đông 工具栏、图层面板按钮和“地图图层”菜单。在同一位置再次单击：选中下一层；Shift：添加 / 移除；拖动矩形：在所有图层中选择。",
+"Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Forest and Parcel Toolkit, nút trên bảng Lớp, menu Lớp bản đồ. Nhấp lại đúng chỗ: chọn lớp bên dưới; Shift: thêm / bớt; kéo khung: chọn ở mọi lớp.": "“在所有图层中选择（类似 MapInfo）”工具：位于 Forest and Parcel Toolkit 工具栏、图层面板按钮和“地图图层”菜单。在同一位置再次单击：选中下一层；Shift：添加 / 移除；拖动矩形：在所有图层中选择。",
 "Cùng giá trị cùng số (1, 1, 2…)": "值相同则编号相同（1, 1, 2…）",
 "Cùng giá trị cùng số, số sau nhảy như xếp hạng (1, 1, 3…)": "值相同则编号相同，之后按排名跳号（1, 1, 3…）",
 "Cũng hiện các trường cùng tên ở mọi lớp khác (Cài đặt ▸ Lô đang chọn · Bảng Lớp)": "在其他所有图层中也显示同名字段（设置 ▸ 所选小班 · 图层面板）",
@@ -556,7 +556,7 @@
 "Dùng ? thay một ký tự bất kỳ, * thay một chuỗi ký tự bất kỳ. Không phân biệt chữ hoa / thường.": "? 代表任意单个字符，* 代表任意多个字符。不区分大小写。",
 "Dùng bảng này": "使用此表",
 "Dùng hệ VN-2000 có sẵn của QGIS cho các lớp đang mở…": "为已打开图层使用 QGIS 内置 VN-2000 坐标系…",
-"Dùng hệ VN-2000 có sẵn của QGIS — Tín Đông": "使用 QGIS 内置的 VN-2000 坐标系 — Tín Đông",
+"Dùng hệ VN-2000 có sẵn của QGIS — Forest and Parcel Toolkit": "使用 QGIS 内置的 VN-2000 坐标系 — Forest and Parcel Toolkit",
 "Dùng lớp khác đang mở để gợi ý (ranh tiểu khu, khoảnh, xã…)": "用其他已打开图层提供建议（林班、子林班、乡界…）",
 "Dùng tỷ lệ bản đồ đang xem": "使用当前地图比例尺",
 "Dưới con trỏ (lớp vẽ trên cùng trước):": "光标下（顶层优先）：",
@@ -568,7 +568,7 @@
 "Dọn": "整理",
 "Dọn chữ: ": "清理文字：",
 "Dọn lớp": "整理图层",
-"Dọn lớp (như Pack Table) — Tín Đông": "整理图层（类似 Pack Table）— Tín Đông",
+"Dọn lớp (như Pack Table) — Forest and Parcel Toolkit": "整理图层（类似 Pack Table）— Forest and Parcel Toolkit",
 "Dọn lớp (như Pack Table)…": "整理图层（类似 Pack Table）…",
 "Dọn nhanh:": "快速清理：",
 "Dừng": "停止",
@@ -641,8 +641,8 @@
 "Giảm dần": "降序",
 "Giảm dần (lớn → nhỏ, Z → A)": "降序（大 → 小，Z → A）",
 "Giới hạn Shapefile": "Shapefile 限制",
-"Giới thiệu Tín Đông": "关于 Tín Đông",
-"Giới thiệu Tín Đông…": "关于 Tín Đông…",
+"Giới thiệu Forest and Parcel Toolkit": "关于 Forest and Parcel Toolkit",
+"Giới thiệu Forest and Parcel Toolkit…": "关于 Forest and Parcel Toolkit…",
 "Giờ chụp": "拍摄时间",
 "Giờ máy ảnh": "相机时钟",
 "Giờ máy ảnh so với UTC": "相机时钟相对 UTC",
@@ -668,7 +668,7 @@
 "Góc phương vị cạnh": "各边方位角",
 "Góc phương vị của từng cạnh": "各边方位角",
 "Góc đặt bảng": "表格位置",
-"Góc – cạnh và đỉnh bằng số — Tín Đông": "方位角 – 距离与按数值编辑顶点 — Tín Đông",
+"Góc – cạnh và đỉnh bằng số — Forest and Parcel Toolkit": "方位角 – 距离与按数值编辑顶点 — Forest and Parcel Toolkit",
 "Góc – cạnh và đỉnh bằng số…": "方位角 – 距离与按数值编辑顶点…",
 "Gõ chữ Unicode (có thể không dấu). Plugin đổi sang TCVN3 đúng như dữ liệu đang lưu để QGIS tìm.": "输入 Unicode 文本（可不带声调）。插件会把它转换成与存储数据完全一致的 TCVN3，以便 QGIS 找到。",
 "Gõ chữ Unicode, có thể không dấu": "输入 Unicode 文字，声调可省略",
@@ -711,7 +711,7 @@
 "Hiện lớp dưới con trỏ khi rê chuột": "悬停时显示指针下的图层",
 "Hiện mã mới trên bản đồ": "在地图上显示新代码",
 "Hiện mũi tên lọc trên tiêu đề cột": "在列标题中显示筛选箭头",
-"Hiện nút Tín Đông trên thanh nút của bảng Lớp": "在图层面板工具栏显示 Tín Đông 按钮",
+"Hiện nút Forest and Parcel Toolkit trên thanh nút của bảng Lớp": "在图层面板工具栏显示 Forest and Parcel Toolkit 按钮",
 "Hiện nút ▾ cạnh từng ô": "在各框旁显示 ▾ 按钮",
 "Hiện sẵn mũi tên khi mở bảng (tắt thì bấm nút “Lọc kiểu Excel” trên thanh công cụ bảng để hiện)": "打开表格时显示箭头（如关闭，可点击表格工具条上的“Excel 式筛选”按钮显示）",
 "Hiện số lô mỗi nhóm trong bảng Lớp (QGIS tự đếm)": "在图层面板显示每组小班数（由 QGIS 统计）",
@@ -766,7 +766,7 @@
 "Hủy": "取消",
 "In cả tên chủ rừng (chỉ dùng nội bộ; không in CCCD, SĐT)": "同时打印林主姓名（仅限内部使用；身份证号和电话永不打印）",
 "In ảnh đang xem: xem trước, chọn máy in / khổ giấy / hướng giấy, vừa trang hoặc lấp đầy, chú thích dưới ảnh (in ra PDF: chọn máy in Microsoft Print to PDF)": "打印当前照片：预览，选择打印机 / 纸张大小 / 方向，适应或填满页面，照片下方加说明（输出 PDF：选择 Microsoft Print to PDF 打印机）",
-"In ảnh — Tín Đông": "打印图像 — Tín Đông",
+"In ảnh — Forest and Parcel Toolkit": "打印图像 — Forest and Parcel Toolkit",
 "In ảnh…": "打印图像…",
 "KIỂM TRA · THỐNG KÊ": "检查 · 统计",
 "Khe hở / vùng trống giữa các lô nhỏ hơn mức này mới báo là khe số hóa (mặc định 1 ha); lớn hơn coi là đất ngoài lô.": "小于此值的小班间缝隙 / 空白区报告为数字化缝隙（默认 1 ha）；更大的视为小班以外的土地。",
@@ -774,7 +774,7 @@
 "Khe hở, vùng trống giữa các lô": "小班之间的缝隙、空白区",
 "Khi chọn lô trong bảng, bản đồ sẽ:": "在表中选择小班时，地图将：",
 "Khi sửa ô: gõ chữ Unicode, plugin lưu lại đúng bảng mã TCVN3 của cột": "编辑单元格时：输入 Unicode 文字，插件按该列的 TCVN3 编码保存",
-"Khi thêm / xóa / đổi kiểu trường của bảng MapInfo, GDAL ghi tệp .DAT mới (….dat.tmp), xóa tệp .DAT cũ rồi đổi tên tệp mới — không kiểm hai bước đó. Windows không cho xóa / đổi tên tệp đang mở (QGIS mở nhiều kết nối tới cùng tệp, MapInfo, phần mềm đồng bộ…): tệp .TAB đã khai cấu trúc mới mà .DAT vẫn cấu trúc cũ → không đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Tín Đông ▸ Quản lý trường: sửa trên bản chép, kiểm từng lô rồi mới thay tệp, có nút Hoàn lại.": "当 MapInfo 表的字段被添加 / 删除 / 改类型时，GDAL 会写入新的 .DAT 文件（….dat.tmp），删除旧 .DAT 并重命名新文件 — 却不检查这两个步骤。Windows 不允许删除 / 重命名已打开的文件（QGIS 会对同一文件打开多个连接，还有 MapInfo、同步软件…）：.TAB 声明的是新结构，而 .DAT 仍是旧结构 → 表无法读取。\n\n请改用 Tín Đông ▸ 字段管理器 修改 MapInfo 表的字段：它在副本上操作，替换文件前逐个检查小班，并提供撤销按钮。",
+"Khi thêm / xóa / đổi kiểu trường của bảng MapInfo, GDAL ghi tệp .DAT mới (….dat.tmp), xóa tệp .DAT cũ rồi đổi tên tệp mới — không kiểm hai bước đó. Windows không cho xóa / đổi tên tệp đang mở (QGIS mở nhiều kết nối tới cùng tệp, MapInfo, phần mềm đồng bộ…): tệp .TAB đã khai cấu trúc mới mà .DAT vẫn cấu trúc cũ → không đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Forest and Parcel Toolkit ▸ Quản lý trường: sửa trên bản chép, kiểm từng lô rồi mới thay tệp, có nút Hoàn lại.": "当 MapInfo 表的字段被添加 / 删除 / 改类型时，GDAL 会写入新的 .DAT 文件（….dat.tmp），删除旧 .DAT 并重命名新文件 — 却不检查这两个步骤。Windows 不允许删除 / 重命名已打开的文件（QGIS 会对同一文件打开多个连接，还有 MapInfo、同步软件…）：.TAB 声明的是新结构，而 .DAT 仍是旧结构 → 表无法读取。\n\n请改用 Forest and Parcel Toolkit ▸ 字段管理器 修改 MapInfo 表的字段：它在副本上操作，替换文件前逐个检查小班，并提供撤销按钮。",
 "Khoảng chừa quanh lô, tính theo cạnh dài của lô. 25%: lô chiếm khoảng 2/3 khung; 100%: khoảng 1/3.": "小班四周留白，相对于小班长边。25%：小班约占视图的 2/3；100%：约 1/3。",
 "Khoảng chừa quanh lô, tính theo cạnh dài của lô: kéo sang trái để zoom gần hơn, sang phải để thấy rộng hơn. Áp ngay cho lô đang chọn.": "小班四周留白，相对于小班长边：向左拖动拉近，向右拖动看得更广。立即应用于所选小班。",
 "Khoảng trắng thừa, hoa thường lẫn lộn": "多余空格、大小写混杂",
@@ -853,7 +853,7 @@
 "Kiểm tra không xong: ": "检查未完成：",
 "Kiểm tra lại": "再次检查",
 "Kiểm tra lớp": "检查图层",
-"Kiểm tra lớp — Tín Đông": "检查图层 — Tín Đông",
+"Kiểm tra lớp — Forest and Parcel Toolkit": "检查图层 — Forest and Parcel Toolkit",
 "Kiểm tra lớp ▾": "检查图层 ▾",
 "Kiểm tra toàn diện lớp": "图层全面检查",
 "Kiểm tra toàn diện lớp đang chọn. Mũi tên: nhận diện lớp, thống kê chi tiết": "全面检查所选图层。箭头：识别图层、详细统计",
@@ -872,7 +872,7 @@
 "Kiểu tô:": "样式：",
 "Ký tự nối": "分隔符",
 "Kết quả": "结果",
-"Kết quả rà soát Tín Đông": "Tín Đông 审查结果",
+"Kết quả rà soát Forest and Parcel Toolkit": "Forest and Parcel Toolkit 审查结果",
 "Kết quả tìm": "搜索结果",
 "Kết thúc bằng…": "结尾是…",
 "Liên hệ": "联系方式",
@@ -943,7 +943,7 @@
 "Lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp: sao lưu lô mới ra tệp, bỏ phần hỏng, giữ thay đổi hợp lệ rồi lưu; báo lớp nào cùng tệp đang nạp hai lần": "因编辑指向文件中已不存在的小班而保存失败时：把新小班备份到文件，丢弃损坏部分，保留有效编辑并保存；报告从同一文件加载了两次的图层",
 "Lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp: sao lưu lô mới, bỏ phần hỏng, lưu lại; báo lớp cùng tệp đang nạp hai lần": "因修改指向文件中已不存在的小班而保存失败：备份新小班、丢弃损坏部分、重新保存；报告被加载为两个图层的同一文件",
 "Lưu lớp ngay sau khi ghi": "写入后立即保存图层",
-"Lưu mẫu nhãn — Tín Đông": "保存标注模板 — Tín Đông",
+"Lưu mẫu nhãn — Forest and Parcel Toolkit": "保存标注模板 — Forest and Parcel Toolkit",
 "Lưu nhãn lớp này thành mẫu…": "将本图层标注另存为模板…",
 "Lưu thành": "另存为",
 "Lưu thành mẫu…": "另存为模板…",
@@ -984,7 +984,7 @@
 "Lớp chưa có hệ tọa độ": "图层没有坐标系",
 "Lớp chưa có hệ tọa độ (hoặc hệ không đọc được): chọn đúng hệ VN-2000 / kinh tuyến trục theo hồ sơ trước khi làm việc khác": "图层没有坐标系（或无法读取）：请先根据记录选择正确的 VN-2000 坐标系 / 中央子午线，再进行其他操作",
 "Lớp chưa có hệ tọa độ (hoặc hệ “Non-Earth”)": "图层没有坐标系（或为“非地球”坐标系）",
-"Lớp chưa có hệ tọa độ — gán hệ tọa độ trước (chuột phải lớp ▸ Tín Đông ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý).": "图层没有坐标系 — 请先设置（右键单击图层 ▸ Tín Đông ▸ 使用 QGIS 内置的 VN-2000 坐标系，或使用建议栏）。",
+"Lớp chưa có hệ tọa độ — gán hệ tọa độ trước (chuột phải lớp ▸ Forest and Parcel Toolkit ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý).": "图层没有坐标系 — 请先设置（右键单击图层 ▸ Forest and Parcel Toolkit ▸ 使用 QGIS 内置的 VN-2000 坐标系，或使用建议栏）。",
 "Lớp chưa có hệ tọa độ: tự gán VN-2000 khi xác định chắc chắn được tỉnh": "无坐标系的图层：省份确定时指定 VN-2000",
 "Lớp chỉ bắt điểm trong một khoảng tỷ lệ — tỷ lệ đang xem nằm ngoài khoảng đó.": "该图层只在比例尺范围内捕捉 — 当前比例尺在范围外。",
 "Lớp còn thay đổi chưa lưu — lưu (hoặc bỏ) các thay đổi đó trước khi sửa cấu trúc trường": "图层有未保存的修改 — 请先保存（或放弃）再更改字段结构",
@@ -1072,7 +1072,7 @@
 "Mẫu nhãn": "标注模板",
 "Mẫu nhãn bạn đã lưu: chọn để nạp (loại bản đồ, mẫu dòng, trường, cỡ / màu chữ…) rồi bấm Áp dụng. Trường khác tên ở lớp này: plugin khớp tên gần, không có thì tự nhận theo nghĩa dòng và báo.": "您保存的标注模板：选择一个加载（地图类型、行模板、字段、字号 / 颜色…），然后点击“应用”。本图层中名称不同的字段：插件会匹配相似名称，否则按该行的含义选择一个并告诉您。",
 "Mẫu nhãn của bạn": "我的标注模板",
-"Mẫu nhãn của bạn — Tín Đông": "我的标注模板 — Tín Đông",
+"Mẫu nhãn của bạn — Forest and Parcel Toolkit": "我的标注模板 — Forest and Parcel Toolkit",
 "Mẫu trước → sau": "示例：转换前 → 转换后",
 "Mặc định": "默认",
 "Mặc định cho mọi lớp. Từng lớp chọn riêng được: nút Lô đang chọn ▾ ▸ Chia nhóm bảng tổng hợp theo (nhớ theo cấu trúc lớp)": "所有图层的默认值。每个图层可单独设置：“所选小班 ▾”按钮 ▸ 汇总表分组依据（按图层结构记住）",
@@ -1086,7 +1086,7 @@
 "Mọi lớp, kể cả lớp tô phân loại (trạng thái, loài…)": "所有图层，包括已分类图层（现状、树种…）",
 "Mọi mảnh thêm chữ: 5A, 5B, 5C…": "每块都加字母：5A、5B、5C…",
 "Mọi trường": "所有字段",
-"Mọi việc của Tín Đông cho lớp đang chọn (như chuột phải lớp ▸ Tín Đông)": "所选图层的全部 Tín Đông 命令（同右键图层 ▸ Tín Đông）",
+"Mọi việc của Forest and Parcel Toolkit cho lớp đang chọn (như chuột phải lớp ▸ Forest and Parcel Toolkit)": "所选图层的全部 Forest and Parcel Toolkit 命令（同右键图层 ▸ Forest and Parcel Toolkit）",
 "Mỗi loại tọa độ cần một trường riêng (đang trùng tên trường).": "每个坐标需要单独的字段（名称冲突）。",
 "Mỗi lô một số (1, 2, 3…)": "每个小班一个编号（1, 2, 3…）",
 "Mỗi lần ghi một tệp .csv: FID, trường, giá trị cũ, giá trị mới, thời điểm — trong thư mục TinDong_NhatKy cạnh kho ảnh": "每次写入生成一个 .csv 文件：FID、字段、旧值、新值、时间 — 位于图片库旁的 TinDong_NhatKy 文件夹中",
@@ -1152,7 +1152,7 @@
 "Nhãn nhanh (gắn theo gợi ý)": "快速标注（按建议）",
 "Nhãn nhanh (lớp đang chọn)": "快速标注（活动图层）",
 "Nhãn thông minh chỉ dùng trường có dữ liệu ở ít nhất mức này số lô.": "智能标注只使用至少在此比例的小班中有数据的字段。",
-"Nhãn thông minh — Tín Đông": "智能标注 — Tín Đông",
+"Nhãn thông minh — Forest and Parcel Toolkit": "智能标注 — Forest and Parcel Toolkit",
 "Nhãn thông minh…": "智能标注…",
 "Nhãn đang hiện trường cá nhân: ": "标注当前显示个人字段：",
 "Nhãn đủ các dòng khi bản đồ gần hơn tỷ lệ này (mặc định 1:10.000); xa hơn chỉ hiện mã. 0 = luôn đủ dòng.": "地图比例尺大于此值时标注显示所有行（默认 1:10,000）；更远时只显示编号。0 = 始终显示所有行。",
@@ -1175,7 +1175,7 @@
 "Như lô bên cạnh": "同相邻小班",
 "Như lần trước": "同上次",
 "Như đánh số lô kiểm kê rừng: từ trên xuống dưới, từ trái sang phải": "同森林清查的小班编号：从上到下、从左到右",
-"Nhảy tới tọa độ — Tín Đông": "跳转到坐标 — Tín Đông",
+"Nhảy tới tọa độ — Forest and Parcel Toolkit": "跳转到坐标 — Forest and Parcel Toolkit",
 "Nhảy tới tọa độ…": "跳转到坐标…",
 "Nhấp lô nguồn trên bản đồ": "在地图上点击源小班",
 "Nhấp lô đích để dán": "点击目标小班进行粘贴",
@@ -1190,7 +1190,7 @@
 "Nhận chữ ngay trong máy, không gửi ảnh đi đâu. Có sẵn: ": "文字在本机识别，不会发送任何图像。可用：",
 "Nhận diện lớp": "识别图层",
 "Nhận diện lớp (loại bản đồ, trường)…": "识别图层（地图类型、字段）…",
-"Nhận diện lớp — Tín Đông": "识别图层 — Tín Đông",
+"Nhận diện lớp — Forest and Parcel Toolkit": "识别图层 — Forest and Parcel Toolkit",
 "Nhận diện lớp: loại bản đồ, trường nào là gì (sửa nếu sai, nhớ theo cấu trúc)": "识别图层：地图类型、各字段作用（有误可修正，按结构记住）",
 "Nhận được": "检测结果",
 "Nhập": "导入",
@@ -1198,11 +1198,11 @@
 "Nhập tên trường kết quả.": "请输入结果字段名称。",
 "Nhập tên trường đích.": "请输入目标字段名称。",
 "Nhập từ Excel": "从 Excel 导入",
-"Nhập từ Excel để cập nhật thuộc tính — Tín Đông": "从 Excel 导入以更新属性 — Tín Đông",
+"Nhập từ Excel để cập nhật thuộc tính — Forest and Parcel Toolkit": "从 Excel 导入以更新属性 — Forest and Parcel Toolkit",
 "Nhập từ Excel để cập nhật thuộc tính…": "从 Excel 导入以更新属性…",
 "Nhập đủ tên các trường ghi tọa độ.": "请输入所有坐标字段名称。",
 "Nhập ảnh thực địa (EXIF, ghép vết GPX)…": "导入外业照片（EXIF、匹配 GPX 轨迹）…",
-"Nhập ảnh thực địa — Tín Đông": "导入外业照片 — Tín Đông",
+"Nhập ảnh thực địa — Forest and Parcel Toolkit": "导入外业照片 — Forest and Parcel Toolkit",
 "Nhật ký nhập từ Excel": "Excel 导入日志",
 "Nhỏ hơn hoặc bằng…": "小于或等于…",
 "Nhỏ hơn…": "小于…",
@@ -1264,7 +1264,7 @@
 "QGIS không nhận đối tượng mới": "QGIS 不接受新要素",
 "QGIS lưu theo thứ tự: đổi hình → đổi thuộc tính → xóa → THÊM lô mới. Một thay đổi trỏ tới lô mà tệp không còn (mã fid đã lệch) làm QGIS dừng ngay ở bước đầu, nên lô mới chưa được ghi.\n\nNguyên nhân thường gặp: cùng một tệp nạp thành hai lớp trong dự án (sửa / xóa ở lớp này, lớp kia vẫn giữ mã cũ); tệp bị chương trình khác sửa hoặc đồng bộ (OneDrive, Google Drive) khi đang mở; Shapefile / GeoJSON đánh lại số fid sau khi xóa.\n\n“Cứu lô mới và lưu lại”: sao lưu lô mới ra một tệp GeoPackage riêng, bỏ các thay đổi hỏng, giữ các thay đổi hợp lệ và lô mới, rồi lưu. Lịch sử hoàn tác của phiên cũ không còn.": "QGIS 按以下顺序保存：几何修改 → 属性修改 → 删除 → 添加新小班。若某处修改指向文件中已不存在的小班（fid 发生偏移），QGIS 会在第一步就停止，新小班因此无法写入。\n\n常见原因：同一文件在项目中加载为两个图层（在一个图层中编辑 / 删除，而另一个仍保留旧 id）；文件打开期间被其他程序修改或被同步（OneDrive、Google Drive）；Shapefile / GeoJSON 在删除后重新编排 fid。\n\n“挽救新小班并重新保存”：把新小班备份到单独的 GeoPackage 文件，丢弃损坏的修改，保留有效修改和新小班，然后保存。旧会话的撤销历史将丢失。",
 "QGIS thường tự đóng gói Shapefile khi lưu; còn hàng đã xóa là lần đó không đóng gói được (thường do chương trình khác đang mở tệp). Ghi tệp mới cùng bảng mã, kiểm từng hàng rồi thay tệp gốc tại chỗ; bản tệp gốc cũ vào _td_saoluu.": "QGIS 通常在保存时压缩 Shapefile；仍有已删除的行，说明那次未能压缩（通常是其他程序打开了该文件）。插件写入字符集相同的新文件，逐行检查，然后就地替换原文件；旧原文件移入 _td_saoluu。",
-"QGIS · Tín Đông": "QGIS · Tín Đông",
+"QGIS · Forest and Parcel Toolkit": "QGIS · Forest and Parcel Toolkit",
 "Quay lại kiểu trước khi tô": "恢复着色前的样式",
 "Quy hoạch / phân loại rừng (3 loại rừng)": "森林规划 / 分类（三类林）",
 "Quy ước trục": "坐标轴约定",
@@ -1274,7 +1274,7 @@
 "Quý tới": "下季度",
 "Quản lý mẫu nhãn…": "管理标注模板…",
 "Quản lý trường": "管理字段",
-"Quản lý trường — Tín Đông": "字段管理器 — Tín Đông",
+"Quản lý trường — Forest and Parcel Toolkit": "字段管理器 — Forest and Parcel Toolkit",
 "Quản lý trường…": "管理字段…",
 "Quản lý…": "管理…",
 "Ranh gần không chạm (D04) dưới": "边界接近但不相接（D04）小于",
@@ -1431,11 +1431,11 @@
 "Thông tin": "信息",
 "Thông tin lô đang chọn trên bản đồ": "地图上所选小班的信息",
 "Thư mục": "文件夹",
-"Thư mục album — Tín Đông": "相册文件夹 — Tín Đông",
+"Thư mục album — Forest and Parcel Toolkit": "相册文件夹 — Forest and Parcel Toolkit",
 "Thư mục ghi tệp mới (tên tệp = tên lớp + đuôi định dạng)": "新文件的文件夹（文件名 = 图层名 + 格式扩展名）",
 "Thư mục ảnh": "照片文件夹",
 "Thư mục ảnh mặc định": "默认照片文件夹",
-"Thư mục ảnh mới — Tín Đông": "新照片文件夹 — Tín Đông",
+"Thư mục ảnh mới — Forest and Parcel Toolkit": "新照片文件夹 — Forest and Parcel Toolkit",
 "Thư mục ảnh → lớp điểm có hướng chụp, giờ, lô, xã; ảnh không GPS ghép theo vết GPX": "照片文件夹 → 含方向、时间、小班、乡的点图层；无 GPS 的照片与 GPX 轨迹匹配",
 "Thống kê": "统计",
 "Thống kê chi tiết lớp → Excel": "图层详细统计 → Excel",
@@ -1470,8 +1470,8 @@
 "Trùng mã không liền nhau": "同代码、不相接",
 "Trùng mã, không liền nhau": "同代码、不相接",
 "Trước": "之前",
-"Trước khi sửa lỗi (Tín Đông)": "修复错误前（Tín Đông）",
-"Trước khi tô (Tín Đông)": "着色前（Tín Đông）",
+"Trước khi sửa lỗi (Forest and Parcel Toolkit)": "修复错误前（Forest and Parcel Toolkit）",
+"Trước khi tô (Forest and Parcel Toolkit)": "着色前（Forest and Parcel Toolkit）",
 "Trước…": "之前…",
 "Trường": "字段",
 "Trường X": "X 字段",
@@ -1488,7 +1488,7 @@
 "Trường dữ liệu": "数据字段",
 "Trường ghi số thứ tự": "编号字段",
 "Trường hiện thêm": "额外字段",
-"Trường hiện thêm khi chọn lô — Tín Đông": "所选小班额外显示的字段 — Tín Đông",
+"Trường hiện thêm khi chọn lô — Forest and Parcel Toolkit": "所选小班额外显示的字段 — Forest and Parcel Toolkit",
 "Trường khác": "其他字段",
 "Trường khác…": "其他字段…",
 "Trường kinh độ": "经度字段",
@@ -1565,7 +1565,7 @@
 "Tìm lô, đối tượng trên mọi lớp": "在所有图层中查找小班、要素",
 "Tìm và thay trong bảng thuộc tính…": "在属性表中查找替换…",
 "Tìm và thay trong trường": "在字段中查找替换",
-"Tìm và thay trong trường — Tín Đông": "在字段中查找替换 — Tín Đông",
+"Tìm và thay trong trường — Forest and Parcel Toolkit": "在字段中查找替换 — Forest and Parcel Toolkit",
 "Tìm và thay — xem trước": "查找替换 — 预览",
 "Tìm – thay chữ trên nhiều trường, có xem trước từng ô; chuẩn hóa khoảng trắng, hoa thường; một bước hoàn tác": "跨多个字段查找 – 替换文本，逐个单元格预览；整理空格和大小写；一次撤销",
 "Tình trạng": "现状",
@@ -1580,31 +1580,31 @@
 "Tím nhạt": "浅紫色",
 "Tím nhạt → đậm": "紫色由浅到深",
 "Tím than": "深紫色",
-"Tín Đông": "Tín Đông",
-"Tín Đông · chẩn đoán": "Tín Đông · 诊断",
-"Tín Đông đã sẵn sàng: menu Tín Đông trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, chuột phải lớp ▸ Tín Đông. Ngôn ngữ: ": "Tín Đông 已就绪：菜单栏中的 Tín Đông 菜单、属性表和图层面板中的按钮、右键单击图层 ▸ Tín Đông。语言：",
-"Tín Đông – Xuất Excel": "Tín Đông – 导出到 Excel",
-"Tín Đông — Bắt điểm": "Tín Đông — 捕捉",
-"Tín Đông — tìm lô, đối tượng trên các lớp đang bật": "Tín Đông — 在可见图层中查找小班和要素",
-"Tín Đông — which layer the feature under the pointer belongs to, which layers have selected features. Click: highlight the layer in the Layers panel. Right-click: options.": "Tín Đông — 光标下的要素属于哪个图层、哪些图层有选中的要素。单击：在图层面板中高亮该图层。右键：选项。",
-"Tín Đông — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: sáng lớp trong bảng Lớp. Chuột phải: tùy chọn.": "Tín Đông — 光标下的要素属于哪个图层、哪些图层有选中的要素。单击：在图层面板中高亮该图层。右键：选项。",
-"Tín Đông ▾ (đủ mục chuột phải)": "Tín Đông ▾（全部右键菜单项）",
-"Tín Đông: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi biểu mẫu.\nTắt: hộp như QGIS gốc, không tính gì thêm. Bật lại ngay tại đây.\nẨn ô này: Cài đặt ▸ Biểu mẫu · Mã lô · Kiểu mẫu.": "Tín Đông：为所有表单开启 / 关闭属性填写建议（“填写确定项…”栏和输入框旁的 ▾ 按钮）。\n关闭：对话框与原版 QGIS 相同，不额外计算。可在此处重新开启。\n隐藏此复选框：设置 ▸ 表单 · 小班编号 · 编辑保护。",
-"Tín Đông: chuyển mã chữ": "Tín Đông：转换文字编码",
-"Tín Đông: chuyển mã chữ và lưu": "Tín Đông：转换文字编码并保存",
-"Tín Đông: chữ Unicode → TCVN3 (khớp lớp)": "Tín Đông：Unicode 文字 → TCVN3（与图层一致）",
-"Tín Đông: dọn lớp (như Pack Table)": "Tín Đông：整理图层（类似 Pack Table）",
-"Tín Đông: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)": "Tín Đông：保存出错后重建编辑会话（丢弃指向已不存在要素的修改）",
-"Tín Đông: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục mã và giá trị hay dùng. Bấm ▾ cạnh từng ô để chọn.": "Tín Đông：根据小班几何、乡界、其他已打开图层、相邻小班、代码列表和常用值给出属性填写建议。点击每个输入框旁的 ▾ 进行选择。",
-"Tín Đông: nhập ảnh thực địa": "Tín Đông：导入外业照片",
-"Tín Đông: sửa cấu trúc trường": "Tín Đông：更改字段结构",
-"Tín Đông: sửa lỗi an toàn": "Tín Đông：安全修复",
-"Tín Đông: tìm lại thư mục ảnh": "Tín Đông：重新定位照片文件夹",
-"Tín Đông: xóa hàng không có hình": "Tín Đông：删除无几何的行",
-"Tín Đông: xóa hàng trống": "Tín Đông：删除空行",
-"Tín Đông: đánh số lô": "Tín Đông：小班编号",
-"Tín Đông: đọc bảng tọa độ từ ảnh": "Tín Đông：从图片读取坐标表",
-"Tín Đông: đủ dòng": "Tín Đông：全部行",
+"Forest and Parcel Toolkit": "Forest and Parcel Toolkit",
+"Forest and Parcel Toolkit · chẩn đoán": "Forest and Parcel Toolkit · 诊断",
+"Forest and Parcel Toolkit đã sẵn sàng: menu Forest and Parcel Toolkit trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, chuột phải lớp ▸ Forest and Parcel Toolkit. Ngôn ngữ: ": "Forest and Parcel Toolkit 已就绪：菜单栏中的 Forest and Parcel Toolkit 菜单、属性表和图层面板中的按钮、右键单击图层 ▸ Forest and Parcel Toolkit。语言：",
+"Forest and Parcel Toolkit – Xuất Excel": "Forest and Parcel Toolkit – 导出到 Excel",
+"Forest and Parcel Toolkit — Bắt điểm": "Forest and Parcel Toolkit — 捕捉",
+"Forest and Parcel Toolkit — tìm lô, đối tượng trên các lớp đang bật": "Forest and Parcel Toolkit — 在可见图层中查找小班和要素",
+"Forest and Parcel Toolkit — which layer the feature under the pointer belongs to, which layers have selected features. Click: highlight the layer in the Layers panel. Right-click: options.": "Forest and Parcel Toolkit — 光标下的要素属于哪个图层、哪些图层有选中的要素。单击：在图层面板中高亮该图层。右键：选项。",
+"Forest and Parcel Toolkit — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: sáng lớp trong bảng Lớp. Chuột phải: tùy chọn.": "Forest and Parcel Toolkit — 光标下的要素属于哪个图层、哪些图层有选中的要素。单击：在图层面板中高亮该图层。右键：选项。",
+"Forest and Parcel Toolkit ▾ (đủ mục chuột phải)": "Forest and Parcel Toolkit ▾（全部右键菜单项）",
+"Forest and Parcel Toolkit: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi biểu mẫu.\nTắt: hộp như QGIS gốc, không tính gì thêm. Bật lại ngay tại đây.\nẨn ô này: Cài đặt ▸ Biểu mẫu · Mã lô · Kiểu mẫu.": "Forest and Parcel Toolkit：为所有表单开启 / 关闭属性填写建议（“填写确定项…”栏和输入框旁的 ▾ 按钮）。\n关闭：对话框与原版 QGIS 相同，不额外计算。可在此处重新开启。\n隐藏此复选框：设置 ▸ 表单 · 小班编号 · 编辑保护。",
+"Forest and Parcel Toolkit: chuyển mã chữ": "Forest and Parcel Toolkit：转换文字编码",
+"Forest and Parcel Toolkit: chuyển mã chữ và lưu": "Forest and Parcel Toolkit：转换文字编码并保存",
+"Forest and Parcel Toolkit: chữ Unicode → TCVN3 (khớp lớp)": "Forest and Parcel Toolkit：Unicode 文字 → TCVN3（与图层一致）",
+"Forest and Parcel Toolkit: dọn lớp (như Pack Table)": "Forest and Parcel Toolkit：整理图层（类似 Pack Table）",
+"Forest and Parcel Toolkit: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)": "Forest and Parcel Toolkit：保存出错后重建编辑会话（丢弃指向已不存在要素的修改）",
+"Forest and Parcel Toolkit: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục mã và giá trị hay dùng. Bấm ▾ cạnh từng ô để chọn.": "Forest and Parcel Toolkit：根据小班几何、乡界、其他已打开图层、相邻小班、代码列表和常用值给出属性填写建议。点击每个输入框旁的 ▾ 进行选择。",
+"Forest and Parcel Toolkit: nhập ảnh thực địa": "Forest and Parcel Toolkit：导入外业照片",
+"Forest and Parcel Toolkit: sửa cấu trúc trường": "Forest and Parcel Toolkit：更改字段结构",
+"Forest and Parcel Toolkit: sửa lỗi an toàn": "Forest and Parcel Toolkit：安全修复",
+"Forest and Parcel Toolkit: tìm lại thư mục ảnh": "Forest and Parcel Toolkit：重新定位照片文件夹",
+"Forest and Parcel Toolkit: xóa hàng không có hình": "Forest and Parcel Toolkit：删除无几何的行",
+"Forest and Parcel Toolkit: xóa hàng trống": "Forest and Parcel Toolkit：删除空行",
+"Forest and Parcel Toolkit: đánh số lô": "Forest and Parcel Toolkit：小班编号",
+"Forest and Parcel Toolkit: đọc bảng tọa độ từ ảnh": "Forest and Parcel Toolkit：从图片读取坐标表",
+"Forest and Parcel Toolkit: đủ dòng": "Forest and Parcel Toolkit：全部行",
 "Tính kết quả trên lớp, hiện bảng các ô sẽ đổi (chưa ghi gì)": "在图层上计算结果并显示将修改的单元格（尚未写入）",
 "Tính lại (hỏi)": "重新计算（询问）",
 "Tính theo độ rộng bạn đặt": "按您设置的宽度计算",
@@ -1617,7 +1617,7 @@
 "Tô màu lớp đang chọn: theo trường đáng tô (trạng thái, loài, năm trồng…) hoặc viền, theo Cài đặt (bấm lại: màu khác). Mũi tên: tô theo trường, kiểu gốc, tùy chỉnh, mọi lớp đang mở": "为所选图层着色：按最值得着色的字段（状态、树种、造林年份…）或仅绘边线，取决于设置（再次单击：换颜色）。箭头：按字段着色、原始样式、自定义、所有已打开图层",
 "Tô màu theo trường (tự chọn thông minh)": "按字段着色（智能选择）",
 "Tô màu theo trường (tự chọn thông minh)…": "按字段着色（智能选择）…",
-"Tô màu theo trường — Tín Đông": "按字段着色 — Tín Đông",
+"Tô màu theo trường — Forest and Parcel Toolkit": "按字段着色 — Forest and Parcel Toolkit",
 "Tô màu theo trường…": "按字段着色…",
 "Tô màu theo trạng thái, loài cây, năm trồng, cấp tuổi… — plugin chọn trường đáng tô, chia nhóm, chọn màu; đổi gì áp ngay; kiểu cũ cất để quay lại": "按状态、树种、造林年份、龄级…着色 — 插件自动选择字段、分类和颜色；修改立即生效；保留旧样式以便恢复",
 "Tô màu viền lớp đang chọn": "为所选图层描边",
@@ -1632,7 +1632,7 @@
 "Tô theo trường": "按字段着色",
 "Tô viền mọi lớp đang mở": "为所有已打开图层描边",
 "Tùy chỉnh viền (màu, độ dày, nét)…": "自定义轮廓（颜色、宽度、线型）…",
-"Tùy chỉnh viền — Tín Đông": "自定义轮廓 — Tín Đông",
+"Tùy chỉnh viền — Forest and Parcel Toolkit": "自定义轮廓 — Forest and Parcel Toolkit",
 "Tùy chỉnh viền…": "自定义轮廓…",
 "Tùy chỉnh…": "自定义…",
 "Tùy chọn bảng thuộc tính (tự zoom, tô lô lọc)…": "属性表选项（自动缩放、高亮筛选的小班）…",
@@ -1671,7 +1671,7 @@
 "Tọa độ · Ảnh thực địa · Bắt điểm": "坐标 · 外业照片 · 捕捉",
 "Tọa độ đo VN-2000 mà tệp ghi nhầm datum: vị trí trên bản đồ dời ≈ 225 m về đúng chỗ. Bỏ tích nếu bạn có lớp số hóa theo WGS 84 trên phép chiếu TM-3.": "文件中声明了错误基准的 VN-2000 坐标：地图上的位置会移动约 225 m 到正确位置。如果您有在 TM-3 投影上以 WGS 84 数字化的图层，请取消勾选。",
 "Tọa độ đỉnh": "顶点坐标",
-"Tọa độ — Tín Đông": "坐标 — Tín Đông",
+"Tọa độ — Forest and Parcel Toolkit": "坐标 — Forest and Parcel Toolkit",
 "Tổng cộng": "总计",
 "Tổng diện tích: ": "总面积：",
 "Tổng hợp": "汇总",
@@ -1752,7 +1752,7 @@
 "VÀ": "且",
 "Vàng": "黄色",
 "Vàng → cam → nâu": "黄 → 橙 → 棕",
-"Vì sao không bắt được điểm? — Tín Đông": "为什么无法捕捉？— Tín Đông",
+"Vì sao không bắt được điểm? — Forest and Parcel Toolkit": "为什么无法捕捉？— Forest and Parcel Toolkit",
 "Vì sao không bắt được điểm?…": "为什么捕捉不起作用？…",
 "Vì sao?": "为什么？",
 "Vì sao…": "为什么…",
@@ -2327,7 +2327,7 @@
 "Đánh số lô": "小班编号",
 "Đánh số lô (mã lô)…": "小班编号（小班代码）…",
 "Đánh số lô cho cả lớp…": "为整个图层的小班编号…",
-"Đánh số lô — Tín Đông": "小班编号 — Tín Đông",
+"Đánh số lô — Forest and Parcel Toolkit": "小班编号 — Forest and Parcel Toolkit",
 "Đánh số lô — mặc định": "小班编号 — 默认值",
 "Đánh số lô…": "小班编号…",
 "Đánh số thứ tự lô (nhiều tiêu chí)": "小班顺序编号（多条件）",
@@ -2403,7 +2403,7 @@
 "Định dạng / nguồn của lớp không cho đổi tên trường (lưu thành GeoPackage trước)": "图层格式 / 数据源不允许重命名字段（请先另存为 GeoPackage）",
 "Định dạng, dung lượng, số đối tượng": "格式、大小、要素数量",
 "Đọc": "读取",
-"Đọc bảng tọa độ từ ảnh — Tín Đông": "从图片读取坐标表 — Tín Đông",
+"Đọc bảng tọa độ từ ảnh — Forest and Parcel Toolkit": "从图片读取坐标表 — Forest and Parcel Toolkit",
 "Đọc theo": "读取为",
 "Đọc tọa độ từ ảnh": "从图片读取坐标",
 "Đọc tọa độ từ ảnh chụp (không dùng AI)…": "从照片读取坐标（不用 AI）…",
@@ -2471,7 +2471,7 @@
 "Ảnh chụp cách điểm vết GPX gần nhất quá mức này thì không gán tọa độ (mặc định 300 giây). Tăng → gán được nhiều ảnh hơn nhưng có thể sai vị trí.": "拍摄时间与最近 GPX 轨迹点相差超过此值的照片不赋坐标（默认 300 秒）。数值越大 → 定位的照片越多，但可能位置有误。",
 "Ảnh có GPS thành lớp điểm có mũi tên hướng chụp, tự gắn lô và xã. Ảnh gốc giữ nguyên chỗ cũ, plugin chỉ đọc thông tin EXIF. Ảnh không có GPS có thể lấy tọa độ từ vết GPX của máy định vị theo giờ chụp.": "带 GPS 的照片会生成点图层，用箭头显示拍摄方向，并自动关联到小班和乡。原照片保留在原处，插件只读取其 EXIF 信息。无 GPS 的照片可按拍摄时间从 GPS 接收机的 GPX 轨迹获取坐标。",
 "Ảnh thực địa": "外业照片",
-"Ảnh thực địa — Tín Đông": "外业照片 — Tín Đông",
+"Ảnh thực địa — Forest and Parcel Toolkit": "外业照片 — Forest and Parcel Toolkit",
 "ảnh": "张照片",
 "ảnh không có tọa độ GPS": "照片没有 GPS 坐标",
 "ảnh thực địa": "外业照片",
@@ -2488,8 +2488,8 @@
 "lang": "zh",
 "mau": [
 [
-"Tín Đông cần QGIS {0} trở lên; máy này đang chạy QGIS {1} (Python {2}). Một số chức năng và hộp thoại có thể lỗi. Nên cài QGIS bản LTR mới từ qgis.org rồi cài lại plugin.",
-"Tín Đông 需要 QGIS {0} 或更高版本；本机运行的是 QGIS {1}（Python {2}）。部分功能和对话框可能出错。请从 qgis.org 安装较新的 QGIS LTR 版本，然后重新安装插件。"
+"Forest and Parcel Toolkit cần QGIS {0} trở lên; máy này đang chạy QGIS {1} (Python {2}). Một số chức năng và hộp thoại có thể lỗi. Nên cài QGIS bản LTR mới từ qgis.org rồi cài lại plugin.",
+"Forest and Parcel Toolkit 需要 QGIS {0} 或更高版本；本机运行的是 QGIS {1}（Python {2}）。部分功能和对话框可能出错。请从 qgis.org 安装较新的 QGIS LTR 版本，然后重新安装插件。"
 ],
 [
 "Diện tích: tính phẳng trên hệ tọa độ chiếu của lớp, {0}.",
@@ -3048,8 +3048,8 @@
 " （GDAL 安装时附带 NumPy {0}）"
 ],
 [
-"NumPy {0} ở {1} được nạp trước NumPy {2} cài cùng GDAL của QGIS; phần nối NumPy của GDAL (gdal_array) hỏng, công cụ QGIS hay plugin khác dùng nó sẽ hiện hộp lỗi \"AttributeError … 'write'\". Tín Đông không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, đổi tên thư mục {3} (vd thêm _cu) cùng thư mục numpy-*.dist-info, numpy.libs bên cạnh nếu có, rồi mở lại QGIS",
-"{1} 中的 NumPy {0} 先于 QGIS 的 GDAL 自带的 NumPy {2} 加载；GDAL 的 NumPy 桥接（gdal_array）因此失效，使用它的 QGIS 工具或其他插件会弹出 \"AttributeError … 'write'\" 错误。Tín Đông 不使用 gdal_array，因此仍可正常工作。修复方法：关闭 QGIS，把文件夹 {3} 改名（例如加上 _old），如旁边有 numpy-*.dist-info 和 numpy.libs 文件夹也一并改名，然后重新打开 QGIS"
+"NumPy {0} ở {1} được nạp trước NumPy {2} cài cùng GDAL của QGIS; phần nối NumPy của GDAL (gdal_array) hỏng, công cụ QGIS hay plugin khác dùng nó sẽ hiện hộp lỗi \"AttributeError … 'write'\". Forest and Parcel Toolkit không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, đổi tên thư mục {3} (vd thêm _cu) cùng thư mục numpy-*.dist-info, numpy.libs bên cạnh nếu có, rồi mở lại QGIS",
+"{1} 中的 NumPy {0} 先于 QGIS 的 GDAL 自带的 NumPy {2} 加载；GDAL 的 NumPy 桥接（gdal_array）因此失效，使用它的 QGIS 工具或其他插件会弹出 \"AttributeError … 'write'\" 错误。Forest and Parcel Toolkit 不使用 gdal_array，因此仍可正常工作。修复方法：关闭 QGIS，把文件夹 {3} 改名（例如加上 _old），如旁边有 numpy-*.dist-info 和 numpy.libs 文件夹也一并改名，然后重新打开 QGIS"
 ],
 [
 "Hệ tùy biến Transverse Mercator kinh tuyến trục {0} – không có mã EPSG VN-2000 / TM-3 tương ứng",
@@ -3100,16 +3100,16 @@
 "字段 {0} 是个人数据（{1}）：不放入标注"
 ],
 [
-"Tín Đông: chỉ mã ({0}–{1})",
-"Tín Đông：仅代码（{0}–{1}）"
+"Forest and Parcel Toolkit: chỉ mã ({0}–{1})",
+"Forest and Parcel Toolkit：仅代码（{0}–{1}）"
 ],
 [
-"Tín Đông: mã ở lô đủ lớn ({0}–{1})",
-"Tín Đông：足够大的小班显示代码（{0}–{1}）"
+"Forest and Parcel Toolkit: mã ở lô đủ lớn ({0}–{1})",
+"Forest and Parcel Toolkit：足够大的小班显示代码（{0}–{1}）"
 ],
 [
-"Tín Đông: đủ dòng (gần hơn {0})",
-"Tín Đông：全部行（比 {0} 更近时）"
+"Forest and Parcel Toolkit: đủ dòng (gần hơn {0})",
+"Forest and Parcel Toolkit：全部行（比 {0} 更近时）"
 ],
 [
 "chỉ mã tới {0}",
@@ -3776,16 +3776,16 @@
 "属性表中的 Excel 式筛选：{0}"
 ],
 [
-": Tín Đông — {0} · {1}",
-"：Tín Đông — {0} · {1}"
+": Forest and Parcel Toolkit — {0} · {1}",
+"：Forest and Parcel Toolkit — {0} · {1}"
 ],
 [
-"<b style='font-size:15pt'>Tín Đông</b><br>{0} {1}",
-"<b style='font-size:15pt'>Tín Đông</b><br>{0} {1}"
+"<b style='font-size:15pt'>Forest and Parcel Toolkit</b><br>{0} {1}",
+"<b style='font-size:15pt'>Forest and Parcel Toolkit</b><br>{0} {1}"
 ],
 [
-"{0}: Tín Đông — {1} · {2}",
-"{0}：Tín Đông — {1} · {2}"
+"{0}: Forest and Parcel Toolkit — {1} · {2}",
+"{0}：Forest and Parcel Toolkit — {1} · {2}"
 ],
 [
 "Lô fid {0} đã có đúng các giá trị này.",
@@ -4452,8 +4452,8 @@
 "无法抢救：{0}。"
 ],
 [
-"Chưa khôi phục được: {0}. Mở Tín Đông ▸ Quản lý trường (hoặc Bản sao lưu…) để chọn bản khác.",
-"无法恢复：{0}。请打开 Tín Đông ▸ 字段管理器（或 备份…）选择其他副本。"
+"Chưa khôi phục được: {0}. Mở Forest and Parcel Toolkit ▸ Quản lý trường (hoặc Bản sao lưu…) để chọn bản khác.",
+"无法恢复：{0}。请打开 Forest and Parcel Toolkit ▸ 字段管理器（或 备份…）选择其他副本。"
 ],
 [
 "Chưa làm được (đang có thay đổi chưa lưu): {0}",
@@ -4764,8 +4764,8 @@
 "在 {0} 个现有值中搜索…"
 ],
 [
-"Tín Đông: điền {0} cho từng lô",
-"Tín Đông：为每个小班填写 {0}"
+"Forest and Parcel Toolkit: điền {0} cho từng lô",
+"Forest and Parcel Toolkit：为每个小班填写 {0}"
 ],
 [
 "Tự điền: {0} ({1}). Bấm để chọn giá trị khác.",
@@ -4840,8 +4840,8 @@
 "错误 — {0}"
 ],
 [
-"“{0}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Tín Đông”.",
-"“{0}”出错。完整信息见“日志 ▸ Tín Đông”标签页。"
+"“{0}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Forest and Parcel Toolkit”.",
+"“{0}”出错。完整信息见“日志 ▸ Forest and Parcel Toolkit”标签页。"
 ],
 [
 "“{0}” gặp lỗi: {1}",
@@ -5076,8 +5076,8 @@
 "自定义表达式在本图层出错（{0}）→ 已按行模板添加"
 ],
 [
-"{0} chưa làm được: {1} — chi tiết ở Nhật ký ▸ Tín Đông.",
-"{0} 未能完成：{1} — 详见“日志 ▸ Tín Đông”。"
+"{0} chưa làm được: {1} — chi tiết ở Nhật ký ▸ Forest and Parcel Toolkit.",
+"{0} 未能完成：{1} — 详见“日志 ▸ Forest and Parcel Toolkit”。"
 ],
 [
 "{0} lỗi: {1}\n{2}",
@@ -5176,8 +5176,8 @@
 "已在 {0} 个可见图层中取消选择。"
 ],
 [
-"Tín Đông — {0}",
-"Tín Đông — {0}"
+"Forest and Parcel Toolkit — {0}",
+"Forest and Parcel Toolkit — {0}"
 ],
 [
 "{0}. Nhớ làm kiểu mặc định khi tô theo trường.",
@@ -5788,12 +5788,12 @@
 "无法写入 Excel 文件：\n{0}\n\n{1}"
 ],
 [
-"QGIS {0} · plugin Tín Đông {1}",
-"QGIS {0} · Tín Đông 插件 {1}"
+"QGIS {0} · plugin Forest and Parcel Toolkit {1}",
+"QGIS {0} · Forest and Parcel Toolkit 插件 {1}"
 ],
 [
-"Tín Đông {0}",
-"Tín Đông {0}"
+"Forest and Parcel Toolkit {0}",
+"Forest and Parcel Toolkit {0}"
 ],
 [
 "Tệp “{0}” đang mở (Excel khóa tệp) nên đã ghi sang “{1}”.",

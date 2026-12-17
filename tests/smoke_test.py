@@ -1,6 +1,6 @@
-"""Smoke test of the public Tín Đông plugin in a fake QGIS window (offscreen).
+"""Smoke test of the public Forest and Parcel Toolkit plugin in a fake QGIS window (offscreen).
 
-Loads the plugin, triggers every command of the Tín Đông menu, the toolbar buttons, the layer context menu and the
+Loads the plugin, triggers every command of the Forest and Parcel Toolkit menu, the toolbar buttons, the layer context menu and the
 Layers-panel buttons (empty project, then a lot layer with one selected lot and an attribute table open), switches
 through every language, then unloads and checks that nothing is left behind. File / question dialogs answer Cancel / No,
 so nothing is written outside the temporary folder.
@@ -161,9 +161,9 @@ from tindong.ui import guard as GD  # noqa: E402
 
 print("== nạp plugin")
 mb_titles = [a.text() for a in IFACE.mw.menuBar().actions()]
-check("menu Tín Đông trên thanh menu, trước Help", mb_titles.index("Tín Đông") < mb_titles.index("Help"), mb_titles)
-check("menu Vector ▸ Tín Đông có 4 mục", len(IFACE.vector_menu) == 4, len(IFACE.vector_menu))
-check("thanh công cụ Tín Đông", len(IFACE.toolbars) == 1 and IFACE.toolbars[0].objectName() == "TinDongPubToolbar")
+check("menu Forest and Parcel Toolkit trên thanh menu, trước Help", mb_titles.index("Forest and Parcel Toolkit") < mb_titles.index("Help"), mb_titles)
+check("menu Vector ▸ Forest and Parcel Toolkit có 4 mục", len(IFACE.vector_menu) == 4, len(IFACE.vector_menu))
+check("thanh công cụ Forest and Parcel Toolkit", len(IFACE.toolbars) == 1 and IFACE.toolbars[0].objectName() == "TinDongPubToolbar")
 check("mục chuột phải lớp", len(IFACE.custom) >= 1)
 check("bộ tìm nhanh (Ctrl+K) đăng ký", len(IFACE.locators) == 1)
 bar = IFACE.layers_dock.findChild(QToolBar, "TinDongPubLayersBar")
@@ -278,7 +278,7 @@ def run_pass(label):
                                                 if d.isVisible() and d not in docks_before]:
                 try:
                     for t in visible_texts(w):
-                        if VI_LEFT.search(t.replace("Tín Đông", "")):
+                        if VI_LEFT.search(t.replace("Forest and Parcel Toolkit", "")):
                             LEFT.setdefault(t, path)
                 except RuntimeError:
                     pass
@@ -466,7 +466,7 @@ for code, name in I18N.LANGS:
         check(f"{code}: tên nhóm menu đã dịch", titles != orig_titles, titles)
     if code != "vi":
         mt = menu_texts()
-        left = [t for t in mt if VI_LEFT.search(t.replace("Tín Đông", ""))]
+        left = [t for t in mt if VI_LEFT.search(t.replace("Forest and Parcel Toolkit", ""))]
         print(f"  {code}: {len(mt)} chữ trên menu / nút, còn tiếng Việt: {len(left)}")
         for t in left[:12]:
             print("     ·", t[:110])
@@ -492,7 +492,7 @@ dlg.close()
 pump(0.3)
 PL.unload()
 pump(0.5)
-check("gỡ: menu Tín Đông khỏi thanh menu", "Tín Đông" not in [a.text() for a in IFACE.mw.menuBar().actions()])
+check("gỡ: menu Forest and Parcel Toolkit khỏi thanh menu", "Forest and Parcel Toolkit" not in [a.text() for a in IFACE.mw.menuBar().actions()])
 check("gỡ: menu Vector trống", not IFACE.vector_menu, len(IFACE.vector_menu))
 check("gỡ: mục chuột phải lớp", not IFACE.custom, len(IFACE.custom))
 check("gỡ: bộ tìm nhanh", not IFACE.locators)

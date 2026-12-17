@@ -1,20 +1,20 @@
-% Tín Đông — User guide
+% Forest and Parcel Toolkit — User guide
 % QGIS plugin for forest and land-parcel maps: VN-2000 coordinates, TCVN3 text, attribute tables, field work, layer checks.
 
 @gioi-thieu
 ## Getting started
-Tín Đông adds everyday tools for working with forest-lot and land-parcel maps in QGIS. Everything runs on your computer: the plugin does not send your data anywhere and needs no account or key.
-- **Main menu Tín Đông** (in the menu bar, before Help): four groups — MAP LAYERS, FIELD · COORDINATES, ATTRIBUTE TABLE, CHECK · STATISTICS — plus Language, Settings, User guide and About.
-- **Tín Đông toolbar**: quick access to field tools, snapping, select-in-all-layers, the layer menu, selected-lot information, layer check, language and settings.
+Forest and Parcel Toolkit adds everyday tools for working with forest-lot and land-parcel maps in QGIS. Everything runs on your computer: the plugin does not send your data anywhere and needs no account or key.
+- **Main menu Forest and Parcel Toolkit** (in the menu bar, before Help): four groups — MAP LAYERS, FIELD · COORDINATES, ATTRIBUTE TABLE, CHECK · STATISTICS — plus Language, Settings, User guide and About.
+- **Forest and Parcel Toolkit toolbar**: quick access to field tools, snapping, select-in-all-layers, the layer menu, selected-lot information, layer check, language and settings.
 - **Buttons on the Layers panel toolbar**: Colors ▾, Labels ▾, Selected lots ▾, Select in all layers, Convert text encoding, Open folder ▾, Snap to this layer only (more can be added in Settings).
-- **Right-click a layer ▸ Tín Đông**: every command for that layer in one place.
+- **Right-click a layer ▸ Forest and Parcel Toolkit**: every command for that layer in one place.
 - **Attribute table toolbar**: TCVN3 → Unicode, Excel-style filter, Auto zoom, Highlight filtered lots, Excel export / import, Tidy layer.
 Most commands work on the layer selected in the Layers panel. Changes to data are made in the layer's edit session (Ctrl+Z works) unless a dialog says otherwise; remember to save the layer.
 Requirements: QGIS 3.34 or newer (QGIS 4 supported).
 
 @ngon-ngu
 ## Language
-Menu **Tín Đông ▸ Language**: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified), or **Follow the QGIS language**. The interface changes at once, without restarting QGIS.
+Menu **Forest and Parcel Toolkit ▸ Language**: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified), or **Follow the QGIS language**. The interface changes at once, without restarting QGIS.
 - Texts that are not yet translated in the chosen language are shown in English.
 - Your data (field names, values, layer names) is never translated or changed.
 - Numbers are shown in the Vietnamese style (1.234,56). Coordinates can use a decimal point instead (Settings ▸ Coordinates).
@@ -155,11 +155,11 @@ Administrative boundaries are not included in this plugin, so checks that need t
 
 @cai-dat
 ## Settings
-Menu **Tín Đông ▸ Settings…** (pages: Language · Attribute table · Map layers · Selected lots and Layers panel · Coordinates, field photos and snapping · Forms, lot numbering and edit protection · Working layer highlight). Search settings by name; **Defaults for this page** resets the page shown; nothing is saved until you click Save.
+Menu **Forest and Parcel Toolkit ▸ Settings…** (pages: Language · Attribute table · Map layers · Selected lots and Layers panel · Coordinates, field photos and snapping · Forms, lot numbering and edit protection · Working layer highlight). Search settings by name; **Defaults for this page** resets the page shown; nothing is saved until you click Save.
 
 @loi
 ## Errors and diagnostics
-Every command runs through an error guard: if something fails, QGIS keeps working and a short message appears; full details are in **View ▸ Panels ▸ Log Messages ▸ Tín Đông**. When reporting a problem, include that text and your QGIS version.
+Every command runs through an error guard: if something fails, QGIS keeps working and a short message appears; full details are in **View ▸ Panels ▸ Log Messages ▸ Forest and Parcel Toolkit**. When reporting a problem, include that text and your QGIS version.
 
 @lien-he
 ## Contact and license

@@ -251,7 +251,7 @@ class InputGuard(QObject):
             if raw is not None:
                 todo.append((fid, idx, v, raw))
         if todo:
-            lyr.beginEditCommand("Tín Đông: chữ Unicode → TCVN3 (khớp lớp)")
+            lyr.beginEditCommand("Forest and Parcel Toolkit: chữ Unicode → TCVN3 (khớp lớp)")
             try:
                 for fid, idx, v, raw in todo:
                     lyr.changeAttributeValue(fid, idx, raw, v)

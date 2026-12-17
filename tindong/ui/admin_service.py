@@ -34,7 +34,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QgsTask as _td_QgsTask
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
 ROLE = "tindong/role"
 GROUP_NAME = "Ranh hành chính (nội bộ)"
 XA_MAX_SCALE = 600000  # lớp xã chỉ vẽ khi phóng gần hơn 1:600.000 (cả nước 3.321 xã nặng)
@@ -57,7 +57,7 @@ class AdminTask(_td_QgsTask):
     lại ranh có sẵn; 'import' = nạp ranh từ một thư mục. Xong thì nạp sẵn tên để lần tìm đầu cũng tức thì."""
 
     def __init__(self, mode: str, cache_dir: str, data_dir: str, folder: str = ""):
-        super().__init__("Tín Đông · ranh xã / tỉnh", QgsTask.Flag.CanCancel)
+        super().__init__("Forest and Parcel Toolkit · ranh xã / tỉnh", QgsTask.Flag.CanCancel)
         self.mode, self.cache_dir, self.data_dir, self.folder = mode, cache_dir, data_dir, folder
         self.built = None  # BuildResult khi nạp từ thư mục
         self.installed = None  # con trỏ khi giải nén gói ranh

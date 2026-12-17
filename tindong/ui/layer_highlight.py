@@ -301,7 +301,7 @@ class LayerHighlightManager(QObject):
             try:
                 from .. import i18n as I18N
 
-                _tdbar(self.iface.messageBar()).pushWarning("Tín Đông", I18N.tr("Làm nổi lớp đang làm việc gặp lỗi khi vẽ bảng "
+                _tdbar(self.iface.messageBar()).pushWarning("Forest and Parcel Toolkit", I18N.tr("Làm nổi lớp đang làm việc gặp lỗi khi vẽ bảng "
                                                                         "Lớp nên đã tự tắt (bảng Lớp vẫn bình thường)."))
             except Exception as e:  # noqa: BLE001
                 _log_note("ui.layer_highlight:_failed", e)

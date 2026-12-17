@@ -1,6 +1,6 @@
 """Nhận loại lớp và trường theo tên trường — dùng cho nhãn thông minh, kiểm tra lớp, Sổ nhóm, chia sẻ.
 
-- Loại lớp: lô rừng, thửa đất, ranh hành chính, ô tiêu chuẩn, kết quả rà soát Tín Đông, trích lục, đường giao thông,
+- Loại lớp: lô rừng, thửa đất, ranh hành chính, ô tiêu chuẩn, kết quả rà soát Forest and Parcel Toolkit, trích lục, đường giao thông,
   sông suối, điểm, khác — kèm độ tin cậy và lý do (trường nào khớp).
 - Vai trò trường: tiểu khu, khoảnh, lô, diện tích, năm trồng, loài cây, chủ rừng, CCCD… (mở rộng bộ nhận của Trích lục).
 - Trường cá nhân: theo tên (họ tên, vợ/chồng, năm sinh, CCCD, ngày cấp, SĐT, email, địa chỉ, mã GCN, tờ/thửa) và theo
@@ -20,7 +20,7 @@ TYPES = {
     "thua_dat": "Thửa đất",
     "hanh_chinh": "Ranh hành chính",
     "otc": "Ô tiêu chuẩn",
-    "td_ketqua": "Kết quả rà soát Tín Đông",
+    "td_ketqua": "Kết quả rà soát Forest and Parcel Toolkit",
     "trich_luc": "Trích lục (vùng / điểm đỉnh)",
     "giao_thong": "Đường giao thông",
     "thuy_he": "Sông suối, mặt nước",

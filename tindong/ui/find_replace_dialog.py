@@ -21,7 +21,7 @@ from . import attr_write as AW
 from . import dlg490 as D
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 
-TITLE = "Tìm và thay trong trường — Tín Đông"
+TITLE = "Tìm và thay trong trường — Forest and Parcel Toolkit"
 HEAD = ["Lô (fid)", "Trường", "Trước", "Sau", "Ghi chú"]
 _open: dict = {}
 

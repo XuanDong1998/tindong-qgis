@@ -27,7 +27,7 @@ class FindAllLocator(QgsLocatorFilter):
         return "tindong_tim_lo"
 
     def displayName(self):  # noqa: N802
-        return "Tín Đông — tìm lô, đối tượng trên các lớp đang bật"
+        return "Forest and Parcel Toolkit — tìm lô, đối tượng trên các lớp đang bật"
 
     def prefix(self):
         return "lo"

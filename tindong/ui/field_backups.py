@@ -19,7 +19,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QDialog as _td_QDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Bản sao lưu bảng MapInfo — Tín Đông"
+TITLE = "Bản sao lưu bảng MapInfo — Forest and Parcel Toolkit"
 HEAD = ["Thời điểm", "Loại bản sao lưu", "Số lô đọc được", "Thư mục"]
 
 
@@ -167,7 +167,7 @@ class BackupDialog(_td_QDialog):
         if self.iface is None:
             return
         try:
-            _tdbar(self.iface.messageBar()).pushMessage("Tín Đông", text, level, 12)
+            _tdbar(self.iface.messageBar()).pushMessage("Forest and Parcel Toolkit", text, level, 12)
         except Exception as e:  # noqa: BLE001
             _log_note("ui.field_backups:_push", e)
 

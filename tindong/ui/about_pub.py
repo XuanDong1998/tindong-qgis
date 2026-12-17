@@ -1,4 +1,4 @@
-"""About Tín Đông: version, what the plugin does, languages, contact, licence."""
+"""About Forest and Parcel Toolkit: version, what the plugin does, languages, contact, licence."""
 from __future__ import annotations
 
 import os
@@ -19,7 +19,7 @@ class AboutDialog(QDialog):
     def __init__(self, parent=None, version: str = ""):
         super().__init__(parent)
         self.setObjectName("tdpub_about")
-        self.setWindowTitle("Giới thiệu Tín Đông")
+        self.setWindowTitle("Giới thiệu Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         top = QHBoxLayout()
         logo = _td_QLabel()
@@ -28,7 +28,7 @@ class AboutDialog(QDialog):
             logo.setPixmap(pm.scaled(64, 64, Qt.AspectRatioMode.KeepAspectRatio,
                                      Qt.TransformationMode.SmoothTransformation))
         top.addWidget(logo)
-        head = _td_QLabel(f"<b style='font-size:15pt'>Tín Đông</b><br>{I18N.tr('Phiên bản')} {version}")
+        head = _td_QLabel(f"<b style='font-size:15pt'>Forest and Parcel Toolkit</b><br>{I18N.tr('Phiên bản')} {version}")
         I18N.keep(head)
         top.addWidget(head, 1)
         v.addLayout(top)

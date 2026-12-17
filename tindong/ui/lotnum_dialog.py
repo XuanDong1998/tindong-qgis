@@ -21,7 +21,7 @@ from . import fit
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Đánh số lô — Tín Đông"
+TITLE = "Đánh số lô — Forest and Parcel Toolkit"
 NONE = "(không)"
 WHY_VI: dict = {}
 
@@ -297,7 +297,7 @@ class LotNumDialog(_td_QDialog):
                + ". Ctrl+Z để hoàn tác; nhớ Lưu lớp.")
         self.sum.setText(msg)
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushSuccess("Tín Đông", msg)
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", msg)
         self.b_apply.setEnabled(False)
         self.drop_preview()
         self.layer.triggerRepaint()

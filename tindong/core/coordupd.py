@@ -223,7 +223,7 @@ def source_info(crs) -> dict:
 
     if crs is None or not crs.isValid() or not crs.toProj():
         return {"kind": "none", "ktt": None, "text": "Lớp chưa có hệ tọa độ — gán hệ tọa độ trước (chuột phải lớp ▸ "
-                                                       "Tín Đông ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý)."}
+                                                       "Forest and Parcel Toolkit ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý)."}
     k = crs_ktt(crs)
     aid = crs.authid() or "hệ tùy biến (không có mã EPSG)"
     desc = crs.description() or ""

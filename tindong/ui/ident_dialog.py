@@ -14,7 +14,7 @@ from . import fit
 from ..core.log import note as _log_note
 from ..i18n.qtx import QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 
-TITLE = "Nhận diện lớp — Tín Đông"
+TITLE = "Nhận diện lớp — Forest and Parcel Toolkit"
 NONE = "(không có)"
 
 

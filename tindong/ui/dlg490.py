@@ -12,7 +12,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QFileDialog as _td_QFileDialog, QProgressDialog as _td_QProgressDialog
 from ..i18n.qtx import tbar as _tdbar
 
-APP = "Tín Đông"
+APP = "Forest and Parcel Toolkit"
 BIG_WRITE = 3000           # nhiều ô hơn mức này: ghi từng đợt, có hộp tiến độ (giao diện vẫn vẽ lại)
 
 

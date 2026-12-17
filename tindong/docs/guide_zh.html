@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tín Đông — 用户指南</title>
+<title>Forest and Parcel Toolkit — 用户指南</title>
 <style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
 @media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
 --line:#2c3830;--card:#1b231e}}
@@ -37,7 +37,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </head>
 <body id="top">
 <header><div class="wrap">
-<h1>Tín Đông — 用户指南</h1>
+<h1>Forest and Parcel Toolkit — 用户指南</h1>
 <p class="sub">用于林地小班和宗地地图的 QGIS 插件：VN-2000 坐标、TCVN3 文本、属性表、野外工作、图层检查。</p>
 <nav class="langs" aria-label="语言"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <a href="guide_en.html" hreflang="en">English</a> <a href="guide_es.html" hreflang="es">Español</a> <a href="guide_fr.html" hreflang="fr">Français</a> <a href="guide_pt.html" hreflang="pt">Português</a> <b>中文</b></nav>
 </div></header>
@@ -75,15 +75,15 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </ol></div>
 <section id="gioi-thieu">
 <h2>入门</h2>
-<p>Tín Đông 为在 QGIS 中处理林地小班和宗地地图提供日常工具。所有操作都在您的电脑上运行：插件不会把您的数据发送到任何地方，也不需要账号或密钥。</p>
-<ul><li><b>Tín Đông 菜单</b>（菜单栏中“帮助”之前）：四个分组 — 地图图层、野外 · 坐标、属性表、检查 · 统计 — 以及语言、设置、用户指南和关于。</li><li><b>Tín Đông 工具栏</b>：快速使用野外工具、捕捉、在所有图层中选择、图层菜单、所选小班信息、图层检查、语言和设置。</li><li><b>图层面板工具条上的按钮</b>：颜色 ▾、标注 ▾、所选小班 ▾、在所有图层中选择、转换文本编码、打开文件夹 ▾、仅捕捉到此图层（可在“设置”中添加更多按钮）。</li><li><b>右键单击图层 ▸ Tín Đông</b>：该图层的所有命令集中在一处。</li><li><b>属性表工具条</b>：TCVN3 → Unicode、Excel 式筛选、自动缩放、高亮筛选出的小班、导出 / 导入 Excel、整理图层。</li></ul>
+<p>Forest and Parcel Toolkit 为在 QGIS 中处理林地小班和宗地地图提供日常工具。所有操作都在您的电脑上运行：插件不会把您的数据发送到任何地方，也不需要账号或密钥。</p>
+<ul><li><b>Forest and Parcel Toolkit 菜单</b>（菜单栏中“帮助”之前）：四个分组 — 地图图层、野外 · 坐标、属性表、检查 · 统计 — 以及语言、设置、用户指南和关于。</li><li><b>Forest and Parcel Toolkit 工具栏</b>：快速使用野外工具、捕捉、在所有图层中选择、图层菜单、所选小班信息、图层检查、语言和设置。</li><li><b>图层面板工具条上的按钮</b>：颜色 ▾、标注 ▾、所选小班 ▾、在所有图层中选择、转换文本编码、打开文件夹 ▾、仅捕捉到此图层（可在“设置”中添加更多按钮）。</li><li><b>右键单击图层 ▸ Forest and Parcel Toolkit</b>：该图层的所有命令集中在一处。</li><li><b>属性表工具条</b>：TCVN3 → Unicode、Excel 式筛选、自动缩放、高亮筛选出的小班、导出 / 导入 Excel、整理图层。</li></ul>
 <p>大多数命令作用于图层面板中选中的图层。除非对话框另有说明，数据修改都在图层的编辑会话中进行（可用 Ctrl+Z 撤销）；请记得保存图层。</p>
 <p>要求：QGIS 3.34 或更高版本（支持 QGIS 4）。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="ngon-ngu">
 <h2>语言</h2>
-<p>菜单 <b>Tín Đông ▸ 语言</b>：越南语、英语、西班牙语、法语、葡萄牙语、简体中文，或 <b>跟随 QGIS 语言</b>。界面立即切换，无需重启 QGIS。</p>
+<p>菜单 <b>Forest and Parcel Toolkit ▸ 语言</b>：越南语、英语、西班牙语、法语、葡萄牙语、简体中文，或 <b>跟随 QGIS 语言</b>。界面立即切换，无需重启 QGIS。</p>
 <ul><li>尚未译成所选语言的文字以英文显示。</li><li>您的数据（字段名、属性值、图层名）不会被翻译或修改。</li><li>数字按越南习惯显示（1.234,56）。坐标可改用小数点（设置 ▸ 坐标）。</li><li>部分 Excel 报表工作表（详细统计）以越南语写出。</li></ul>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
@@ -219,12 +219,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>设置</h2>
-<p>菜单 <b>Tín Đông ▸ 设置…</b>（页面：语言 · 属性表 · 地图图层 · 所选小班与图层面板 · 坐标、野外照片与捕捉 · 表单、小班编号与编辑保护 · 工作图层高亮）。可按名称搜索选项；<b>本页默认值</b> 重置当前页面；点击“保存”之前不会保存任何内容。</p>
+<p>菜单 <b>Forest and Parcel Toolkit ▸ 设置…</b>（页面：语言 · 属性表 · 地图图层 · 所选小班与图层面板 · 坐标、野外照片与捕捉 · 表单、小班编号与编辑保护 · 工作图层高亮）。可按名称搜索选项；<b>本页默认值</b> 重置当前页面；点击“保存”之前不会保存任何内容。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="loi">
 <h2>错误与诊断</h2>
-<p>每个命令都在错误保护下运行：如果出错，QGIS 继续工作并显示简短提示；完整细节见 <b>视图 ▸ 面板 ▸ 日志消息 ▸ Tín Đông</b>。报告问题时请附上该文本和您的 QGIS 版本。</p>
+<p>每个命令都在错误保护下运行：如果出错，QGIS 继续工作并显示简短提示；完整细节见 <b>视图 ▸ 面板 ▸ 日志消息 ▸ Forest and Parcel Toolkit</b>。报告问题时请附上该文本和您的 QGIS 版本。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="lien-he">
@@ -233,7 +233,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>本软件为自由软件，采用 GNU 通用公共许可证第 2 版或更高版本。插件不会把您的数据发送到任何地方；地图链接（Google Maps / Google Earth / OpenStreetMap）只有在您单击时才会打开浏览器。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
-<footer>Tín Đông · 版本 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · 版本 1.0.0</footer>
 </main>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tín Đông — Guía del usuario</title>
+<title>Forest and Parcel Toolkit — Guía del usuario</title>
 <style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
 @media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
 --line:#2c3830;--card:#1b231e}}
@@ -37,7 +37,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </head>
 <body id="top">
 <header><div class="wrap">
-<h1>Tín Đông — Guía del usuario</h1>
+<h1>Forest and Parcel Toolkit — Guía del usuario</h1>
 <p class="sub">Complemento de QGIS para mapas de rodales forestales y parcelas: coordenadas VN-2000, texto TCVN3, tablas de atributos, trabajo de campo, comprobación de capas.</p>
 <nav class="langs" aria-label="Idioma"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <a href="guide_en.html" hreflang="en">English</a> <b>Español</b> <a href="guide_fr.html" hreflang="fr">Français</a> <a href="guide_pt.html" hreflang="pt">Português</a> <a href="guide_zh.html" hreflang="zh-Hans">中文</a></nav>
 </div></header>
@@ -75,15 +75,15 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </ol></div>
 <section id="gioi-thieu">
 <h2>Primeros pasos</h2>
-<p>Tín Đông añade herramientas de uso diario para trabajar con mapas de rodales forestales y parcelas en QGIS. Todo se ejecuta en su equipo: el complemento no envía sus datos a ninguna parte y no necesita cuenta ni clave.</p>
-<ul><li><b>Menú Tín Đông</b> (en la barra de menús, antes de Ayuda): cuatro grupos — CAPAS DEL MAPA, CAMPO · COORDENADAS, TABLA DE ATRIBUTOS, COMPROBACIÓN · ESTADÍSTICAS — además de Idioma, Configuración, Guía del usuario y Acerca de.</li><li><b>Barra de herramientas Tín Đông</b>: acceso rápido a las herramientas de campo, el autoensamblado, seleccionar en todas las capas, el menú de capa, la información del rodal seleccionado, la comprobación de capas, el idioma y la configuración.</li><li><b>Botones en la barra del panel Capas</b>: Colores ▾, Etiquetas ▾, Rodales seleccionados ▾, Seleccionar en todas las capas, Convertir la codificación del texto, Abrir carpeta ▾, Autoensamblado solo a esta capa (se pueden añadir más en Configuración).</li><li><b>Clic derecho en una capa ▸ Tín Đông</b>: todos los comandos para esa capa en un solo lugar.</li><li><b>Barra de la tabla de atributos</b>: TCVN3 → Unicode, filtro estilo Excel, zoom automático, resaltar rodales filtrados, exportar / importar Excel, limpiar capa.</li></ul>
+<p>Forest and Parcel Toolkit añade herramientas de uso diario para trabajar con mapas de rodales forestales y parcelas en QGIS. Todo se ejecuta en su equipo: el complemento no envía sus datos a ninguna parte y no necesita cuenta ni clave.</p>
+<ul><li><b>Menú Forest and Parcel Toolkit</b> (en la barra de menús, antes de Ayuda): cuatro grupos — CAPAS DEL MAPA, CAMPO · COORDENADAS, TABLA DE ATRIBUTOS, COMPROBACIÓN · ESTADÍSTICAS — además de Idioma, Configuración, Guía del usuario y Acerca de.</li><li><b>Barra de herramientas Forest and Parcel Toolkit</b>: acceso rápido a las herramientas de campo, el autoensamblado, seleccionar en todas las capas, el menú de capa, la información del rodal seleccionado, la comprobación de capas, el idioma y la configuración.</li><li><b>Botones en la barra del panel Capas</b>: Colores ▾, Etiquetas ▾, Rodales seleccionados ▾, Seleccionar en todas las capas, Convertir la codificación del texto, Abrir carpeta ▾, Autoensamblado solo a esta capa (se pueden añadir más en Configuración).</li><li><b>Clic derecho en una capa ▸ Forest and Parcel Toolkit</b>: todos los comandos para esa capa en un solo lugar.</li><li><b>Barra de la tabla de atributos</b>: TCVN3 → Unicode, filtro estilo Excel, zoom automático, resaltar rodales filtrados, exportar / importar Excel, limpiar capa.</li></ul>
 <p>La mayoría de los comandos trabajan sobre la capa seleccionada en el panel Capas. Los cambios de datos se hacen en la sesión de edición de la capa (Ctrl+Z funciona) salvo que el cuadro de diálogo indique otra cosa; recuerde guardar la capa.</p>
 <p>Requisitos: QGIS 3.34 o posterior (compatible con QGIS 4).</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="ngon-ngu">
 <h2>Idioma</h2>
-<p>Menú <b>Tín Đông ▸ Idioma</b>: vietnamita, inglés, español, francés, portugués, chino (simplificado) o <b>Seguir el idioma de QGIS</b>. La interfaz cambia al instante, sin reiniciar QGIS.</p>
+<p>Menú <b>Forest and Parcel Toolkit ▸ Idioma</b>: vietnamita, inglés, español, francés, portugués, chino (simplificado) o <b>Seguir el idioma de QGIS</b>. La interfaz cambia al instante, sin reiniciar QGIS.</p>
 <ul><li>Los textos aún no traducidos al idioma elegido se muestran en inglés.</li><li>Sus datos (nombres de campo, valores, nombres de capa) nunca se traducen ni se modifican.</li><li>Los números se muestran al estilo vietnamita (1.234,56). Las coordenadas pueden usar punto decimal (Configuración ▸ Coordenadas).</li><li>Algunas hojas de informes de Excel (estadísticas detalladas) se escriben en vietnamita.</li></ul>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
@@ -219,12 +219,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>Configuración</h2>
-<p>Menú <b>Tín Đông ▸ Configuración…</b> (páginas: Idioma · Tabla de atributos · Capas del mapa · Rodales seleccionados y panel Capas · Coordenadas, fotos de campo y autoensamblado · Formularios, numeración de rodales y protección de edición · Resaltado de la capa de trabajo). Busque opciones por nombre; <b>Valores predeterminados de esta página</b> restablece la página mostrada; nada se guarda hasta que haga clic en Guardar.</p>
+<p>Menú <b>Forest and Parcel Toolkit ▸ Configuración…</b> (páginas: Idioma · Tabla de atributos · Capas del mapa · Rodales seleccionados y panel Capas · Coordenadas, fotos de campo y autoensamblado · Formularios, numeración de rodales y protección de edición · Resaltado de la capa de trabajo). Busque opciones por nombre; <b>Valores predeterminados de esta página</b> restablece la página mostrada; nada se guarda hasta que haga clic en Guardar.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="loi">
 <h2>Errores y diagnóstico</h2>
-<p>Cada comando se ejecuta con una protección de errores: si algo falla, QGIS sigue funcionando y aparece un mensaje breve; los detalles completos están en <b>Ver ▸ Paneles ▸ Mensajes de registro ▸ Tín Đông</b>. Al informar de un problema, incluya ese texto y su versión de QGIS.</p>
+<p>Cada comando se ejecuta con una protección de errores: si algo falla, QGIS sigue funcionando y aparece un mensaje breve; los detalles completos están en <b>Ver ▸ Paneles ▸ Mensajes de registro ▸ Forest and Parcel Toolkit</b>. Al informar de un problema, incluya ese texto y su versión de QGIS.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="lien-he">
@@ -233,7 +233,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Software libre bajo la Licencia Pública General GNU v2 o posterior. El complemento no envía sus datos a ninguna parte; los enlaces de mapas (Google Maps / Google Earth / OpenStreetMap) solo abren su navegador cuando usted hace clic.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
-<footer>Tín Đông · Versión 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · Versión 1.0.0</footer>
 </main>
 </body>
 </html>

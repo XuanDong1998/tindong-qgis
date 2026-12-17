@@ -574,7 +574,7 @@ def apply(layer, specs: list, retarget: bool = True, personal: set | None = None
             return out
         out["started"] = True
     if data_ops:
-        layer.beginEditCommand("Tín Đông: sửa cấu trúc trường")
+        layer.beginEditCommand("Forest and Parcel Toolkit: sửa cấu trúc trường")
     try:
         if data_ops:
             _apply_data(layer, p)

@@ -17,7 +17,7 @@ from . import fit
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Dọn lớp (như Pack Table) — Tín Đông"
+TITLE = "Dọn lớp (như Pack Table) — Forest and Parcel Toolkit"
 ASK = True          # kiểm thử đặt False: không hỏi xác nhận
 RETRY_HOOK = None   # kiểm thử (ASK = False): hàm(chữ trong hộp) → True = bấm Thử lại khi bảng đang mở ở chương trình khác
 
@@ -32,7 +32,7 @@ class PackDialog(_td_QDialog):
         self.iface, self.layer = iface, layer
         self.sc: dict = {}
         self.result: dict = {}
-        self.setWindowTitle(f"{TITLE.replace(' — Tín Đông', '')} · {layer.name()}")
+        self.setWindowTitle(f"{TITLE.replace(' — Forest and Parcel Toolkit', '')} · {layer.name()}")
         v = QVBoxLayout(self)
         intro = _td_QLabel("Như <b>Pack Table</b> của MapInfo: bỏ hàng trống, hàng không hình, chấm vụn sau khi cắt, rồi "
                        "đóng gói tệp — <b>bỏ hẳn hàng đã xóa</b> (MapInfo hiện thành vạch xám) và <b>fid chạy liền "
@@ -375,9 +375,9 @@ class PackDialog(_td_QDialog):
         if self.iface is not None:
             try:
                 if warn:
-                    _tdbar(self.iface.messageBar()).pushWarning("Tín Đông", text[:400])
+                    _tdbar(self.iface.messageBar()).pushWarning("Forest and Parcel Toolkit", text[:400])
                 else:
-                    _tdbar(self.iface.messageBar()).pushSuccess("Tín Đông", text[:400])
+                    _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", text[:400])
                 lyr.triggerRepaint()
             except Exception as e:  # noqa: BLE001
                 _log_note("ui.pack_dialog:run", e)

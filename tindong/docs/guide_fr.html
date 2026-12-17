@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tín Đông — Guide de l&#x27;utilisateur</title>
+<title>Forest and Parcel Toolkit — Guide de l&#x27;utilisateur</title>
 <style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
 @media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
 --line:#2c3830;--card:#1b231e}}
@@ -37,7 +37,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </head>
 <body id="top">
 <header><div class="wrap">
-<h1>Tín Đông — Guide de l&#x27;utilisateur</h1>
+<h1>Forest and Parcel Toolkit — Guide de l&#x27;utilisateur</h1>
 <p class="sub">Extension QGIS pour les cartes de lots forestiers et de parcelles : coordonnées VN-2000, texte TCVN3, tables attributaires, terrain, vérification des couches.</p>
 <nav class="langs" aria-label="Langue"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <a href="guide_en.html" hreflang="en">English</a> <a href="guide_es.html" hreflang="es">Español</a> <b>Français</b> <a href="guide_pt.html" hreflang="pt">Português</a> <a href="guide_zh.html" hreflang="zh-Hans">中文</a></nav>
 </div></header>
@@ -75,15 +75,15 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </ol></div>
 <section id="gioi-thieu">
 <h2>Prise en main</h2>
-<p>Tín Đông ajoute des outils du quotidien pour travailler avec des cartes de lots forestiers et de parcelles dans QGIS. Tout s'exécute sur votre ordinateur : l'extension n'envoie vos données nulle part et ne demande ni compte ni clé.</p>
-<ul><li><b>Menu Tín Đông</b> (dans la barre de menus, avant Aide) : quatre groupes — COUCHES DE LA CARTE, TERRAIN · COORDONNÉES, TABLE ATTRIBUTAIRE, VÉRIFICATION · STATISTIQUES — plus Langue, Paramètres, Guide de l'utilisateur et À propos.</li><li><b>Barre d'outils Tín Đông</b> : accès rapide aux outils de terrain, à l'accrochage, à la sélection dans toutes les couches, au menu de couche, aux infos du lot sélectionné, à la vérification des couches, à la langue et aux paramètres.</li><li><b>Boutons de la barre du panneau Couches</b> : Couleurs ▾, Étiquettes ▾, Lots sélectionnés ▾, Sélectionner dans toutes les couches, Convertir l'encodage du texte, Ouvrir le dossier ▾, Accrochage à cette couche seulement (d'autres s'ajoutent dans Paramètres).</li><li><b>Clic droit sur une couche ▸ Tín Đông</b> : toutes les commandes de cette couche au même endroit.</li><li><b>Barre de la table attributaire</b> : TCVN3 → Unicode, filtre façon Excel, zoom automatique, mise en évidence des lots filtrés, export / import Excel, nettoyage de la couche.</li></ul>
+<p>Forest and Parcel Toolkit ajoute des outils du quotidien pour travailler avec des cartes de lots forestiers et de parcelles dans QGIS. Tout s'exécute sur votre ordinateur : l'extension n'envoie vos données nulle part et ne demande ni compte ni clé.</p>
+<ul><li><b>Menu Forest and Parcel Toolkit</b> (dans la barre de menus, avant Aide) : quatre groupes — COUCHES DE LA CARTE, TERRAIN · COORDONNÉES, TABLE ATTRIBUTAIRE, VÉRIFICATION · STATISTIQUES — plus Langue, Paramètres, Guide de l'utilisateur et À propos.</li><li><b>Barre d'outils Forest and Parcel Toolkit</b> : accès rapide aux outils de terrain, à l'accrochage, à la sélection dans toutes les couches, au menu de couche, aux infos du lot sélectionné, à la vérification des couches, à la langue et aux paramètres.</li><li><b>Boutons de la barre du panneau Couches</b> : Couleurs ▾, Étiquettes ▾, Lots sélectionnés ▾, Sélectionner dans toutes les couches, Convertir l'encodage du texte, Ouvrir le dossier ▾, Accrochage à cette couche seulement (d'autres s'ajoutent dans Paramètres).</li><li><b>Clic droit sur une couche ▸ Forest and Parcel Toolkit</b> : toutes les commandes de cette couche au même endroit.</li><li><b>Barre de la table attributaire</b> : TCVN3 → Unicode, filtre façon Excel, zoom automatique, mise en évidence des lots filtrés, export / import Excel, nettoyage de la couche.</li></ul>
 <p>La plupart des commandes agissent sur la couche sélectionnée dans le panneau Couches. Les modifications de données passent par la session d'édition de la couche (Ctrl+Z fonctionne), sauf indication contraire ; pensez à enregistrer la couche.</p>
 <p>Configuration requise : QGIS 3.34 ou plus récent (QGIS 4 pris en charge).</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="ngon-ngu">
 <h2>Langue</h2>
-<p>Menu <b>Tín Đông ▸ Langue</b> : vietnamien, anglais, espagnol, français, portugais, chinois (simplifié) ou <b>Suivre la langue de QGIS</b>. L'interface change immédiatement, sans redémarrer QGIS.</p>
+<p>Menu <b>Forest and Parcel Toolkit ▸ Langue</b> : vietnamien, anglais, espagnol, français, portugais, chinois (simplifié) ou <b>Suivre la langue de QGIS</b>. L'interface change immédiatement, sans redémarrer QGIS.</p>
 <ul><li>Les textes pas encore traduits dans la langue choisie s'affichent en anglais.</li><li>Vos données (noms de champs, valeurs, noms de couches) ne sont jamais traduites ni modifiées.</li><li>Les nombres s'affichent au format vietnamien (1.234,56). Les coordonnées peuvent utiliser un point décimal (Paramètres ▸ Coordonnées).</li><li>Certaines feuilles de rapport Excel (statistiques détaillées) sont rédigées en vietnamien.</li></ul>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
@@ -219,12 +219,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>Paramètres</h2>
-<p>Menu <b>Tín Đông ▸ Paramètres…</b> (pages : Langue · Table attributaire · Couches de la carte · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain et accrochage · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail). Recherchez les options par nom ; <b>Valeurs par défaut de cette page</b> réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer.</p>
+<p>Menu <b>Forest and Parcel Toolkit ▸ Paramètres…</b> (pages : Langue · Table attributaire · Couches de la carte · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain et accrochage · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail). Recherchez les options par nom ; <b>Valeurs par défaut de cette page</b> réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="loi">
 <h2>Erreurs et diagnostic</h2>
-<p>Chaque commande passe par une protection d'erreurs : en cas de problème, QGIS continue de fonctionner et un court message s'affiche ; tous les détails sont dans <b>Vue ▸ Panneaux ▸ Journal des messages ▸ Tín Đông</b>. Pour signaler un problème, joignez ce texte et votre version de QGIS.</p>
+<p>Chaque commande passe par une protection d'erreurs : en cas de problème, QGIS continue de fonctionner et un court message s'affiche ; tous les détails sont dans <b>Vue ▸ Panneaux ▸ Journal des messages ▸ Forest and Parcel Toolkit</b>. Pour signaler un problème, joignez ce texte et votre version de QGIS.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="lien-he">
@@ -233,7 +233,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Logiciel libre sous licence publique générale GNU v2 ou ultérieure. L'extension n'envoie vos données nulle part ; les liens cartographiques (Google Maps / Google Earth / OpenStreetMap) n'ouvrent votre navigateur que lorsque vous cliquez.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
-<footer>Tín Đông · Version 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · Version 1.0.0</footer>
 </main>
 </body>
 </html>

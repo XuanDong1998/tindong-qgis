@@ -526,7 +526,7 @@ def apply_plan(layer, plan_: Plan, code_field: str, old_field: str | None = None
 
     alive = set(existing_fids(layer, [r.fid for r in plan_.rows]))   # bỏ lô đã xóa sau khi xem trước
     out["gone"] = sum(1 for r in plan_.rows if r.fid not in alive)
-    layer.beginEditCommand("Tín Đông: đánh số lô")
+    layer.beginEditCommand("Forest and Parcel Toolkit: đánh số lô")
     try:
         for r in plan_.rows:
             if r.fid not in alive:

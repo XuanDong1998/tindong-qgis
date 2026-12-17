@@ -28,7 +28,7 @@ from .attr_unicode import NO_GEOMETRY
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Nhập từ Excel để cập nhật thuộc tính — Tín Đông"
+TITLE = "Nhập từ Excel để cập nhật thuộc tính — Forest and Parcel Toolkit"
 FID = "__fid__"
 SKIP = "__skip__"
 MAX_SHOW = 300
@@ -263,7 +263,7 @@ def write_log(path: str, layer, plan: Plan, source: str) -> str:
     X.write(path, [X.Sheet("Thay đổi", cols, rows), X.Sheet("Không ghi", [X.Col("Dòng tệp", "s"), X.Col("Khóa / cột", "s"),
                                                                             X.Col("Lý do", "s")], prob),
                    X.Sheet("Thông tin", [X.Col("Mục", "s"), X.Col("Nội dung", "s")], info, filter=False)],
-            title="Nhật ký nhập từ Excel", creator="Tín Đông", app="QGIS · Tín Đông")
+            title="Nhật ký nhập từ Excel", creator="Forest and Parcel Toolkit", app="QGIS · Forest and Parcel Toolkit")
     return path
 
 
@@ -490,5 +490,5 @@ class ImportDialog(_td_QDialog):
             msg += "\nLỗi: " + "; ".join(errors[:5])
         self.summary.setText(msg)
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushMessage("Tín Đông", msg.split("\n")[0], duration=8)
+            _tdbar(self.iface.messageBar()).pushMessage("Forest and Parcel Toolkit", msg.split("\n")[0], duration=8)
         self.b_apply.setEnabled(False)

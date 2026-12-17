@@ -22,7 +22,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
 ASK = True          # kiểm thử đặt False: không hỏi xác nhận
 
 
@@ -288,7 +288,7 @@ class EditGuard(QObject):
             "Khi thêm / xóa / đổi kiểu trường của bảng MapInfo, GDAL ghi tệp .DAT mới (….dat.tmp), xóa tệp .DAT cũ rồi đổi "
             "tên tệp mới — không kiểm hai bước đó. Windows không cho xóa / đổi tên tệp đang mở (QGIS mở nhiều kết nối "
             "tới cùng tệp, MapInfo, phần mềm đồng bộ…): tệp .TAB đã khai cấu trúc mới mà .DAT vẫn cấu trúc cũ → không "
-            "đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Tín Đông ▸ Quản lý trường: sửa trên bản chép, kiểm "
+            "đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Forest and Parcel Toolkit ▸ Quản lý trường: sửa trên bản chép, kiểm "
             "từng lô rồi mới thay tệp, có nút Hoàn lại.")
 
     def restore_tab(self, lid, folder: str, *_a) -> dict:
@@ -303,7 +303,7 @@ class EditGuard(QObject):
             self._push(Qgis.MessageLevel.Success, f"Đã khôi phục “{lyr.name()}”: {res['n']} lô (bản ngay trước khi "
                        "lưu). Các thay đổi lần lưu lỗi chưa vào bảng — làm lại thay đổi trường bằng Quản lý trường.")
         else:
-            self._push(Qgis.MessageLevel.Critical, f"Chưa khôi phục được: {res['why']}. Mở Tín Đông ▸ Quản lý trường "
+            self._push(Qgis.MessageLevel.Critical, f"Chưa khôi phục được: {res['why']}. Mở Forest and Parcel Toolkit ▸ Quản lý trường "
                        "(hoặc Bản sao lưu…) để chọn bản khác.")
         return res
 

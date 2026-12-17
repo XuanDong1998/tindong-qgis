@@ -484,9 +484,9 @@ class LayerPointer(QObject):
         for x in (self.l_ptr, self.sep, self.l_sel):
             h.addWidget(x)
             x.hide()
-        w.setToolTip(_t("Tín Đông — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: "
+        w.setToolTip(_t("Forest and Parcel Toolkit — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: "
                         "sáng lớp trong bảng Lớp. Chuột phải: tùy chọn.",
-                        "Tín Đông — which layer the feature under the pointer belongs to, which layers have selected "
+                        "Forest and Parcel Toolkit — which layer the feature under the pointer belongs to, which layers have selected "
                         "features. Click: highlight the layer in the Layers panel. Right-click: options."))
         self.w = w
 

@@ -24,7 +24,7 @@ from . import dlg490 as D
 from .pick_point_tool import PickPointTool, to_layer
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 
-TITLE = "Góc – cạnh và đỉnh bằng số — Tín Đông"
+TITLE = "Góc – cạnh và đỉnh bằng số — Forest and Parcel Toolkit"
 _open: dict = {}
 
 

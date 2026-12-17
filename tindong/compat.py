@@ -105,6 +105,6 @@ def old_qgis_text(version_int: int | None = None, version_text: str | None = Non
         return ""
     vt = (Qgis.QGIS_VERSION if version_text is None else version_text).split("-")[0]
     py = py or ".".join(str(x) for x in sys.version_info[:2])
-    return (f"Tín Đông cần QGIS {MIN_QGIS_TEXT} trở lên; máy này đang chạy QGIS {vt} "
+    return (f"Forest and Parcel Toolkit cần QGIS {MIN_QGIS_TEXT} trở lên; máy này đang chạy QGIS {vt} "
             f"(Python {py}). Một số chức năng và hộp thoại có thể lỗi. Nên cài QGIS bản LTR mới từ qgis.org rồi "
             "cài lại plugin.")

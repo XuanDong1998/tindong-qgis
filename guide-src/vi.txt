@@ -1,20 +1,20 @@
-% Tín Đông — Hướng dẫn sử dụng
+% Forest and Parcel Toolkit — Hướng dẫn sử dụng
 % Plugin QGIS cho bản đồ lô rừng và thửa đất: tọa độ VN-2000, chữ TCVN3, bảng thuộc tính, thực địa, kiểm tra lớp.
 
 @gioi-thieu
 ## Bắt đầu
-Tín Đông bổ sung các công cụ dùng hằng ngày khi làm bản đồ lô rừng, thửa đất trên QGIS. Mọi việc chạy trên máy của bạn: plugin không gửi dữ liệu đi đâu, không cần tài khoản hay khóa.
-- **Menu Tín Đông** (trên thanh menu, trước Help): bốn nhóm — LỚP BẢN ĐỒ, THỰC ĐỊA · TỌA ĐỘ, BẢNG THUỘC TÍNH, KIỂM TRA · THỐNG KÊ — cùng Ngôn ngữ, Cài đặt, Hướng dẫn và Giới thiệu.
-- **Thanh công cụ Tín Đông**: mở nhanh công cụ thực địa, bắt điểm, chọn ở mọi lớp, menu lớp, thông tin lô đang chọn, kiểm tra lớp, ngôn ngữ, cài đặt.
+Forest and Parcel Toolkit bổ sung các công cụ dùng hằng ngày khi làm bản đồ lô rừng, thửa đất trên QGIS. Mọi việc chạy trên máy của bạn: plugin không gửi dữ liệu đi đâu, không cần tài khoản hay khóa.
+- **Menu Forest and Parcel Toolkit** (trên thanh menu, trước Help): bốn nhóm — LỚP BẢN ĐỒ, THỰC ĐỊA · TỌA ĐỘ, BẢNG THUỘC TÍNH, KIỂM TRA · THỐNG KÊ — cùng Ngôn ngữ, Cài đặt, Hướng dẫn và Giới thiệu.
+- **Thanh công cụ Forest and Parcel Toolkit**: mở nhanh công cụ thực địa, bắt điểm, chọn ở mọi lớp, menu lớp, thông tin lô đang chọn, kiểm tra lớp, ngôn ngữ, cài đặt.
 - **Nút trên thanh công cụ bảng Lớp**: Màu ▾, Nhãn ▾, Lô đang chọn ▾, Chọn ở mọi lớp, Chuyển mã chữ, Mở thư mục ▾, Chỉ bắt vào lớp này (thêm nút khác trong Cài đặt).
-- **Chuột phải vào lớp ▸ Tín Đông**: mọi lệnh cho lớp đó ở một chỗ.
+- **Chuột phải vào lớp ▸ Forest and Parcel Toolkit**: mọi lệnh cho lớp đó ở một chỗ.
 - **Thanh công cụ bảng thuộc tính**: TCVN3 → Unicode, Lọc kiểu Excel, Tự zoom, Tô lô lọc, Xuất / nhập Excel, Dọn lớp.
 Phần lớn lệnh làm việc với lớp đang chọn ở bảng Lớp. Thay đổi dữ liệu được ghi trong phiên sửa của lớp (Ctrl+Z được) trừ khi hộp thoại nói khác; nhớ Lưu lớp.
 Yêu cầu: QGIS 3.34 trở lên (có hỗ trợ QGIS 4).
 
 @ngon-ngu
 ## Ngôn ngữ
-Menu **Tín Đông ▸ Ngôn ngữ**: Tiếng Việt, English, Español, Français, Português, 中文（简体）, hoặc **Theo ngôn ngữ của QGIS**. Giao diện đổi ngay, không cần khởi động lại QGIS.
+Menu **Forest and Parcel Toolkit ▸ Ngôn ngữ**: Tiếng Việt, English, Español, Français, Português, 中文（简体）, hoặc **Theo ngôn ngữ của QGIS**. Giao diện đổi ngay, không cần khởi động lại QGIS.
 - Chữ chưa dịch ở ngôn ngữ đã chọn sẽ hiện bằng tiếng Anh.
 - Dữ liệu của bạn (tên trường, giá trị, tên lớp) không bao giờ bị dịch hay thay đổi.
 - Số hiện theo kiểu Việt Nam (1.234,56); tọa độ có thể dùng dấu chấm thập phân (Cài đặt ▸ Tọa độ).
@@ -155,11 +155,11 @@ Plugin không kèm ranh giới hành chính nên các mục cần ranh giới s�
 
 @cai-dat
 ## Cài đặt
-Menu **Tín Đông ▸ Cài đặt…** (các trang: Ngôn ngữ · Bảng thuộc tính · Lớp bản đồ · Lô đang chọn và bảng Lớp · Tọa độ, ảnh thực địa và bắt điểm · Biểu mẫu, đánh số lô và bảo vệ khi sửa · Làm nổi lớp đang làm việc). Tìm tùy chọn theo tên; **Mặc định trang này** đặt lại trang đang xem; chỉ lưu khi bấm Lưu.
+Menu **Forest and Parcel Toolkit ▸ Cài đặt…** (các trang: Ngôn ngữ · Bảng thuộc tính · Lớp bản đồ · Lô đang chọn và bảng Lớp · Tọa độ, ảnh thực địa và bắt điểm · Biểu mẫu, đánh số lô và bảo vệ khi sửa · Làm nổi lớp đang làm việc). Tìm tùy chọn theo tên; **Mặc định trang này** đặt lại trang đang xem; chỉ lưu khi bấm Lưu.
 
 @loi
 ## Lỗi và chẩn đoán
-Mọi lệnh chạy qua lớp bảo vệ lỗi: nếu có trục trặc, QGIS vẫn chạy và hiện thông báo ngắn; chi tiết đầy đủ ở **View ▸ Panels ▸ Log Messages ▸ Tín Đông**. Khi báo lỗi, gửi kèm nội dung đó và phiên bản QGIS.
+Mọi lệnh chạy qua lớp bảo vệ lỗi: nếu có trục trặc, QGIS vẫn chạy và hiện thông báo ngắn; chi tiết đầy đủ ở **View ▸ Panels ▸ Log Messages ▸ Forest and Parcel Toolkit**. Khi báo lỗi, gửi kèm nội dung đó và phiên bản QGIS.
 
 @lien-he
 ## Liên hệ và giấy phép

@@ -20,7 +20,7 @@ from . import fit
 from ..core.log import note as _log_note
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton, QgsTask as _td_QgsTask
 
-TITLE = "Chuyển mã chữ & Lưu thành — Tín Đông"
+TITLE = "Chuyển mã chữ & Lưu thành — Forest and Parcel Toolkit"
 SRC_ITEMS = [("auto", "Tự nhận")] + [(k, v) for k, v in VC.ENCODINGS.items() if k != "khongdau"] + \
     [("utf8_loi", VC.READ_ONLY["utf8_loi"])]
 DST_ITEMS = [(k, v) for k, v in VC.ENCODINGS.items()] + [("keep", "Không đổi trường này")]
@@ -50,7 +50,7 @@ class WriteTask(_td_QgsTask):
     """Ghi bản sao đã đổi cho nhiều lớp, lần lượt."""
 
     def __init__(self, jobs: list):
-        super().__init__("Tín Đông: chuyển mã chữ và lưu", QgsTask.Flag.CanCancel)
+        super().__init__("Forest and Parcel Toolkit: chuyển mã chữ và lưu", QgsTask.Flag.CanCancel)
         self.jobs = jobs  # [dict(source, fields, crs, wkb, plans, path, fmt, dst_crs, ctx, rename, name, total)]
         self.results: list = []
         self.error = ""

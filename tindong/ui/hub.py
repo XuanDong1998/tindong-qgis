@@ -1,4 +1,4 @@
-"""Commands of the public Tín Đông build: map-layer tools, attribute tools, coordinates, field photos, snapping,
+"""Commands of the public Forest and Parcel Toolkit build: map-layer tools, attribute tools, coordinates, field photos, snapping,
 layer check and statistics. Creates the QActions (each runs through the error guard) and keeps the background helpers
 (automatic outline colours, selected-lot info, layer context menu, layers-panel buttons, form assistant, "which layer
 is this?" pointer, working-layer highlight, VN-2000 auto CRS, find-lot locator)."""
@@ -21,7 +21,7 @@ from ..i18n.qtx import QAction as _td_QAction
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ICONS = os.path.join(HERE, "icons")
-TITLE = "Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
 
 
 def _icon(name: str) -> QIcon:
@@ -803,7 +803,7 @@ class Hub(QObject):
             from ..i18n.qtx import QInputDialog
 
             name, ok = QInputDialog.getText(self.iface.mainWindow() if self.iface is not None else None,
-                                            "Lưu mẫu nhãn — Tín Đông", "Tên mẫu nhãn (trùng tên thì thay mẫu cũ):",
+                                            "Lưu mẫu nhãn — Forest and Parcel Toolkit", "Tên mẫu nhãn (trùng tên thì thay mẫu cũ):",
                                             text=str(cfg.get("tpl") or tpl_default_name(cfg)))
             if not ok or not str(name).strip():
                 return None
@@ -981,7 +981,7 @@ class Hub(QObject):
         if not self._need(lyr, "lớp ảnh thực địa"):
             return None
         if folder is None:
-            folder = QFileDialog.getExistingDirectory(self.iface.mainWindow(), "Thư mục ảnh mới — Tín Đông")
+            folder = QFileDialog.getExistingDirectory(self.iface.mainWindow(), "Thư mục ảnh mới — Forest and Parcel Toolkit")
             if not folder:
                 return None
         n = relink_layer(lyr, folder)

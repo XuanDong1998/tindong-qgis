@@ -345,7 +345,7 @@ def write_album(folder: str, items: list, title: str = "Ảnh thực địa", ma
              "border-bottom:1px solid #ccc;padding-bottom:4px;margin-top:28px}.g{display:flex;flex-wrap:wrap;gap:12px}"
              ".c{width:300px}.c img{width:300px;border-radius:4px}.c p{font-size:12px;margin:4px 0}</style></head><body>",
              f"<h1>{_esc(title)}</h1><p>{sum(len(v) for v in groups.values())} ảnh, {len(groups)} nhóm. "
-             f"Lập {dt.datetime.now():%d/%m/%Y %H:%M} bằng Tín Đông.</p>"]
+             f"Lập {dt.datetime.now():%d/%m/%Y %H:%M} bằng Forest and Parcel Toolkit.</p>"]
     k = 0
     for g in sorted(groups, key=lambda s: (s == "Chưa gắn lô", str(s))):
         parts.append(f"<h2>Lô {_esc(g)}</h2><div class='g'>" if g != "Chưa gắn lô" else

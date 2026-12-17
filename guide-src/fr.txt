@@ -1,20 +1,20 @@
-% Tín Đông — Guide de l'utilisateur
+% Forest and Parcel Toolkit — Guide de l'utilisateur
 % Extension QGIS pour les cartes de lots forestiers et de parcelles : coordonnées VN-2000, texte TCVN3, tables attributaires, terrain, vérification des couches.
 
 @gioi-thieu
 ## Prise en main
-Tín Đông ajoute des outils du quotidien pour travailler avec des cartes de lots forestiers et de parcelles dans QGIS. Tout s'exécute sur votre ordinateur : l'extension n'envoie vos données nulle part et ne demande ni compte ni clé.
-- **Menu Tín Đông** (dans la barre de menus, avant Aide) : quatre groupes — COUCHES DE LA CARTE, TERRAIN · COORDONNÉES, TABLE ATTRIBUTAIRE, VÉRIFICATION · STATISTIQUES — plus Langue, Paramètres, Guide de l'utilisateur et À propos.
-- **Barre d'outils Tín Đông** : accès rapide aux outils de terrain, à l'accrochage, à la sélection dans toutes les couches, au menu de couche, aux infos du lot sélectionné, à la vérification des couches, à la langue et aux paramètres.
+Forest and Parcel Toolkit ajoute des outils du quotidien pour travailler avec des cartes de lots forestiers et de parcelles dans QGIS. Tout s'exécute sur votre ordinateur : l'extension n'envoie vos données nulle part et ne demande ni compte ni clé.
+- **Menu Forest and Parcel Toolkit** (dans la barre de menus, avant Aide) : quatre groupes — COUCHES DE LA CARTE, TERRAIN · COORDONNÉES, TABLE ATTRIBUTAIRE, VÉRIFICATION · STATISTIQUES — plus Langue, Paramètres, Guide de l'utilisateur et À propos.
+- **Barre d'outils Forest and Parcel Toolkit** : accès rapide aux outils de terrain, à l'accrochage, à la sélection dans toutes les couches, au menu de couche, aux infos du lot sélectionné, à la vérification des couches, à la langue et aux paramètres.
 - **Boutons de la barre du panneau Couches** : Couleurs ▾, Étiquettes ▾, Lots sélectionnés ▾, Sélectionner dans toutes les couches, Convertir l'encodage du texte, Ouvrir le dossier ▾, Accrochage à cette couche seulement (d'autres s'ajoutent dans Paramètres).
-- **Clic droit sur une couche ▸ Tín Đông** : toutes les commandes de cette couche au même endroit.
+- **Clic droit sur une couche ▸ Forest and Parcel Toolkit** : toutes les commandes de cette couche au même endroit.
 - **Barre de la table attributaire** : TCVN3 → Unicode, filtre façon Excel, zoom automatique, mise en évidence des lots filtrés, export / import Excel, nettoyage de la couche.
 La plupart des commandes agissent sur la couche sélectionnée dans le panneau Couches. Les modifications de données passent par la session d'édition de la couche (Ctrl+Z fonctionne), sauf indication contraire ; pensez à enregistrer la couche.
 Configuration requise : QGIS 3.34 ou plus récent (QGIS 4 pris en charge).
 
 @ngon-ngu
 ## Langue
-Menu **Tín Đông ▸ Langue** : vietnamien, anglais, espagnol, français, portugais, chinois (simplifié) ou **Suivre la langue de QGIS**. L'interface change immédiatement, sans redémarrer QGIS.
+Menu **Forest and Parcel Toolkit ▸ Langue** : vietnamien, anglais, espagnol, français, portugais, chinois (simplifié) ou **Suivre la langue de QGIS**. L'interface change immédiatement, sans redémarrer QGIS.
 - Les textes pas encore traduits dans la langue choisie s'affichent en anglais.
 - Vos données (noms de champs, valeurs, noms de couches) ne sont jamais traduites ni modifiées.
 - Les nombres s'affichent au format vietnamien (1.234,56). Les coordonnées peuvent utiliser un point décimal (Paramètres ▸ Coordonnées).
@@ -155,11 +155,11 @@ Cette extension n'inclut pas de limites administratives ; les contrôles qui en 
 
 @cai-dat
 ## Paramètres
-Menu **Tín Đông ▸ Paramètres…** (pages : Langue · Table attributaire · Couches de la carte · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain et accrochage · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail). Recherchez les options par nom ; **Valeurs par défaut de cette page** réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer.
+Menu **Forest and Parcel Toolkit ▸ Paramètres…** (pages : Langue · Table attributaire · Couches de la carte · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain et accrochage · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail). Recherchez les options par nom ; **Valeurs par défaut de cette page** réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer.
 
 @loi
 ## Erreurs et diagnostic
-Chaque commande passe par une protection d'erreurs : en cas de problème, QGIS continue de fonctionner et un court message s'affiche ; tous les détails sont dans **Vue ▸ Panneaux ▸ Journal des messages ▸ Tín Đông**. Pour signaler un problème, joignez ce texte et votre version de QGIS.
+Chaque commande passe par une protection d'erreurs : en cas de problème, QGIS continue de fonctionner et un court message s'affiche ; tous les détails sont dans **Vue ▸ Panneaux ▸ Journal des messages ▸ Forest and Parcel Toolkit**. Pour signaler un problème, joignez ce texte et votre version de QGIS.
 
 @lien-he
 ## Contact et licence

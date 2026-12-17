@@ -39,7 +39,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QAction as _td_QAction, QCheckBox as _td_QCheckBox, QMenu as _td_QMenu, QToolButton as _td_QToolButton
 from ..i18n.qtx import tbar as _tdbar
 
-TITLE = "Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
 DIALOG_CLASS = "QgsAttributeTableDialog"
 MARK = "tindong_tcvn3"
 P_UNI, P_SHOWN, P_RAW, P_COL = "_lrtt_tcvn3_uni", "_lrtt_tcvn3_shown", "_lrtt_tcvn3_raw", "_lrtt_tcvn3_col"
@@ -988,7 +988,7 @@ class AttrTableUnicode(QObject):
         self.guard = InputGuard(self)  # trước khi lưu lớp, chữ Unicode ở cột TCVN3 → TCVN3 (mọi chỗ nhập)
         self.running = False
         self.layer_action = None
-        self.menu_host = False  # True → mục nằm trong menu con “Tín Đông ▸”, không đăng ký ở cấp đầu
+        self.menu_host = False  # True → mục nằm trong menu con “Forest and Parcel Toolkit ▸”, không đăng ký ở cấp đầu
         self._timer = QTimer(self)
         self._timer.setInterval(SCAN_MS)
         self._timer.timeout.connect(self.scan)

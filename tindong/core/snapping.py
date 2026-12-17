@@ -157,7 +157,7 @@ def apply_preset(key: str, layer=None, project=None, dpi: float | None = None) -
 
 
 def only_layer(layer, project=None, dpi: float | None = None, segment: bool = True) -> None:
-    """Chỉ bắt vào một lớp (chuột phải lớp ▸ Tín Đông ▸ Chỉ bắt vào lớp này)."""
+    """Chỉ bắt vào một lớp (chuột phải lớp ▸ Forest and Parcel Toolkit ▸ Chỉ bắt vào lớp này)."""
     Qgis, QgsProject, QgsSnappingConfig, QgsTolerance = _qgis()
     p = project or QgsProject.instance()
     cfg = p.snappingConfig()

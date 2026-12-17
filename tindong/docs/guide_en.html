@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tín Đông — User guide</title>
+<title>Forest and Parcel Toolkit — User guide</title>
 <style>:root{--bg:#fbfaf6;--fg:#1d2a22;--mut:#5b6b60;--acc:#1f6b3a;--acc2:#c96a12;--line:#dde3da;--card:#ffffff}
 @media (prefers-color-scheme:dark){:root{--bg:#141a16;--fg:#e4ebe5;--mut:#9fb0a4;--acc:#6fc48c;--acc2:#f0a04b;
 --line:#2c3830;--card:#1b231e}}
@@ -37,7 +37,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </head>
 <body id="top">
 <header><div class="wrap">
-<h1>Tín Đông — User guide</h1>
+<h1>Forest and Parcel Toolkit — User guide</h1>
 <p class="sub">QGIS plugin for forest and land-parcel maps: VN-2000 coordinates, TCVN3 text, attribute tables, field work, layer checks.</p>
 <nav class="langs" aria-label="Language"><a href="guide_vi.html" hreflang="vi">Tiếng Việt</a> <b>English</b> <a href="guide_es.html" hreflang="es">Español</a> <a href="guide_fr.html" hreflang="fr">Français</a> <a href="guide_pt.html" hreflang="pt">Português</a> <a href="guide_zh.html" hreflang="zh-Hans">中文</a></nav>
 </div></header>
@@ -75,15 +75,15 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </ol></div>
 <section id="gioi-thieu">
 <h2>Getting started</h2>
-<p>Tín Đông adds everyday tools for working with forest-lot and land-parcel maps in QGIS. Everything runs on your computer: the plugin does not send your data anywhere and needs no account or key.</p>
-<ul><li><b>Main menu Tín Đông</b> (in the menu bar, before Help): four groups — MAP LAYERS, FIELD · COORDINATES, ATTRIBUTE TABLE, CHECK · STATISTICS — plus Language, Settings, User guide and About.</li><li><b>Tín Đông toolbar</b>: quick access to field tools, snapping, select-in-all-layers, the layer menu, selected-lot information, layer check, language and settings.</li><li><b>Buttons on the Layers panel toolbar</b>: Colors ▾, Labels ▾, Selected lots ▾, Select in all layers, Convert text encoding, Open folder ▾, Snap to this layer only (more can be added in Settings).</li><li><b>Right-click a layer ▸ Tín Đông</b>: every command for that layer in one place.</li><li><b>Attribute table toolbar</b>: TCVN3 → Unicode, Excel-style filter, Auto zoom, Highlight filtered lots, Excel export / import, Tidy layer.</li></ul>
+<p>Forest and Parcel Toolkit adds everyday tools for working with forest-lot and land-parcel maps in QGIS. Everything runs on your computer: the plugin does not send your data anywhere and needs no account or key.</p>
+<ul><li><b>Main menu Forest and Parcel Toolkit</b> (in the menu bar, before Help): four groups — MAP LAYERS, FIELD · COORDINATES, ATTRIBUTE TABLE, CHECK · STATISTICS — plus Language, Settings, User guide and About.</li><li><b>Forest and Parcel Toolkit toolbar</b>: quick access to field tools, snapping, select-in-all-layers, the layer menu, selected-lot information, layer check, language and settings.</li><li><b>Buttons on the Layers panel toolbar</b>: Colors ▾, Labels ▾, Selected lots ▾, Select in all layers, Convert text encoding, Open folder ▾, Snap to this layer only (more can be added in Settings).</li><li><b>Right-click a layer ▸ Forest and Parcel Toolkit</b>: every command for that layer in one place.</li><li><b>Attribute table toolbar</b>: TCVN3 → Unicode, Excel-style filter, Auto zoom, Highlight filtered lots, Excel export / import, Tidy layer.</li></ul>
 <p>Most commands work on the layer selected in the Layers panel. Changes to data are made in the layer's edit session (Ctrl+Z works) unless a dialog says otherwise; remember to save the layer.</p>
 <p>Requirements: QGIS 3.34 or newer (QGIS 4 supported).</p>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
 <section id="ngon-ngu">
 <h2>Language</h2>
-<p>Menu <b>Tín Đông ▸ Language</b>: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified), or <b>Follow the QGIS language</b>. The interface changes at once, without restarting QGIS.</p>
+<p>Menu <b>Forest and Parcel Toolkit ▸ Language</b>: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified), or <b>Follow the QGIS language</b>. The interface changes at once, without restarting QGIS.</p>
 <ul><li>Texts that are not yet translated in the chosen language are shown in English.</li><li>Your data (field names, values, layer names) is never translated or changed.</li><li>Numbers are shown in the Vietnamese style (1.234,56). Coordinates can use a decimal point instead (Settings ▸ Coordinates).</li><li>Some Excel report sheets (detailed statistics) are written in Vietnamese.</li></ul>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
@@ -219,12 +219,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>Settings</h2>
-<p>Menu <b>Tín Đông ▸ Settings…</b> (pages: Language · Attribute table · Map layers · Selected lots and Layers panel · Coordinates, field photos and snapping · Forms, lot numbering and edit protection · Working layer highlight). Search settings by name; <b>Defaults for this page</b> resets the page shown; nothing is saved until you click Save.</p>
+<p>Menu <b>Forest and Parcel Toolkit ▸ Settings…</b> (pages: Language · Attribute table · Map layers · Selected lots and Layers panel · Coordinates, field photos and snapping · Forms, lot numbering and edit protection · Working layer highlight). Search settings by name; <b>Defaults for this page</b> resets the page shown; nothing is saved until you click Save.</p>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
 <section id="loi">
 <h2>Errors and diagnostics</h2>
-<p>Every command runs through an error guard: if something fails, QGIS keeps working and a short message appears; full details are in <b>View ▸ Panels ▸ Log Messages ▸ Tín Đông</b>. When reporting a problem, include that text and your QGIS version.</p>
+<p>Every command runs through an error guard: if something fails, QGIS keeps working and a short message appears; full details are in <b>View ▸ Panels ▸ Log Messages ▸ Forest and Parcel Toolkit</b>. When reporting a problem, include that text and your QGIS version.</p>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
 <section id="lien-he">
@@ -233,7 +233,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Free software under the GNU General Public License v2 or later. The plugin does not send your data anywhere; map links (Google Maps / Google Earth / OpenStreetMap) only open your browser when you click them.</p>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
-<footer>Tín Đông · Version 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · Version 1.0.0</footer>
 </main>
 </body>
 </html>

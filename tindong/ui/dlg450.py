@@ -1,7 +1,7 @@
 """một mẫu cho mọi hộp thoại và khung của plugin (G3, G4). Gọi từ ui/fit.prepare (hộp thoại) và
 ui/window_mode.DockWindowSwitch (khung neo).
 
-G4  tiêu đề “<Chức năng> — Tín Đông” (bỏ số phiên bản, bỏ tên plugin lặp); nút chuẩn của Qt chữ Việt (Lưu, Hủy, Đóng…).
+G4  tiêu đề “<Chức năng> — Forest and Parcel Toolkit” (bỏ số phiên bản, bỏ tên plugin lặp); nút chuẩn của Qt chữ Việt (Lưu, Hủy, Đóng…).
 G3  nút “?” và phím F1 mở đúng mục trong hướng dẫn (docs/huong_dan.html#neo); chữ hướng dẫn dài trong hộp thu vào
     khung “ⓘ Giải thích” — lần đầu mở hộp thì mở sẵn, từ lần sau thu gọn, chỉ hiện một câu tóm tắt. Không thu: nhãn
     trạng thái / kết quả (nhãn là thuộc tính của hộp — mã đổi chữ lúc chạy), nhãn có liên kết, nhãn đặt thuộc tính
@@ -22,7 +22,7 @@ from .. import settings as S
 from ..core.log import note as _note
 from ..i18n.qtx import QLabel as _td_QLabel, QToolButton as _td_QToolButton
 
-APP = "Tín Đông"
+APP = "Forest and Parcel Toolkit"
 SUFFIX = f" — {APP}"
 GUIDE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "docs", "huong_dan.html")
 
@@ -43,12 +43,12 @@ DOCK_ANCHORS: dict = {}
 
 # ---------------------------------------------------------------- G4: tiêu đề
 _VER = re.compile(r"\s*\(\s*\d+\.\d+(\.\d+)?\s*\)\s*$")
-_FULL = re.compile(r"\s*[·•—–\-:]?\s*Tín Đông\s*[–-]\s*Giám sát rừng\s*", re.I)
+_FULL = re.compile(r"\s*[·•—–\-:]?\s*Forest and Parcel Toolkit\s*[–-]\s*Giám sát rừng\s*", re.I)
 
 
 def norm_title(t: str) -> str:
-    """“X — Tín Đông” từ mọi kiểu cũ: “Tín Đông · X”, “X · Tín Đông”, “Tín Đông — X”, “X — Tín Đông”,
-    “X · Tín Đông · Tín Đông”, “Trợ lý Tín Đông”, “X” (chưa có tên plugin). Phần giữa của X giữ nguyên. Rỗng → “Tín Đông”."""
+    """“X — Forest and Parcel Toolkit” từ mọi kiểu cũ: “Forest and Parcel Toolkit · X”, “X · Forest and Parcel Toolkit”, “Forest and Parcel Toolkit — X”, “X — Forest and Parcel Toolkit”,
+    “X · Forest and Parcel Toolkit · Forest and Parcel Toolkit”, “Trợ lý Forest and Parcel Toolkit”, “X” (chưa có tên plugin). Phần giữa của X giữ nguyên. Rỗng → “Forest and Parcel Toolkit”."""
     s = _VER.sub("", str(t or "").strip())
     s = _FULL.sub(" · ", s).strip(" ·•—–-:")
     toks = re.split(r"(\s+[·•—–]\s+|\s+-\s+)", s)
@@ -56,11 +56,11 @@ def norm_title(t: str) -> str:
     seps = toks[1::2]
     out = ""
     for i, txt in enumerate(texts):
-        if txt.strip().lower() in ("tín đông", "tin dong", ""):
+        if txt.strip().lower() in ("forest and parcel toolkit", "tín đông", "tin dong", ""):
             continue
         out += (seps[i - 1] if out and i > 0 else "") + txt.strip()
-    out = re.sub(r"^Tín Đông\s+(?=\S)", "", out).strip()
-    out = re.sub(r"\s+Tín Đông$", "", out).strip(" ·•—–-:")
+    out = re.sub(r"^Forest and Parcel Toolkit\s+(?=\S)", "", out).strip()
+    out = re.sub(r"\s+Forest and Parcel Toolkit$", "", out).strip(" ·•—–-:")
     if not out:
         return APP
     out = out[:1].upper() + out[1:]

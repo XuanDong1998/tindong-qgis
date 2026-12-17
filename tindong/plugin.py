@@ -1,4 +1,4 @@
-"""Tín Đông — QGIS plugin: attribute-table tools (TCVN3 → Unicode, Excel-style filter, auto zoom, highlight filtered
+"""Forest and Parcel Toolkit — QGIS plugin: attribute-table tools (TCVN3 → Unicode, Excel-style filter, auto zoom, highlight filtered
 features, Excel export, pack), smart colours and labels, selected-feature information, layer tools, VN-2000
 coordinates, field photos and snapping. The interface speaks Vietnamese, English, Spanish, French, Portuguese and
 Chinese (Settings ▸ Language, or the Language menu)."""
@@ -19,8 +19,8 @@ from .i18n.qtx import QAction as _td_QAction, QToolButton as _td_QToolButton
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ICONS = os.path.join(HERE, "icons")
-TITLE = "Tín Đông"
-MENU = "&Tín Đông"
+TITLE = "Forest and Parcel Toolkit"
+MENU = "&Forest and Parcel Toolkit"
 SCROLL_QSS = "QMenu { menu-scrollable: 1; }"
 
 
@@ -81,14 +81,14 @@ class TinDongPlugin:
                     "Ngôn ngữ, bảng thuộc tính, lớp và lô đang chọn, tọa độ, ảnh thực địa, biểu mẫu, bảng Lớp")
         a_help = act("help", "Hướng dẫn sử dụng…", self.open_help, QgsApplication.getThemeIcon("/mActionHelpContents.svg"),
                      "Mở hướng dẫn sử dụng trong trình duyệt (tệp đi kèm plugin, không cần mạng)")
-        a_about = act("about", "Giới thiệu Tín Đông…", self.open_about, icon)
+        a_about = act("about", "Giới thiệu Forest and Parcel Toolkit…", self.open_about, icon)
         self._build_lang_menu(mw)
 
         groups = [("LỚP BẢN ĐỒ", self.hub.icons["ly"], g["ly"]),
                   ("THỰC ĐỊA · TỌA ĐỘ", self.hub.icons["coords"], g["field"]),
                   ("BẢNG THUỘC TÍNH", QIcon(os.path.join(ICONS, "tools.svg")), [a_colf, a_tcvn, a_tbl]),
                   ("KIỂM TRA · THỐNG KÊ", self.hub.icons["qa"], g["qa"])]
-        self.main_menu = QMenu("Tín Đông", mw)
+        self.main_menu = QMenu("Forest and Parcel Toolkit", mw)
         self.main_menu.setObjectName("TinDongPubMenu")
         self.main_menu.setToolTipsVisible(True)
         self.main_menu.setStyleSheet(SCROLL_QSS)
@@ -112,7 +112,7 @@ class TinDongPlugin:
         for a in (a_set, a_help, a_about):
             self.main_menu.addAction(a)
         self._add_main_menu()
-        # Vector menu ▸ Tín Đông: language, settings, help, about (every command is in the Tín Đông menu)
+        # Vector menu ▸ Forest and Parcel Toolkit: language, settings, help, about (every command is in the Forest and Parcel Toolkit menu)
         for a in (self.lang_menu.menuAction(), a_set, a_help, a_about):
             self.iface.addPluginToVectorMenu(MENU, a)
             self.actions.append(a)
@@ -209,7 +209,7 @@ class TinDongPlugin:
         return btn
 
     def _add_main_menu(self):
-        """Put the Tín Đông menu in the main menu bar, before Help."""
+        """Put the Forest and Parcel Toolkit menu in the main menu bar, before Help."""
         mw = self.iface.mainWindow()
         mb = mw.menuBar() if mw is not None and hasattr(mw, "menuBar") else None
         if mb is None or self.main_menu is None:
@@ -385,8 +385,8 @@ class TinDongPlugin:
             return
         settings.put("last_version", ver)
         try:
-            msg = I18N.tr("Tín Đông đã sẵn sàng: menu Tín Đông trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, "
-                          "chuột phải lớp ▸ Tín Đông. Ngôn ngữ: ") + I18N.lang_name(I18N.ui_lang())
+            msg = I18N.tr("Forest and Parcel Toolkit đã sẵn sàng: menu Forest and Parcel Toolkit trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, "
+                          "chuột phải lớp ▸ Forest and Parcel Toolkit. Ngôn ngữ: ") + I18N.lang_name(I18N.ui_lang())
             tbar(self.iface.messageBar()).pushMessage(TITLE, msg, Qgis.MessageLevel.Info, 12)
         except Exception as e:  # noqa: BLE001
             _log_note("plugin:first_run", e)

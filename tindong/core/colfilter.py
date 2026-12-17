@@ -388,7 +388,7 @@ def text_number_sort_expr(fname: str, style: str = "comma") -> str:
 
 
 def text_date_sort_expr(fname: str, order: str = "dmy") -> str:
-    """Tín Đông."""
+    """Forest and Parcel Toolkit."""
     c = col(fname)
     q = QgsExpression.quotedString
     fmt = "M/d/yyyy" if order == "mdy" else "d/M/yyyy"
@@ -527,7 +527,7 @@ def _time_text(v) -> str:
 
 
 def typed_values_expr(fname: str, storage: str, selected, others, blanks: bool) -> str:
-    """Tín Đông."""
+    """Forest and Parcel Toolkit."""
     if storage in ("time", "other"):
         q = col(fname)
         conv = f"format_date({q}, 'HH:mm:ss')" if storage == "time" else f"to_string({q})"

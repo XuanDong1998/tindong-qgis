@@ -19,7 +19,7 @@ DASHES = (("solid", "Nét liền"), ("dash", "Nét gạch"), ("dot", "Nét chấ
 class StyleDialog(_td_QDialog):
     def __init__(self, iface, layer, parent=None):
         super().__init__(parent or (iface.mainWindow() if iface is not None else None))
-        self.setWindowTitle("Tùy chỉnh viền — Tín Đông")
+        self.setWindowTitle("Tùy chỉnh viền — Forest and Parcel Toolkit")
         self.iface = iface
         self.layer = layer
         self._busy = False

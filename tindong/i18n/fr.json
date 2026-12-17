@@ -93,7 +93,7 @@
 "% chiều dài": "% de la longueur",
 "% diện tích": "% de la surface",
 "% số lô": "% des lots",
-"&Tín Đông": "&Tín Đông",
+"&Forest and Parcel Toolkit": "&Forest and Parcel Toolkit",
 "(Chọn tất cả kết quả tìm kiếm)": "(Sélectionner tous les résultats de la recherche)",
 "(Chọn tất cả)": "(Sélectionner tout)",
 "(Ctrl+Z trước khi Lưu lớp để lấy lại)": "(Ctrl+Z avant d'enregistrer la couche pour le récupérer)",
@@ -178,7 +178,7 @@
 "Bước nhảy": "Pas",
 "Bước nhảy phải khác 0": "Le pas ne doit pas être 0",
 "BẢNG THUỘC TÍNH": "TABLE ATTRIBUTAIRE",
-"Bản sao lưu bảng MapInfo — Tín Đông": "Sauvegardes des tables MapInfo — Tín Đông",
+"Bản sao lưu bảng MapInfo — Forest and Parcel Toolkit": "Sauvegardes des tables MapInfo — Forest and Parcel Toolkit",
 "Bản sao lưu này không đọc được — chọn bản khác.": "Cette sauvegarde est illisible — choisissez-en une autre.",
 "Bản sao lưu…": "Sauvegardes…",
 "Bảng (*.csv *.txt *.xlsx *.xls)": "Table (*.csv *.txt *.xlsx *.xls)",
@@ -197,11 +197,11 @@
 "Bảng tính (*.xlsx *.csv *.txt)": "Feuilles de calcul (*.xlsx *.csv *.txt)",
 "Bảng tạm không có dòng “góc – cạnh” nào (mỗi dòng hai ô: góc, chiều dài).": "Le presse-papiers ne contient pas de lignes « angle – distance » (chaque ligne a deux cellules : angle, longueur).",
 "Bảng tọa độ → vùng…": "Table de coordonnées → polygones…",
-"Bảng tọa độ → điểm và vùng — Tín Đông": "Table de coordonnées → points et polygones — Tín Đông",
+"Bảng tọa độ → điểm và vùng — Forest and Parcel Toolkit": "Table de coordonnées → points et polygones — Forest and Parcel Toolkit",
 "Bảng tọa độ…": "Table de coordonnées…",
 "Bảng tổng hợp diện tích": "Tableau récapitulatif des surfaces",
 "Bảng tổng hợp diện tích dùng cho lớp vùng (lô).": "Le tableau récapitulatif des surfaces concerne les couches de polygones (lots).",
-"Bảng tổng hợp diện tích — Tín Đông": "Tableau récapitulatif des surfaces — Tín Đông",
+"Bảng tổng hợp diện tích — Forest and Parcel Toolkit": "Tableau récapitulatif des surfaces — Forest and Parcel Toolkit",
 "Bảng tổng hợp diện tích → Excel…": "Tableau récapitulatif des surfaces → Excel…",
 "Bảng tổng hợp khi chọn nhiều lô": "Tableau récapitulatif quand plusieurs lots sont sélectionnés",
 "Bảo vệ khi lưu: lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp → đề nghị cứu lô mới và lưu lại; lưu xong làm mới lớp cùng tệp": "Protection à l'enregistrement : quand l'enregistrement échoue car des modifications visent des lots absents du fichier → propose de récupérer les nouveaux lots et de réenregistrer ; après l'enregistrement, actualise les couches du même fichier",
@@ -237,7 +237,7 @@
 "Bắt điểm": "Accrochage",
 "Bắt điểm bị giới hạn tỷ lệ toàn cục — tỷ lệ đang xem nằm ngoài.": "L'accrochage est limité par une plage d'échelles globale — l'échelle actuelle est hors de celle-ci.",
 "Bắt điểm đang TẮT (nút nam châm trên thanh Snapping; phím tắt S).": "L'accrochage est DÉSACTIVÉ (bouton aimant de la barre d'accrochage ; raccourci S).",
-"Bắt điểm — Tín Đông": "Accrochage — Tín Đông",
+"Bắt điểm — Forest and Parcel Toolkit": "Accrochage — Forest and Parcel Toolkit",
 "Bắt điểm — mẫu theo việc, chỉ bắt lớp đang chọn, dung sai, “Vì sao không bắt được điểm?”": "Accrochage — préréglages par tâche, accrochage à la couche sélectionnée seulement, tolérance, « Pourquoi l'accrochage ne fonctionne-t-il pas ? »",
 "Bắt đầu bằng": "Commence par",
 "Bắt đầu bằng…": "Commence par…",
@@ -293,7 +293,7 @@
 "Chiều dài (km)": "Longueur (km)",
 "Chiều dài cạnh (m)": "Longueur du côté (m)",
 "Chuyển mã chữ": "Convertir l'encodage du texte",
-"Chuyển mã chữ & Lưu thành — Tín Đông": "Convertir l'encodage du texte et Enregistrer sous — Tín Đông",
+"Chuyển mã chữ & Lưu thành — Forest and Parcel Toolkit": "Convertir l'encodage du texte et Enregistrer sous — Forest and Parcel Toolkit",
 "Chuyển mã chữ & Lưu thành… (TCVN3, VNI… ↔ Unicode) cho lớp đang chọn": "Convertir l'encodage du texte et Enregistrer sous… (TCVN3, VNI… ↔ Unicode) pour la couche sélectionnée",
 "Chuyển mã chữ && Lưu thành…": "Convertir l'encodage du texte && Enregistrer sous…",
 "Chuẩn EUDR: WGS84, ít nhất 6 chữ số thập phân": "Norme EUDR : WGS84, au moins 6 décimales",
@@ -389,7 +389,7 @@
 "Chọn lô trên bản đồ trước (lớp vùng hoặc đường).": "Sélectionnez d'abord des lots sur la carte (couche de polygones ou de lignes).",
 "Chọn lớp rồi bấm Kiểm tra.": "Choisissez une couche, puis cliquez sur Vérifier.",
 "Chọn lớp trong danh sách — lệnh chạy tiếp ngay, không phải bấm lại": "Choisissez une couche dans la liste — la commande continue aussitôt, inutile de recliquer",
-"Chọn lớp — Tín Đông": "Choisir une couche — Tín Đông",
+"Chọn lớp — Forest and Parcel Toolkit": "Choisir une couche — Forest and Parcel Toolkit",
 "Chọn lớp…": "Choisir une couche…",
 "Chọn mọi kết quả của lớp": "Sélectionner tous les résultats de la couche",
 "Chọn một lô trên bản đồ trước (bật Thông tin lô đang chọn).": "Sélectionnez d'abord un lot sur la carte (activez Infos du lot sélectionné).",
@@ -452,7 +452,7 @@
 "Cài đặt": "Réglage",
 "Cài đặt làm nổi lớp đang làm việc…": "Réglages de la mise en évidence de la couche de travail…",
 "Cài đặt đã đổi": "Les réglages ont changé",
-"Cài đặt — Tín Đông": "Paramètres — Tín Đông",
+"Cài đặt — Forest and Parcel Toolkit": "Paramètres — Forest and Parcel Toolkit",
 "Cài đặt…": "Paramètres…",
 "Các bản sao lưu của bảng trong _td_saoluu — khôi phục bảng hỏng / trả về bản cũ": "Sauvegardes de la table dans _td_saoluu — restaurer une table endommagée / revenir à une copie plus ancienne",
 "Các dòng đang chọn": "Lignes sélectionnées",
@@ -483,7 +483,7 @@
 "Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (thành trống). Tệp trước khi sửa vẫn giữ lại (nút Hoàn lại).\n\n": "Des champs sont supprimés / des cellules tronquées / des cellules ne peuvent pas changer de type (elles deviennent vides). Le fichier d'avant la modification est toujours conservé (bouton Annuler).\n\n",
 "Có xóa trường / ô không chuyển được kiểu (sẽ thành trống).\n\n": "Des champs sont supprimés / des cellules ne peuvent pas changer de type (elles deviendront vides).\n\n",
 "Công cụ cho người làm bản đồ lâm nghiệp, đất đai trên QGIS: bảng thuộc tính (chữ TCVN3 → Unicode, lọc kiểu Excel, tự zoom, tô lô lọc, xuất – nhập Excel, dọn lớp), tô màu và nhãn thông minh, thông tin lô đang chọn, quản lý trường và đánh số lô, tọa độ VN-2000, ảnh thực địa, bắt điểm, kiểm tra và thống kê lớp.": "Outils de cartographie forestière et foncière dans QGIS : table attributaire (texte TCVN3 → Unicode, filtre façon Excel, zoom automatique, mise en évidence des lots filtrés, export – import Excel, nettoyage de couche), couleurs et étiquettes intelligentes, infos du lot sélectionné, gestionnaire de champs et numérotation des lots, coordonnées VN-2000, photos de terrain, accrochage, vérification des couches et statistiques.",
-"Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Tín Đông, nút trên bảng Lớp, menu Lớp bản đồ. Nhấp lại đúng chỗ: chọn lớp bên dưới; Shift: thêm / bớt; kéo khung: chọn ở mọi lớp.": "L'outil « Sélectionner dans toutes les couches (comme MapInfo) » : barre d'outils Tín Đông, bouton du panneau Couches, menu Couches de la carte. Nouveau clic au même endroit : sélectionner la couche du dessous ; Maj : ajouter / retirer ; glisser un rectangle : sélectionner dans toutes les couches.",
+"Công cụ “Chọn ở mọi lớp (như MapInfo)”: thanh công cụ Forest and Parcel Toolkit, nút trên bảng Lớp, menu Lớp bản đồ. Nhấp lại đúng chỗ: chọn lớp bên dưới; Shift: thêm / bớt; kéo khung: chọn ở mọi lớp.": "L'outil « Sélectionner dans toutes les couches (comme MapInfo) » : barre d'outils Forest and Parcel Toolkit, bouton du panneau Couches, menu Couches de la carte. Nouveau clic au même endroit : sélectionner la couche du dessous ; Maj : ajouter / retirer ; glisser un rectangle : sélectionner dans toutes les couches.",
 "Cùng giá trị cùng số (1, 1, 2…)": "Même valeur, même numéro (1, 1, 2…)",
 "Cùng giá trị cùng số, số sau nhảy như xếp hạng (1, 1, 3…)": "Même valeur, même numéro, puis saut comme un classement (1, 1, 3…)",
 "Cũng hiện các trường cùng tên ở mọi lớp khác (Cài đặt ▸ Lô đang chọn · Bảng Lớp)": "Afficher aussi les champs de même nom dans toutes les autres couches (Paramètres ▸ Lots sélectionnés · Panneau Couches)",
@@ -556,7 +556,7 @@
 "Dùng ? thay một ký tự bất kỳ, * thay một chuỗi ký tự bất kỳ. Không phân biệt chữ hoa / thường.": "Utilisez ? pour un caractère quelconque, * pour une suite quelconque de caractères. Insensible à la casse.",
 "Dùng bảng này": "Utiliser cette table",
 "Dùng hệ VN-2000 có sẵn của QGIS cho các lớp đang mở…": "Utiliser le SCR VN-2000 intégré à QGIS pour les couches ouvertes…",
-"Dùng hệ VN-2000 có sẵn của QGIS — Tín Đông": "Utiliser le système VN-2000 intégré à QGIS — Tín Đông",
+"Dùng hệ VN-2000 có sẵn của QGIS — Forest and Parcel Toolkit": "Utiliser le système VN-2000 intégré à QGIS — Forest and Parcel Toolkit",
 "Dùng lớp khác đang mở để gợi ý (ranh tiểu khu, khoảnh, xã…)": "Utiliser d'autres couches ouvertes pour les suggestions (limites de compartiment, sous-compartiment, commune…)",
 "Dùng tỷ lệ bản đồ đang xem": "Utiliser l'échelle actuelle de la carte",
 "Dưới con trỏ (lớp vẽ trên cùng trước):": "Sous le curseur (couche du dessus d'abord) :",
@@ -568,7 +568,7 @@
 "Dọn": "Nettoyer",
 "Dọn chữ: ": "Nettoyer le texte : ",
 "Dọn lớp": "Nettoyer la couche",
-"Dọn lớp (như Pack Table) — Tín Đông": "Nettoyer la couche (comme Pack Table) — Tín Đông",
+"Dọn lớp (như Pack Table) — Forest and Parcel Toolkit": "Nettoyer la couche (comme Pack Table) — Forest and Parcel Toolkit",
 "Dọn lớp (như Pack Table)…": "Nettoyer la couche (comme Pack Table)…",
 "Dọn nhanh:": "Nettoyage rapide :",
 "Dừng": "Arrêter",
@@ -641,8 +641,8 @@
 "Giảm dần": "Décroissant",
 "Giảm dần (lớn → nhỏ, Z → A)": "Décroissant (grand → petit, Z → A)",
 "Giới hạn Shapefile": "Limites du Shapefile",
-"Giới thiệu Tín Đông": "À propos de Tín Đông",
-"Giới thiệu Tín Đông…": "À propos de Tín Đông…",
+"Giới thiệu Forest and Parcel Toolkit": "À propos de Forest and Parcel Toolkit",
+"Giới thiệu Forest and Parcel Toolkit…": "À propos de Forest and Parcel Toolkit…",
 "Giờ chụp": "Heure de prise de vue",
 "Giờ máy ảnh": "Horloge de l'appareil photo",
 "Giờ máy ảnh so với UTC": "Horloge de l'appareil par rapport à UTC",
@@ -668,7 +668,7 @@
 "Góc phương vị cạnh": "Angles des côtés",
 "Góc phương vị của từng cạnh": "Angle de chaque côté",
 "Góc đặt bảng": "Coin du tableau",
-"Góc – cạnh và đỉnh bằng số — Tín Đông": "Angles – distances et sommets par les nombres — Tín Đông",
+"Góc – cạnh và đỉnh bằng số — Forest and Parcel Toolkit": "Angles – distances et sommets par les nombres — Forest and Parcel Toolkit",
 "Góc – cạnh và đỉnh bằng số…": "Angles – distances et sommets par les nombres…",
 "Gõ chữ Unicode (có thể không dấu). Plugin đổi sang TCVN3 đúng như dữ liệu đang lưu để QGIS tìm.": "Saisissez du texte Unicode (accents facultatifs). L'extension le convertit en TCVN3 exactement comme les données stockées pour que QGIS le trouve.",
 "Gõ chữ Unicode, có thể không dấu": "Tapez du texte Unicode, accents facultatifs",
@@ -711,7 +711,7 @@
 "Hiện lớp dưới con trỏ khi rê chuột": "Afficher la couche sous le pointeur au survol",
 "Hiện mã mới trên bản đồ": "Afficher les nouveaux codes sur la carte",
 "Hiện mũi tên lọc trên tiêu đề cột": "Afficher les flèches de filtre dans les en-têtes de colonne",
-"Hiện nút Tín Đông trên thanh nút của bảng Lớp": "Afficher les boutons Tín Đông dans la barre d'outils du panneau Couches",
+"Hiện nút Forest and Parcel Toolkit trên thanh nút của bảng Lớp": "Afficher les boutons Forest and Parcel Toolkit dans la barre d'outils du panneau Couches",
 "Hiện nút ▾ cạnh từng ô": "Afficher le bouton ▾ à côté de chaque case",
 "Hiện sẵn mũi tên khi mở bảng (tắt thì bấm nút “Lọc kiểu Excel” trên thanh công cụ bảng để hiện)": "Afficher les flèches à l'ouverture de la table (si désactivé, cliquez sur le bouton « Filtre façon Excel » de la barre de la table pour les afficher)",
 "Hiện số lô mỗi nhóm trong bảng Lớp (QGIS tự đếm)": "Afficher le nombre de lots de chaque groupe dans le panneau Couches (compté par QGIS)",
@@ -766,7 +766,7 @@
 "Hủy": "Annuler",
 "In cả tên chủ rừng (chỉ dùng nội bộ; không in CCCD, SĐT)": "Imprimer aussi le nom du propriétaire forestier (usage interne uniquement ; numéro d'identité et téléphone jamais imprimés)",
 "In ảnh đang xem: xem trước, chọn máy in / khổ giấy / hướng giấy, vừa trang hoặc lấp đầy, chú thích dưới ảnh (in ra PDF: chọn máy in Microsoft Print to PDF)": "Imprimer la photo affichée : aperçu, choix de l'imprimante / du format / de l'orientation, ajuster ou remplir la page, légende sous la photo (en PDF : choisissez l'imprimante Microsoft Print to PDF)",
-"In ảnh — Tín Đông": "Imprimer l'image — Tín Đông",
+"In ảnh — Forest and Parcel Toolkit": "Imprimer l'image — Forest and Parcel Toolkit",
 "In ảnh…": "Imprimer l'image…",
 "KIỂM TRA · THỐNG KÊ": "VÉRIFICATION · STATISTIQUES",
 "Khe hở / vùng trống giữa các lô nhỏ hơn mức này mới báo là khe số hóa (mặc định 1 ha); lớn hơn coi là đất ngoài lô.": "Les vides / zones vides entre lots plus petits que cette valeur sont signalés comme des vides de numérisation (1 ha par défaut) ; les plus grands comptent comme du terrain hors lots.",
@@ -774,7 +774,7 @@
 "Khe hở, vùng trống giữa các lô": "Vides, zones vides entre les lots",
 "Khi chọn lô trong bảng, bản đồ sẽ:": "Quand des lots sont sélectionnés dans la table, la carte :",
 "Khi sửa ô: gõ chữ Unicode, plugin lưu lại đúng bảng mã TCVN3 của cột": "En modifiant une cellule : tapez du texte Unicode, l'extension l'enregistre dans l'encodage TCVN3 de la colonne",
-"Khi thêm / xóa / đổi kiểu trường của bảng MapInfo, GDAL ghi tệp .DAT mới (….dat.tmp), xóa tệp .DAT cũ rồi đổi tên tệp mới — không kiểm hai bước đó. Windows không cho xóa / đổi tên tệp đang mở (QGIS mở nhiều kết nối tới cùng tệp, MapInfo, phần mềm đồng bộ…): tệp .TAB đã khai cấu trúc mới mà .DAT vẫn cấu trúc cũ → không đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Tín Đông ▸ Quản lý trường: sửa trên bản chép, kiểm từng lô rồi mới thay tệp, có nút Hoàn lại.": "Quand des champs d'une table MapInfo sont ajoutés / supprimés / changés de type, GDAL écrit un nouveau fichier .DAT (….dat.tmp), supprime l'ancien .DAT et renomme le nouveau — sans vérifier ces deux étapes. Windows ne permet pas de supprimer / renommer un fichier ouvert (QGIS ouvre plusieurs connexions au même fichier, MapInfo, logiciels de synchronisation…) : le .TAB déclare la nouvelle structure alors que le .DAT garde l'ancienne → la table devient illisible.\n\nModifiez plutôt les champs des tables MapInfo avec Tín Đông ▸ Gestionnaire de champs : il travaille sur une copie, vérifie chaque lot avant de remplacer les fichiers et a un bouton Annuler.",
+"Khi thêm / xóa / đổi kiểu trường của bảng MapInfo, GDAL ghi tệp .DAT mới (….dat.tmp), xóa tệp .DAT cũ rồi đổi tên tệp mới — không kiểm hai bước đó. Windows không cho xóa / đổi tên tệp đang mở (QGIS mở nhiều kết nối tới cùng tệp, MapInfo, phần mềm đồng bộ…): tệp .TAB đã khai cấu trúc mới mà .DAT vẫn cấu trúc cũ → không đọc được bảng.\n\nNên sửa trường bảng MapInfo bằng Forest and Parcel Toolkit ▸ Quản lý trường: sửa trên bản chép, kiểm từng lô rồi mới thay tệp, có nút Hoàn lại.": "Quand des champs d'une table MapInfo sont ajoutés / supprimés / changés de type, GDAL écrit un nouveau fichier .DAT (….dat.tmp), supprime l'ancien .DAT et renomme le nouveau — sans vérifier ces deux étapes. Windows ne permet pas de supprimer / renommer un fichier ouvert (QGIS ouvre plusieurs connexions au même fichier, MapInfo, logiciels de synchronisation…) : le .TAB déclare la nouvelle structure alors que le .DAT garde l'ancienne → la table devient illisible.\n\nModifiez plutôt les champs des tables MapInfo avec Forest and Parcel Toolkit ▸ Gestionnaire de champs : il travaille sur une copie, vérifie chaque lot avant de remplacer les fichiers et a un bouton Annuler.",
 "Khoảng chừa quanh lô, tính theo cạnh dài của lô. 25%: lô chiếm khoảng 2/3 khung; 100%: khoảng 1/3.": "Marge autour du lot, relative au grand côté du lot. 25 % : le lot remplit environ 2/3 de la vue ; 100 % : environ 1/3.",
 "Khoảng chừa quanh lô, tính theo cạnh dài của lô: kéo sang trái để zoom gần hơn, sang phải để thấy rộng hơn. Áp ngay cho lô đang chọn.": "Marge autour du lot, relative au grand côté du lot : glissez à gauche pour rapprocher, à droite pour voir plus large. Appliqué aussitôt au lot sélectionné.",
 "Khoảng trắng thừa, hoa thường lẫn lộn": "Espaces en trop, majuscules / minuscules mélangées",
@@ -853,7 +853,7 @@
 "Kiểm tra không xong: ": "La vérification n'a pas abouti : ",
 "Kiểm tra lại": "Vérifier à nouveau",
 "Kiểm tra lớp": "Vérifier la couche",
-"Kiểm tra lớp — Tín Đông": "Vérifier la couche — Tín Đông",
+"Kiểm tra lớp — Forest and Parcel Toolkit": "Vérifier la couche — Forest and Parcel Toolkit",
 "Kiểm tra lớp ▾": "Vérifier la couche ▾",
 "Kiểm tra toàn diện lớp": "Vérification complète de la couche",
 "Kiểm tra toàn diện lớp đang chọn. Mũi tên: nhận diện lớp, thống kê chi tiết": "Vérification complète de la couche sélectionnée. Flèche : identifier la couche, statistiques détaillées",
@@ -872,7 +872,7 @@
 "Kiểu tô:": "Style :",
 "Ký tự nối": "Séparateur",
 "Kết quả": "Résultat",
-"Kết quả rà soát Tín Đông": "Résultats de vérification Tín Đông",
+"Kết quả rà soát Forest and Parcel Toolkit": "Résultats de vérification Forest and Parcel Toolkit",
 "Kết quả tìm": "Résultats de la recherche",
 "Kết thúc bằng…": "Se termine par…",
 "Liên hệ": "Contact",
@@ -943,7 +943,7 @@
 "Lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp: sao lưu lô mới ra tệp, bỏ phần hỏng, giữ thay đổi hợp lệ rồi lưu; báo lớp nào cùng tệp đang nạp hai lần": "L'enregistrement échoue car des modifications visent des lots absents du fichier : sauvegarde les nouveaux lots dans un fichier, abandonne la partie cassée, garde les modifications valides et enregistre ; signale les couches chargées deux fois depuis le même fichier",
 "Lưu lỗi vì thay đổi trỏ tới lô không còn trong tệp: sao lưu lô mới, bỏ phần hỏng, lưu lại; báo lớp cùng tệp đang nạp hai lần": "L'enregistrement échoue car des modifications visent des lots absents du fichier : sauvegarder les nouveaux lots, abandonner la partie cassée, réenregistrer ; signale un fichier chargé deux fois comme deux couches",
 "Lưu lớp ngay sau khi ghi": "Enregistrer la couche juste après l'écriture",
-"Lưu mẫu nhãn — Tín Đông": "Enregistrer le modèle d'étiquettes — Tín Đông",
+"Lưu mẫu nhãn — Forest and Parcel Toolkit": "Enregistrer le modèle d'étiquettes — Forest and Parcel Toolkit",
 "Lưu nhãn lớp này thành mẫu…": "Enregistrer les étiquettes de cette couche comme modèle…",
 "Lưu thành": "Enregistrer sous",
 "Lưu thành mẫu…": "Enregistrer comme modèle…",
@@ -984,7 +984,7 @@
 "Lớp chưa có hệ tọa độ": "La couche n'a pas de système de coordonnées",
 "Lớp chưa có hệ tọa độ (hoặc hệ không đọc được): chọn đúng hệ VN-2000 / kinh tuyến trục theo hồ sơ trước khi làm việc khác": "La couche n'a pas de système de coordonnées (ou il est illisible) : choisissez le bon système VN-2000 / méridien central d'après les registres avant toute autre opération",
 "Lớp chưa có hệ tọa độ (hoặc hệ “Non-Earth”)": "La couche n'a pas de système de coordonnées (ou un système « non terrestre »)",
-"Lớp chưa có hệ tọa độ — gán hệ tọa độ trước (chuột phải lớp ▸ Tín Đông ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý).": "La couche n'a pas de système de coordonnées : définissez-en un d'abord (clic droit sur la couche ▸ Tín Đông ▸ Utiliser le système VN-2000 intégré à QGIS, ou la barre de suggestion).",
+"Lớp chưa có hệ tọa độ — gán hệ tọa độ trước (chuột phải lớp ▸ Forest and Parcel Toolkit ▸ Dùng hệ VN-2000 có sẵn của QGIS, hoặc thanh gợi ý).": "La couche n'a pas de système de coordonnées : définissez-en un d'abord (clic droit sur la couche ▸ Forest and Parcel Toolkit ▸ Utiliser le système VN-2000 intégré à QGIS, ou la barre de suggestion).",
 "Lớp chưa có hệ tọa độ: tự gán VN-2000 khi xác định chắc chắn được tỉnh": "Couches sans SCR : attribuer VN-2000 quand la province est certaine",
 "Lớp chỉ bắt điểm trong một khoảng tỷ lệ — tỷ lệ đang xem nằm ngoài khoảng đó.": "La couche n'accroche que dans une plage d'échelles — l'échelle actuelle est hors de celle-ci.",
 "Lớp còn thay đổi chưa lưu — lưu (hoặc bỏ) các thay đổi đó trước khi sửa cấu trúc trường": "La couche a des modifications non enregistrées : enregistrez-les (ou annulez-les) avant de changer la structure des champs",
@@ -1072,7 +1072,7 @@
 "Mẫu nhãn": "Modèle d'étiquettes",
 "Mẫu nhãn bạn đã lưu: chọn để nạp (loại bản đồ, mẫu dòng, trường, cỡ / màu chữ…) rồi bấm Áp dụng. Trường khác tên ở lớp này: plugin khớp tên gần, không có thì tự nhận theo nghĩa dòng và báo.": "Modèles d'étiquettes enregistrés : choisissez-en un à charger (type de carte, modèle de lignes, champs, taille / couleur du texte…), puis cliquez sur Appliquer. Champs nommés autrement dans cette couche : l'extension rapproche les noms semblables, sinon elle en choisit un selon le sens de la ligne et vous le signale.",
 "Mẫu nhãn của bạn": "Mes modèles d'étiquettes",
-"Mẫu nhãn của bạn — Tín Đông": "Mes modèles d'étiquettes — Tín Đông",
+"Mẫu nhãn của bạn — Forest and Parcel Toolkit": "Mes modèles d'étiquettes — Forest and Parcel Toolkit",
 "Mẫu trước → sau": "Exemple avant → après",
 "Mặc định": "Par défaut",
 "Mặc định cho mọi lớp. Từng lớp chọn riêng được: nút Lô đang chọn ▾ ▸ Chia nhóm bảng tổng hợp theo (nhớ theo cấu trúc lớp)": "Valeur par défaut pour toutes les couches. Chaque couche peut avoir la sienne : bouton Lots sélectionnés ▾ ▸ Grouper le tableau récapitulatif par (mémorisé par structure de couche)",
@@ -1086,7 +1086,7 @@
 "Mọi lớp, kể cả lớp tô phân loại (trạng thái, loài…)": "Toutes les couches, y compris catégorisées (état, essence…)",
 "Mọi mảnh thêm chữ: 5A, 5B, 5C…": "Chaque morceau reçoit une lettre : 5A, 5B, 5C…",
 "Mọi trường": "Tous les champs",
-"Mọi việc của Tín Đông cho lớp đang chọn (như chuột phải lớp ▸ Tín Đông)": "Toutes les commandes Tín Đông pour la couche sélectionnée (comme clic droit sur la couche ▸ Tín Đông)",
+"Mọi việc của Forest and Parcel Toolkit cho lớp đang chọn (như chuột phải lớp ▸ Forest and Parcel Toolkit)": "Toutes les commandes Forest and Parcel Toolkit pour la couche sélectionnée (comme clic droit sur la couche ▸ Forest and Parcel Toolkit)",
 "Mỗi loại tọa độ cần một trường riêng (đang trùng tên trường).": "Chaque coordonnée doit avoir son propre champ (noms en conflit).",
 "Mỗi lô một số (1, 2, 3…)": "Un numéro par lot (1, 2, 3…)",
 "Mỗi lần ghi một tệp .csv: FID, trường, giá trị cũ, giá trị mới, thời điểm — trong thư mục TinDong_NhatKy cạnh kho ảnh": "Un fichier .csv par écriture : FID, champ, ancienne valeur, nouvelle valeur, heure — dans le dossier TinDong_NhatKy à côté du stock d'images",
@@ -1152,7 +1152,7 @@
 "Nhãn nhanh (gắn theo gợi ý)": "Étiquettes rapides (comme suggéré)",
 "Nhãn nhanh (lớp đang chọn)": "Étiquettes rapides (couche active)",
 "Nhãn thông minh chỉ dùng trường có dữ liệu ở ít nhất mức này số lô.": "Les étiquettes intelligentes n'utilisent que les champs renseignés pour au moins cette part des lots.",
-"Nhãn thông minh — Tín Đông": "Étiquettes intelligentes — Tín Đông",
+"Nhãn thông minh — Forest and Parcel Toolkit": "Étiquettes intelligentes — Forest and Parcel Toolkit",
 "Nhãn thông minh…": "Étiquettes intelligentes…",
 "Nhãn đang hiện trường cá nhân: ": "Les étiquettes affichent des champs personnels : ",
 "Nhãn đủ các dòng khi bản đồ gần hơn tỷ lệ này (mặc định 1:10.000); xa hơn chỉ hiện mã. 0 = luôn đủ dòng.": "Les étiquettes affichent toutes les lignes quand la carte est plus proche que cette échelle (1:10 000 par défaut) ; au-delà, seulement le code. 0 = toujours toutes les lignes.",
@@ -1175,7 +1175,7 @@
 "Như lô bên cạnh": "Comme le lot voisin",
 "Như lần trước": "Comme la dernière fois",
 "Như đánh số lô kiểm kê rừng: từ trên xuống dưới, từ trái sang phải": "Comme la numérotation des lots de l'inventaire forestier : de haut en bas, de gauche à droite",
-"Nhảy tới tọa độ — Tín Đông": "Aller aux coordonnées — Tín Đông",
+"Nhảy tới tọa độ — Forest and Parcel Toolkit": "Aller aux coordonnées — Forest and Parcel Toolkit",
 "Nhảy tới tọa độ…": "Aller aux coordonnées…",
 "Nhấp lô nguồn trên bản đồ": "Cliquez sur le lot source sur la carte",
 "Nhấp lô đích để dán": "Cliquez sur un lot cible pour coller",
@@ -1190,7 +1190,7 @@
 "Nhận chữ ngay trong máy, không gửi ảnh đi đâu. Có sẵn: ": "Le texte est reconnu sur cet ordinateur, aucune image n'est envoyée. Disponibles : ",
 "Nhận diện lớp": "Identifier la couche",
 "Nhận diện lớp (loại bản đồ, trường)…": "Identifier la couche (type de carte, champs)…",
-"Nhận diện lớp — Tín Đông": "Identifier la couche — Tín Đông",
+"Nhận diện lớp — Forest and Parcel Toolkit": "Identifier la couche — Forest and Parcel Toolkit",
 "Nhận diện lớp: loại bản đồ, trường nào là gì (sửa nếu sai, nhớ theo cấu trúc)": "Identifier la couche : type de carte, rôle de chaque champ (corrigez si besoin, mémorisé selon la structure)",
 "Nhận được": "Détecté",
 "Nhập": "Importer",
@@ -1198,11 +1198,11 @@
 "Nhập tên trường kết quả.": "Saisissez le nom du champ résultat.",
 "Nhập tên trường đích.": "Saisissez le nom du champ cible.",
 "Nhập từ Excel": "Importer depuis Excel",
-"Nhập từ Excel để cập nhật thuộc tính — Tín Đông": "Importer depuis Excel pour mettre à jour les attributs — Tín Đông",
+"Nhập từ Excel để cập nhật thuộc tính — Forest and Parcel Toolkit": "Importer depuis Excel pour mettre à jour les attributs — Forest and Parcel Toolkit",
 "Nhập từ Excel để cập nhật thuộc tính…": "Importer depuis Excel pour mettre à jour les attributs…",
 "Nhập đủ tên các trường ghi tọa độ.": "Saisissez tous les noms des champs de coordonnées.",
 "Nhập ảnh thực địa (EXIF, ghép vết GPX)…": "Importer des photos de terrain (EXIF, correspondance avec la trace GPX)…",
-"Nhập ảnh thực địa — Tín Đông": "Importer des photos de terrain — Tín Đông",
+"Nhập ảnh thực địa — Forest and Parcel Toolkit": "Importer des photos de terrain — Forest and Parcel Toolkit",
 "Nhật ký nhập từ Excel": "Journal d'import Excel",
 "Nhỏ hơn hoặc bằng…": "Inférieur ou égal à…",
 "Nhỏ hơn…": "Inférieur à…",
@@ -1264,7 +1264,7 @@
 "QGIS không nhận đối tượng mới": "QGIS n'a pas accepté la nouvelle entité",
 "QGIS lưu theo thứ tự: đổi hình → đổi thuộc tính → xóa → THÊM lô mới. Một thay đổi trỏ tới lô mà tệp không còn (mã fid đã lệch) làm QGIS dừng ngay ở bước đầu, nên lô mới chưa được ghi.\n\nNguyên nhân thường gặp: cùng một tệp nạp thành hai lớp trong dự án (sửa / xóa ở lớp này, lớp kia vẫn giữ mã cũ); tệp bị chương trình khác sửa hoặc đồng bộ (OneDrive, Google Drive) khi đang mở; Shapefile / GeoJSON đánh lại số fid sau khi xóa.\n\n“Cứu lô mới và lưu lại”: sao lưu lô mới ra một tệp GeoPackage riêng, bỏ các thay đổi hỏng, giữ các thay đổi hợp lệ và lô mới, rồi lưu. Lịch sử hoàn tác của phiên cũ không còn.": "QGIS enregistre dans cet ordre : modifications de géométrie → modifications d'attributs → suppressions → AJOUT des nouveaux lots. Une modification visant un lot que le fichier n'a plus (fid décalé) arrête QGIS dès la première étape, et les nouveaux lots ne sont pas écrits.\n\nCauses fréquentes : le même fichier chargé comme deux couches dans le projet (modifié / supprimé dans une couche pendant que l'autre garde les anciens id) ; le fichier modifié par un autre logiciel ou synchronisé (OneDrive, Google Drive) pendant qu'il était ouvert ; Shapefile / GeoJSON qui renumérotent le fid après des suppressions.\n\n« Récupérer les nouveaux lots et réenregistrer » : sauvegarde les nouveaux lots dans un fichier GeoPackage séparé, abandonne les modifications cassées, garde les modifications valides et les nouveaux lots, puis enregistre. L'historique d'annulation de l'ancienne session est perdu.",
 "QGIS thường tự đóng gói Shapefile khi lưu; còn hàng đã xóa là lần đó không đóng gói được (thường do chương trình khác đang mở tệp). Ghi tệp mới cùng bảng mã, kiểm từng hàng rồi thay tệp gốc tại chỗ; bản tệp gốc cũ vào _td_saoluu.": "QGIS compacte d'habitude les Shapefile à l'enregistrement ; s'il reste des lignes supprimées, c'est qu'il n'a pas pu cette fois-là (souvent un autre logiciel avait le fichier ouvert). Écrit un nouveau fichier avec le même jeu de caractères, vérifie chaque ligne, puis remplace le fichier d'origine sur place ; l'ancien original va dans _td_saoluu.",
-"QGIS · Tín Đông": "QGIS · Tín Đông",
+"QGIS · Forest and Parcel Toolkit": "QGIS · Forest and Parcel Toolkit",
 "Quay lại kiểu trước khi tô": "Revenir au style d'avant la coloration",
 "Quy hoạch / phân loại rừng (3 loại rừng)": "Planification / classement forestier (3 types de forêt)",
 "Quy ước trục": "Convention des axes",
@@ -1274,7 +1274,7 @@
 "Quý tới": "Trimestre prochain",
 "Quản lý mẫu nhãn…": "Gérer les modèles d'étiquettes…",
 "Quản lý trường": "Gérer les champs",
-"Quản lý trường — Tín Đông": "Gestionnaire de champs — Tín Đông",
+"Quản lý trường — Forest and Parcel Toolkit": "Gestionnaire de champs — Forest and Parcel Toolkit",
 "Quản lý trường…": "Gérer les champs…",
 "Quản lý…": "Gérer…",
 "Ranh gần không chạm (D04) dưới": "Limites proches sans contact (D04) en dessous de",
@@ -1431,11 +1431,11 @@
 "Thông tin": "Informations",
 "Thông tin lô đang chọn trên bản đồ": "Infos du lot sélectionné sur la carte",
 "Thư mục": "Dossier",
-"Thư mục album — Tín Đông": "Dossier de l'album — Tín Đông",
+"Thư mục album — Forest and Parcel Toolkit": "Dossier de l'album — Forest and Parcel Toolkit",
 "Thư mục ghi tệp mới (tên tệp = tên lớp + đuôi định dạng)": "Dossier des nouveaux fichiers (nom = nom de la couche + extension du format)",
 "Thư mục ảnh": "Dossier des photos",
 "Thư mục ảnh mặc định": "Dossier photos par défaut",
-"Thư mục ảnh mới — Tín Đông": "Nouveau dossier de photos — Tín Đông",
+"Thư mục ảnh mới — Forest and Parcel Toolkit": "Nouveau dossier de photos — Forest and Parcel Toolkit",
 "Thư mục ảnh → lớp điểm có hướng chụp, giờ, lô, xã; ảnh không GPS ghép theo vết GPX": "Dossier de photos → couche de points avec direction, heure, lot, commune ; photos sans GPS associées à une trace GPX",
 "Thống kê": "Statistiques",
 "Thống kê chi tiết lớp → Excel": "Statistiques détaillées de la couche → Excel",
@@ -1470,8 +1470,8 @@
 "Trùng mã không liền nhau": "Même code, non contigus",
 "Trùng mã, không liền nhau": "Même code, non contigus",
 "Trước": "Avant",
-"Trước khi sửa lỗi (Tín Đông)": "Avant la correction des erreurs (Tín Đông)",
-"Trước khi tô (Tín Đông)": "Avant coloration (Tín Đông)",
+"Trước khi sửa lỗi (Forest and Parcel Toolkit)": "Avant la correction des erreurs (Forest and Parcel Toolkit)",
+"Trước khi tô (Forest and Parcel Toolkit)": "Avant coloration (Forest and Parcel Toolkit)",
 "Trước…": "Avant…",
 "Trường": "Champ",
 "Trường X": "Champ X",
@@ -1488,7 +1488,7 @@
 "Trường dữ liệu": "Champs de données",
 "Trường ghi số thứ tự": "Champ du numéro",
 "Trường hiện thêm": "Champs supplémentaires",
-"Trường hiện thêm khi chọn lô — Tín Đông": "Champs supplémentaires affichés pour les lots sélectionnés — Tín Đông",
+"Trường hiện thêm khi chọn lô — Forest and Parcel Toolkit": "Champs supplémentaires affichés pour les lots sélectionnés — Forest and Parcel Toolkit",
 "Trường khác": "Autres champs",
 "Trường khác…": "Autre champ…",
 "Trường kinh độ": "Champ longitude",
@@ -1565,7 +1565,7 @@
 "Tìm lô, đối tượng trên mọi lớp": "Rechercher des lots, des entités dans toutes les couches",
 "Tìm và thay trong bảng thuộc tính…": "Rechercher et remplacer dans la table attributaire…",
 "Tìm và thay trong trường": "Rechercher et remplacer dans les champs",
-"Tìm và thay trong trường — Tín Đông": "Rechercher et remplacer dans les champs — Tín Đông",
+"Tìm và thay trong trường — Forest and Parcel Toolkit": "Rechercher et remplacer dans les champs — Forest and Parcel Toolkit",
 "Tìm và thay — xem trước": "Rechercher et remplacer — aperçu",
 "Tìm – thay chữ trên nhiều trường, có xem trước từng ô; chuẩn hóa khoảng trắng, hoa thường; một bước hoàn tác": "Rechercher – remplacer du texte dans plusieurs champs, avec aperçu par cellule ; nettoyer les espaces et la casse ; une étape d'annulation",
 "Tình trạng": "État",
@@ -1580,31 +1580,31 @@
 "Tím nhạt": "Violet clair",
 "Tím nhạt → đậm": "Violet clair → foncé",
 "Tím than": "Violet foncé",
-"Tín Đông": "Tín Đông",
-"Tín Đông · chẩn đoán": "Tín Đông · diagnostic",
-"Tín Đông đã sẵn sàng: menu Tín Đông trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, chuột phải lớp ▸ Tín Đông. Ngôn ngữ: ": "Tín Đông est prêt : le menu Tín Đông dans la barre de menus, des boutons dans la table attributaire et le panneau Couches, clic droit sur une couche ▸ Tín Đông. Langue : ",
-"Tín Đông – Xuất Excel": "Tín Đông – Export vers Excel",
-"Tín Đông — Bắt điểm": "Tín Đông — Accrochage",
-"Tín Đông — tìm lô, đối tượng trên các lớp đang bật": "Tín Đông — rechercher des lots et des entités dans les couches visibles",
-"Tín Đông — which layer the feature under the pointer belongs to, which layers have selected features. Click: highlight the layer in the Layers panel. Right-click: options.": "Tín Đông — à quelle couche appartient l'entité sous le pointeur, quelles couches ont des entités sélectionnées. Clic : mettre la couche en évidence dans le panneau Couches. Clic droit : options.",
-"Tín Đông — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: sáng lớp trong bảng Lớp. Chuột phải: tùy chọn.": "Tín Đông — à quelle couche appartient l'entité sous le pointeur, quelles couches ont des entités sélectionnées. Clic : mettre la couche en évidence dans le panneau Couches. Clic droit : options.",
-"Tín Đông ▾ (đủ mục chuột phải)": "Tín Đông ▾ (tous les éléments du clic droit)",
-"Tín Đông: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi biểu mẫu.\nTắt: hộp như QGIS gốc, không tính gì thêm. Bật lại ngay tại đây.\nẨn ô này: Cài đặt ▸ Biểu mẫu · Mã lô · Kiểu mẫu.": "Tín Đông : activer / désactiver les suggestions de remplissage (la barre « Remplir les sûres… » et les boutons ▾ à côté des cases) dans tous les formulaires.\nDésactivé : la boîte est comme dans QGIS standard, rien de plus n'est calculé. Réactivez-le ici même.\nMasquer cette case : Paramètres ▸ Formulaires · Numérotation des lots · Protection des modifications.",
-"Tín Đông: chuyển mã chữ": "Tín Đông : convertir l'encodage du texte",
-"Tín Đông: chuyển mã chữ và lưu": "Tín Đông : convertir l'encodage du texte et enregistrer",
-"Tín Đông: chữ Unicode → TCVN3 (khớp lớp)": "Tín Đông : texte Unicode → TCVN3 (pour correspondre à la couche)",
-"Tín Đông: dọn lớp (như Pack Table)": "Tín Đông : nettoyer la couche (comme Pack Table)",
-"Tín Đông: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)": "Tín Đông : reconstruire la session d'édition après une erreur d'enregistrement (abandonner les modifications qui visent des entités disparues)",
-"Tín Đông: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục mã và giá trị hay dùng. Bấm ▾ cạnh từng ô để chọn.": "Tín Đông : suggestions de remplissage d'après la géométrie du lot, les limites communales, les autres couches ouvertes, le lot voisin, les listes de codes et les valeurs fréquentes. Cliquez sur ▾ à côté de chaque case pour choisir.",
-"Tín Đông: nhập ảnh thực địa": "Tín Đông : importer des photos de terrain",
-"Tín Đông: sửa cấu trúc trường": "Tín Đông : modifier la structure des champs",
-"Tín Đông: sửa lỗi an toàn": "Tín Đông : correction sûre",
-"Tín Đông: tìm lại thư mục ảnh": "Tín Đông : retrouver le dossier des photos",
-"Tín Đông: xóa hàng không có hình": "Tín Đông : supprimer les lignes sans géométrie",
-"Tín Đông: xóa hàng trống": "Tín Đông : supprimer les lignes vides",
-"Tín Đông: đánh số lô": "Tín Đông : numéroter les lots",
-"Tín Đông: đọc bảng tọa độ từ ảnh": "Tín Đông : lire une table de coordonnées depuis une image",
-"Tín Đông: đủ dòng": "Tín Đông : toutes les lignes",
+"Forest and Parcel Toolkit": "Forest and Parcel Toolkit",
+"Forest and Parcel Toolkit · chẩn đoán": "Forest and Parcel Toolkit · diagnostic",
+"Forest and Parcel Toolkit đã sẵn sàng: menu Forest and Parcel Toolkit trên thanh menu, nút trên bảng thuộc tính và bảng Lớp, chuột phải lớp ▸ Forest and Parcel Toolkit. Ngôn ngữ: ": "Forest and Parcel Toolkit est prêt : le menu Forest and Parcel Toolkit dans la barre de menus, des boutons dans la table attributaire et le panneau Couches, clic droit sur une couche ▸ Forest and Parcel Toolkit. Langue : ",
+"Forest and Parcel Toolkit – Xuất Excel": "Forest and Parcel Toolkit – Export vers Excel",
+"Forest and Parcel Toolkit — Bắt điểm": "Forest and Parcel Toolkit — Accrochage",
+"Forest and Parcel Toolkit — tìm lô, đối tượng trên các lớp đang bật": "Forest and Parcel Toolkit — rechercher des lots et des entités dans les couches visibles",
+"Forest and Parcel Toolkit — which layer the feature under the pointer belongs to, which layers have selected features. Click: highlight the layer in the Layers panel. Right-click: options.": "Forest and Parcel Toolkit — à quelle couche appartient l'entité sous le pointeur, quelles couches ont des entités sélectionnées. Clic : mettre la couche en évidence dans le panneau Couches. Clic droit : options.",
+"Forest and Parcel Toolkit — đối tượng dưới con trỏ thuộc lớp nào, lớp nào đang có đối tượng được chọn. Nhấp: sáng lớp trong bảng Lớp. Chuột phải: tùy chọn.": "Forest and Parcel Toolkit — à quelle couche appartient l'entité sous le pointeur, quelles couches ont des entités sélectionnées. Clic : mettre la couche en évidence dans le panneau Couches. Clic droit : options.",
+"Forest and Parcel Toolkit ▾ (đủ mục chuột phải)": "Forest and Parcel Toolkit ▾ (tous les éléments du clic droit)",
+"Forest and Parcel Toolkit: bật / tắt gợi ý điền thuộc tính (thanh “Điền chắc chắn…” và nút ▾ cạnh ô) cho mọi biểu mẫu.\nTắt: hộp như QGIS gốc, không tính gì thêm. Bật lại ngay tại đây.\nẨn ô này: Cài đặt ▸ Biểu mẫu · Mã lô · Kiểu mẫu.": "Forest and Parcel Toolkit : activer / désactiver les suggestions de remplissage (la barre « Remplir les sûres… » et les boutons ▾ à côté des cases) dans tous les formulaires.\nDésactivé : la boîte est comme dans QGIS standard, rien de plus n'est calculé. Réactivez-le ici même.\nMasquer cette case : Paramètres ▸ Formulaires · Numérotation des lots · Protection des modifications.",
+"Forest and Parcel Toolkit: chuyển mã chữ": "Forest and Parcel Toolkit : convertir l'encodage du texte",
+"Forest and Parcel Toolkit: chuyển mã chữ và lưu": "Forest and Parcel Toolkit : convertir l'encodage du texte et enregistrer",
+"Forest and Parcel Toolkit: chữ Unicode → TCVN3 (khớp lớp)": "Forest and Parcel Toolkit : texte Unicode → TCVN3 (pour correspondre à la couche)",
+"Forest and Parcel Toolkit: dọn lớp (như Pack Table)": "Forest and Parcel Toolkit : nettoyer la couche (comme Pack Table)",
+"Forest and Parcel Toolkit: dựng lại phiên sửa sau lỗi lưu (bỏ thay đổi trỏ tới đối tượng không còn)": "Forest and Parcel Toolkit : reconstruire la session d'édition après une erreur d'enregistrement (abandonner les modifications qui visent des entités disparues)",
+"Forest and Parcel Toolkit: gợi ý điền thuộc tính theo hình lô, ranh xã, lớp khác đang mở, lô bên cạnh, danh mục mã và giá trị hay dùng. Bấm ▾ cạnh từng ô để chọn.": "Forest and Parcel Toolkit : suggestions de remplissage d'après la géométrie du lot, les limites communales, les autres couches ouvertes, le lot voisin, les listes de codes et les valeurs fréquentes. Cliquez sur ▾ à côté de chaque case pour choisir.",
+"Forest and Parcel Toolkit: nhập ảnh thực địa": "Forest and Parcel Toolkit : importer des photos de terrain",
+"Forest and Parcel Toolkit: sửa cấu trúc trường": "Forest and Parcel Toolkit : modifier la structure des champs",
+"Forest and Parcel Toolkit: sửa lỗi an toàn": "Forest and Parcel Toolkit : correction sûre",
+"Forest and Parcel Toolkit: tìm lại thư mục ảnh": "Forest and Parcel Toolkit : retrouver le dossier des photos",
+"Forest and Parcel Toolkit: xóa hàng không có hình": "Forest and Parcel Toolkit : supprimer les lignes sans géométrie",
+"Forest and Parcel Toolkit: xóa hàng trống": "Forest and Parcel Toolkit : supprimer les lignes vides",
+"Forest and Parcel Toolkit: đánh số lô": "Forest and Parcel Toolkit : numéroter les lots",
+"Forest and Parcel Toolkit: đọc bảng tọa độ từ ảnh": "Forest and Parcel Toolkit : lire une table de coordonnées depuis une image",
+"Forest and Parcel Toolkit: đủ dòng": "Forest and Parcel Toolkit : toutes les lignes",
 "Tính kết quả trên lớp, hiện bảng các ô sẽ đổi (chưa ghi gì)": "Calculer le résultat sur la couche et montrer les cellules qui changeront (rien n'est encore écrit)",
 "Tính lại (hỏi)": "Recalculer (demander)",
 "Tính theo độ rộng bạn đặt": "Calculé avec la largeur que vous avez définie",
@@ -1617,7 +1617,7 @@
 "Tô màu lớp đang chọn: theo trường đáng tô (trạng thái, loài, năm trồng…) hoặc viền, theo Cài đặt (bấm lại: màu khác). Mũi tên: tô theo trường, kiểu gốc, tùy chỉnh, mọi lớp đang mở": "Colorer la couche sélectionnée : selon le champ qui mérite le plus d'être coloré (état, essence, année de plantation…) ou en contours, selon les Paramètres (nouveau clic : autres couleurs). Flèche : colorer par champ, style d'origine, personnaliser, toutes les couches ouvertes",
 "Tô màu theo trường (tự chọn thông minh)": "Colorer par champ (choix intelligent)",
 "Tô màu theo trường (tự chọn thông minh)…": "Colorer par champ (choix intelligent)…",
-"Tô màu theo trường — Tín Đông": "Colorer par champ — Tín Đông",
+"Tô màu theo trường — Forest and Parcel Toolkit": "Colorer par champ — Forest and Parcel Toolkit",
 "Tô màu theo trường…": "Colorer par champ…",
 "Tô màu theo trạng thái, loài cây, năm trồng, cấp tuổi… — plugin chọn trường đáng tô, chia nhóm, chọn màu; đổi gì áp ngay; kiểu cũ cất để quay lại": "Colorer par état, essence, année de plantation, classe d'âge… — l'extension choisit le champ, les classes et les couleurs ; les changements s'appliquent aussitôt ; l'ancien style est gardé pour revenir",
 "Tô màu viền lớp đang chọn": "Contour de la couche sélectionnée",
@@ -1632,7 +1632,7 @@
 "Tô theo trường": "Colorer par champ",
 "Tô viền mọi lớp đang mở": "Contour de toutes les couches ouvertes",
 "Tùy chỉnh viền (màu, độ dày, nét)…": "Personnaliser le contour (couleur, épaisseur, style de ligne)…",
-"Tùy chỉnh viền — Tín Đông": "Personnaliser le contour — Tín Đông",
+"Tùy chỉnh viền — Forest and Parcel Toolkit": "Personnaliser le contour — Forest and Parcel Toolkit",
 "Tùy chỉnh viền…": "Personnaliser le contour…",
 "Tùy chỉnh…": "Personnalisé…",
 "Tùy chọn bảng thuộc tính (tự zoom, tô lô lọc)…": "Options de la table attributaire (zoom automatique, surligner les lots filtrés)…",
@@ -1671,7 +1671,7 @@
 "Tọa độ · Ảnh thực địa · Bắt điểm": "Coordonnées · Photos de terrain · Accrochage",
 "Tọa độ đo VN-2000 mà tệp ghi nhầm datum: vị trí trên bản đồ dời ≈ 225 m về đúng chỗ. Bỏ tích nếu bạn có lớp số hóa theo WGS 84 trên phép chiếu TM-3.": "Coordonnées VN-2000 dont le fichier déclare un mauvais datum : la position sur la carte se déplace d'environ 225 m au bon endroit. Décochez si vous avez des couches numérisées en WGS 84 sur une projection TM-3.",
 "Tọa độ đỉnh": "Coordonnées des sommets",
-"Tọa độ — Tín Đông": "Coordonnées — Tín Đông",
+"Tọa độ — Forest and Parcel Toolkit": "Coordonnées — Forest and Parcel Toolkit",
 "Tổng cộng": "Total général",
 "Tổng diện tích: ": "Surface totale : ",
 "Tổng hợp": "Récapitulatif",
@@ -1752,7 +1752,7 @@
 "VÀ": "ET",
 "Vàng": "Jaune",
 "Vàng → cam → nâu": "Jaune → orange → brun",
-"Vì sao không bắt được điểm? — Tín Đông": "Pourquoi l'accrochage ne marche pas ? — Tín Đông",
+"Vì sao không bắt được điểm? — Forest and Parcel Toolkit": "Pourquoi l'accrochage ne marche pas ? — Forest and Parcel Toolkit",
 "Vì sao không bắt được điểm?…": "Pourquoi l'accrochage ne fonctionne-t-il pas ?…",
 "Vì sao?": "Pourquoi ?",
 "Vì sao…": "Pourquoi…",
@@ -2327,7 +2327,7 @@
 "Đánh số lô": "Numérotation des lots",
 "Đánh số lô (mã lô)…": "Numéroter les lots (codes de lot)…",
 "Đánh số lô cho cả lớp…": "Numéroter les lots de toute la couche…",
-"Đánh số lô — Tín Đông": "Numéroter les lots — Tín Đông",
+"Đánh số lô — Forest and Parcel Toolkit": "Numéroter les lots — Forest and Parcel Toolkit",
 "Đánh số lô — mặc định": "Numérotation des lots — valeurs par défaut",
 "Đánh số lô…": "Numéroter les lots…",
 "Đánh số thứ tự lô (nhiều tiêu chí)": "Numéroter les lots en séquence (plusieurs critères)",
@@ -2403,7 +2403,7 @@
 "Định dạng / nguồn của lớp không cho đổi tên trường (lưu thành GeoPackage trước)": "Le format / la source de la couche ne permet pas de renommer les champs (enregistrez d'abord en GeoPackage)",
 "Định dạng, dung lượng, số đối tượng": "Format, taille, nombre d'entités",
 "Đọc": "Lire",
-"Đọc bảng tọa độ từ ảnh — Tín Đông": "Lire une table de coordonnées depuis une image — Tín Đông",
+"Đọc bảng tọa độ từ ảnh — Forest and Parcel Toolkit": "Lire une table de coordonnées depuis une image — Forest and Parcel Toolkit",
 "Đọc theo": "Lire comme",
 "Đọc tọa độ từ ảnh": "Lire des coordonnées sur une image",
 "Đọc tọa độ từ ảnh chụp (không dùng AI)…": "Lire des coordonnées sur une photo (sans IA)…",
@@ -2471,7 +2471,7 @@
 "Ảnh chụp cách điểm vết GPX gần nhất quá mức này thì không gán tọa độ (mặc định 300 giây). Tăng → gán được nhiều ảnh hơn nhưng có thể sai vị trí.": "Les photos prises à plus de cette valeur du point GPX le plus proche ne reçoivent pas de coordonnées (300 secondes par défaut). Plus grand → plus de photos placées, mais peut-être au mauvais endroit.",
 "Ảnh có GPS thành lớp điểm có mũi tên hướng chụp, tự gắn lô và xã. Ảnh gốc giữ nguyên chỗ cũ, plugin chỉ đọc thông tin EXIF. Ảnh không có GPS có thể lấy tọa độ từ vết GPX của máy định vị theo giờ chụp.": "Les photos avec GPS deviennent une couche de points avec des flèches indiquant la direction de prise de vue, liées automatiquement aux lots et aux communes. Les photos d'origine restent où elles sont, l'extension lit seulement leurs informations EXIF. Les photos sans GPS peuvent obtenir des coordonnées depuis la trace GPX d'un récepteur GPS selon l'heure de prise de vue.",
 "Ảnh thực địa": "Photos de terrain",
-"Ảnh thực địa — Tín Đông": "Photos de terrain — Tín Đông",
+"Ảnh thực địa — Forest and Parcel Toolkit": "Photos de terrain — Forest and Parcel Toolkit",
 "ảnh": "photos",
 "ảnh không có tọa độ GPS": "la photo n'a pas de coordonnées GPS",
 "ảnh thực địa": "photos de terrain",
@@ -2488,8 +2488,8 @@
 "lang": "fr",
 "mau": [
 [
-"Tín Đông cần QGIS {0} trở lên; máy này đang chạy QGIS {1} (Python {2}). Một số chức năng và hộp thoại có thể lỗi. Nên cài QGIS bản LTR mới từ qgis.org rồi cài lại plugin.",
-"Tín Đông nécessite QGIS {0} ou plus récent ; cet ordinateur utilise QGIS {1} (Python {2}). Certaines fonctions et boîtes de dialogue peuvent échouer. Installez une version LTR récente de QGIS depuis qgis.org, puis réinstallez l'extension."
+"Forest and Parcel Toolkit cần QGIS {0} trở lên; máy này đang chạy QGIS {1} (Python {2}). Một số chức năng và hộp thoại có thể lỗi. Nên cài QGIS bản LTR mới từ qgis.org rồi cài lại plugin.",
+"Forest and Parcel Toolkit nécessite QGIS {0} ou plus récent ; cet ordinateur utilise QGIS {1} (Python {2}). Certaines fonctions et boîtes de dialogue peuvent échouer. Installez une version LTR récente de QGIS depuis qgis.org, puis réinstallez l'extension."
 ],
 [
 "Diện tích: tính phẳng trên hệ tọa độ chiếu của lớp, {0}.",
@@ -3048,8 +3048,8 @@
 " (GDAL installé avec NumPy {0})"
 ],
 [
-"NumPy {0} ở {1} được nạp trước NumPy {2} cài cùng GDAL của QGIS; phần nối NumPy của GDAL (gdal_array) hỏng, công cụ QGIS hay plugin khác dùng nó sẽ hiện hộp lỗi \"AttributeError … 'write'\". Tín Đông không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, đổi tên thư mục {3} (vd thêm _cu) cùng thư mục numpy-*.dist-info, numpy.libs bên cạnh nếu có, rồi mở lại QGIS",
-"NumPy {0} dans {1} est chargé avant NumPy {2} installé avec le GDAL de QGIS ; le pont NumPy de GDAL (gdal_array) est cassé et les outils QGIS ou autres extensions qui l'utilisent affichent une erreur « AttributeError … 'write' ». Tín Đông n'utilise pas gdal_array et continue donc de fonctionner. Pour corriger : fermez QGIS, renommez le dossier {3} (par ex. ajoutez _old) ainsi que les dossiers numpy-*.dist-info et numpy.libs voisins s'il y en a, puis rouvrez QGIS"
+"NumPy {0} ở {1} được nạp trước NumPy {2} cài cùng GDAL của QGIS; phần nối NumPy của GDAL (gdal_array) hỏng, công cụ QGIS hay plugin khác dùng nó sẽ hiện hộp lỗi \"AttributeError … 'write'\". Forest and Parcel Toolkit không dùng gdal_array nên vẫn chạy. Cách sửa: đóng QGIS, đổi tên thư mục {3} (vd thêm _cu) cùng thư mục numpy-*.dist-info, numpy.libs bên cạnh nếu có, rồi mở lại QGIS",
+"NumPy {0} dans {1} est chargé avant NumPy {2} installé avec le GDAL de QGIS ; le pont NumPy de GDAL (gdal_array) est cassé et les outils QGIS ou autres extensions qui l'utilisent affichent une erreur « AttributeError … 'write' ». Forest and Parcel Toolkit n'utilise pas gdal_array et continue donc de fonctionner. Pour corriger : fermez QGIS, renommez le dossier {3} (par ex. ajoutez _old) ainsi que les dossiers numpy-*.dist-info et numpy.libs voisins s'il y en a, puis rouvrez QGIS"
 ],
 [
 "Hệ tùy biến Transverse Mercator kinh tuyến trục {0} – không có mã EPSG VN-2000 / TM-3 tương ứng",
@@ -3100,16 +3100,16 @@
 "Le champ {0} est une donnée personnelle ({1}) : non mis dans les étiquettes"
 ],
 [
-"Tín Đông: chỉ mã ({0}–{1})",
-"Tín Đông : code seul ({0}–{1})"
+"Forest and Parcel Toolkit: chỉ mã ({0}–{1})",
+"Forest and Parcel Toolkit : code seul ({0}–{1})"
 ],
 [
-"Tín Đông: mã ở lô đủ lớn ({0}–{1})",
-"Tín Đông : code sur les lots assez grands ({0}–{1})"
+"Forest and Parcel Toolkit: mã ở lô đủ lớn ({0}–{1})",
+"Forest and Parcel Toolkit : code sur les lots assez grands ({0}–{1})"
 ],
 [
-"Tín Đông: đủ dòng (gần hơn {0})",
-"Tín Đông : toutes les lignes (plus près que {0})"
+"Forest and Parcel Toolkit: đủ dòng (gần hơn {0})",
+"Forest and Parcel Toolkit : toutes les lignes (plus près que {0})"
 ],
 [
 "chỉ mã tới {0}",
@@ -3776,16 +3776,16 @@
 "Filtre façon Excel dans la table attributaire : {0}"
 ],
 [
-": Tín Đông — {0} · {1}",
-" : Tín Đông — {0} · {1}"
+": Forest and Parcel Toolkit — {0} · {1}",
+" : Forest and Parcel Toolkit — {0} · {1}"
 ],
 [
-"<b style='font-size:15pt'>Tín Đông</b><br>{0} {1}",
-"<b style='font-size:15pt'>Tín Đông</b><br>{0} {1}"
+"<b style='font-size:15pt'>Forest and Parcel Toolkit</b><br>{0} {1}",
+"<b style='font-size:15pt'>Forest and Parcel Toolkit</b><br>{0} {1}"
 ],
 [
-"{0}: Tín Đông — {1} · {2}",
-"{0} : Tín Đông — {1} · {2}"
+"{0}: Forest and Parcel Toolkit — {1} · {2}",
+"{0} : Forest and Parcel Toolkit — {1} · {2}"
 ],
 [
 "Lô fid {0} đã có đúng các giá trị này.",
@@ -4452,8 +4452,8 @@
 "Sauvetage impossible : {0}."
 ],
 [
-"Chưa khôi phục được: {0}. Mở Tín Đông ▸ Quản lý trường (hoặc Bản sao lưu…) để chọn bản khác.",
-"Restauration impossible : {0}. Ouvrez Tín Đông ▸ Gestionnaire de champs (ou Sauvegardes…) pour choisir une autre copie."
+"Chưa khôi phục được: {0}. Mở Forest and Parcel Toolkit ▸ Quản lý trường (hoặc Bản sao lưu…) để chọn bản khác.",
+"Restauration impossible : {0}. Ouvrez Forest and Parcel Toolkit ▸ Gestionnaire de champs (ou Sauvegardes…) pour choisir une autre copie."
 ],
 [
 "Chưa làm được (đang có thay đổi chưa lưu): {0}",
@@ -4764,8 +4764,8 @@
 "Rechercher parmi {0} valeurs existantes…"
 ],
 [
-"Tín Đông: điền {0} cho từng lô",
-"Tín Đông : remplir {0} pour chaque lot"
+"Forest and Parcel Toolkit: điền {0} cho từng lô",
+"Forest and Parcel Toolkit : remplir {0} pour chaque lot"
 ],
 [
 "Tự điền: {0} ({1}). Bấm để chọn giá trị khác.",
@@ -4840,8 +4840,8 @@
 "Erreur — {0}"
 ],
 [
-"“{0}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Tín Đông”.",
-"« {0} » a rencontré une erreur. Tous les détails sont dans Journal ▸ onglet « Tín Đông »."
+"“{0}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Forest and Parcel Toolkit”.",
+"« {0} » a rencontré une erreur. Tous les détails sont dans Journal ▸ onglet « Forest and Parcel Toolkit »."
 ],
 [
 "“{0}” gặp lỗi: {1}",
@@ -5076,8 +5076,8 @@
 "l'expression personnalisée échoue sur cette couche ({0}) → ajouté avec un modèle de lignes"
 ],
 [
-"{0} chưa làm được: {1} — chi tiết ở Nhật ký ▸ Tín Đông.",
-"{0} n'a pas pu être effectué : {1} — détails dans Journal ▸ Tín Đông."
+"{0} chưa làm được: {1} — chi tiết ở Nhật ký ▸ Forest and Parcel Toolkit.",
+"{0} n'a pas pu être effectué : {1} — détails dans Journal ▸ Forest and Parcel Toolkit."
 ],
 [
 "{0} lỗi: {1}\n{2}",
@@ -5176,8 +5176,8 @@
 "Désélectionné dans {0} couches visibles."
 ],
 [
-"Tín Đông — {0}",
-"Tín Đông — {0}"
+"Forest and Parcel Toolkit — {0}",
+"Forest and Parcel Toolkit — {0}"
 ],
 [
 "{0}. Nhớ làm kiểu mặc định khi tô theo trường.",
@@ -5788,12 +5788,12 @@
 "Impossible d'écrire le fichier Excel :\n{0}\n\n{1}"
 ],
 [
-"QGIS {0} · plugin Tín Đông {1}",
-"QGIS {0} · extension Tín Đông {1}"
+"QGIS {0} · plugin Forest and Parcel Toolkit {1}",
+"QGIS {0} · extension Forest and Parcel Toolkit {1}"
 ],
 [
-"Tín Đông {0}",
-"Tín Đông {0}"
+"Forest and Parcel Toolkit {0}",
+"Forest and Parcel Toolkit {0}"
 ],
 [
 "Tệp “{0}” đang mở (Excel khóa tệp) nên đã ghi sang “{1}”.",
