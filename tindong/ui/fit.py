@@ -222,6 +222,6 @@ def show(dlg) -> None:
     _m(dlg, "raise_")
 
 
-def exec_(dlg) -> int:
+def exec_modal(dlg) -> int:
     prepare(dlg, modal=True)
     return _m(dlg, "exec") if hasattr(type(dlg), "exec") else _m(dlg, "exec_")

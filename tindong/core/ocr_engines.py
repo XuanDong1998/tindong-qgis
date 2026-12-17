@@ -12,7 +12,7 @@ from __future__ import annotations
 import json
 import os
 import shutil
-import subprocess
+import subprocess  # nosec B404 - only runs local OCR tools (PowerShell / Tesseract) with fixed argument lists
 import tempfile
 from dataclasses import dataclass, field
 
@@ -146,7 +146,7 @@ def run_windows(image_path: str, lang: str = "", timeout: int = 90) -> OcrResult
         f.write(PS_SCRIPT)
     exe = shutil.which("powershell") or "powershell"
     try:
-        p = subprocess.run([exe, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps,
+        p = subprocess.run([exe, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps,  # nosec B603 - argument list, no shell; executable is a local OCR tool, not user text
                             "-ImagePath", os.path.abspath(image_path), "-Lang", lang], capture_output=True,
                            timeout=timeout, **_no_window())
         out = p.stdout.decode("utf-8", errors="replace")
@@ -176,7 +176,7 @@ def tesseract_path() -> str | None:
 
 def tesseract_langs(exe: str) -> list:
     try:
-        p = subprocess.run([exe, "--list-langs"], capture_output=True, timeout=20, **_no_window())
+        p = subprocess.run([exe, "--list-langs"], capture_output=True, timeout=20, **_no_window())  # nosec B603 - argument list, no shell; executable is a local OCR tool, not user text
         lines = p.stdout.decode("utf-8", errors="replace").splitlines()
         return [ln.strip() for ln in lines[1:] if ln.strip()]
     except (OSError, subprocess.TimeoutExpired):
@@ -205,7 +205,7 @@ def run_tesseract(image_path: str, timeout: int = 120) -> OcrResult:
     langs = tesseract_langs(exe)
     lang = "+".join(x for x in ("vie", "eng") if x in langs) or "eng"
     try:
-        p = subprocess.run([exe, os.path.abspath(image_path), "stdout", "--psm", "6", "-l", lang, "-c",
+        p = subprocess.run([exe, os.path.abspath(image_path), "stdout", "--psm", "6", "-l", lang, "-c",  # nosec B603 - argument list, no shell; executable is a local OCR tool, not user text
                             "preserve_interword_spaces=1", "tsv"], capture_output=True, timeout=timeout,
                            **_no_window())
         if p.returncode != 0:

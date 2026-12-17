@@ -489,7 +489,7 @@ def _format(size_pt: float, on_imagery: bool, bold: bool = False, color: str = "
     tf.setFont(f)
     tf.setSize(size_pt)
     try:
-        tf.setSizeUnit(QgsUnitTypes.RenderPoints)
+        tf.setSizeUnit(QgsUnitTypes.RenderUnit.RenderPoints)
     except Exception as _td_e:  # noqa: BLE001
         _log_note("core.labels:_format", _td_e)
     txt = color or ("#ffffff" if on_imagery else "#1a1a1a")
@@ -521,9 +521,9 @@ def _settings(layer, expr: str, size_pt: float, on_imagery: bool, geom: str, bol
             s.placement = LP.Line if geom == "line" else LP.OrderedPositionsAroundPoint
         s.multilineAlign = Qgis.LabelMultiLineAlignment.Center
     except AttributeError:
-        s.placement = QgsPalLayerSettings.OverPoint if geom == "polygon" else (
-            QgsPalLayerSettings.Line if geom == "line" else QgsPalLayerSettings.OrderedPositionsAroundPoint)
-        s.multilineAlign = QgsPalLayerSettings.MultiCenter
+        s.placement = QgsPalLayerSettings.Placement.OverPoint if geom == "polygon" else (
+            QgsPalLayerSettings.Placement.Line if geom == "line" else QgsPalLayerSettings.Placement.OrderedPositionsAroundPoint)
+        s.multilineAlign = QgsPalLayerSettings.MultiLineAlign.MultiCenter
     s.centroidInside = True
     s.centroidWhole = False
     if fit_inside and geom == "polygon":

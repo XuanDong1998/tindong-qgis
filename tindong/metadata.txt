@@ -3,7 +3,7 @@ name=Tín Đông
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
 supportsQt6=True
-version=1.0.0
+version=1.0.1
 author=Tín Đông
 email=xuandong08@gmail.com
 description=Everyday tools for forest-lot and land-parcel maps: VN-2000 coordinates, TCVN3 text, Excel-style attribute table, field photos and layer checks, in six languages.
@@ -19,7 +19,10 @@ about=Tín Đông adds everyday tools for forest-lot (stand) and land-parcel map
 tracker=https://github.com/XuanDong1998/tindong-qgis/issues
 repository=https://github.com/XuanDong1998/tindong-qgis
 homepage=https://github.com/XuanDong1998/tindong-qgis
-changelog=1.0.0
+changelog=1.0.1
+    - Security scan clean-up: no silent try/except/pass, no assert, documented local OCR process calls.
+    - Qt6 / QGIS 4: fully scoped enum names and exec() instead of exec_(); no change in behaviour.
+    1.0.0
     - First public release.
     - Attribute table toolbar: TCVN3 to Unicode, Excel-style filter, auto zoom, highlight filtered lots, Excel export and import, area summary table, tidy layer.
     - Layers panel buttons, layer menu and layer context menu: colors, labels, color by field, layer identification, selected-lot information, text-encoding conversion, open folder, snapping, field manager, lot numbering, find and replace, attribute brush, form suggestions.

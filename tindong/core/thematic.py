@@ -16,6 +16,8 @@ Phần này:
 """
 from __future__ import annotations
 
+import contextlib
+
 import math
 import re
 import unicodedata
@@ -204,10 +206,8 @@ class Stats:
         else:
             s = str(v)
             if self.decode is not None:
-                try:
+                with contextlib.suppress(Exception):  # im lặng có chủ ý: chữ không đổi được thì giữ nguyên như đang lưu
                     s = self.decode(s)
-                except Exception:  # im lặng có chủ ý: chữ không đổi được thì giữ nguyên như đang lưu
-                    pass
             label = re.sub(r"\s+", " ", unicodedata.normalize("NFC", s)).strip()
             if not label:
                 self.nulls += 1

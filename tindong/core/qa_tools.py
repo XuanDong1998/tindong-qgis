@@ -156,8 +156,8 @@ def _polygonal(g, kind: str):
     """Giữ phần cùng loại hình (makeValid có thể trả GeometryCollection lẫn đường, điểm)."""
     if g is None or g.isEmpty():
         return None
-    want = {"polygon": QgsWkbTypes.PolygonGeometry, "line": QgsWkbTypes.LineGeometry,
-            "point": QgsWkbTypes.PointGeometry}.get(kind)
+    want = {"polygon": QgsWkbTypes.GeometryType.PolygonGeometry, "line": QgsWkbTypes.GeometryType.LineGeometry,
+            "point": QgsWkbTypes.GeometryType.PointGeometry}.get(kind)
     if want is None or g.type() == want:
         return g
     try:
@@ -175,7 +175,7 @@ def _buffer(g, dist: float):
 
         return g.buffer(dist, 1, Qgis.EndCapStyle.Square, Qgis.JoinStyle.Miter, 2.0)
     except (AttributeError, TypeError):
-        return g.buffer(dist, 1, QgsGeometry.CapSquare, QgsGeometry.JoinStyleMiter, 2.0)
+        return g.buffer(dist, 1, QgsGeometry.EndCapStyle.CapSquare, QgsGeometry.JoinStyle.JoinStyleMiter, 2.0)
 
 
 def _near_len(g, h, near: float) -> float:

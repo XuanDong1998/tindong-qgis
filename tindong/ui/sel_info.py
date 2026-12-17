@@ -174,8 +174,8 @@ try:
 except AttributeError:  # QGIS cũ
     from qgis.core import QgsWkbTypes
 
-    FP_POLY = QgsWkbTypes.PolygonGeometry
-    FP_LINE = QgsWkbTypes.LineGeometry
+    FP_POLY = QgsWkbTypes.GeometryType.PolygonGeometry
+    FP_LINE = QgsWkbTypes.GeometryType.LineGeometry
 
 
 class FeatInfo:
@@ -205,7 +205,7 @@ class Measurer:
 
             m_unit = _Q.DistanceUnit.Meters
         except AttributeError:  # QGIS cũ
-            m_unit = QgsUnitTypes.DistanceMeters
+            m_unit = QgsUnitTypes.DistanceUnit.DistanceMeters
         meters = crs.isValid() and not crs.isGeographic() and crs.mapUnits() == m_unit
         # "auto" theo chính sách chung (phẳng trên hệ mét Transverse Mercator); "planar" là bạn ép phẳng
         self.planar = (AR.policy(crs) == AR.PHANG) if mode == "auto" else (meters if mode == "planar" else False)

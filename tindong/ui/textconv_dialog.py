@@ -50,7 +50,7 @@ class WriteTask(_td_QgsTask):
     """Ghi bản sao đã đổi cho nhiều lớp, lần lượt."""
 
     def __init__(self, jobs: list):
-        super().__init__("Tín Đông: chuyển mã chữ và lưu", QgsTask.CanCancel)
+        super().__init__("Tín Đông: chuyển mã chữ và lưu", QgsTask.Flag.CanCancel)
         self.jobs = jobs  # [dict(source, fields, crs, wkb, plans, path, fmt, dst_crs, ctx, rename, name, total)]
         self.results: list = []
         self.error = ""

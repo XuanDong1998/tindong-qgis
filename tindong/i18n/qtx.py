@@ -176,10 +176,6 @@ class QMenu(_W.QMenu):
         apply_menu(self)
         return super().exec(*a, **kw)
 
-    def exec_(self, *a, **kw):
-        apply_menu(self)
-        return super().exec(*a, **kw)
-
 
 class QMessageBox(_W.QMessageBox):
     def __init__(self, *a, **kw):

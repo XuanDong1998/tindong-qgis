@@ -47,7 +47,7 @@ try:  # QGIS ≥ 3.30
 except AttributeError:  # QGIS 3.28
     from qgis.core import QgsWkbTypes
 
-    POINT_GEOMETRY = QgsWkbTypes.PointGeometry
+    POINT_GEOMETRY = QgsWkbTypes.GeometryType.PointGeometry
 
 
 def _dead(o) -> bool:

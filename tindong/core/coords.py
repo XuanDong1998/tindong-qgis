@@ -415,7 +415,7 @@ def wgs_to_vn2000(lat: float, lon: float, ktt: float) -> tuple[float, float]:
     except AttributeError:
         from qgis.core import QgsCoordinateTransform
 
-        p = t.transform(QgsPointXY(lon, lat), QgsCoordinateTransform.ReverseTransform)
+        p = t.transform(QgsPointXY(lon, lat), QgsCoordinateTransform.TransformDirection.ReverseTransform)
     return p.y(), p.x()
 
 

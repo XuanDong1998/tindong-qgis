@@ -597,7 +597,7 @@ class FieldManagerDialog(_td_QDialog):
 
     def show_backups(self):
         from .field_backups import BackupDialog
-        from .fit import exec_ as run_modal
+        from .fit import exec_modal as run_modal
 
         d = BackupDialog(self.iface, self.layer, self, broken=FR.broken(self.layer))
         run_modal(d)

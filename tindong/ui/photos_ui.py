@@ -46,8 +46,8 @@ def style_layer(lyr):
         arrow = QgsSimpleMarkerSymbolLayer.create({"name": "arrowhead", "color": "#ff9800", "outline_color": "#e65100",
                                                    "outline_width": "0.6", "size": "3.6", "offset": "0,-2.2",
                                                    "offset_unit": "MM"})
-        arrow.setDataDefinedProperty(QgsSymbolLayer.PropertyAngle, QgsProperty.fromExpression('coalesce("huong", 0)'))
-        arrow.setDataDefinedProperty(QgsSymbolLayer.PropertyLayerEnabled,
+        arrow.setDataDefinedProperty(QgsSymbolLayer.Property.PropertyAngle, QgsProperty.fromExpression('coalesce("huong", 0)'))
+        arrow.setDataDefinedProperty(QgsSymbolLayer.Property.PropertyLayerEnabled,
                                      QgsProperty.fromExpression('"huong" IS NOT NULL'))
         sym.appendSymbolLayer(arrow)
     except Exception as _td_e:  # noqa: BLE001
@@ -61,7 +61,7 @@ def style_layer(lyr):
 
 class ImportTask(_td_QgsTask):
     def __init__(self, folder, recursive, lot_layer, gpx, tz, offset, max_gap):
-        super().__init__("Tín Đông: nhập ảnh thực địa", QgsTask.CanCancel)
+        super().__init__("Tín Đông: nhập ảnh thực địa", QgsTask.Flag.CanCancel)
         self.folder, self.recursive, self.gpx = folder, recursive, gpx
         self.tz, self.offset, self.max_gap = tz, offset, max_gap
         self.lot_src = QgsVectorLayerFeatureSource(lot_layer) if lot_layer is not None else None
@@ -165,7 +165,7 @@ def save_layer(mem: QgsVectorLayer, path: str, fmt: str) -> QgsVectorLayer | Non
     o.fileEncoding = "UTF-8"
     o.layerName = "anh_thuc_dia"
     res = QgsVectorFileWriter.writeAsVectorFormatV3(mem, path, QgsProject.instance().transformContext(), o)
-    if res[0] != QgsVectorFileWriter.NoError:
+    if res[0] != QgsVectorFileWriter.WriterError.NoError:
         raise IOError(res[1])
     uri = path + ("|layername=anh_thuc_dia" if fmt == "gpkg" else "")
     lyr = QgsVectorLayer(uri, f"Ảnh thực địa — {os.path.basename(os.path.dirname(path)) or 'ảnh'}", "ogr")
@@ -198,7 +198,7 @@ class ImportDialog(_td_QDialog):
         self.lot = QComboBox()
         self.lot.addItem("(không gắn lô)", "")
         for lyr in QgsProject.instance().mapLayers().values():
-            if isinstance(lyr, QgsVectorLayer) and lyr.geometryType() == QgsWkbTypes.PolygonGeometry:
+            if isinstance(lyr, QgsVectorLayer) and lyr.geometryType() == QgsWkbTypes.GeometryType.PolygonGeometry:
                 self.lot.addItem(lyr.name(), lyr.id())
         al = iface.activeLayer() if iface is not None else None
         if al is not None:

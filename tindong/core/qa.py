@@ -273,7 +273,7 @@ class Checker:
         d = self.d
         crs = d.crs
         self.geographic = crs.isValid() and crs.isGeographic()
-        self.unit_m = crs.isValid() and not crs.isGeographic() and crs.mapUnits() == QgsUnitTypes.DistanceMeters
+        self.unit_m = crs.isValid() and not crs.isGeographic() and crs.mapUnits() == QgsUnitTypes.DistanceUnit.DistanceMeters
         xf = None
         if self.geographic or (crs.isValid() and not self.unit_m):
             # đo trên UTM theo kinh độ tâm lớp (VN: 48N/49N)
@@ -478,7 +478,7 @@ class Checker:
                          "cần giữ, hoặc xóa hàng")
                 continue
             if not g.isGeosValid():
-                errs = g.validateGeometry(QgsGeometry.ValidatorGeos)
+                errs = g.validateGeometry(QgsGeometry.ValidationMethod.ValidatorGeos)
                 where = ""
                 if errs and errs[0].hasWhere():
                     w = errs[0].where()

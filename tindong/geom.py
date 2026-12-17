@@ -17,8 +17,8 @@ try:  # QGIS ≥ 3.30 (QgsWkbTypes.*Geometry là tên cũ, có thể bị bỏ �
     POLYGON_GEOMETRY = Qgis.GeometryType.Polygon
     LINE_GEOMETRY = Qgis.GeometryType.Line
 except AttributeError:  # QGIS 3.28
-    POLYGON_GEOMETRY = QgsWkbTypes.PolygonGeometry
-    LINE_GEOMETRY = QgsWkbTypes.LineGeometry
+    POLYGON_GEOMETRY = QgsWkbTypes.GeometryType.PolygonGeometry
+    LINE_GEOMETRY = QgsWkbTypes.GeometryType.LineGeometry
 
 
 def to_3857(layer, geometry: QgsGeometry) -> QgsGeometry:

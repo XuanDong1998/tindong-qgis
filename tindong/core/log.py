@@ -10,6 +10,8 @@ gọi QGIS trừ khi bật chế độ chẩn đoán (cài đặt `diag_log`). M
 """
 from __future__ import annotations
 
+import contextlib
+
 import threading
 import time
 
@@ -35,17 +37,15 @@ def _diag_on() -> bool:
 def set_diag(on: bool) -> None:
     """Bật / tắt việc đưa lỗi bị bắt ra bảng nhật ký của QGIS (thẻ “Tín Đông · chẩn đoán”)."""
     _DIAG[0] = bool(on)
-    try:
+    with contextlib.suppress(Exception):  # im lặng có chủ ý: chạy ngoài QGIS thì chỉ đổi trong bộ nhớ
         from .. import settings
 
         settings.put("diag_log", bool(on))
-    except Exception:  # im lặng có chủ ý: chạy ngoài QGIS thì chỉ đổi trong bộ nhớ
-        pass
 
 
 def note(where: str, exc: BaseException | None = None, msg: str = "") -> None:
     """Ghi nhận một lỗi đã bị bắt. where: 'gói.mô_đun:hàm'. Không bao giờ ném lỗi."""
-    try:
+    with contextlib.suppress(Exception):  # im lặng có chủ ý: sổ ghi lỗi không được phép tự gây lỗi
         kind = type(exc).__name__ if exc is not None else "ghi chú"
         key = (where, kind)
         now = time.time()
@@ -66,8 +66,6 @@ def note(where: str, exc: BaseException | None = None, msg: str = "") -> None:
             from qgis.core import Qgis, QgsMessageLog
 
             QgsMessageLog.logMessage(f"{where}: {kind}: {text}", TAG, Qgis.MessageLevel.Info)
-    except Exception:  # im lặng có chủ ý: sổ ghi lỗi không được phép tự gây lỗi
-        pass
 
 
 def recent(limit: int = 200) -> list:

@@ -428,7 +428,7 @@ class TableFilter(QObject):
             for cc in cfg.columns():
                 if cc.hidden:
                     continue
-                mapping.append(-1 if cc.type == QgsAttributeTableConfig.Action
+                mapping.append(-1 if cc.type == QgsAttributeTableConfig.Type.Action
                                else self.layer.fields().lookupField(cc.name))
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.col_filter:TableFilter._columns_from_config", _td_e)

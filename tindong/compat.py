@@ -15,6 +15,8 @@ Các khác biệt được gom về đây:
 """
 from __future__ import annotations
 
+import contextlib
+
 
 def ival(x) -> int:
     """Giá trị số nguyên của một enum / tổ hợp cờ Qt hay QGIS. Số nguyên thường trả lại nguyên vẹn."""
@@ -69,7 +71,7 @@ def _field_types():
     """Hằng kiểu trường hợp với QgsField của phiên bản QGIS đang chạy."""
     from qgis.PyQt.QtCore import QVariant
 
-    try:
+    with contextlib.suppress(Exception):  # im lặng có chủ ý: QGIS cũ / thiếu QMetaType → dùng QVariant như trước
         from qgis.core import Qgis
         from qgis.PyQt.QtCore import QMetaType
 
@@ -77,8 +79,6 @@ def _field_types():
             T = QMetaType.Type
             return (T.QString, T.Int, T.Double, T.LongLong, T.Bool, T.QDate, T.QDateTime, T.UInt, T.ULongLong,
                     T.QVariantMap, T.QStringList, T.QTime, T.QByteArray)
-    except Exception:  # im lặng có chủ ý: QGIS cũ / thiếu QMetaType → dùng QVariant như trước
-        pass
     return (QVariant.String, QVariant.Int, QVariant.Double, QVariant.LongLong, QVariant.Bool, QVariant.Date,
             QVariant.DateTime, QVariant.UInt, QVariant.ULongLong, QVariant.Map, QVariant.StringList, QVariant.Time,
             QVariant.ByteArray)

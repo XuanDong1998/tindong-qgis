@@ -36,7 +36,8 @@ _TABLE = (
     (0xF5, "ừ"), (0xF6, "ử"), (0xF7, "ữ"), (0xF8, "ứ"), (0xF9, "ự"),
     (0xFA, "ỳ"), (0xFB, "ỷ"), (0xFC, "ỹ"), (0xFD, "ý"), (0xFE, "ỵ"),
 )
-assert len(_TABLE) == 74 and len({b for b, _ in _TABLE}) == 74 and len({u for _, u in _TABLE}) == 74
+if not (len(_TABLE) == 74 and len({b for b, _ in _TABLE}) == 74 and len({u for _, u in _TABLE}) == 74):
+    raise RuntimeError("TCVN3 table is inconsistent")
 
 # Ký tự "méo" (byte đọc theo Windows-1252 = ISO-8859-1 ở dải 0xA0–0xFF) → chữ Việt.
 DECODE: dict[str, str] = {chr(b): u for b, u in _TABLE}
@@ -57,7 +58,8 @@ for _b, _u in _TABLE:
     if _up != _u and _up not in ENCODE:
         ENCODE[_up] = chr(_b)
 UPPER_TONED = {u for u in ENCODE if u.isupper() and u not in UPPER_BASE}  # 60 chữ hoa có dấu
-assert len(UPPER_TONED) == 60
+if len(UPPER_TONED) != 60:
+    raise RuntimeError("TCVN3 upper-case table is inconsistent")
 
 # Chữ Việt Unicode nằm NGOÀI dải Latin-1: có chữ này thì chuỗi chắc chắn đã là Unicode.
 _UNI_ONLY = set("ĂăĐđĨĩŨũƠơƯư") | {chr(c) for c in range(0x1EA0, 0x1EFA)}

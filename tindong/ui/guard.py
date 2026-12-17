@@ -15,7 +15,7 @@ last_error: dict = {}
 
 def report(iface, label: str, exc: BaseException) -> str:
     tb = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
-    QgsMessageLog.logMessage(f"{label}: {tb}", LOG_TAG, Qgis.Critical)
+    QgsMessageLog.logMessage(f"{label}: {tb}", LOG_TAG, Qgis.MessageLevel.Critical)
     last_error.update(label=label, text=tb)
     if iface is None:
         return tb
@@ -35,7 +35,7 @@ def report(iface, label: str, exc: BaseException) -> str:
 
         b.clicked.connect(lambda _c=False: show())
         w.layout().addWidget(b)
-        mb.pushWidget(w, Qgis.Warning, 15)
+        mb.pushWidget(w, Qgis.MessageLevel.Warning, 15)
     except Exception as _td_e:  # noqa: BLE001
         _log_note("ui.guard:report", _td_e)
     return tb

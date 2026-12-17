@@ -134,15 +134,15 @@ def apply_preset(key: str, layer=None, project=None, dpi: float | None = None) -
     for lyr in p.mapLayers().values():
         if not isinstance(lyr, QgsVectorLayer) or not lyr.isSpatial():
             continue
-        s = QgsSnappingConfig.IndividualLayerSettings(lyr.id() in tgt_ids, flags, float(tol), QgsTolerance.Pixels,
+        s = QgsSnappingConfig.IndividualLayerSettings(lyr.id() in tgt_ids, flags, float(tol), QgsTolerance.UnitType.Pixels,
                                                       0.0, 0.0)
         cfg.setIndividualLayerSettings(lyr, s)
     cfg.setTypeFlag(flags)
     cfg.setTolerance(float(tol))
-    cfg.setUnits(QgsTolerance.Pixels)
+    cfg.setUnits(QgsTolerance.UnitType.Pixels)
     cfg.setIntersectionSnapping(key == "lo_sat_lo")
     cfg.setSelfSnapping(key in ("lo_sat_lo", "sua_mot_lo"))
-    cfg.setScaleDependencyMode(QgsSnappingConfig.Disabled)
+    cfg.setScaleDependencyMode(QgsSnappingConfig.ScaleDependencyMode.Disabled)
     p.setSnappingConfig(cfg)
     p.setTopologicalEditing(key in ("lo_sat_lo", "sua_ranh_chung"))
     try:
@@ -170,7 +170,7 @@ def only_layer(layer, project=None, dpi: float | None = None, segment: bool = Tr
     for lyr in p.mapLayers().values():
         if isinstance(lyr, QgsVectorLayer) and lyr.isSpatial():
             cfg.setIndividualLayerSettings(lyr, QgsSnappingConfig.IndividualLayerSettings(
-                lyr.id() == layer.id(), flags, float(tol), QgsTolerance.Pixels, 0.0, 0.0))
+                lyr.id() == layer.id(), flags, float(tol), QgsTolerance.UnitType.Pixels, 0.0, 0.0))
     p.setSnappingConfig(cfg)
 
 
@@ -179,7 +179,7 @@ def set_tolerance(px: int, project=None) -> None:
     p = project or QgsProject.instance()
     cfg = p.snappingConfig()
     cfg.setTolerance(float(px))
-    cfg.setUnits(QgsTolerance.Pixels)
+    cfg.setUnits(QgsTolerance.UnitType.Pixels)
     from qgis.core import QgsVectorLayer
 
     for lyr in p.mapLayers().values():
@@ -187,7 +187,7 @@ def set_tolerance(px: int, project=None) -> None:
             s = cfg.individualLayerSettings(lyr)
             if s.valid():
                 s.setTolerance(float(px))
-                s.setUnits(QgsTolerance.Pixels)
+                s.setUnits(QgsTolerance.UnitType.Pixels)
                 cfg.setIndividualLayerSettings(lyr, s)
     p.setSnappingConfig(cfg)
 
@@ -195,7 +195,7 @@ def set_tolerance(px: int, project=None) -> None:
 def _px_of(tol: float, units, scale: float, layer_crs_units_per_m: float = 1.0, dpi: float = 96.0) -> float | None:
     """Dung sai quy ra điểm ảnh ở tỷ lệ đang xem (đơn vị bản đồ / mét → px)."""
     _Q, _P, _S, QgsTolerance = _qgis()
-    if int(units) == int(QgsTolerance.Pixels):
+    if int(units) == int(QgsTolerance.UnitType.Pixels):
         return float(tol)
     if scale <= 0:
         return None
@@ -270,7 +270,7 @@ def diagnose(layer=None, canvas=None, project=None, dpi: float | None = None) ->
         if n > 3:
             out.append(Finding("D03", "canh_bao", f"Chế độ Mọi lớp: bắt vào cả {n} lớp đang hiện — dễ bắt nhầm, chậm.",
                                "enable", "Chỉ bắt lớp lô cùng loại"))
-    if cfg.enabled() and int(cfg.scaleDependencyMode()) == int(QgsSnappingConfig.Global):
+    if cfg.enabled() and int(cfg.scaleDependencyMode()) == int(QgsSnappingConfig.ScaleDependencyMode.Global):
         if scale and ((cfg.minimumScale() > 0 and scale > cfg.minimumScale()) or
                       (cfg.maximumScale() > 0 and scale < cfg.maximumScale())):
             out.append(Finding("D05", "loi", "Bắt điểm bị giới hạn tỷ lệ toàn cục — tỷ lệ đang xem nằm ngoài.",
@@ -313,7 +313,7 @@ def _units_per_m(layer) -> float:
     try:
         from qgis.core import QgsUnitTypes
 
-        return 1.0 / QgsUnitTypes.fromUnitToUnitFactor(layer.crs().mapUnits(), QgsUnitTypes.DistanceMeters)
+        return 1.0 / QgsUnitTypes.fromUnitToUnitFactor(layer.crs().mapUnits(), QgsUnitTypes.DistanceUnit.DistanceMeters)
     except Exception as _td_e:  # noqa: BLE001
         _log_note("core.snapping:_units_per_m", _td_e)
         return 1.0
@@ -340,7 +340,7 @@ def apply_fix(key: str, layer=None, project=None, dpi: float | None = None) -> s
         set_tolerance(tol_px(dpi), p)
         return "Dung sai 12 điểm ảnh (theo màn hình)."
     if key == "noscale":
-        cfg.setScaleDependencyMode(QgsSnappingConfig.Disabled)
+        cfg.setScaleDependencyMode(QgsSnappingConfig.ScaleDependencyMode.Disabled)
         from qgis.core import QgsVectorLayer
 
         for lyr in p.mapLayers().values():

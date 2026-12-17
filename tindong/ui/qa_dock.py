@@ -50,7 +50,7 @@ class QATask(_td_QgsTask):
     """Chạy kiểm tra ở luồng nền: đọc lớp qua QgsVectorLayerFeatureSource (an toàn luồng)."""
 
     def __init__(self, layer, fids=None, refs=None, streams=None, ignore=None, use_admin=True):
-        super().__init__(f"Kiểm tra lớp {layer.name()}", QgsTask.CanCancel)
+        super().__init__(f"Kiểm tra lớp {layer.name()}", QgsTask.Flag.CanCancel)
         self.src = QgsVectorLayerFeatureSource(layer)
         flds = layer.fields()
         self.names = flds.names()
@@ -128,7 +128,7 @@ class QADock(_td_QDockWidget):
         row = QHBoxLayout()
         self.layer_cb = QgsMapLayerComboBox()
         self.layer_cb.setFilters(QgsMapLayerProxyModel.Filter.VectorLayer if hasattr(QgsMapLayerProxyModel, "Filter")
-                                 else QgsMapLayerProxyModel.VectorLayer)
+                                 else QgsMapLayerProxyModel.Filter.VectorLayer)
         row.addWidget(self.layer_cb, 1)
         self.run_btn = _td_QPushButton("Kiểm tra")
         self.run_btn.setDefault(True)

@@ -18,7 +18,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, 
 from .. import settings as S
 from ..core import colfilter as C
 from ..core import localfilter as LF
-from .fit import exec_ as fit_exec
+from .fit import exec_modal as fit_exec
 from .attr_unicode import (NO_GEOMETRY, _guard, _ival, log)
 from ..compat import ival
 from ..core.log import note as _log_note

@@ -34,7 +34,7 @@ class BuildTask(QgsTask):
     """Read the layer (thread-safe source), build the book, write Excel — runs in the background or inline."""
 
     def __init__(self, layer, cfg: dict, write: bool = True, version: str = ""):
-        super().__init__(f"Thống kê chi tiết: {layer.name()}", QgsTask.CanCancel)
+        super().__init__(f"Thống kê chi tiết: {layer.name()}", QgsTask.Flag.CanCancel)
         self.layer_id = layer.id()
         self.src = QgsVectorLayerFeatureSource(layer)
         self.names = layer.fields().names()

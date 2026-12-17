@@ -89,10 +89,10 @@ def pick_and_run(iface, what: str, pred, rerun) -> bool:
     layers = candidates(pred)
     if not layers:
         return False
-    from .fit import exec_
+    from .fit import exec_modal
 
     d = _Pick(layers, what, iface.mainWindow() if iface is not None else None)
-    if not exec_(d):
+    if not exec_modal(d):
         return False
     lyr = d.layer()
     if lyr is None:

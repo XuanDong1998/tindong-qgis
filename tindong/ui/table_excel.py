@@ -832,7 +832,7 @@ class ExcelButton:
     def options(self):
         d = ExcelExportDialog(self.layer, self.dv, self.unicode_mgr, self.dlg)
         try:
-            from .fit import exec_ as fit_exec
+            from .fit import exec_modal as fit_exec
 
             ok = fit_exec(d)
         except Exception as _td_e:  # noqa: BLE001

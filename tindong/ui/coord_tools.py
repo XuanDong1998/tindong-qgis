@@ -88,7 +88,7 @@ def lot_at(lat: float, lon: float) -> str:
         root = QgsProject.instance().layerTreeRoot()
         cands = []
         for lyr in QgsProject.instance().mapLayers().values():
-            if isinstance(lyr, QgsVectorLayer) and lyr.geometryType() == QgsWkbTypes.PolygonGeometry:
+            if isinstance(lyr, QgsVectorLayer) and lyr.geometryType() == QgsWkbTypes.GeometryType.PolygonGeometry:
                 node = root.findLayer(lyr.id())
                 if node is not None and node.isVisible():
                     cands.append(lyr)
@@ -276,7 +276,7 @@ class CoordDock(_td_QDockWidget):
             self.marker = QgsVertexMarker(canvas)
             self.marker.setColor(QColor("#e53935"))
             self.marker.setIconSize(14)
-            self.marker.setIconType(QgsVertexMarker.ICON_CROSS)
+            self.marker.setIconType(QgsVertexMarker.IconType.ICON_CROSS)
             self.marker.setPenWidth(3)
         self.marker.setCenter(mark_at)
         if record:
@@ -880,7 +880,7 @@ class OcrDialog(_td_QDialog):
 
         class T(_td_QgsTask):
             def __init__(self):
-                super().__init__("Tín Đông: đọc bảng tọa độ từ ảnh", QgsTask.CanCancel)
+                super().__init__("Tín Đông: đọc bảng tọa độ từ ảnh", QgsTask.Flag.CanCancel)
                 self.res = None
 
             def run(self):

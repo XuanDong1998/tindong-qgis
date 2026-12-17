@@ -19,6 +19,7 @@ khi bảng được kích hoạt (focusChanged) và bằng một lượt quét n
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import locale
 import unicodedata
@@ -442,10 +443,8 @@ class _Delegate(QgsAttributeTableDelegate):
         self.field_idx = field_idx
 
     def drawDisplay(self, painter, option, rect, text):  # noqa: N802
-        try:
+        with contextlib.suppress(Exception):  # không bao giờ làm hỏng việc vẽ bảng
             text = self.patch.show_text(text)
-        except Exception:  # noqa: BLE001 — không bao giờ làm hỏng việc vẽ bảng
-            pass
         QgsAttributeTableDelegate.drawDisplay(self, painter, option, rect, text)
 
     def helpEvent(self, event, view, option, index):  # noqa: N802

@@ -140,7 +140,7 @@ def convert_in_place(layer, plans: list, rename: bool = False) -> dict:
     from qgis.core import QgsFeatureRequest, QgsVectorDataProvider
 
     caps = layer.dataProvider().capabilities()
-    if not (caps & QgsVectorDataProvider.ChangeAttributeValues):
+    if not (caps & QgsVectorDataProvider.Capability.ChangeAttributeValues):
         raise ValueError("Lớp này không cho sửa giá trị (chỉ đọc): dùng “Lưu thành tệp mới”.")
     act = [p for p in plans if p.active]
     if not act and not rename:
@@ -170,7 +170,7 @@ def convert_in_place(layer, plans: list, rename: bool = False) -> dict:
         if rename:
             names = flds.names()
             want = new_field_names(names, {n: VC.guess_value(n) for n in names if not n.isascii()})
-            if caps & QgsVectorDataProvider.RenameAttributes:
+            if caps & QgsVectorDataProvider.Capability.RenameAttributes:
                 for old, new in want.items():
                     if new != old:
                         layer.renameAttribute(flds.indexOf(old), new)
@@ -250,7 +250,7 @@ def write_copy(source, fields, crs, wkb_type, plans: list, out_path: str, fmt: s
     opts.layerOptions = lo
     ctx = transform_context or QgsCoordinateTransformContext()
     w = QgsVectorFileWriter.create(out_path, out_fields, wkb_type, dst, ctx, opts)
-    if w.hasError() != QgsVectorFileWriter.NoError:
+    if w.hasError() != QgsVectorFileWriter.WriterError.NoError:
         raise IOError(w.errorMessage())
     ct = None
     if dst.isValid() and crs.isValid() and dst != crs:
