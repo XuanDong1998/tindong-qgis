@@ -418,7 +418,7 @@ class EditGuard(QObject):
         if not isinstance(lyr, QgsVectorLayer):
             from .layer_need import need  # (G5)
 
-            need(self.iface, "lớp lô (đang sửa)", lambda l: self.open_for(l), level=Qgis.MessageLevel.Info)
+            need(self.iface, "lớp lô (đang sửa)", lambda lyr: self.open_for(lyr), level=Qgis.MessageLevel.Info)
             return {"ok": False, "why": "chưa chọn lớp"}
         self.check_duplicates(lyr, force=True)
         return self.salvage_now(lyr)

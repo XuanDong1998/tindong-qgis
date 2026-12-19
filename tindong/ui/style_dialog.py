@@ -131,7 +131,7 @@ def open_dialog(iface, layer, keep: list):
     if not isinstance(layer, QgsVectorLayer) or not layer.isSpatial():
         from .layer_need import need  # (G5)
 
-        need(iface, "lớp vector có hình", lambda l: open_dialog(iface, l, keep))
+        need(iface, "lớp vector có hình", lambda lyr: open_dialog(iface, lyr, keep))
         return None
     d = StyleDialog(iface, layer)
     keep.append(d)

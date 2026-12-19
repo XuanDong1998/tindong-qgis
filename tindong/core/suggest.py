@@ -151,10 +151,7 @@ class LayerIndex:
         self._col = array("b") if len(self.idx) < 127 else array("h")
         self._len = 0
         req = QgsFeatureRequest()
-        try:
-            req.setFlags(QgsFeatureRequest.Flag.NoGeometry)
-        except AttributeError:
-            req.setFlags(QgsFeatureRequest.NoGeometry)
+        req.setFlags(QgsFeatureRequest.Flag.NoGeometry)      # tên đủ phạm vi: QGIS 3.34 và 4 đều có
         req.setSubsetOfAttributes(self.idx)
         self._req = req
 

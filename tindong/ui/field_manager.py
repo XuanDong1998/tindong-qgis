@@ -650,7 +650,7 @@ def open_for(iface, layer=None):
     if not isinstance(layer, QgsVectorLayer):
         from .layer_need import need  # (G5)
 
-        need(iface, "lớp vector", lambda l: open_for(iface, l))
+        need(iface, "lớp vector", lambda lyr: open_for(iface, lyr))
         return None
     if FR.support(layer)[0] == "tab" and FR.broken(layer):       # bảng MapInfo hỏng → khôi phục trước
         from .field_backups import open_for as open_backups

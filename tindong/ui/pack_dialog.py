@@ -388,7 +388,7 @@ def open_for(iface, layer=None):
     if not isinstance(layer, QgsVectorLayer) or not layer.isValid():
         from .layer_need import need  # (G5)
 
-        need(iface, "lớp vector", lambda l: open_for(iface, l))
+        need(iface, "lớp vector", lambda lyr: open_for(iface, lyr))
         return None
     d = PackDialog(iface, layer)
     fit.show(d)

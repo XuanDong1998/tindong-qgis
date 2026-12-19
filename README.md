@@ -61,6 +61,14 @@ QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python python3 tests/smoke_
 Translations live in `tindong/i18n/<lang>.json` (`cau`: Vietnamese text → translation; `mau`: templates with
 `{0}`, `{1}` placeholders). Text not yet translated falls back to English.
 
+Before uploading a version, run the release gate on the zip — it repeats the plugins.qgis.org checks (Flake8 with
+the rules the repository enables, Bandit, detect-secrets, the Qt6 enum-scope check, package hygiene) and must
+print `RESULT: clean`. Run it with the Python of a QGIS install so the Qt6 check runs too:
+
+```
+QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python python3 tools/check_release.py Tin_Dong_cong_khai_<version>.zip
+```
+
 ## Author and license
 
 Tin Dong.

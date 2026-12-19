@@ -327,7 +327,7 @@ def open_for(iface, layer=None):
     if not isinstance(layer, QgsVectorLayer) or layer.geometryType() != POLYGON_GEOMETRY:
         from .layer_need import need  # (G5)
 
-        need(iface, "lớp lô (vùng)", lambda l: open_for(iface, l))
+        need(iface, "lớp lô (vùng)", lambda lyr: open_for(iface, lyr))
         return None
     d = LotNumDialog(iface, layer)
     fit.show(d)

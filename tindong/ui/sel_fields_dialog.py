@@ -210,7 +210,7 @@ def open_dialog(iface, layer, keep: list, on_saved=None):
     if not isinstance(layer, QgsVectorLayer) or not layer.isSpatial():
         from .layer_need import need  # (G5)
 
-        need(iface, "lớp vector có hình", lambda l: open_dialog(iface, l, keep, on_saved))
+        need(iface, "lớp vector có hình", lambda lyr: open_dialog(iface, lyr, keep, on_saved))
         return None
     d = SelFieldsDialog(iface, layer, on_saved=on_saved)
     keep.append(d)

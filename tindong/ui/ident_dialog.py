@@ -213,7 +213,7 @@ def open_dialog(iface, layer, keep: list, on_saved=None):
     if not isinstance(layer, QgsVectorLayer):
         from .layer_need import need  # (G5)
 
-        need(iface, "lớp vector", lambda l: open_dialog(iface, l, keep, on_saved))
+        need(iface, "lớp vector", lambda lyr: open_dialog(iface, lyr, keep, on_saved))
         return None
     d = IdentDialog(iface, layer, on_saved=on_saved)
     keep.append(d)

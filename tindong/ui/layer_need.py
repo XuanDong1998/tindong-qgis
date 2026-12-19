@@ -23,12 +23,12 @@ def kind_of(what: str):
     """Điều kiện lớp theo chữ mô tả của lệnh."""
     w = (what or "").lower()
     if "vùng" in w or "lớp lô" in w:
-        return lambda l: isinstance(l, QgsVectorLayer) and l.isValid() and int(_gt(l)) == 2
+        return lambda lyr: isinstance(lyr, QgsVectorLayer) and lyr.isValid() and int(_gt(lyr)) == 2
     if "có hình" in w:
-        return lambda l: isinstance(l, QgsVectorLayer) and l.isValid() and l.isSpatial()
+        return lambda lyr: isinstance(lyr, QgsVectorLayer) and lyr.isValid() and lyr.isSpatial()
     if "lớp" in w and "vector" not in w and "ảnh thực địa" not in w and "nền" not in w:
-        return lambda l: l is not None and l.isValid()
-    return lambda l: isinstance(l, QgsVectorLayer) and l.isValid()
+        return lambda lyr: lyr is not None and lyr.isValid()
+    return lambda lyr: isinstance(lyr, QgsVectorLayer) and lyr.isValid()
 
 
 def _gt(layer):
@@ -47,7 +47,7 @@ def candidates(pred) -> list:
                 out.append(lyr)
         except RuntimeError:
             pass
-    return sorted(out, key=lambda l: l.name().lower())
+    return sorted(out, key=lambda lyr: lyr.name().lower())
 
 
 class _Pick(_td_QDialog):
@@ -123,7 +123,7 @@ class _AddWatch:
             if ok:
                 self.stop()
                 _set_active(self.iface, lyr)
-                QTimer.singleShot(300, lambda l=lyr: self.rerun(l))
+                QTimer.singleShot(300, lambda lyr=lyr: self.rerun(lyr))
                 return
 
     def stop(self):

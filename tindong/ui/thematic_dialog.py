@@ -323,7 +323,7 @@ def open_dialog(iface, layer, keep: list, field_name: str | None = None):
     if not isinstance(layer, QgsVectorLayer) or not layer.isSpatial():
         from .layer_need import need  # (G5)
 
-        need(iface, "lớp vector có hình", lambda l: open_dialog(iface, l, keep, field_name))
+        need(iface, "lớp vector có hình", lambda lyr: open_dialog(iface, lyr, keep, field_name))
         return None
     if layer.fields().count() == 0:
         if iface is not None:
