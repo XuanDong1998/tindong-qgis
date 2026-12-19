@@ -22,7 +22,7 @@ from . import dlg490 as D
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 
 TITLE = "Tìm và thay trong trường — Forest and Parcel Toolkit"
-HEAD = ["Lô (fid)", "Trường", "Trước", "Sau", "Ghi chú"]
+HEAD = ["Lô (fid)", "Trường", "Giá trị cũ", "Giá trị mới", "Ghi chú"]
 _open: dict = {}
 
 

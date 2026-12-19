@@ -49,6 +49,8 @@ Quand des lots sont sélectionnés (par n'importe quelle méthode de sélection 
 - un encadré d'informations : code du lot, essence, année de plantation, surface calculée d'après la géométrie et surface enregistrée, périmètre, nombre de sommets ;
 - à partir de 2 lots, un tableau récapitulatif (nombre de lots, surface totale, groupes) dans un coin de la carte.
 **Lots sélectionnés ▾** l'active ou le désactive et copie la table des coordonnées des sommets ou le tableau récapitulatif (à coller dans Excel). Mesure : les couches VN-2000 / UTM sont mesurées sur le plan de projection (comme dans les registres cadastraux) ; les couches en longitude–latitude, sur l'ellipsoïde.
+**Afficher le formulaire à la sélection d'un lot** (activé par défaut) : sélectionner un lot ouvre le formulaire d'information de la couche ; chaque couche garde un seul formulaire, qui passe au lot sélectionné ensuite ; sélectionner dans une autre couche ouvre le formulaire de celle-ci. Désactivez-le dans Paramètres ▸ Lots sélectionnés · Panneau Couches.
+Le bouton **style de sélection** de la barre d'outils Forest and Parcel Toolkit bascule la sélection entre transparent (contour épais seul, imagerie visible) et rempli ; sa flèche règle l'opacité, l'épaisseur du contour et une couleur automatique contrastant avec la couche et le fond.
 
 @truong-hien-them
 ## Champs supplémentaires de l'encadré
@@ -103,6 +105,7 @@ Supprime les lignes vides, les lignes sans géométrie, les éclats laissés apr
 @tim-lo
 ## Rechercher des lots dans toutes les couches
 Tapez un code de lot, un nom ou un numéro (accents facultatifs) ; les résultats de toutes les couches visibles s'affichent aussitôt. Clic sur une ligne pour zoomer, double-clic pour sélectionner. Exportez la liste vers Excel.
+La **barre rapide** dans un coin de la carte offre la même recherche : les suggestions apparaissent pendant la saisie (meilleures correspondances d'abord : code de lot, nom, numéro de parcelle, propriétaire…) et un clic dans la case vide affiche l'historique ; Entrée ou un clic sur une suggestion zoome dessus. Vous pouvez aussi y taper des coordonnées.
 
 @tim-va-thay
 ## Rechercher et remplacer
@@ -119,7 +122,7 @@ Dans les formulaires d'attributs, un bouton ▾ à côté de chaque case propose
 @thuc-dia
 ## Terrain et coordonnées
 - **Capturer des coordonnées** : cliquez sur la carte pour lire VN-2000 (méridien central de la province), WGS 84 (décimal, degrés-minutes-secondes) et UTM ; copiez dans n'importe quel format ; historique des derniers points.
-- **Aller aux coordonnées** : tapez des coordonnées dans l'un de ces systèmes et allez-y (ajout d'un point facultatif).
+- **Aller aux coordonnées** (aussi dans la barre rapide d'un coin de la carte) : collez n'importe quelle chaîne de coordonnées ou tapez dans deux cases — détection automatique, degrés décimaux, degrés-minutes-secondes, VN-2000 (méridien central automatique ou choisi à la main), UTM (tout fuseau), MGRS, le SCR du projet ou n'importe quel SCR ; si une chaîne se lit de plusieurs façons, les lectures sont listées sous la case ; épinglez le point temporairement ou ajoutez-le à une couche de points.
 - **Table de coordonnées…** : collez ou ouvrez une table (CSV / Excel) de points pour construire des points et des polygones ; les surfaces sont calculées et comparées aux registres.
 - **Lire des coordonnées sur une photo** : lit une table de coordonnées sur une image, sur votre ordinateur (Windows OCR, Tesseract s'il est installé, ou le lecteur de chiffres intégré) — aucune image n'est envoyée. Les cellules douteuses sont en jaune ; vérifiez toujours avec l'original.
 - **Écrire les coordonnées dans la couche** : X (nord), Y (est) VN-2000 et longitude, latitude WGS 84 du centre de chaque lot dans des champs, en une fois (aperçu, puis écriture ; les anciennes valeurs peuvent être rétablies).
@@ -140,6 +143,7 @@ Construisez une parcelle à partir d'une liste d'angles et de distances (collée
 ## Accrochage
 - **Accrochage à cette couche seulement** : sommets + segments de la couche sélectionnée, accrochage aux autres couches désactivé.
 - **Pourquoi l'accrochage ne fonctionne-t-il pas ?** : vérifie les causes habituelles (accrochage désactivé, couche non cochée, couche masquée, limites d'échelle, tolérance, aucune couche en édition) et les corrige d'un clic ; préréglages pour dessiner un lot contre ses voisins ou numériser sur l'imagerie.
+- **Mise en évidence de l'accrochage** : le segment accroché s'allume et toute l'entité est contournée de la même couleur, pour voir quelle ligne vous suivez ; un sommet accroché reçoit un anneau lumineux (activation et couleur dans Paramètres ▸ Coordonnées · Photos de terrain · Accrochage · Entités sélectionnées).
 
 @lam-noi-lop
 ## Mise en évidence de la couche de travail et repère de couche
@@ -155,13 +159,13 @@ Cette extension n'inclut pas de limites administratives ; les contrôles qui en 
 
 @cai-dat
 ## Paramètres
-Menu **Forest and Parcel Toolkit ▸ Paramètres…** (pages : Langue · Table attributaire · Couches de la carte · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain et accrochage · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail). Recherchez les options par nom ; **Valeurs par défaut de cette page** réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer.
+Menu **Forest and Parcel Toolkit ▸ Paramètres…** (pages : Langue · Table attributaire · Couches de la carte, vérification et statistiques · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain, accrochage et entités sélectionnées · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail · Barre rapide sur la carte). Recherchez les options par nom ; **Valeurs par défaut de cette page** réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer. L'extension ne définit aucun raccourci clavier ; pour attribuer les vôtres, utilisez Préférences ▸ Raccourcis clavier… de QGIS.
 
 @loi
 ## Erreurs et diagnostic
 Chaque commande passe par une protection d'erreurs : en cas de problème, QGIS continue de fonctionner et un court message s'affiche ; tous les détails sont dans **Vue ▸ Panneaux ▸ Journal des messages ▸ Forest and Parcel Toolkit**. Pour signaler un problème, joignez ce texte et votre version de QGIS.
 
 @lien-he
-## Contact et licence
-Tín Đông — téléphone 0911 590 969 · 0328 874 774.
+## Auteur et licence
+Auteur : Tin Dong.
 Logiciel libre sous licence publique générale GNU v2 ou ultérieure. L'extension n'envoie vos données nulle part ; les liens cartographiques (Google Maps / Google Earth / OpenStreetMap) n'ouvrent votre navigateur que lorsque vous cliquez.

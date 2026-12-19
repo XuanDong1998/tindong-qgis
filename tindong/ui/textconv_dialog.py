@@ -18,6 +18,7 @@ from ..core import textconv as TC
 from ..core import vnconv as VC
 from . import fit
 from ..core.log import note as _log_note
+from .. import i18n as I18N
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton, QgsTask as _td_QgsTask
 
 TITLE = "Chuyển mã chữ & Lưu thành — Forest and Parcel Toolkit"
@@ -240,8 +241,8 @@ class TextConvDialog(_td_QDialog):
             full = f"{det} ({round(p.conf * 100)}%)" + (" — lẫn bảng mã" if p.mixed else "") if p.n else "chỉ chữ ASCII"
             txt = (f"{SHORT_ENC.get(p.detected, det)} {round(p.conf * 100)}%" + (" · lẫn mã" if p.mixed else "")
                    if p.n else "ASCII")
-            it = QTableWidgetItem(txt)
-            it.setToolTip(full)
+            it = I18N.uitem(QTableWidgetItem(txt))
+            it.setToolTip(I18N.tr(full))
             if p.mixed:
                 it.setBackground(Qt.GlobalColor.yellow)
             self.table.setItem(r, 1, it)

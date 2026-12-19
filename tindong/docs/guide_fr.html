@@ -71,7 +71,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <li><a href="#kiem-tra-lop">Vérification des couches et statistiques</a></li>
 <li><a href="#cai-dat">Paramètres</a></li>
 <li><a href="#loi">Erreurs et diagnostic</a></li>
-<li><a href="#lien-he">Contact et licence</a></li>
+<li><a href="#lien-he">Auteur et licence</a></li>
 </ol></div>
 <section id="gioi-thieu">
 <h2>Prise en main</h2>
@@ -110,6 +110,8 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Quand des lots sont sélectionnés (par n'importe quelle méthode de sélection de QGIS), l'extension dessine sur la carte — sans ajouter de couche ni modifier les données :</p>
 <ul><li>un contour vif d'une autre couleur, les sommets, leurs numéros (comme dans un extrait cadastral, en partant près du coin nord-ouest), la longueur des côtés et, en option, les caps ;</li><li>un encadré d'informations : code du lot, essence, année de plantation, surface calculée d'après la géométrie et surface enregistrée, périmètre, nombre de sommets ;</li><li>à partir de 2 lots, un tableau récapitulatif (nombre de lots, surface totale, groupes) dans un coin de la carte.</li></ul>
 <p><b>Lots sélectionnés ▾</b> l'active ou le désactive et copie la table des coordonnées des sommets ou le tableau récapitulatif (à coller dans Excel). Mesure : les couches VN-2000 / UTM sont mesurées sur le plan de projection (comme dans les registres cadastraux) ; les couches en longitude–latitude, sur l'ellipsoïde.</p>
+<p><b>Afficher le formulaire à la sélection d'un lot</b> (activé par défaut) : sélectionner un lot ouvre le formulaire d'information de la couche ; chaque couche garde un seul formulaire, qui passe au lot sélectionné ensuite ; sélectionner dans une autre couche ouvre le formulaire de celle-ci. Désactivez-le dans Paramètres ▸ Lots sélectionnés · Panneau Couches.</p>
+<p>Le bouton <b>style de sélection</b> de la barre d'outils Forest and Parcel Toolkit bascule la sélection entre transparent (contour épais seul, imagerie visible) et rempli ; sa flèche règle l'opacité, l'épaisseur du contour et une couleur automatique contrastant avec la couche et le fond.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="truong-hien-them">
@@ -167,6 +169,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="tim-lo">
 <h2>Rechercher des lots dans toutes les couches</h2>
 <p>Tapez un code de lot, un nom ou un numéro (accents facultatifs) ; les résultats de toutes les couches visibles s'affichent aussitôt. Clic sur une ligne pour zoomer, double-clic pour sélectionner. Exportez la liste vers Excel.</p>
+<p>La <b>barre rapide</b> dans un coin de la carte offre la même recherche : les suggestions apparaissent pendant la saisie (meilleures correspondances d'abord : code de lot, nom, numéro de parcelle, propriétaire…) et un clic dans la case vide affiche l'historique ; Entrée ou un clic sur une suggestion zoome dessus. Vous pouvez aussi y taper des coordonnées.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="tim-va-thay">
@@ -186,7 +189,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="thuc-dia">
 <h2>Terrain et coordonnées</h2>
-<ul><li><b>Capturer des coordonnées</b> : cliquez sur la carte pour lire VN-2000 (méridien central de la province), WGS 84 (décimal, degrés-minutes-secondes) et UTM ; copiez dans n'importe quel format ; historique des derniers points.</li><li><b>Aller aux coordonnées</b> : tapez des coordonnées dans l'un de ces systèmes et allez-y (ajout d'un point facultatif).</li><li><b>Table de coordonnées…</b> : collez ou ouvrez une table (CSV / Excel) de points pour construire des points et des polygones ; les surfaces sont calculées et comparées aux registres.</li><li><b>Lire des coordonnées sur une photo</b> : lit une table de coordonnées sur une image, sur votre ordinateur (Windows OCR, Tesseract s'il est installé, ou le lecteur de chiffres intégré) — aucune image n'est envoyée. Les cellules douteuses sont en jaune ; vérifiez toujours avec l'original.</li><li><b>Écrire les coordonnées dans la couche</b> : X (nord), Y (est) VN-2000 et longitude, latitude WGS 84 du centre de chaque lot dans des champs, en une fois (aperçu, puis écriture ; les anciennes valeurs peuvent être rétablies).</li><li><b>Systèmes de coordonnées VN-2000</b> : détecte VN-2000 à l'ouverture des couches et utilise les systèmes VN-2000 intégrés à QGIS (codes EPSG) au lieu de définitions personnalisées ; le fichier n'est pas modifié et l'original peut être rétabli.</li></ul>
+<ul><li><b>Capturer des coordonnées</b> : cliquez sur la carte pour lire VN-2000 (méridien central de la province), WGS 84 (décimal, degrés-minutes-secondes) et UTM ; copiez dans n'importe quel format ; historique des derniers points.</li><li><b>Aller aux coordonnées</b> (aussi dans la barre rapide d'un coin de la carte) : collez n'importe quelle chaîne de coordonnées ou tapez dans deux cases — détection automatique, degrés décimaux, degrés-minutes-secondes, VN-2000 (méridien central automatique ou choisi à la main), UTM (tout fuseau), MGRS, le SCR du projet ou n'importe quel SCR ; si une chaîne se lit de plusieurs façons, les lectures sont listées sous la case ; épinglez le point temporairement ou ajoutez-le à une couche de points.</li><li><b>Table de coordonnées…</b> : collez ou ouvrez une table (CSV / Excel) de points pour construire des points et des polygones ; les surfaces sont calculées et comparées aux registres.</li><li><b>Lire des coordonnées sur une photo</b> : lit une table de coordonnées sur une image, sur votre ordinateur (Windows OCR, Tesseract s'il est installé, ou le lecteur de chiffres intégré) — aucune image n'est envoyée. Les cellules douteuses sont en jaune ; vérifiez toujours avec l'original.</li><li><b>Écrire les coordonnées dans la couche</b> : X (nord), Y (est) VN-2000 et longitude, latitude WGS 84 du centre de chaque lot dans des champs, en une fois (aperçu, puis écriture ; les anciennes valeurs peuvent être rétablies).</li><li><b>Systèmes de coordonnées VN-2000</b> : détecte VN-2000 à l'ouverture des couches et utilise les systèmes VN-2000 intégrés à QGIS (codes EPSG) au lieu de définitions personnalisées ; le fichier n'est pas modifié et l'original peut être rétabli.</li></ul>
 <p>Les méridiens centraux suivent le tableau officiel de la Circulaire 26/2024 modifiée par la Circulaire 23/2025 ; les transformations utilisent les 7 paramètres de la Décision 05/2007.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
@@ -202,7 +205,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="bat-diem">
 <h2>Accrochage</h2>
-<ul><li><b>Accrochage à cette couche seulement</b> : sommets + segments de la couche sélectionnée, accrochage aux autres couches désactivé.</li><li><b>Pourquoi l'accrochage ne fonctionne-t-il pas ?</b> : vérifie les causes habituelles (accrochage désactivé, couche non cochée, couche masquée, limites d'échelle, tolérance, aucune couche en édition) et les corrige d'un clic ; préréglages pour dessiner un lot contre ses voisins ou numériser sur l'imagerie.</li></ul>
+<ul><li><b>Accrochage à cette couche seulement</b> : sommets + segments de la couche sélectionnée, accrochage aux autres couches désactivé.</li><li><b>Pourquoi l'accrochage ne fonctionne-t-il pas ?</b> : vérifie les causes habituelles (accrochage désactivé, couche non cochée, couche masquée, limites d'échelle, tolérance, aucune couche en édition) et les corrige d'un clic ; préréglages pour dessiner un lot contre ses voisins ou numériser sur l'imagerie.</li><li><b>Mise en évidence de l'accrochage</b> : le segment accroché s'allume et toute l'entité est contournée de la même couleur, pour voir quelle ligne vous suivez ; un sommet accroché reçoit un anneau lumineux (activation et couleur dans Paramètres ▸ Coordonnées · Photos de terrain · Accrochage · Entités sélectionnées).</li></ul>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="lam-noi-lop">
@@ -219,7 +222,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>Paramètres</h2>
-<p>Menu <b>Forest and Parcel Toolkit ▸ Paramètres…</b> (pages : Langue · Table attributaire · Couches de la carte · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain et accrochage · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail). Recherchez les options par nom ; <b>Valeurs par défaut de cette page</b> réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer.</p>
+<p>Menu <b>Forest and Parcel Toolkit ▸ Paramètres…</b> (pages : Langue · Table attributaire · Couches de la carte, vérification et statistiques · Lots sélectionnés et panneau Couches · Coordonnées, photos de terrain, accrochage et entités sélectionnées · Formulaires, numérotation des lots et protection des modifications · Mise en évidence de la couche de travail · Barre rapide sur la carte). Recherchez les options par nom ; <b>Valeurs par défaut de cette page</b> réinitialise la page affichée ; rien n'est enregistré avant de cliquer sur Enregistrer. L'extension ne définit aucun raccourci clavier ; pour attribuer les vôtres, utilisez Préférences ▸ Raccourcis clavier… de QGIS.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="loi">
@@ -228,12 +231,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
 <section id="lien-he">
-<h2>Contact et licence</h2>
-<p>Tín Đông — téléphone 0911 590 969 · 0328 874 774.</p>
+<h2>Auteur et licence</h2>
+<p>Auteur : Tin Dong.</p>
 <p>Logiciel libre sous licence publique générale GNU v2 ou ultérieure. L'extension n'envoie vos données nulle part ; les liens cartographiques (Google Maps / Google Earth / OpenStreetMap) n'ouvrent votre navigateur que lorsque vous cliquez.</p>
 <p class="top"><a href="#top">↑ Haut de page</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · Version 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · Version 1.0.3</footer>
 </main>
 </body>
 </html>

@@ -57,6 +57,38 @@ class Bold(list):
     """Dòng in đậm (dòng cộng nhóm, tổng cộng) — dùng như một list bình thường."""
 
 
+# Hàm dịch chữ giao diện (bản công khai đặt theo ngôn ngữ đang dùng; None = tiếng Việt): tên trang, tiêu đề cột, dòng
+# đậm (Tổng cộng…) và cột nhãn của trang thông tin (trang hai cột không lọc). Dữ liệu (giá trị thuộc tính) giữ nguyên.
+TR = None
+
+
+def _tr(s):
+    if TR is None or not isinstance(s, str) or not s.strip():
+        return s
+    try:
+        return TR(s)
+    except Exception:  # noqa: BLE001 — dịch hỏng thì giữ chữ gốc
+        return s
+
+
+def _tr_sheet(sh):
+    """Bản dịch của một trang (tên, tiêu đề cột, dòng đậm, nhãn trang thông tin); TR = None → trả nguyên trang."""
+    if TR is None:
+        return sh
+    cols = [Col(_tr(c.header), c.kind, c.decimals, c.width) for c in sh.cols]
+    info = not sh.filter and len(cols) == 2
+
+    def rows():
+        for r in sh.rows:
+            if isinstance(r, Bold):
+                yield Bold([_tr(v) if isinstance(v, str) else v for v in r])
+            elif info and r and isinstance(r[0], str):
+                yield [_tr(r[0])] + list(r[1:])
+            else:
+                yield r
+    return Sheet(_tr(sh.name), cols, rows(), sh.filter, sh.images)
+
+
 def _x(s) -> str:
     s = _BAD.sub("", str(s))
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;")
@@ -278,6 +310,7 @@ def write(path: str, sheets: list, title: str = "", creator: str = "", app: str 
     with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         idx = 0
         for sh in sheets:
+            sh = _tr_sheet(sh)
             cols = list(sh.cols)
             cstyle = _sheet_parts(cols, styles)
             bstyle = None  # kiểu đậm, tạo khi gặp dòng Bold đầu tiên

@@ -49,6 +49,8 @@ When lots are selected (any QGIS selection method), the plugin draws on the map 
 - an information box: lot code, species, planting year, area computed from the geometry and the recorded area, perimeter, number of vertices;
 - from 2 selected lots, a summary table (number of lots, total area, groups) in a corner of the map.
 **Selected lots ▾** turns it on or off, copies the vertex coordinate table or the summary table (paste into Excel). Measurement: VN-2000 / UTM layers are measured on the projected plane (as in cadastral records); longitude–latitude layers on the ellipsoid.
+**Show the info form when a lot is selected** (on by default): selecting a lot opens the layer's information form; each layer keeps a single form, which switches to the lot you select next; selecting in another layer opens that layer's form. Switch it off in Settings ▸ Selected lots · Layers panel.
+The **selection style** button on the Forest and Parcel Toolkit toolbar switches the selection between transparent (bold outline only, imagery visible) and filled; its arrow sets the opacity, outline width and an automatic color that contrasts with the layer and the background.
 
 @truong-hien-them
 ## Extra fields in the information box
@@ -103,6 +105,7 @@ Removes empty rows, rows without geometry, slivers left after cutting, and packs
 @tim-lo
 ## Find lots in all layers
 Type a lot code, name or number (diacritics optional); results from every visible layer appear at once. Click a row to zoom, double-click to select. Export the list to Excel.
+The **quick bar** in a corner of the map has the same search: suggestions appear as you type (best matches first: lot code, lot name, parcel number, owner…), and clicking the empty box shows the history; press Enter or click a suggestion to zoom there. Coordinates typed into this box work too.
 
 @tim-va-thay
 ## Find and replace
@@ -119,7 +122,7 @@ In attribute forms, a ▾ button next to each box suggests values: from the code
 @thuc-dia
 ## Field work and coordinates
 - **Capture coordinates**: click on the map to read VN-2000 (central meridian of the province), WGS 84 (decimal, degrees-minutes-seconds) and UTM; copy in any format; history of the last points.
-- **Go to coordinates**: type coordinates in any of these systems and jump there (optionally add a point).
+- **Go to coordinates** (also on the quick bar in a corner of the map): paste any coordinate string or type into two boxes — automatic detection, decimal degrees, degrees-minutes-seconds, VN-2000 (central meridian chosen automatically or by hand), UTM (any zone), MGRS, the project CRS or any CRS; when a string can be read several ways, the readings are listed under the box; pin the point temporarily or add it to a point layer.
 - **Coordinate table…**: paste or open a table (CSV / Excel) of points and build points and polygons; areas are computed and compared with the records.
 - **Read coordinates from a photo**: reads a coordinate table from a picture on your computer (Windows OCR, Tesseract if installed, or the built-in digit reader) — no image is sent anywhere. Doubtful cells are marked in yellow; always check against the original.
 - **Write coordinates to the layer**: VN-2000 X (north), Y (east) and WGS 84 longitude, latitude of each lot's center into fields, in one go (preview, then write; old values can be restored).
@@ -140,6 +143,7 @@ Build a parcel from a list of bearings and distances (paste from Excel), with th
 ## Snapping
 - **Snap to this layer only**: vertices + segments of the selected layer, snapping to other layers off.
 - **Why can't I snap?**: checks the usual causes (snapping off, layer not ticked, hidden layer, scale limits, tolerance, no layer in edit mode) and fixes them with one click; presets for drawing a lot against its neighbors or tracing imagery.
+- **Snap highlight**: the segment being snapped to lights up and the whole feature is outlined in the same color, so you can see which line you follow; a snapped vertex gets a glowing ring (on / off and color in Settings ▸ Coordinates · Field photos · Snapping · Selected features).
 
 @lam-noi-lop
 ## Working layer highlight and layer pointer
@@ -155,13 +159,13 @@ Administrative boundaries are not included in this plugin, so checks that need t
 
 @cai-dat
 ## Settings
-Menu **Forest and Parcel Toolkit ▸ Settings…** (pages: Language · Attribute table · Map layers · Selected lots and Layers panel · Coordinates, field photos and snapping · Forms, lot numbering and edit protection · Working layer highlight). Search settings by name; **Defaults for this page** resets the page shown; nothing is saved until you click Save.
+Menu **Forest and Parcel Toolkit ▸ Settings…** (pages: Language · Attribute table · Map layers, checks and statistics · Selected lots and Layers panel · Coordinates, field photos, snapping and selected features · Forms, lot numbering and edit protection · Working layer highlight · Quick bar on the map). Search settings by name; **Defaults for this page** resets the page shown; nothing is saved until you click Save. The plugin sets no keyboard shortcuts; to assign your own, use Settings ▸ Keyboard Shortcuts… in QGIS.
 
 @loi
 ## Errors and diagnostics
 Every command runs through an error guard: if something fails, QGIS keeps working and a short message appears; full details are in **View ▸ Panels ▸ Log Messages ▸ Forest and Parcel Toolkit**. When reporting a problem, include that text and your QGIS version.
 
 @lien-he
-## Contact and license
-Tín Đông — phone 0911 590 969 · 0328 874 774.
+## Author and license
+Author: Tin Dong.
 Free software under the GNU General Public License v2 or later. The plugin does not send your data anywhere; map links (Google Maps / Google Earth / OpenStreetMap) only open your browser when you click them.

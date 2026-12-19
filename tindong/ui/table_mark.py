@@ -314,7 +314,9 @@ class TableMark(QObject):
         self.mgr.options_changed(self, apply=apply)
 
     def _pick_color(self):
-        c = QColorDialog.getColor(QColor(self.mgr.opts["color"]), self.dlg, "Màu tô lô đang lọc")
+        from .. import i18n as I18N
+
+        c = QColorDialog.getColor(QColor(self.mgr.opts["color"]), self.dlg, I18N.tr("Màu tô lô đang lọc"))
         if c.isValid():
             self._set(color=c.name())
         else:

@@ -15,6 +15,7 @@ from qgis.PyQt.QtGui import QColor
 from qgis.PyQt.QtWidgets import (QAbstractItemView, QDialogButtonBox, QHBoxLayout, QHeaderView, QTreeWidget,
                                  QTreeWidgetItem, QVBoxLayout)
 
+from .. import i18n as I18N
 from .. import settings as S
 from ..core.fingerprint import ROLE_NAMES, norm
 from ..core.log import note as _log_note
@@ -101,6 +102,8 @@ class SelFieldsDialog(_td_QDialog):
                 note = "đã có trong ô thông tin"
             it = QTreeWidgetItem([n, SI.field_label(layer, n) if SI.field_label(layer, n) != n else "",
                                   rname + (f" — {note}" if note else ""), f"{fill} %", ex[:60]])
+            # cột "Plugin nhận là" (và "(ẩn)" của trường cá nhân) là chữ của plugin: theo ngôn ngữ đang chọn
+            I18N.uitem(it, cols=(2, 4) if n in self.personal else (2,))
             it.setData(0, Qt.ItemDataRole.UserRole, n)
             it.setFlags(it.flags() | Qt.ItemFlag.ItemIsUserCheckable)
             it.setCheckState(0, Qt.CheckState.Checked if n in cur else Qt.CheckState.Unchecked)
@@ -108,8 +111,8 @@ class SelFieldsDialog(_td_QDialog):
                 for c in range(5):
                     it.setForeground(c, QColor("#777777"))
             if n in self.personal:
-                it.setToolTip(0, "Trường cá nhân: chỉ hiện khi bật “Chủ rừng, trường cá nhân” (Cài đặt hoặc nút Lô "
-                                 "đang chọn ▾).")
+                it.setToolTip(0, I18N.tr("Trường cá nhân: chỉ hiện khi bật “Chủ rừng, trường cá nhân” (Cài đặt hoặc "
+                                         "nút Lô đang chọn ▾)."))
             self.tree.addTopLevelItem(it)
             self.rows.append((n, role, fill, dist, st.n if st is not None else 0))
         hh = self.tree.header()

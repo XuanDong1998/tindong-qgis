@@ -393,6 +393,16 @@ def delete_rows(layer, fids: list, kind: str = "delete_empty", command: bool = T
     return out
 
 
+_CODE = re.compile(r"^(?:[A-Za-zĐđ]{1,5}\d{0,3}[A-Za-z]?\d?|(?:I{1,3}|IV|V)[A-Ca-c]?\d?)$")
+
+
+def _codeish(v: str) -> bool:
+    """Giá trị giống một mã ngắn (DT1, TXB, RTG, IIa, IIIa1, SXGL…) — các mã khác nhau một ký tự là mã khác nhau."""
+    t = str(v or "").strip()
+    return 0 < len(t) <= 6 and " " not in t and bool(_CODE.match(t)) and (any(c.isdigit() for c in t) or t.upper() == t
+                                                                          or t[:1] in "IV")
+
+
 def _closest(v: str, cands: list) -> str:
     """Giá trị gần nhất (khoảng cách sửa ≤ 2 sau khi bỏ dấu, hoặc chỉ khác dấu)."""
     fv = FP.norm(v)

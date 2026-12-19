@@ -31,6 +31,7 @@ from .qa_tools import (  # noqa: F401 — 4.0.0: tách tệp, giữ tên cũ
     _area_field,
     _buffer,
     _closest,
+    _codeish,
     _decimals_over,
     _ftype,
     _layer_area_ha,
@@ -230,7 +231,7 @@ class Checker:
                 raise
             except Exception as e:  # noqa: BLE001  — một nhóm hỏng không làm hỏng cả báo cáo
                 self.skipped.append((gname, f"lỗi khi chạy: {e}"))
-        self._prog(1.0, "Xong")
+        self._prog(1.0, "Đã xong")
         rep = Report(d.name, len(d.feats), self.issues, 0.0, time.time() - t0, self._profile(), self.ltype,
                      self.roles, self.personal, self.n_ignored, self.skipped, self.p, d.crs.authid(),
                      dict(self.area_ha))
@@ -645,6 +646,26 @@ class Checker:
     def _empty(v) -> bool:
         return v is None or (isinstance(v, str) and not v.strip()) or str(v) == "NULL"
 
+    def _planted_map(self) -> dict:
+        """{fid: True / False / None} — lô có năm trồng không, theo trạng thái / loại đất loại rừng / nguồn gốc rừng."""
+        from . import ldlr as LD
+
+        cached = getattr(self, "_planted_cache", None)
+        if cached is not None:
+            return cached
+        r = self.roles
+        cols = [(role, r.get(role)) for role in ("origin", "plant_origin", "landuse", "status", "species") if r.get(role)]
+        out = {}
+        for fid, _g, a in self.d.feats:
+            p = None
+            for role, f in cols:
+                p = LD.planted(self.val(a, f), role)
+                if p is not None:
+                    break
+            out[fid] = p
+        self._planted_cache = out
+        return out
+
     def _num(self, v):
         if self._empty(v):
             return None
@@ -718,12 +739,15 @@ class Checker:
                 elif pct > p["area_pct"]:
                     self.add("E05", fid, f"Diện tích ghi {vn(rec, 4)} ha lệch {vn(pct, 1)}% so với tính {vn(calc, 4)} ha",
                              severity=CB, value=pct)
-        # E06 năm / tháng trồng
+        # E06 năm / tháng trồng — không báo thiếu cho lô không phải rừng trồng (rừng tự nhiên, đất trống, mặt nước…)
         yf, mf = r.get("year"), r.get("month")
         if yf:
+            planted = self._planted_map()
             for fid, v in self._values(yf):
                 y = self._num(v)
                 if y is None or y == 0:
+                    if planted.get(fid) is False:
+                        continue
                     self.add("E06", fid, f"Thiếu năm trồng ({yf})")
                 elif not (1990 <= y <= self.today.year):
                     self.add("E06", fid, f"Năm trồng {int(y)} ngoài khoảng 1990–{self.today.year}", value=y)
@@ -755,6 +779,8 @@ class Checker:
                     continue
                 if cnt[v] <= 2 and len(cnt) > 1:
                     best = _closest(v, [x for x, c in cnt.items() if c > cnt[v] and x != v])
+                    if best and _codeish(v) and _codeish(best) and FP.norm(v) != FP.norm(best):
+                        best = ""               # mã ngắn khác nhau một ký tự là mã khác (DT1 / DT2, TXB / TXG, IIa / IIb)
                     if best:
                         self.add("E07", fid, f"{f} = “{v}” gần giống “{best}” ({cnt[best]} lô) — nghi gõ sai")
         # E08 khoảng trắng / hoa thường

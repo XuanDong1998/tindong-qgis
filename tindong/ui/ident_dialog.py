@@ -12,6 +12,7 @@ from ..core import fingerprint as FP
 from ..core import layer_ident as LI
 from . import fit
 from ..core.log import note as _log_note
+from .. import i18n as I18N
 from ..i18n.qtx import QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 
 TITLE = "Nhận diện lớp — Forest and Parcel Toolkit"
@@ -130,7 +131,7 @@ class IdentDialog(_td_QDialog):
         keys = self.roles_shown()
         self.table.setRowCount(len(keys))
         for i, role in enumerate(keys):
-            it = QTableWidgetItem(FP.ROLE_NAMES.get(role, role))
+            it = I18N.uitem(QTableWidgetItem(FP.ROLE_NAMES.get(role, role)))
             it.setData(Qt.ItemDataRole.UserRole, role)
             it.setFlags(it.flags() & ~Qt.ItemFlag.ItemIsEditable)
             self.table.setItem(i, 0, it)
@@ -156,13 +157,14 @@ class IdentDialog(_td_QDialog):
             how = "bạn chọn" if f == self.idn.roles.get(role) and self.idn.overridden else "bạn chọn (chưa lưu)"
         else:
             how = ""
-        it = QTableWidgetItem(how)
-        it.setToolTip(how)
+        it = I18N.uitem(QTableWidgetItem(how))
+        it.setToolTip(I18N.tr(how))
         self.table.setItem(i, 2, it)
         vals = LI.field_values(self.layer, f, f in self.idn.tcvn, 3) if f else []
+        cell = QTableWidgetItem(" · ".join(vals))
         if f and f in self.idn.personal:
-            vals = ["(dữ liệu cá nhân — không hiện)"]
-        self.table.setItem(i, 3, QTableWidgetItem(" · ".join(vals)))
+            cell = I18N.uitem(QTableWidgetItem("(dữ liệu cá nhân — không hiện)"))
+        self.table.setItem(i, 3, cell)
 
     def _changed(self, i: int):
         self._row_info(i)

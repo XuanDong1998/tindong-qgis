@@ -451,12 +451,14 @@ def fmt_ktt(v: float) -> str:
 
 def ktt_choice(province: str | None, lon: float, preferred: float | None = None) -> tuple[float, list]:
     """(kinh tuyến trục dùng, [các kinh tuyến trục của tỉnh]). Tỉnh có nhiều kinh tuyến trục: ưu tiên `preferred`
-    (kinh tuyến của hệ tọa độ project / lớp), không thì cái gần kinh độ điểm nhất. Không rõ tỉnh: kinh tuyến trục
-    gần nhất trong bảng."""
+    (kinh tuyến của hệ tọa độ project / lớp), không thì cái gần kinh độ điểm nhất. Không rõ tỉnh (chưa nạp ranh):
+    kinh tuyến trục của project nếu điểm nằm trong múi 3° của nó, không thì kinh tuyến trục gần nhất trong bảng."""
     from .qa_ref import ktt_for
 
     lst = ktt_for(province) if province else []
     if not lst:
+        if preferred is not None and abs(float(preferred) - lon) <= 1.5:
+            return float(preferred), []      # chưa có ranh tỉnh: theo hệ VN-2000 của project (điểm trong múi của nó)
         allv = sorted({v for v, _p in all_ktt()})
         best = min(allv, key=lambda v: abs(v - lon)) if allv else round(lon * 4) / 4
         return best, []

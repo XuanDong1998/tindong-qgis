@@ -13,6 +13,7 @@ from qgis.PyQt.QtWidgets import (QDialogButtonBox, QHBoxLayout, QMessageBox, QPr
                                  QTreeWidgetItem, QVBoxLayout, QWidget)
 
 from .common import bind_progress
+from .. import i18n as I18N
 from .. import settings as S
 from ..core import fingerprint as FP
 from ..core import qa as Q
@@ -27,6 +28,18 @@ TITLE = "Kiểm tra lớp — Forest and Parcel Toolkit"
 IGN = "qa_ignore"
 SEV_COLOR = {Q.LOI: "#c62828", Q.CB: "#ef6c00", Q.TT: "#1565c0"}
 ROLE_ISSUE = Qt.ItemDataRole.UserRole + 1
+
+
+def _data_action(text: str, parent):
+    """Mục menu mang dữ liệu của người dùng (tên lớp): hiện đúng như viết, không dịch."""
+    try:
+        from qgis.PyQt.QtWidgets import QAction as _QA
+    except ImportError:  # Qt 6 không có tên tương thích trong QtWidgets
+        from qgis.PyQt.QtGui import QAction as _QA
+
+    a = _QA(text, parent)
+    I18N.keep(a)
+    return a
 
 
 def params() -> dict:
@@ -169,6 +182,17 @@ class QADock(_td_QDockWidget):
             btns.addWidget(b)
         v.addLayout(btns)
         self.setWidget(w)
+        fn = self._lang_changed
+        I18N.on_change(fn)
+        self.destroyed.connect(lambda *_a, fn=fn: I18N.off_change(fn))
+
+    def _lang_changed(self, _lang):
+        """Đổi ngôn ngữ: dựng lại bảng kết quả bằng ngôn ngữ mới (giữ kết quả đã kiểm)."""
+        try:
+            if self.report is not None:
+                self.show_report()
+        except RuntimeError:
+            pass
 
     # ---- tùy chọn đối chiếu
     def _fill_opt(self):
@@ -178,7 +202,8 @@ class QADock(_td_QDockWidget):
         cur = self.current_layer()
         for lyr in QgsProject.instance().mapLayers().values():
             if isinstance(lyr, QgsVectorLayer) and lyr is not cur and ival(lyr.geometryType()) == 2:
-                a = m.addAction(lyr.name())
+                a = _data_action(lyr.name(), m)          # tên lớp: dữ liệu của người dùng, không dịch
+                m.addAction(a)
                 a.setCheckable(True)
                 a.setChecked(lyr.id() in self.refs)
                 a.toggled.connect(lambda on, lid=lyr.id(): self._toggle_ref(lid, on))
@@ -189,7 +214,8 @@ class QADock(_td_QDockWidget):
         a0.triggered.connect(lambda _c=False: setattr(self, "stream_id", ""))
         for lyr in QgsProject.instance().mapLayers().values():
             if isinstance(lyr, QgsVectorLayer) and ival(lyr.geometryType()) == 1:
-                a = m.addAction(lyr.name())
+                a = _data_action(lyr.name(), m)
+                m.addAction(a)
                 a.setCheckable(True)
                 a.setChecked(lyr.id() == self.stream_id)
                 a.triggered.connect(lambda _c=False, lid=lyr.id(): setattr(self, "stream_id", lid))
@@ -271,16 +297,23 @@ class QADock(_td_QDockWidget):
     def show_report(self):
         r = self.report
         c = r.counts()
+        T = I18N.tr
         col = "#2e7d32" if r.score >= 90 else ("#f9a825" if r.score >= 70 else "#c62828")
-        skipped = "; ".join(f"{a}: {b}" for a, b in r.skipped)
-        self.score.setText(
-            f"<span style='font-size:20pt;color:{col}'><b>{Q.vn(r.score, 1)}</b></span> / 100 điểm — "
-            f"{Q.vn(r.n)} lô, loại: {FP.TYPES.get(r.ltype, r.ltype)}<br>"
-            f"<span style='color:{SEV_COLOR[Q.LOI]}'>{c[Q.LOI]} lỗi</span> · "
-            f"<span style='color:{SEV_COLOR[Q.CB]}'>{c[Q.CB]} cảnh báo</span> · "
-            f"<span style='color:{SEV_COLOR[Q.TT]}'>{c[Q.TT]} thông tin</span> · {Q.vn(r.seconds, 1)} giây"
-            + (f" · đã bỏ qua {r.ignored}" if r.ignored else "")
-            + (f"<br><span style='color:#777'>Chưa kiểm: {skipped}</span>" if skipped else ""))
+
+        def kv(label: str, value: str) -> str:
+            return T(label) + ": " + value
+
+        parts = [f"<span style='font-size:20pt;color:{col}'><b>{I18N.num(r.score, 1)}</b></span> / 100 · "
+                 + kv("Số lô", I18N.num(r.n)) + " · " + kv("Loại", T(FP.TYPES.get(r.ltype, r.ltype))),
+                 f"<span style='color:{SEV_COLOR[Q.LOI]}'>{kv('Lỗi', I18N.num(c[Q.LOI]))}</span> · "
+                 f"<span style='color:{SEV_COLOR[Q.CB]}'>{kv('Cảnh báo', I18N.num(c[Q.CB]))}</span> · "
+                 f"<span style='color:{SEV_COLOR[Q.TT]}'>{kv('Thông tin', I18N.num(c[Q.TT]))}</span> · "
+                 + kv("Thời gian", I18N.num(r.seconds, 1) + " s")
+                 + (" · " + kv("Đã bỏ qua", I18N.num(r.ignored)) if r.ignored else "")]
+        if r.skipped:
+            parts.append("<span style='color:#777'>" + kv("Chưa kiểm", "; ".join(f"{a}: {T(b)}" for a, b in r.skipped))
+                         + "</span>")
+        self.score.setText("<br>".join(parts))
         self.tree.clear()
         by = r.by_code()
         bold = QFont()
@@ -288,7 +321,7 @@ class QADock(_td_QDockWidget):
         for g, gname in Q.GROUPS.items():
             codes = [k for k in Q.CATALOG if k.startswith(g)]
             n = sum(len(by.get(k, [])) for k in codes)
-            gi = QTreeWidgetItem([f"{g}  {gname}", f"{n} mục" if n else "đạt"])
+            gi = QTreeWidgetItem([f"{g}  {T(gname)}", kv("Số mục", I18N.num(n)) if n else T("Đạt")])
             gi.setFont(0, bold)
             self.tree.addTopLevelItem(gi)
             for k in codes:
@@ -298,14 +331,15 @@ class QADock(_td_QDockWidget):
                 title, thr, _sev, fx = Q.CATALOG[k]
                 worst = Q.LOI if any(i.severity == Q.LOI for i in its) else (
                     Q.CB if any(i.severity == Q.CB for i in its) else Q.TT)
-                ci = QTreeWidgetItem([f"{k}  ({len(its)})", title + (f" — sửa: {fx}" if fx else "")])
+                ci = QTreeWidgetItem([f"{k}  ({I18N.num(len(its))})", T(title) + (" — " + kv("Cách sửa", T(fx)) if fx else "")])
                 ci.setForeground(0, QBrush(QColor(SEV_COLOR[worst])))
-                ci.setToolTip(1, f"Ngưỡng: {thr}")
+                ci.setToolTip(1, kv("Ngưỡng", T(thr)))
                 gi.addChild(ci)
                 for i in its[:2000]:
-                    li = QTreeWidgetItem([f"fid {i.fid}" if i.fid is not None else "cả lớp", i.msg])
+                    msg = T(i.msg)
+                    li = QTreeWidgetItem([f"fid {i.fid}" if i.fid is not None else T("cả lớp"), msg])
                     li.setForeground(0, QBrush(QColor(SEV_COLOR[i.severity])))
-                    li.setToolTip(1, i.msg)
+                    li.setToolTip(1, msg)
                     li.setData(0, ROLE_ISSUE, i)
                     ci.addChild(li)
             gi.setExpanded(n > 0)

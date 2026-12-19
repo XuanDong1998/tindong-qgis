@@ -385,7 +385,9 @@ def export(layer, spec: ExcelSpec, path: str, ids: list | None = None, unicode_m
 def _info_rows(layer, spec, cols, count, crs, tcvn_desc, rep, extras, fields, version):
     """Trang “Thông tin” — sinh SAU khi đã ghi xong trang dữ liệu (số dòng thật)."""
     scope = dict(SCOPES).get(spec.scope, spec.scope)
-    info = [["Lớp", layer.name()], ["Nguồn dữ liệu", layer.publicSource()],
+    from ..core.layer_src import share_label
+
+    info = [["Lớp", layer.name()], ["Nguồn dữ liệu", share_label(layer)],
             ["Hệ tọa độ", f"{crs.authid()} · {crs.description()}".strip(" ·") if crs.isValid() else ""],
             ["Phạm vi xuất", scope], ["Số dòng", count[0]], ["Số cột", len(cols)]]
     if layer.subsetString():

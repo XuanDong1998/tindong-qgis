@@ -25,6 +25,7 @@ from ..core import xlsxr as XR
 from ..core import xlsxw as X
 from . import attr_write as AW
 from .attr_unicode import NO_GEOMETRY
+from .. import i18n as I18N
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
@@ -258,7 +259,10 @@ def write_log(path: str, layer, plan: Plan, source: str) -> str:
         [["", str(k), "khóa lặp trong tệp"] for k in plan.dup_file] + \
         [["", str(k), "khóa trùng nhiều lô trong lớp"] for k in plan.dup_layer] + \
         [[rn, c, why] for rn, c, why in plan.errors]
-    info = [["Lớp", layer.name()], ["Tệp nguồn", source], ["Lúc ghi", dt.datetime.now().strftime("%d/%m/%Y %H:%M:%S")],
+    import os
+
+    info = [["Lớp", layer.name()], ["Tệp nguồn", os.path.basename(str(source or "").replace("\\", "/"))],
+            ["Lúc ghi", dt.datetime.now().strftime("%d/%m/%Y %H:%M:%S")],
             ["Tóm tắt", plan.summary()]]
     X.write(path, [X.Sheet("Thay đổi", cols, rows), X.Sheet("Không ghi", [X.Col("Dòng tệp", "s"), X.Col("Khóa / cột", "s"),
                                                                             X.Col("Lý do", "s")], prob),
@@ -307,7 +311,7 @@ class ImportDialog(_td_QDialog):
         self.log.setChecked(True)
         form.addRow("Lớp", self.layer_cb)
         form.addRow("Tệp Excel / CSV", fr)
-        form.addRow("Trang", self.sheet)
+        form.addRow("Trang tính", self.sheet)
         form.addRow("Dòng tiêu đề", self.hdr)
         kr = QHBoxLayout()
         kr.addWidget(_td_QLabel("cột trong tệp"))
@@ -415,7 +419,7 @@ class ImportDialog(_td_QDialog):
         w = writable(lyr)
         self.map_tbl.setRowCount(len(self.headers))
         for j, x in enumerate(self.headers):
-            self.map_tbl.setItem(j, 0, QTableWidgetItem(x or f"(cột {j + 1})"))
+            self.map_tbl.setItem(j, 0, QTableWidgetItem(x) if x else I18N.uitem(QTableWidgetItem(f"(cột {j + 1})")))
             cb = QComboBox()
             cb.addItem("(bỏ qua)", SKIP)
             for n in w:

@@ -125,7 +125,7 @@ def display(v, kind: str = "text", decimals: int = -1) -> str:
             _log_note("core.form_suggest:display", _td_e)
             return str(v)
     if isinstance(v, bool):
-        return "Đúng" if v else "Sai"
+        return "Có" if v else "Không"
     if isinstance(v, float):
         if decimals >= 0:
             return f"{v:.{decimals}f}".replace(".", ",")
@@ -305,8 +305,8 @@ class SuggestMixin:
             for i, sp in enumerate(COMMON_SPECIES):
                 add(sp, sp, "common", 0.2 - i * 0.005, "loài hay gặp (gợi ý chung)")
         if fi.kind == "bool":
-            add(True, "Đúng", "code", 0.3)
-            add(False, "Sai", "code", 0.3)
+            add(True, "Có", "code", 0.3)
+            add(False, "Không", "code", 0.3)
         res = sorted(out.values(), key=lambda s: -s.score)
         return res[:limit]
 
@@ -407,7 +407,7 @@ class SuggestMixin:
         for txt, raw, lname, share in (self.overlay(ctx.geom).get(role) or [])[:3]:
             certain = role in OVERLAY_CERTAIN and share >= 0.9
             score = (0.9 if certain else 0.55 + 0.25 * share) if role in OVERLAY_CERTAIN else 0.45 + 0.2 * share
-            add(raw, self._label(fi, raw), "overlay", score, f"{lname} ({share * 100:.0f}% lô)")
+            add(raw, self._label(fi, raw), "overlay", score, f"{lname} ({share * 100:.0f}% diện tích lô)")
 
     def _next_sugs(self, fi, ctx, add, multi):
         r = self.idn.roles if self.idn else {}

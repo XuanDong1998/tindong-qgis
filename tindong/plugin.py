@@ -130,6 +130,10 @@ class TinDongPlugin:
         b_snap.setMenu(self.hub.snap_menu)
         self._add_btn(b_snap)
         self._add_btn(self._action_button(h["lp_pick"], "pick"))
+        b_sel = self._action_button(h["selstyle"], "selstyle")
+        b_sel.setMenu(self.hub.selstyle_menu)
+        b_sel.setPopupMode(QToolButton.ToolButtonPopupMode.MenuButtonPopup)
+        self._add_btn(b_sel)
         self._add_btn(self._menu_button(self.hub.icons["ly"], "Lớp bản đồ — tô màu, nhãn, nhận diện lớp, quản lý "
                                         "trường, đánh số lô, tìm lô, tìm và thay, chổi thuộc tính",
                                         g["ly"], instant=True, key="layer"))
@@ -168,7 +172,31 @@ class TinDongPlugin:
             _log_note("plugin:heal", e)
         I18N.on_change(self._language_changed)
         self.apply_language()
+        self._shortcuts(True)
         self._later(5000, self._first_run)
+
+    def _shortcuts(self, on: bool) -> None:
+        """Đưa mọi lệnh của plugin vào hộp Phím tắt của QGIS (Cài đặt ▸ Phím tắt) để bạn tự gán phím nếu cần.
+        Plugin KHÔNG đặt phím mặc định nào."""
+        if not on:
+            for a in getattr(self, "_sc_actions", []) or []:
+                try:
+                    self.iface.unregisterMainWindowAction(a)
+                except (AttributeError, TypeError, RuntimeError):
+                    pass
+            self._sc_actions = []
+            return
+        self._sc_actions = []
+        acts = (getattr(self.hub, "a", {}) or {}) if self.hub is not None else {}
+        for a in acts.values():
+            try:
+                if a is None or not a.objectName() or a.menu() is not None:
+                    continue
+                self.iface.registerMainWindowAction(a, "")
+                self._sc_actions.append(a)
+            except (AttributeError, TypeError, RuntimeError) as e:
+                _log_note("plugin:shortcuts", e)
+                break
 
     def _add_btn(self, btn):
         self.toolbar.addWidget(btn)
@@ -292,6 +320,9 @@ class TinDongPlugin:
         """Menus, toolbar buttons and commands in the chosen language (Vietnamese = the original text)."""
         try:
             lang = lang or I18N.ui_lang()
+            from .core import xlsxw as _X
+
+            _X.TR = None if lang == "vi" else (lambda s, _lg=lang: I18N.tr(s, _lg))   # Excel xuất theo ngôn ngữ
             for m in list(self._group_menus) + ([self.main_menu] if self.main_menu is not None else []):
                 I18N.apply_menu(m, lang)
             for b in self._tool_buttons:
@@ -403,6 +434,7 @@ class TinDongPlugin:
         for t in self._timers:
             t.stop()
         self._timers = []
+        self._shortcuts(False)
         if self.hub is not None:
             self.hub.unload()
             self.hub = None

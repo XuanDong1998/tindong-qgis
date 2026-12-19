@@ -15,7 +15,7 @@ BRIGHT = (("#ffff00", "Vàng"), ("#00e5ff", "Xanh lơ"), ("#ff40ff", "Hồng tí
           ("#ffffff", "Trắng"), ("#76ff03", "Xanh nõn"), ("#ffab00", "Hổ phách"), ("#448aff", "Xanh dương sáng"),
           ("#ff80ab", "Hồng"), ("#b388ff", "Tím nhạt"), ("#1de9b6", "Ngọc"), ("#ffd180", "Cam nhạt"))
 DARK = (("#d50000", "Đỏ"), ("#2962ff", "Xanh dương"), ("#00a152", "Xanh lá"), ("#aa00ff", "Tím"),
-        ("#ff6d00", "Cam"), ("#00838f", "Xanh cổ vịt"), ("#c51162", "Hồng đậm"), ("#3e2723", "Nâu đen"),
+        ("#ff6d00", "Cam đậm"), ("#00838f", "Xanh cổ vịt"), ("#c51162", "Hồng đậm"), ("#3e2723", "Nâu đen"),
         ("#827717", "Ô liu"), ("#0d47a1", "Xanh tím than"), ("#6a1b9a", "Tím than"), ("#795548", "Nâu"))
 DASHES = ("solid", "dash", "dot")
 DASH_NAMES = {"solid": "nét liền", "dash": "nét gạch", "dot": "nét chấm"}

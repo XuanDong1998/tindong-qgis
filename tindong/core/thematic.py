@@ -99,6 +99,13 @@ def fmt_vn(x: float, dec: int = 2, trim: bool = True, group: bool = True) -> str
     return "0" if s in ("-0", "") else s
 
 
+def fmt_loc(x: float, dec: int = 2, trim: bool = True, group: bool = True) -> str:
+    """Như fmt_vn nhưng theo cách viết số của ngôn ngữ giao diện (chú giải trên bản đồ)."""
+    from .. import i18n as I18N
+
+    return I18N.loc_nums(fmt_vn(x, dec, trim, group))
+
+
 def quote_field(name: str) -> str:
     """Tên trường trong biểu thức QGIS: "TÊN" (dấu nháy kép trong tên nhân đôi)."""
     return '"' + str(name).replace('"', '""') + '"'
@@ -201,7 +208,7 @@ class Stats:
             if x == int(x) and abs(x) < 1e15:
                 label = key = str(int(x))
             else:
-                label = fmt_vn(x, 6, trim=True)
+                label = fmt_loc(x, 6, trim=True)
                 key = repr(x)
         else:
             s = str(v)
@@ -617,7 +624,7 @@ def _build_range(st: Stats, p: Plan, o: dict):
         cnt = _bin(vs, br)
         cls = []
         for i, (a, b) in enumerate(zip(br, br[1:])):
-            cls.append(Cls(f"r{i}", f"{fmt_vn(a, dec, trim=False)} – {fmt_vn(b, dec, trim=False)}", lo=a, hi=b,
+            cls.append(Cls(f"r{i}", f"{fmt_loc(a, dec, trim=False)} – {fmt_loc(b, dec, trim=False)}", lo=a, hi=b,
                            count=cnt[i][0], size=cnt[i][1], last=(i == len(br) - 2), kind="range"))
     p.classes = cls
     pal = o["palette"]

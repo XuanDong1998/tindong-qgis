@@ -70,7 +70,31 @@ _OWNER_RX = re.compile(r"^(nguyen|tran|le|pham|hoang|huynh|phan|vu|vo|dang|bui|d
                        r"truong|mai|cao|lam|luong|ha|quach|chu|kieu|ho gia dinh|ho ong|ho ba|ho|ong|ba|cong ty|ubnd|"
                        r"bql|ban quan ly|htx|hop tac xa|cong dong|lam truong|doanh nghiep|chi nhanh|nhom ho|"
                        r"cty|tct|tong cong ty)\b")
-_COMMUNE_RX = re.compile(r"^(xa|phuong|thi tran|tt)\b")
+# Chữ Thái so sau khi bỏ dấu như _plain (dấu nguyên âm trên / dưới bị bỏ: “จังหวัด” → “จงหวด”); chữ Thái viết liền,
+# không có ranh giới từ → không dùng \b cho chữ Thái.
+_COMMUNE_RX = re.compile(r"^(?:(xa|phuong|thi tran|tt|desa|kelurahan|barangay|brgy|tambon|khum|sangkat|mukim|comune|"
+                         r"commune|gemeinde|gemeente|municipio|municipality)\b|ตำบล|ต\.)")
+_DISTRICT_RX = re.compile(r"^(?:(huyen|quan|thi xa|kecamatan|kec|amphoe|amphur|srok|khan|muang|daerah|district|"
+                          r"distrito|landkreis|kreis|county)\b|อำเภอ|อ\.)")
+_PROVINCE_RX = re.compile(r"^(?:(tinh|provinsi|prov|changwat|khet|province|provincia|provinz|provincie|negeri)\b|"
+                          r"จงหวด|จ\.)")
+# loài cây trồng phổ biến ở các nước (tên thường gọi tiếng Anh / Indonesia / Malaysia / Tây Ban Nha / Bồ Đào Nha /
+# Pháp / Đức / Hà Lan / Ý và tên khoa học) — bổ sung cho tên Việt Nam ở trên
+_SPECIES_INTL_RX = re.compile(
+    r"\b(acacia|mangium|auriculiformis|eucalypt\w*|eucalipto|pinus|pine|pino|teak|tectona|teca|jati|rubber|hevea|"
+    r"karet|getah|gmelina|albizia|falcataria|sengon|paraserianthes|mahogany|mahoni|caoba|swietenia|khaya|meranti|"
+    r"shorea|dipterocarp\w*|keruing|oil palm|elaeis|sawit|cocoa|cacao|kakao|theobroma|coffee|coffea|kopi|cafe|"
+    r"cashew|anacardium|jambu mete|durian|poplar|populus|spruce|picea|abies|quercus|fagus|betula|larix|larch|"
+    r"pseudotsuga|douglas|cedrus|cupressus|cypress|casuarina|melaleuca|bamboo|bambu|buluh|azadirachta|neem|"
+    r"leucaena|lamtoro|calliandra|paulownia|grevillea|terminalia|anthocephalus|neolamarckia|jabon|kayu putih|"
+    r"santalum|sandalwood|cendana|aquilaria|agarwood|gaharu|macadamia|ramin|merbau|intsia|eusideroxylon|ulin|"
+    r"oak|beech|birch|roble|haya|abedul|chene|hetre|bouleau|epicea|sapin|kiefer|fichte|tanne|eiche|buche|birke|"
+    r"larche|laerche|beuk|berk|lariks|abete|quercia|faggio|betulla|larice|castagno|robinia)\b|ยางพารา|ยคา|กระถน")
+# chủ là người / tổ chức ở các nước: danh xưng đứng đầu, hoặc đuôi tên công ty, hợp tác xã
+_OWNER_INTL_RX = re.compile(
+    r"^(?:(pt|cv|ud|kud|koperasi|bapak|bpk|ibu|sdr|sdri|encik|puan|tuan|haji|hj|hajjah|mr|mrs|ms|miss|don|dona|sr|"
+    r"sra|senor|senora|herr|frau|mme|mlle|dhr|mevr|sig|sigra|gng|ginang|ginoo)\b|นางสาว|นาง|นาย)|"
+    r"\b(sdn bhd|bhd|ltd|limited|co ltd|company|corporation|corp|inc|llc|gmbh|ltda|sarl|tbk|cooperative|coop)\.?$")
 
 
 def _plain(s: str) -> str:
@@ -189,8 +213,11 @@ def guess_by_values(samples: dict, taken: set, tcvn: set, lot_codes: bool = Fals
             continue
         key = FP.norm(name)
         # năm trồng: số nguyên 1950–2035; bỏ trường gợi tên năm khác (sinh, khai thác, kiểm kê, cấp, giao…)
-        if "year" not in out and not re.search(r"(sinh|kt|khaithac|kk|kiemke|cap|giao|ky|bc|baocao|cn|capnhat|ns)",
-                                               key):
+        if "year" not in out and not re.search(r"(sinh|kt|khaithac|kk|kiemke|cap|giao|ky|bc|baocao|cn|capnhat|ns|"
+                                               r"birth|lahir|harvest|panen|tebang|cut|fell|survey|inventor|census|"
+                                               r"issue|update|report|creat|modif|edit|expir|valid|cert|audit|acq|"
+                                               r"captur|image|scene|photo|fire|burn|loss|gain|chang|start|end|"
+                                               r"built|construct|nacim|nascim|naiss|geburt|geboorte|nascita)", key):
             nums = [_num(v) for v in nn]
             yr = [x for x in nums if x is not None and x == int(x) and 1950 <= x <= 2035]
             if len(yr) >= 0.85 * len(nn):
@@ -207,7 +234,7 @@ def guess_by_values(samples: dict, taken: set, tcvn: set, lot_codes: bool = Fals
             continue
         plain = [_plain(t) for t in texts]
         if "species" not in out:
-            sp = sum(1 for t in plain if _SPECIES_RX.search(t) and len(t) <= 40)
+            sp = sum(1 for t in plain if (_SPECIES_RX.search(t) or _SPECIES_INTL_RX.search(t)) and len(t) <= 40)
             if sp >= 0.6 * len(plain):
                 out["species"] = (name, f"giá trị: {round(100 * sp / len(plain))}% là tên loài cây")
                 continue
@@ -219,10 +246,23 @@ def guess_by_values(samples: dict, taken: set, tcvn: set, lot_codes: bool = Fals
         if "commune" not in out:
             cm = sum(1 for t in plain if _COMMUNE_RX.match(t))
             if cm >= 0.6 * len(plain):
-                out["commune"] = (name, f"giá trị: {round(100 * cm / len(plain))}% bắt đầu “Xã / Phường / Thị trấn”")
+                pct = round(100 * cm / len(plain))
+                out["commune"] = (name, f"giá trị: {pct}% là tên cấp xã (Xã, Phường, Desa, Barangay, Tambon…)")
+                continue
+        if "district" not in out:
+            dc = sum(1 for t in plain if _DISTRICT_RX.match(t))
+            if dc >= 0.6 * len(plain):
+                pct = round(100 * dc / len(plain))
+                out["district"] = (name, f"giá trị: {pct}% là tên cấp huyện (Huyện, Quận, Kecamatan, Amphoe…)")
+                continue
+        if "province" not in out:
+            pv = sum(1 for t in plain if _PROVINCE_RX.match(t))
+            if pv >= 0.6 * len(plain):
+                pct = round(100 * pv / len(plain))
+                out["province"] = (name, f"giá trị: {pct}% là tên cấp tỉnh (Tỉnh, Provinsi, Changwat…)")
                 continue
         if "owner" not in out:
-            ow = sum(1 for t in plain if _OWNER_RX.match(t) and len(t.split()) >= 2)
+            ow = sum(1 for t in plain if (_OWNER_RX.match(t) or _OWNER_INTL_RX.search(t)) and len(t.split()) >= 2)
             if ow >= 0.6 * len(plain):
                 out["owner"] = (name, f"giá trị: {round(100 * ow / len(plain))}% là họ tên / hộ / tổ chức")
     return out

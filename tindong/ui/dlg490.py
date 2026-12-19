@@ -160,7 +160,7 @@ def save_xlsx(parent, default_name: str, headers: list, rows: list, title: str =
         path += ".xlsx"
     from ..core import xlsxw as X
 
-    X.write(path, [X.Sheet(title[:28] or "Bang", [X.Col(h) for h in headers], rows)], title=title, app=APP)
+    X.write(path, [X.Sheet(title[:28] or "Bảng", [X.Col(h) for h in headers], rows)], title=title, app=APP)
     return path
 
 

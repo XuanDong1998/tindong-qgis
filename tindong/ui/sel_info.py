@@ -37,7 +37,7 @@ from ..i18n import tr as _tr
 OPT_KEYS = ("si_vertices", "si_numbers", "si_edges", "si_area", "si_perimeter", "si_count", "si_attrs", "si_owner",
             "si_coords", "si_azimuth", "si_box", "si_extra")
 OPT_NAMES = {"si_vertices": "Đỉnh (chấm tròn)", "si_numbers": "Đánh số đỉnh", "si_edges": "Độ dài cạnh",
-             "si_area": "Diện tích", "si_perimeter": "Chu vi", "si_count": "Đếm số đỉnh (ô thông tin)",
+             "si_area": "Diện tích", "si_perimeter": "Chu vi / chiều dài", "si_count": "Đếm số đỉnh (ô thông tin)",
              "si_attrs": "Mã lô, loài, năm trồng, trạng thái", "si_owner": "Chủ rừng, trường cá nhân (dữ liệu cá nhân)",
              "si_coords": "Tọa độ đỉnh", "si_azimuth": "Góc phương vị cạnh", "si_box": "Ô thông tin",
              "si_extra": "Trường bạn chọn thêm"}
@@ -719,7 +719,7 @@ def table_lines(sm: dict, opts: dict) -> dict:
             rs = rs[:maxr - 1] + [[f"Khác ({len(rest)} nhóm)", sum(r[1] for r in rest), sum(r[2] for r in rest)]]
         tot_s = sm["total"] or 1.0
         su = ("m²" if unit == "m2" else "ha") if poly else "km"
-        head = [sm["by_title"] or sm["by"], word.capitalize() if poly else "Số", su, "% ha" if poly and unit != "m2"
+        head = [sm["by_title"] or sm["by"], word.capitalize() if poly else "Số lượng", su, "% ha" if poly and unit != "m2"
                 else ("% m²" if poly else "% km")]
         for lab, cnt, sz in rs:
             if poly:

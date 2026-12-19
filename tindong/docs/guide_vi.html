@@ -71,7 +71,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <li><a href="#kiem-tra-lop">Kiểm tra lớp và thống kê</a></li>
 <li><a href="#cai-dat">Cài đặt</a></li>
 <li><a href="#loi">Lỗi và chẩn đoán</a></li>
-<li><a href="#lien-he">Liên hệ và giấy phép</a></li>
+<li><a href="#lien-he">Tác giả và giấy phép</a></li>
 </ol></div>
 <section id="gioi-thieu">
 <h2>Bắt đầu</h2>
@@ -110,6 +110,8 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Khi chọn lô (bằng mọi cách chọn của QGIS), plugin vẽ trên bản đồ — không thêm lớp, không đổi dữ liệu:</p>
 <ul><li>viền sáng màu riêng, các đỉnh, số đỉnh (như Trích lục, bắt đầu gần góc Tây Bắc), độ dài cạnh và góc phương vị (tùy chọn);</li><li>ô thông tin: mã lô, loài, năm trồng, diện tích tính từ hình và diện tích hồ sơ, chu vi, số đỉnh;</li><li>từ 2 lô: bảng tổng hợp (số lô, tổng diện tích, các nhóm) ở góc bản đồ.</li></ul>
 <p><b>Lô đang chọn ▾</b> bật / tắt, chép bảng tọa độ đỉnh hoặc bảng tổng hợp (dán vào Excel). Cách đo: lớp VN-2000 / UTM đo trên mặt phẳng chiếu (như hồ sơ địa chính); lớp kinh – vĩ độ đo trên ellipsoid.</p>
+<p><b>Chọn lô là hiện bảng thông tin</b> (bật sẵn khi cài): chọn một lô là khung thông tin của lớp mở ra; mỗi lớp chỉ một khung, chọn lô khác thì khung đó chuyển sang lô mới; chọn ở lớp khác thì mở khung của lớp đó. Tắt ở Cài đặt ▸ Lô đang chọn · Bảng Lớp.</p>
+<p>Nút <b>Kiểu tô đối tượng đang chọn</b> trên thanh công cụ Forest and Parcel Toolkit đổi nhanh giữa trong suốt (chỉ viền nổi, thấy ảnh nền) và tô màu; mũi tên: độ đục, độ dày viền, màu tự động tương phản với lớp và nền.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="truong-hien-them">
@@ -167,6 +169,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="tim-lo">
 <h2>Tìm lô trên mọi lớp</h2>
 <p>Gõ mã lô, tên hay số (không cần dấu); kết quả từ mọi lớp đang hiện ra ngay. Nhấp dòng để phóng tới, nhấp đúp để chọn. Xuất danh sách ra Excel.</p>
+<p><b>Thanh nhanh</b> ở góc bản đồ có cùng ô tìm: gợi ý hiện ngay khi gõ (khớp nhất lên trước: mã lô, tên lô, số thửa, chủ…), bấm vào ô trống để xem lịch sử; Enter hoặc bấm một gợi ý để phóng tới. Gõ tọa độ vào ô này cũng được.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="tim-va-thay">
@@ -186,7 +189,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="thuc-dia">
 <h2>Thực địa và tọa độ</h2>
-<ul><li><b>Bắt tọa độ</b>: nhấp trên bản đồ để đọc VN-2000 (kinh tuyến trục của tỉnh), WGS 84 (độ thập phân, độ-phút-giây) và UTM; chép theo mọi định dạng; lưu các điểm gần nhất.</li><li><b>Nhảy tới tọa độ</b>: gõ tọa độ theo các hệ trên rồi nhảy tới (có thể thêm điểm).</li><li><b>Bảng tọa độ…</b>: dán hoặc mở bảng (CSV / Excel) các điểm để dựng điểm và vùng; tính diện tích và so với hồ sơ.</li><li><b>Đọc tọa độ từ ảnh chụp</b>: đọc bảng tọa độ từ ảnh ngay trên máy (Windows OCR, Tesseract nếu đã cài, hoặc bộ đọc số tích hợp) — không gửi ảnh đi đâu. Ô nghi ngờ tô vàng; luôn đối chiếu với bản gốc.</li><li><b>Cập nhật tọa độ vào lớp</b>: ghi một lần VN-2000 X (bắc), Y (đông) và kinh độ, vĩ độ WGS 84 của tâm mỗi lô vào trường (xem trước rồi ghi; trả lại giá trị cũ được).</li><li><b>Hệ tọa độ VN-2000</b>: tự nhận VN-2000 khi mở lớp và dùng hệ VN-2000 có sẵn của QGIS (mã EPSG) thay cho khai báo tùy biến; tệp không bị sửa, trả lại hệ gốc được.</li></ul>
+<ul><li><b>Bắt tọa độ</b>: nhấp trên bản đồ để đọc VN-2000 (kinh tuyến trục của tỉnh), WGS 84 (độ thập phân, độ-phút-giây) và UTM; chép theo mọi định dạng; lưu các điểm gần nhất.</li><li><b>Nhảy tới tọa độ</b> (cũng có trên thanh nhanh ở góc bản đồ): dán chuỗi tọa độ bất kỳ hoặc gõ vào hai ô — tự nhận, độ thập phân, độ-phút-giây, VN-2000 (kinh tuyến trục tự chọn hoặc chọn tay), UTM (mọi múi), MGRS, hệ của dự án hoặc hệ bất kỳ; chuỗi đọc được nhiều cách thì các cách hiểu hiện ngay dưới ô; ghim tạm điểm hoặc thêm vào lớp điểm.</li><li><b>Bảng tọa độ…</b>: dán hoặc mở bảng (CSV / Excel) các điểm để dựng điểm và vùng; tính diện tích và so với hồ sơ.</li><li><b>Đọc tọa độ từ ảnh chụp</b>: đọc bảng tọa độ từ ảnh ngay trên máy (Windows OCR, Tesseract nếu đã cài, hoặc bộ đọc số tích hợp) — không gửi ảnh đi đâu. Ô nghi ngờ tô vàng; luôn đối chiếu với bản gốc.</li><li><b>Cập nhật tọa độ vào lớp</b>: ghi một lần VN-2000 X (bắc), Y (đông) và kinh độ, vĩ độ WGS 84 của tâm mỗi lô vào trường (xem trước rồi ghi; trả lại giá trị cũ được).</li><li><b>Hệ tọa độ VN-2000</b>: tự nhận VN-2000 khi mở lớp và dùng hệ VN-2000 có sẵn của QGIS (mã EPSG) thay cho khai báo tùy biến; tệp không bị sửa, trả lại hệ gốc được.</li></ul>
 <p>Kinh tuyến trục theo bảng chính thức của Thông tư 26/2024, sửa bởi Thông tư 23/2025; phép chuyển dùng 7 tham số của Quyết định 05/2007.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
@@ -202,7 +205,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="bat-diem">
 <h2>Bắt điểm</h2>
-<ul><li><b>Chỉ bắt vào lớp này</b>: đỉnh + cạnh của lớp đang chọn, tắt bắt vào các lớp khác.</li><li><b>Vì sao không bắt được điểm?</b>: kiểm các nguyên nhân thường gặp (bắt điểm đang tắt, lớp chưa tích, lớp đang ẩn, giới hạn tỷ lệ, dung sai, chưa lớp nào ở chế độ sửa) và sửa bằng một nhấp; có sẵn cách đặt để vẽ lô sát lô bên cạnh hoặc vẽ theo ảnh.</li></ul>
+<ul><li><b>Chỉ bắt vào lớp này</b>: đỉnh + cạnh của lớp đang chọn, tắt bắt vào các lớp khác.</li><li><b>Vì sao không bắt được điểm?</b>: kiểm các nguyên nhân thường gặp (bắt điểm đang tắt, lớp chưa tích, lớp đang ẩn, giới hạn tỷ lệ, dung sai, chưa lớp nào ở chế độ sửa) và sửa bằng một nhấp; có sẵn cách đặt để vẽ lô sát lô bên cạnh hoặc vẽ theo ảnh.</li><li><b>Tô sáng chỗ bắt điểm</b>: cạnh đang bắt sáng lên và cả đối tượng được viền cùng màu, nhìn là biết đang bắt theo đường nào; đỉnh đang bắt có vòng phát sáng (bật / tắt và màu ở Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn).</li></ul>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="lam-noi-lop">
@@ -219,7 +222,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>Cài đặt</h2>
-<p>Menu <b>Forest and Parcel Toolkit ▸ Cài đặt…</b> (các trang: Ngôn ngữ · Bảng thuộc tính · Lớp bản đồ · Lô đang chọn và bảng Lớp · Tọa độ, ảnh thực địa và bắt điểm · Biểu mẫu, đánh số lô và bảo vệ khi sửa · Làm nổi lớp đang làm việc). Tìm tùy chọn theo tên; <b>Mặc định trang này</b> đặt lại trang đang xem; chỉ lưu khi bấm Lưu.</p>
+<p>Menu <b>Forest and Parcel Toolkit ▸ Cài đặt…</b> (các trang: Ngôn ngữ · Bảng thuộc tính · Lớp bản đồ, kiểm tra, thống kê · Lô đang chọn và bảng Lớp · Tọa độ, ảnh thực địa, bắt điểm, đối tượng đang chọn · Biểu mẫu, đánh số lô và bảo vệ khi sửa · Làm nổi lớp đang làm việc · Thanh nhanh trên bản đồ). Tìm tùy chọn theo tên; <b>Mặc định trang này</b> đặt lại trang đang xem; chỉ lưu khi bấm Lưu. Plugin không đặt sẵn phím tắt nào; muốn gán phím thì dùng Settings ▸ Keyboard Shortcuts… của QGIS.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="loi">
@@ -228,12 +231,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="lien-he">
-<h2>Liên hệ và giấy phép</h2>
-<p>Tín Đông — điện thoại 0911 590 969 · 0328 874 774.</p>
+<h2>Tác giả và giấy phép</h2>
+<p>Tác giả: Tin Dong.</p>
 <p>Phần mềm tự do theo Giấy phép Công cộng GNU (GPL) phiên bản 2 trở lên. Plugin không gửi dữ liệu của bạn đi đâu; các liên kết bản đồ (Google Maps / Google Earth / OpenStreetMap) chỉ mở trình duyệt khi bạn bấm.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · Phiên bản 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · Phiên bản 1.0.3</footer>
 </main>
 </body>
 </html>

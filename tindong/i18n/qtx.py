@@ -7,7 +7,7 @@ from qgis.core import QgsTask as _QgsTask
 from qgis.PyQt import QtWidgets as _W
 from qgis.PyQt.QtCore import QEvent, QObject, QTimer
 
-from . import apply_action, apply_menu, apply_widget, hook_menu, tr, tr_filter, track
+from . import apply_action, apply_menu, apply_widget, hook_menu, note_get, note_set, tr, tr_filter, track
 
 _PASSES = (0, 250)
 
@@ -64,15 +64,10 @@ class _Watcher(QObject):
             pass
 
 
-def _remember(obj, key: str, t: str) -> None:
-    """Store the original text of a title — unless t is only the translation of the text already stored."""
-    try:
-        cur = obj.property(key)
-        if isinstance(cur, str) and cur != t and t == tr(cur):
-            return
-        obj.setProperty(key, t)
-    except RuntimeError:
-        pass
+def _shim(fn):
+    """Mark a method of these classes as translating by itself (i18n.apply_widget then does not wrap it again)."""
+    fn._td_shim = True
+    return fn
 
 
 def _translate_top(w) -> None:
@@ -93,31 +88,37 @@ class QDialog(_W.QDialog):
         _translate_top(self)
         super().showEvent(ev)
 
+    @_shim
     def setWindowTitle(self, t):  # noqa: N802 (Qt)
-        if isinstance(t, str):
-            _remember(self, "tdo_title", t)
-            t = tr(t)
-        super().setWindowTitle(t)
+        super().setWindowTitle(note_set(self, "title", t))
+
+    @_shim
+    def windowTitle(self):  # noqa: N802 (Qt)
+        return note_get(self, "title", super().windowTitle())
 
 
 class QDockWidget(_W.QDockWidget):
     def __init__(self, *a, **kw):
         orig = a[0] if a and isinstance(a[0], str) else None
-        a = _tr_args(a, (0,))
+        if orig is not None:
+            a = (tr(orig),) + tuple(a[1:])
         super().__init__(*a, **kw)
         if orig is not None:
             self.setProperty("tdo_title", orig)
+            self.setProperty("tdo_s_title", tr(orig))
         track(self)
 
     def showEvent(self, ev):  # noqa: N802 (Qt)
         _translate_top(self)
         super().showEvent(ev)
 
+    @_shim
     def setWindowTitle(self, t):  # noqa: N802 (Qt)
-        if isinstance(t, str):
-            _remember(self, "tdo_title", t)
-            t = tr(t)
-        super().setWindowTitle(t)
+        super().setWindowTitle(note_set(self, "title", t))
+
+    @_shim
+    def windowTitle(self):  # noqa: N802 (Qt)
+        return note_get(self, "title", super().windowTitle())
 
 
 class QMenu(_W.QMenu):
@@ -126,16 +127,19 @@ class QMenu(_W.QMenu):
             title = a[0]
             super().__init__(tr(title), *a[1:], **kw)
             self.setProperty("tdo_title", title)
+            self.setProperty("tdo_s_title", tr(title))
         else:
             super().__init__(*a, **kw)
         hook_menu(self)
         track(self)
 
+    @_shim
     def setTitle(self, t):  # noqa: N802 (Qt)
-        if isinstance(t, str):
-            _remember(self, "tdo_title", t)
-            t = tr(t)
-        super().setTitle(t)
+        super().setTitle(note_set(self, "title", t))
+
+    @_shim
+    def title(self):
+        return note_get(self, "title", super().title())
 
     def addAction(self, *a, **kw):  # noqa: N802 (Qt)
         res = super().addAction(*a, **kw)
@@ -384,8 +388,8 @@ def _first_str(a: tuple):
 def _text_shim(base, has_text: bool = True, has_title: bool = False):
     """Subclass of a Qt widget class (same class name): the text given at creation and later through setText /
     setTitle / setToolTip is shown translated; text() / title() give back the original text; the language switch
-    translates it again."""
-    key = "tdo_title" if has_title else "tdo_text"
+    translates it again from the original."""
+    part = "title" if has_title else "text"
 
     def __init__(self, *a, **kw):
         i = _first_str(a) if (has_text or has_title) else -1
@@ -394,33 +398,31 @@ def _text_shim(base, has_text: bool = True, has_title: bool = False):
             a = a[:i] + (tr(orig),) + a[i + 1:]
         base.__init__(self, *a, **kw)
         if orig is not None:
-            self.setProperty(key, orig)
+            self.setProperty("tdo_" + part, orig)
+            self.setProperty("tdo_s_" + part, tr(orig))
         track(self)
 
+    @_shim
     def setToolTip(self, t):  # noqa: N802 (Qt)
-        if isinstance(t, str):
-            _remember(self, "tdo_tip", t)
-            t = tr(t)
-        base.setToolTip(self, t)
+        base.setToolTip(self, note_set(self, "tip", t))
+
+    @_shim
+    def toolTip(self):  # noqa: N802 (Qt)
+        return note_get(self, "tip", base.toolTip(self))
 
     def _setter(name):
+        @_shim
         def f(self, t):
-            if isinstance(t, str):
-                _remember(self, key, t)
-                t = tr(t)
-            getattr(base, name)(self, t)
+            getattr(base, name)(self, note_set(self, part, t))
         return f
 
     def _getter(name):
+        @_shim
         def f(self):
-            cur = getattr(base, name)(self)
-            orig = self.property(key)
-            if isinstance(orig, str) and isinstance(cur, str) and cur != orig and cur == tr(orig):
-                return orig
-            return cur
+            return note_get(self, part, getattr(base, name)(self))
         return f
 
-    ns = {"__init__": __init__, "setToolTip": setToolTip, "__module__": __name__}
+    ns = {"__init__": __init__, "setToolTip": setToolTip, "toolTip": toolTip, "__module__": __name__}
     if has_text:
         ns.update(setText=_setter("setText"), text=_getter("text"))
     if has_title:
@@ -452,32 +454,32 @@ class QAction(_QAction):
         super().__init__(*a, **kw)
         if orig is not None:
             self.setProperty("tdo_text", orig)
+            self.setProperty("tdo_s_text", tr(orig))
         track(self)
 
+    @_shim
     def setText(self, t):  # noqa: N802 (Qt)
-        if isinstance(t, str):
-            _remember(self, "tdo_text", t)
-            t = tr(t)
-        super().setText(t)
+        super().setText(note_set(self, "text", t))
 
+    @_shim
     def text(self):
-        cur = super().text()
-        orig = self.property("tdo_text")
-        if isinstance(orig, str) and isinstance(cur, str) and cur != orig and cur == tr(orig):
-            return orig
-        return cur
+        return note_get(self, "text", super().text())
 
+    @_shim
     def setToolTip(self, t):  # noqa: N802 (Qt)
-        if isinstance(t, str):
-            _remember(self, "tdo_tip", t)
-            t = tr(t)
-        super().setToolTip(t)
+        super().setToolTip(note_set(self, "tip", t))
 
+    @_shim
+    def toolTip(self):  # noqa: N802 (Qt)
+        return note_get(self, "tip", super().toolTip())
+
+    @_shim
     def setStatusTip(self, t):  # noqa: N802 (Qt)
-        if isinstance(t, str):
-            _remember(self, "tdo_status", t)
-            t = tr(t)
-        super().setStatusTip(t)
+        super().setStatusTip(note_set(self, "status", t))
+
+    @_shim
+    def statusTip(self):  # noqa: N802 (Qt)
+        return note_get(self, "status", super().statusTip())
 
 
 def tbar(bar):

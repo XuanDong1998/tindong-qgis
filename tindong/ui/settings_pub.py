@@ -17,7 +17,7 @@ from ..core.log import note as _log_note
 from ..i18n.qtx import QDialog
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 
-TABS = ("lang", "table", "layers", "selinfo", "field", "forms", "highlight")
+TABS = ("lang", "table", "layers", "selinfo", "field", "forms", "highlight", "quickbar")
 
 
 def _hint(text: str) -> QLabel:
@@ -439,6 +439,15 @@ class SelPage(QWidget):
         self.si_on = _td_QCheckBox("Chọn lô (vùng / đường) → viền sáng màu riêng và thông tin ngay trên bản đồ")
         self.si_on.setChecked(bool(S.opt("si_on")))
         f2.addWidget(self.si_on)
+        g0 = _td_QGroupBox("Bảng thông tin lô (Feature Attributes)")
+        f0 = QVBoxLayout(g0)
+        self.info_sel = _td_QCheckBox("Chọn lô là hiện bảng thông tin (bật sẵn khi cài)")
+        self.info_sel.setChecked(bool(S.opt("info_on_select")))
+        f0.addWidget(self.info_sel)
+        f0.addWidget(_hint("Bấm chọn một lô trên bản đồ → bảng thuộc tính của lớp đó hiện ra. Bấm lô khác cùng lớp → vẫn "
+                           "bảng đó, chỉ đổi sang thông tin lô mới; lô của lớp khác → bảng riêng của lớp đó. Lớp đang "
+                           "sửa thì sửa được ngay trên bảng (ô vừa sửa được ghi vào lớp trước khi chuyển lô)."))
+        v.addWidget(g0)
         self.si_boxes = {}
         for k in SI.OPT_KEYS:
             b = _td_QCheckBox(SI.OPT_NAMES[k])
@@ -586,6 +595,7 @@ class SelPage(QWidget):
         from . import layer_toolbar as LT
 
         S.set_opt("si_on", self.si_on.isChecked())
+        S.set_opt("info_on_select", self.info_sel.isChecked())
         for k, b in self.si_boxes.items():
             S.set_opt(k, b.isChecked())
         if self.si_color is not None:
@@ -626,7 +636,7 @@ class FieldPage(QWidget):
         g1 = _td_QGroupBox("Tọa độ")
         f1 = QFormLayout(g1)
         self.copy = _combo([(k, t) for k, t in C.FORMATS.items()], S.opt("coord_copy"))
-        self.vn = _td_QCheckBox("Số kiểu Việt Nam (1.234,56): dấu phẩy thập phân")
+        self.vn = _td_QCheckBox("Dấu thập phân là dấu phẩy (1.234,56)")
         self.vn.setChecked(bool(S.opt("coord_vn_num")))
         self.ocr = _combo([("auto", "Tự chọn: Windows OCR → Tesseract → bộ đọc số tích hợp"),
                            ("windows", "Windows OCR"), ("tesseract", "Tesseract"),
@@ -673,19 +683,61 @@ class FieldPage(QWidget):
         self.snap_tip.setChecked(bool(S.opt("snap_tip")))
         self.snap_check = _td_QCheckBox("Tự kiểm bắt điểm khi bắt đầu sửa lớp")
         self.snap_check.setChecked(bool(S.opt("snap_check_edit")))
+        self.snap_glow = _td_QCheckBox("Tô sáng chỗ bắt điểm: cạnh đang bắt sáng lên và viền cả đối tượng; đỉnh đang "
+                                       "bắt nổi một vòng sáng")
+        self.snap_glow.setChecked(bool(S.opt("snap_glow")))
+        self.glow_color = _combo([("auto", "Màu tô sáng: tự động (khác màu của lớp đang bắt)"),
+                                  ("#FF00FF", "Màu tô sáng: hồng sen"), ("#00E5FF", "Màu tô sáng: xanh lơ"),
+                                  ("#FFEA00", "Màu tô sáng: vàng chanh"), ("#FF1744", "Màu tô sáng: đỏ")],
+                                 str(S.opt("snap_glow_color") or "auto"))
+        cur_glow = str(S.opt("snap_glow_color") or "auto")
+        if self.glow_color.findData(cur_glow) < 0:
+            self.glow_color.addItem(f"Màu tô sáng: màu đã chọn ({cur_glow})", cur_glow)
+            self.glow_color.setCurrentIndex(self.glow_color.count() - 1)
         f3.addWidget(self.snap_tip)
         f3.addWidget(self.snap_check)
+        f3.addWidget(self.snap_glow)
+        f3.addWidget(self.glow_color)
         v.addWidget(g3)
+        g4 = _td_QGroupBox("Kiểu tô đối tượng đang chọn")
+        f4 = QFormLayout(g4)
+        self.sel_mode = _combo([("qgis", "Kiểu mặc định của QGIS (màu chọn của dự án)"),
+                                ("fill", "Tô màu"), ("clear", "Trong suốt — chỉ viền nổi")],
+                               "qgis" if S.opt("sel_mode") != "on" else ("clear" if int(S.opt("sel_opacity")) == 0
+                                                                          else "fill"))
+        self.sel_op = QSpinBox()
+        self.sel_op.setRange(5, 100)
+        self.sel_op.setSuffix(" %")
+        self.sel_op.setValue(max(5, int(S.opt("sel_last_opacity") or 35)))
+        self.sel_w = _dspin(0.2, 3.0, float(S.opt("sel_width")), 0.1, 1, " mm")
+        self.sel_auto = _td_QCheckBox("Màu tự động (khác màu của lớp và nền bản đồ quanh chỗ chọn)")
+        self.sel_auto.setChecked(bool(S.opt("sel_auto")))
+        f4.addRow("Kiểu", self.sel_mode)
+        f4.addRow("Độ đục khi tô màu", self.sel_op)
+        f4.addRow("Độ dày viền", self.sel_w)
+        f4.addRow("", self.sel_auto)
+        f4.addRow(_hint("Đổi nhanh trên bản đồ: nút Kiểu tô đối tượng đang chọn trên thanh công cụ hoặc thanh nhanh "
+                        "(bấm: trong suốt ↔ tô màu; thanh trượt: độ đục)."))
+        v.addWidget(g4)
         v.addStretch(1)
 
     def save(self):
         vals = {"coord_copy": self.copy.currentData(), "coord_vn_num": self.vn.isChecked(),
                 "ocr_engine": self.ocr.currentData(), "ph_dir": self.ph_dir.text().strip(), "ph_tz": self.ph_tz.value(),
                 "snap_tip": self.snap_tip.isChecked(), "snap_check_edit": self.snap_check.isChecked(),
+                "snap_glow": self.snap_glow.isChecked(), "snap_glow_color": self.glow_color.currentData(),
+                "sel_last_opacity": int(self.sel_op.value()), "sel_width": float(self.sel_w.value()),
+                "sel_auto": self.sel_auto.isChecked(),
                 "crs_auto": self.crs_auto.isChecked(), "crs_auto_wgs": self.crs_wgs.isChecked(),
                 "crs_auto_missing": self.crs_missing.isChecked(), "crs_auto_note": self.crs_note.isChecked()}
         for k, val in vals.items():
             S.set_opt(k, val)
+        mode = self.sel_mode.currentData()
+        S.set_opt("sel_mode", "qgis" if mode == "qgis" else "on")
+        if mode == "clear":
+            S.set_opt("sel_opacity", 0)
+        elif mode == "fill":
+            S.set_opt("sel_opacity", int(self.sel_op.value()))
 
 
 # ------------------------------------------------------------------------------- forms, lot numbers, editing
@@ -825,6 +877,176 @@ class HighlightPage(QWidget):
         S.set_opt("lh_group", self.group.isChecked())
 
 
+# ------------------------------------------------------------------------------------------- quick bar on the map
+class QuickBarPage(QWidget):
+    """Thanh nhanh trên bản đồ: hiện / ẩn, vị trí; ô Tới tọa độ (hệ, kiểu nhập, thứ tự, kinh tuyến trục, múi UTM, tỷ lệ,
+    ghim) và ô Tìm lô / đối tượng (phạm vi, số gợi ý, chọn khi tới); lịch sử; phím tắt."""
+
+    def __init__(self, parent=None):
+        super().__init__(parent)
+        from ..core import coords as C
+        from . import quickbar as QB
+
+        v = QVBoxLayout(self)
+        g = _td_QGroupBox("Thanh nhanh trên bản đồ")
+        f = QFormLayout(g)
+        self.on = _td_QCheckBox("Hiện thanh nhanh ở góc khung bản đồ")
+        self.pos = _combo(list(QB.POSITIONS), S.opt("qb_pos"))
+        self.fold = _td_QCheckBox("Thu gọn — chỉ còn nút tròn (bấm nút tròn để mở thanh)")
+        self.show_goto = _td_QCheckBox("Ô Tới tọa độ (cũng là lệnh Nhảy tới tọa độ…)")
+        self.show_find = _td_QCheckBox("Ô Tìm lô / đối tượng trên mọi lớp (gợi ý khi gõ)")
+        f.addRow(self.on)
+        f.addRow("Vị trí", self.pos)
+        f.addRow(self.fold)
+        f.addRow(self.show_goto)
+        f.addRow(self.show_find)
+        v.addWidget(g)
+        g2 = _td_QGroupBox("Tới tọa độ")
+        f2 = QFormLayout(g2)
+        self.sys = _combo([(c, n) for c, n, _f in QB.SYSTEMS if c != "crs"] + [("crs", "Hệ khác (EPSG…)")],
+                          S.opt("qb_goto_sys"))
+        self.input = _combo(list(QB.INPUTS), S.opt("qb_goto_input"))
+        self.o_geo = _combo(list(QB.ORDERS["geo"]), QB.order_of("geo"))
+        self.o_vn = _combo(list(QB.ORDERS["vn2000"]), QB.order_of("vn2000"))
+        self.o_proj = _combo(list(QB.ORDERS["proj"]), QB.order_of("proj"))
+        ktt = [("auto", "Tự chọn: theo hệ VN-2000 của dự án, không có thì theo tỉnh ở giữa bản đồ")]
+        ktt += [(str(k), f"{C.fmt_ktt(k)} — {provs}") for k, provs in C.all_ktt()]
+        self.ktt = QComboBox()
+        for code, name in ktt:
+            self.ktt.addItem(name, code)
+        I18N.keep(self.ktt)
+        self.ktt.setItemText(0, I18N.tr(ktt[0][1]))
+        self.utm = QLineEdit(str(S.opt("qb_goto_utm") or "auto"))
+        self.utm.setToolTip("Múi UTM khi gõ hai số Đông, Bắc: auto = theo giữa bản đồ; hoặc ví dụ 48N, 49N, 31N, 55S")
+        self.crs_btn = _td_QPushButton("Chọn hệ tọa độ…")
+        self.crs_lab = _td_QLabel(str(S.opt("qb_goto_crs") or "") or "—")
+        self.crs_btn.clicked.connect(lambda _c=False: self._pick_crs())
+        crs_row = QHBoxLayout()
+        crs_row.addWidget(self.crs_lab, 1)
+        crs_row.addWidget(self.crs_btn)
+        self.scale = _combo(list(QB.SCALES), S.opt("qb_goto_scale"))
+        self.pin = _combo(list(QB.PIN_MODES), S.opt("qb_pin"))
+        f2.addRow("Hệ tọa độ mặc định", self.sys)
+        f2.addRow("Kiểu nhập", self.input)
+        f2.addRow("Thứ tự hai ô — độ, độ-phút-giây", self.o_geo)
+        f2.addRow("Thứ tự hai ô — VN-2000", self.o_vn)
+        f2.addRow("Thứ tự hai ô — UTM, hệ mét khác", self.o_proj)
+        f2.addRow("Kinh tuyến trục (VN-2000)", self.ktt)
+        f2.addRow("Múi UTM", self.utm)
+        f2.addRow("Hệ khác", crs_row)
+        f2.addRow("Khi tới, phóng tới tỷ lệ", self.scale)
+        f2.addRow("Ghim điểm khi tới", self.pin)
+        v.addWidget(g2)
+        g3 = _td_QGroupBox("Tìm lô / đối tượng trên mọi lớp")
+        f3 = QFormLayout(g3)
+        self.scope = _combo(list(QB.SCOPES), S.opt("qb_find_scope"))
+        self.fmax = QSpinBox()
+        self.fmax.setRange(3, 20)
+        self.fmax.setValue(int(S.opt("qb_find_max") or 8))
+        self.fsel = _td_QCheckBox("Chọn luôn đối tượng khi bấm một gợi ý (không chỉ phóng tới, nháy sáng)")
+        self.hist = _td_QCheckBox("Nhớ lịch sử tìm và tọa độ (hiện khi bấm vào ô đang trống)")
+        clr = _td_QPushButton("Xóa lịch sử")
+        clr.clicked.connect(lambda _c=False: (S.json_put("qb_goto_hist", []), S.json_put("qb_find_hist", [])))
+        hh = QHBoxLayout()
+        hh.addWidget(self.hist, 1)
+        hh.addWidget(clr)
+        f3.addRow("Tìm trong", self.scope)
+        f3.addRow("Số gợi ý tối đa", self.fmax)
+        f3.addRow(self.fsel)
+        f3.addRow(hh)
+        v.addWidget(g3)
+        v.addWidget(_hint("Gợi ý như Google Maps: bấm vào ô trống để thấy lịch sử; gõ vài chữ (không cần dấu) để thấy lô, "
+                          "chủ, số thửa, tên khớp nhất trên các lớp; gõ tọa độ vào ô tìm cũng được. Lên / Xuống để chọn, "
+                          "Enter để tới. Không đưa số giấy tờ, năm sinh vào gợi ý; lịch sử không lưu chuỗi giống số giấy "
+                          "tờ / số điện thoại."))
+        v.addWidget(_hint("Phím tắt: plugin không đặt phím tắt mặc định nào. Muốn gán phím cho một lệnh (ví dụ Nhảy tới "
+                          "tọa độ…): QGIS ▸ Cài đặt ▸ Phím tắt (Settings ▸ Keyboard Shortcuts), gõ tên lệnh để tìm."))
+        v.addStretch(1)
+        self.load()
+
+    def _pick_crs(self):
+        try:
+            from qgis.gui import QgsProjectionSelectionDialog
+            from qgis.core import QgsCoordinateReferenceSystem
+
+            d = QgsProjectionSelectionDialog(self)
+            cur = self.crs_lab.text()
+            if cur and cur != "—":
+                d.setCrs(QgsCoordinateReferenceSystem(cur))
+            if d.exec() and d.crs().isValid():
+                self.crs_lab.setText(d.crs().authid() or d.crs().toWkt())
+        except Exception as e:  # noqa: BLE001
+            _log_note("ui.settings_pub:QuickBarPage._pick_crs", e)
+
+    def load(self, defaults: bool = False):
+        from . import quickbar as QB
+
+        def val(k):
+            return S.OPT_DEFAULTS[k] if defaults else S.opt(k)
+
+        self.on.setChecked(bool(val("qb_on")))
+        self.pos.setCurrentIndex(max(0, self.pos.findData(val("qb_pos"))))
+        self.fold.setChecked(bool(val("qb_collapsed")))
+        self.show_goto.setChecked(bool(val("qb_show_goto")))
+        self.show_find.setChecked(bool(val("qb_show_find")))
+        self.sys.setCurrentIndex(max(0, self.sys.findData(val("qb_goto_sys"))))
+        self.input.setCurrentIndex(max(0, self.input.findData(val("qb_goto_input"))))
+        for cb, grp in ((self.o_geo, "geo"), (self.o_vn, "vn2000"), (self.o_proj, "proj")):
+            code = QB.ORDERS[grp][0][0] if defaults else QB.order_of(grp)
+            cb.setCurrentIndex(max(0, cb.findData(code)))
+        k = str(val("qb_goto_ktt") or "auto")
+        i = self.ktt.findData(k)
+        if i < 0:
+            try:
+                i = next((j for j in range(self.ktt.count()) if self.ktt.itemData(j) != "auto"
+                          and abs(float(self.ktt.itemData(j)) - float(k)) < 1e-6), 0)
+            except ValueError:
+                i = 0
+        self.ktt.setCurrentIndex(max(0, i))
+        self.utm.setText(str(val("qb_goto_utm") or "auto"))
+        self.crs_lab.setText(str(val("qb_goto_crs") or "") or "—")
+        self.scale.setCurrentIndex(max(0, self.scale.findData(val("qb_goto_scale"))))
+        self.pin.setCurrentIndex(max(0, self.pin.findData(val("qb_pin"))))
+        self.scope.setCurrentIndex(max(0, self.scope.findData(val("qb_find_scope"))))
+        self.fmax.setValue(int(val("qb_find_max") or 8))
+        self.fsel.setChecked(bool(val("qb_find_select")))
+        self.hist.setChecked(bool(val("qb_hist_on")))
+
+    def save(self):
+        import re
+
+        from . import quickbar as QB
+
+        S.set_opt("qb_on", self.on.isChecked())
+        S.set_opt("qb_pos", self.pos.currentData())
+        S.set_opt("qb_collapsed", self.fold.isChecked())
+        goto, find = self.show_goto.isChecked(), self.show_find.isChecked()
+        if not goto and not find:
+            goto = True
+        S.set_opt("qb_show_goto", goto)
+        S.set_opt("qb_show_find", find)
+        crs = self.crs_lab.text().strip()
+        crs = "" if crs == "—" else crs
+        sys_code = self.sys.currentData()
+        if sys_code == "crs" and not crs:
+            sys_code = "auto"
+        S.set_opt("qb_goto_sys", sys_code)
+        S.set_opt("qb_goto_crs", crs)
+        S.set_opt("qb_goto_input", self.input.currentData())
+        for cb, grp in ((self.o_geo, "geo"), (self.o_vn, "vn2000"), (self.o_proj, "proj")):
+            QB.set_order(grp, cb.currentData())
+        S.set_opt("qb_goto_ktt", self.ktt.currentData() or "auto")
+        z = self.utm.text().strip().upper()
+        m = re.match(r"^(\d{1,2})\s*([NS])?$", z)
+        S.set_opt("qb_goto_utm", f"{int(m.group(1))}{m.group(2) or 'N'}" if m and 1 <= int(m.group(1)) <= 60 else "auto")
+        S.set_opt("qb_goto_scale", int(self.scale.currentData() or 0))
+        S.set_opt("qb_pin", self.pin.currentData())
+        S.set_opt("qb_find_scope", self.scope.currentData())
+        S.set_opt("qb_find_max", int(self.fmax.value()))
+        S.set_opt("qb_find_select", self.fsel.isChecked())
+        S.set_opt("qb_hist_on", self.hist.isChecked())
+
+
 # ------------------------------------------------------------------------------------------------------- dialog
 class SettingsDialog(QDialog):
     def __init__(self, parent=None, tab: str | None = None, plugin=None):
@@ -840,10 +1062,12 @@ class SettingsDialog(QDialog):
         self.p_field = FieldPage()
         self.p_forms = FormsPage()
         self.p_hl = HighlightPage()
-        self.pages = [self.p_lang, self.p_table, self.p_layers, self.p_sel, self.p_field, self.p_forms, self.p_hl]
+        self.p_qb = QuickBarPage()
+        self.pages = [self.p_lang, self.p_table, self.p_layers, self.p_sel, self.p_field, self.p_forms, self.p_hl,
+                      self.p_qb]
         names = ["Ngôn ngữ", "Bảng thuộc tính", "Lớp bản đồ · Kiểm tra · Thống kê", "Lô đang chọn · Bảng Lớp",
-                 "Tọa độ · Ảnh thực địa · Bắt điểm", "Biểu mẫu · Đánh số lô · Bảo vệ khi sửa",
-                 "Làm nổi lớp đang làm việc"]
+                 "Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn", "Biểu mẫu · Đánh số lô · Bảo vệ khi sửa",
+                 "Làm nổi lớp đang làm việc", "Thanh nhanh trên bản đồ"]
         for w, name in zip(self.pages, names):
             sc = QScrollArea()
             sc.setWidgetResizable(True)
@@ -961,7 +1185,7 @@ class SettingsDialog(QDialog):
 
         i = self.tabs.currentIndex()
         page = self.pages[i]
-        if isinstance(page, HighlightPage):
+        if isinstance(page, (HighlightPage, QuickBarPage)):
             page.load(defaults=True)
             self.msg.setText("Trang đang xem: các ô về mặc định (chưa lưu — bấm Lưu).")
             return 1

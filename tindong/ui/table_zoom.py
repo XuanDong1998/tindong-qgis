@@ -145,7 +145,7 @@ class TableZoom(QObject):
         self.pad_lbl = _td_QLabel()
         v.addWidget(self.pad_lbl)
         row = QHBoxLayout()
-        row.addWidget(_td_QLabel("Gần"))
+        row.addWidget(_td_QLabel("Gần hơn"))
         self.pad = QSlider(Qt.Orientation.Horizontal)
         self.pad.setRange(0, len(S.ZOOM_PADS) - 1)
         self.pad.setPageStep(1)
@@ -154,7 +154,7 @@ class TableZoom(QObject):
         self.pad.setToolTip("Khoảng chừa quanh lô, tính theo cạnh dài của lô: kéo sang trái để zoom gần hơn, "
                             "sang phải để thấy rộng hơn. Áp ngay cho lô đang chọn.")
         row.addWidget(self.pad, 1)
-        row.addWidget(_td_QLabel("Xa"))
+        row.addWidget(_td_QLabel("Xa hơn"))
         v.addLayout(row)
         self.a_pad = QWidgetAction(m)
         self.a_pad.setDefaultWidget(w)

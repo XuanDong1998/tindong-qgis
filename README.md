@@ -1,6 +1,6 @@
 # Forest and Parcel Toolkit — QGIS plugin
 
-*by Tín Đông (formerly published as “Tín Đông”)*
+*by Tin Dong*
 
 Everyday tools for forest-lot (stand) and land-parcel maps in QGIS. Built for Vietnamese forestry and
 cadastral data (VN-2000 coordinates, TCVN3 / VNI text) and usable with any polygon layer.
@@ -22,10 +22,17 @@ cadastral data (VN-2000 coordinates, TCVN3 / VNI text) and usable with any polyg
   album).
 - **Checks** — full layer check (geometry, attributes, file format, personal data) and detailed statistics to
   Excel.
+- **On the map** — the information form opens when a lot is selected (one form per layer, can be switched
+  off), a quick bar to go to coordinates in any format and to search lots and features in every layer with
+  suggestions as you type, a one-click style for selected features (transparent or filled, adjustable opacity)
+  and a glowing highlight on the segment or vertex being snapped to.
 
-Interface languages: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified) — switch instantly
-from **Forest and Parcel Toolkit ▸ Language**. The user guide (`tindong/docs/guide_<lang>.html`) opens with F1 or the **?**
-button of each dialog.
+Interface languages (16): Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified), Dutch, German,
+Italian, Indonesian, Malay, Filipino and Thai; Khmer, Lao and Burmese cover the menus and main dialogs, with
+English for the rest. Switch instantly from **Forest and Parcel Toolkit ▸ Language**. The user guide
+(`tindong/docs/guide_<lang>.html`, English for languages without a guide of their own) opens with F1 or the
+**?** button of each dialog. No keyboard shortcuts are set by default; assign your own in QGIS
+**Settings ▸ Keyboard Shortcuts…**.
 
 ## Requirements and privacy
 
@@ -54,9 +61,9 @@ QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python python3 tests/smoke_
 Translations live in `tindong/i18n/<lang>.json` (`cau`: Vietnamese text → translation; `mau`: templates with
 `{0}`, `{1}` placeholders). Text not yet translated falls back to English.
 
-## Contact and license
+## Author and license
 
-Tín Đông — phone 0911 590 969 · 0328 874 774.
+Tin Dong.
 
 Free software under the GNU General Public License v2 or later — see [LICENSE](LICENSE).
 
@@ -76,8 +83,13 @@ bảng thuộc tính kiểu Excel, thực địa (tọa độ, ảnh hiện trư
 - **Thực địa**: lấy tọa độ, đến tọa độ, bảng tọa độ, đọc tọa độ từ ảnh (ngay trên máy), ghi tọa độ tâm lô, nhận
   hệ VN-2000, góc – cạnh (COGO), ảnh hiện trường.
 - **Kiểm tra**: kiểm tra toàn diện lớp và thống kê chi tiết ra Excel.
+- **Trên bản đồ**: chọn lô là hiện bảng thông tin (mỗi lớp một khung, tắt được), thanh nhanh để nhảy tới tọa độ
+  mọi định dạng và tìm lô / đối tượng trên mọi lớp có gợi ý khi gõ, đổi nhanh kiểu tô đối tượng đang chọn
+  (trong suốt hoặc tô màu, chỉnh độ đục), tô sáng cạnh / đỉnh đang bắt điểm.
 
-Giao diện 6 ngôn ngữ (Việt, Anh, Tây Ban Nha, Pháp, Bồ Đào Nha, Trung giản thể), đổi ngay ở **Forest and Parcel Toolkit ▸ Ngôn
-ngữ**. Không cần tài khoản, khóa hay Internet; plugin không gửi dữ liệu đi đâu.
+Giao diện 16 ngôn ngữ: Việt, Anh, Tây Ban Nha, Pháp, Bồ Đào Nha, Trung giản thể, Hà Lan, Đức, Ý, Indonesia,
+Mã Lai, Philippines, Thái; Khmer, Lào, Miến Điện có menu và các hộp chính, phần còn lại bằng tiếng Anh. Đổi ngay
+ở **Forest and Parcel Toolkit ▸ Ngôn ngữ**. Plugin không đặt sẵn phím tắt; muốn gán phím thì dùng **Settings ▸
+Keyboard Shortcuts…** của QGIS. Không cần tài khoản, khóa hay Internet; plugin không gửi dữ liệu đi đâu.
 
-Liên hệ: Tín Đông — 0911 590 969 · 0328 874 774. Phần mềm tự do theo giấy phép GNU GPL phiên bản 2 trở lên.
+Tác giả: Tin Dong. Phần mềm tự do theo giấy phép GNU GPL phiên bản 2 trở lên.

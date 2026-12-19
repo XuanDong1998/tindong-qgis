@@ -71,7 +71,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <li><a href="#kiem-tra-lop">图层检查与统计</a></li>
 <li><a href="#cai-dat">设置</a></li>
 <li><a href="#loi">错误与诊断</a></li>
-<li><a href="#lien-he">联系与许可</a></li>
+<li><a href="#lien-he">作者与许可</a></li>
 </ol></div>
 <section id="gioi-thieu">
 <h2>入门</h2>
@@ -110,6 +110,8 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>选中小班时（任何 QGIS 选择方式均可），插件会在地图上绘制 — 不添加图层，也不修改数据：</p>
 <ul><li>另一种颜色的醒目边线、顶点及其编号（与地籍摘录一致，从西北角附近开始）、边长，以及可选的方位角；</li><li>信息框：小班编号、树种、造林年份、由几何计算的面积与登记面积、周长、顶点数；</li><li>选中 2 个及以上小班时，在地图一角显示汇总表（小班数、总面积、分组）。</li></ul>
 <p><b>所选小班 ▾</b> 用于开关此功能，并复制顶点坐标表或汇总表（粘贴到 Excel）。量算方式：VN-2000 / UTM 图层在投影平面上量算（与地籍记录一致）；经纬度图层在椭球面上量算。</p>
+<p><b>选中小班时显示信息表</b>（默认开启）：选中一个小班即打开该图层的信息表；每个图层只保留一个信息表，再选其他小班时切换为新小班；在另一图层中选择则打开该图层的信息表。可在 设置 ▸ 所选小班 · 图层面板 中关闭。</p>
+<p>Forest and Parcel Toolkit 工具栏上的 <b>选中样式</b> 按钮可在透明（仅粗轮廓，可见影像）与填充之间快速切换；其箭头可调整不透明度、轮廓宽度，以及与图层和背景形成对比的自动颜色。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="truong-hien-them">
@@ -167,6 +169,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="tim-lo">
 <h2>在所有图层中查找小班</h2>
 <p>输入小班编号、名称或数字（可忽略声调）；所有可见图层的结果立即显示。单击一行缩放到该处，双击选中。可将列表导出到 Excel。</p>
+<p>地图一角的 <b>快捷栏</b> 提供同样的搜索：输入时即显示建议（最匹配的在前：小班代码、名称、地块号、所有者…），点击空白输入框可查看历史；按 Enter 或点击建议即可跳转。也可在此框中输入坐标。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="tim-va-thay">
@@ -186,7 +189,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="thuc-dia">
 <h2>野外与坐标</h2>
-<ul><li><b>拾取坐标</b>：在地图上单击，读取 VN-2000（省份中央子午线）、WGS 84（十进制、度分秒）和 UTM 坐标；可按任意格式复制；保留最近点位的历史。</li><li><b>跳转到坐标</b>：输入上述任一坐标系的坐标并跳转（可选添加一个点）。</li><li><b>坐标表…</b>：粘贴或打开点位表（CSV / Excel），生成点和多边形；面积会被计算并与登记值比较。</li><li><b>从照片读取坐标</b>：在您的电脑上从图片中读取坐标表（Windows OCR、已安装的 Tesseract 或内置数字识别器）— 不会发送任何图片。存疑的单元格标为黄色；务必与原件核对。</li><li><b>把坐标写入图层</b>：一次性把每个小班中心的 VN-2000 X（北）、Y（东）和 WGS 84 经度、纬度写入字段（先预览再写入；可恢复原值）。</li><li><b>VN-2000 坐标系</b>：打开图层时识别 VN-2000，并使用 QGIS 内置的 VN-2000 坐标系（EPSG 代码）代替自定义定义；文件本身不被修改，可恢复原状。</li></ul>
+<ul><li><b>拾取坐标</b>：在地图上单击，读取 VN-2000（省份中央子午线）、WGS 84（十进制、度分秒）和 UTM 坐标；可按任意格式复制；保留最近点位的历史。</li><li><b>跳转到坐标</b>（地图一角的快捷栏中也有）：粘贴任意坐标字符串或在两个框中输入——自动识别、十进制度、度分秒、VN-2000（中央子午线自动或手动选择）、UTM（任意分带）、MGRS、项目坐标系或任意坐标系；若字符串有多种解读，会在框下列出；可临时标记该点或将其添加到点图层。</li><li><b>坐标表…</b>：粘贴或打开点位表（CSV / Excel），生成点和多边形；面积会被计算并与登记值比较。</li><li><b>从照片读取坐标</b>：在您的电脑上从图片中读取坐标表（Windows OCR、已安装的 Tesseract 或内置数字识别器）— 不会发送任何图片。存疑的单元格标为黄色；务必与原件核对。</li><li><b>把坐标写入图层</b>：一次性把每个小班中心的 VN-2000 X（北）、Y（东）和 WGS 84 经度、纬度写入字段（先预览再写入；可恢复原值）。</li><li><b>VN-2000 坐标系</b>：打开图层时识别 VN-2000，并使用 QGIS 内置的 VN-2000 坐标系（EPSG 代码）代替自定义定义；文件本身不被修改，可恢复原状。</li></ul>
 <p>中央子午线采用第 26/2024 号通知（经第 23/2025 号通知修订）的官方表；坐标转换采用第 05/2007 号决定的 7 参数。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
@@ -202,7 +205,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="bat-diem">
 <h2>捕捉</h2>
-<ul><li><b>仅捕捉到此图层</b>：捕捉所选图层的顶点 + 线段，关闭对其他图层的捕捉。</li><li><b>为什么捕捉不起作用？</b>：检查常见原因（捕捉已关闭、图层未勾选、图层被隐藏、比例尺限制、容差、没有图层处于编辑状态），一键修复；提供沿相邻小班绘制或在影像上数字化的预设。</li></ul>
+<ul><li><b>仅捕捉到此图层</b>：捕捉所选图层的顶点 + 线段，关闭对其他图层的捕捉。</li><li><b>为什么捕捉不起作用？</b>：检查常见原因（捕捉已关闭、图层未勾选、图层被隐藏、比例尺限制、容差、没有图层处于编辑状态），一键修复；提供沿相邻小班绘制或在影像上数字化的预设。</li><li><b>捕捉高亮</b>：正在捕捉的线段会发亮，整个要素以同色勾勒，便于看清沿哪条线捕捉；捕捉到的顶点会出现发光圆环（开关与颜色见 设置 ▸ 坐标 · 外业照片 · 捕捉 · 选中要素）。</li></ul>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="lam-noi-lop">
@@ -219,7 +222,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>设置</h2>
-<p>菜单 <b>Forest and Parcel Toolkit ▸ 设置…</b>（页面：语言 · 属性表 · 地图图层 · 所选小班与图层面板 · 坐标、野外照片与捕捉 · 表单、小班编号与编辑保护 · 工作图层高亮）。可按名称搜索选项；<b>本页默认值</b> 重置当前页面；点击“保存”之前不会保存任何内容。</p>
+<p>菜单 <b>Forest and Parcel Toolkit ▸ 设置…</b>（页面：语言 · 属性表 · 地图图层、检查与统计 · 所选小班与图层面板 · 坐标、外业照片、捕捉与选中要素 · 表单、小班编号与编辑保护 · 工作图层高亮 · 地图快捷栏）。可按名称搜索选项；<b>本页默认值</b> 重置当前页面；点击“保存”之前不会保存任何内容。插件不预设任何快捷键；如需设置，请使用 QGIS 的 设置 ▸ 键盘快捷键…。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="loi">
@@ -228,12 +231,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="lien-he">
-<h2>联系与许可</h2>
-<p>Tín Đông — 电话 0911 590 969 · 0328 874 774。</p>
+<h2>作者与许可</h2>
+<p>作者：Tin Dong。</p>
 <p>本软件为自由软件，采用 GNU 通用公共许可证第 2 版或更高版本。插件不会把您的数据发送到任何地方；地图链接（Google Maps / Google Earth / OpenStreetMap）只有在您单击时才会打开浏览器。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · 版本 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · 版本 1.0.3</footer>
 </main>
 </body>
 </html>

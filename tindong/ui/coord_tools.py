@@ -16,6 +16,7 @@ from qgis.PyQt.QtGui import QColor, QDesktopServices, QGuiApplication, QImage, Q
 from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QHeaderView,
                                  QLineEdit, QListWidget, QListWidgetItem, QSplitter, QTableWidget, QTableWidgetItem,
                                  QVBoxLayout, QWidget)
+from .. import i18n as I18N
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QDockWidget as _td_QDockWidget, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QToolButton as _td_QToolButton, QgsTask as _td_QgsTask
 from ..i18n.qtx import tbar as _tdbar
 
@@ -172,7 +173,7 @@ class CoordDock(_td_QDockWidget):
         self.copy_fmt.currentIndexChanged.connect(lambda _i: S.set_opt("coord_copy", self.copy_fmt.currentData()))
         top.addWidget(self.copy_fmt, 1)
         v.addLayout(top)
-        self.vn_cb = _td_QCheckBox("Số kiểu Việt Nam (1.234,56)")
+        self.vn_cb = _td_QCheckBox("Dấu thập phân là dấu phẩy (1.234,56)")
         self.vn_cb.setChecked(bool(S.opt("coord_vn_num")))
         self.vn_cb.toggled.connect(lambda c: (S.set_opt("coord_vn_num", c), self._refresh()))
         v.addWidget(self.vn_cb)
@@ -191,8 +192,8 @@ class CoordDock(_td_QDockWidget):
         hh.sectionResized.connect(lambda *_a: self.table.resizeRowsToContents())
         self.table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
         for r, k in enumerate(FMT_ORDER):
-            it = QTableWidgetItem(SHORT.get(k, C.FORMATS[k]))
-            it.setToolTip(C.FORMATS[k])
+            it = I18N.uitem(QTableWidgetItem(SHORT.get(k, C.FORMATS[k])))
+            it.setToolTip(I18N.tr(C.FORMATS[k]))
             self.table.setItem(r, 0, it)
             b = _td_QPushButton("Chép")
             b.setToolTip("Chép " + C.FORMATS[k])
@@ -666,13 +667,14 @@ class CoordTableDialog(_td_QDialog):
         iss = CT.check(pts, self.system.currentData(), decl)
         icon = {"loi": "✖", "canh_bao": "⚠", "thong_tin": "•"}
         for i in iss:
-            it = QListWidgetItem(f"{icon.get(i.level, '•')} {i.text}")
+            it = I18N.uitem(QListWidgetItem(f"{icon.get(i.level, '•')} {i.text}"))
             it.setData(Qt.ItemDataRole.UserRole, i.rows)
             if i.level == "loi":
                 it.setForeground(QColor("#b71c1c"))
             self.issues.addItem(it)
         if self.doubt:
-            self.issues.insertItem(0, f"⚠ {len(self.doubt)} ô máy đọc chưa chắc (tô vàng) — soát lại theo ảnh gốc.")
+            self.issues.insertItem(0, I18N.uitem(QListWidgetItem(
+                f"⚠ {len(self.doubt)} ô máy đọc chưa chắc (tô vàng) — soát lại theo ảnh gốc.")))
         return iss
 
     def _goto_issue(self, it):
@@ -962,7 +964,18 @@ class OcrDialog(_td_QDialog):
 
 
 # ---------------------------------------------------------------- mở nhanh
+JUMP_HOOK: dict = {}          # "fn": hàm mở ô Tới tọa độ trên thanh nhanh (hub đặt khi chạy)
+
+
 def open_jump(iface, dock=None, keep=None):
+    fn = JUMP_HOOK.get("fn")
+    if fn is not None:
+        try:
+            r = fn()
+            if r is not None:
+                return r
+        except Exception as _td_e:  # noqa: BLE001 — thanh nhanh lỗi: dùng hộp cũ
+            _log_note("ui.coord_tools:open_jump", _td_e)
     d = JumpDialog(iface, dock)
     if keep is not None:
         keep.append(d)

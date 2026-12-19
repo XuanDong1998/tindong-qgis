@@ -1,4 +1,4 @@
-"""About Forest and Parcel Toolkit: version, what the plugin does, languages, contact, licence."""
+"""About Forest and Parcel Toolkit: version, what the plugin does, languages, author, licence."""
 from __future__ import annotations
 
 import os
@@ -12,7 +12,7 @@ from ..i18n.qtx import QDialog
 from ..i18n.qtx import QLabel as _td_QLabel
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PHONES = ("0911 590 969", "0328 874 774")
+AUTHOR = "Tin Dong"
 
 
 class AboutDialog(QDialog):
@@ -42,10 +42,10 @@ class AboutDialog(QDialog):
         I18N.keep(langs)
         langs.setWordWrap(True)
         v.addWidget(langs)
-        contact = _td_QLabel(I18N.tr("Liên hệ") + f": Tín Đông — {PHONES[0]} · {PHONES[1]}")
-        I18N.keep(contact)
-        contact.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        v.addWidget(contact)
+        author = _td_QLabel(I18N.tr("Tác giả") + f": {AUTHOR}")
+        I18N.keep(author)
+        author.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        v.addWidget(author)
         lic = _td_QLabel("Phần mềm tự do theo Giấy phép Công cộng GNU (GPL) phiên bản 2 trở lên. Plugin không tự gửi dữ liệu "
                      "của bạn đi đâu: mọi việc chạy trên máy này (nút mở Google Maps / Earth chỉ mở trình duyệt khi bạn "
                      "bấm).")

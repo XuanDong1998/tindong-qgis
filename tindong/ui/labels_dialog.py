@@ -1304,7 +1304,8 @@ class LabelAsk(QObject):
                   ("Luôn tự áp", a["always"], None, "Áp ngay; từ nay lớp cùng cấu trúc tự áp, không hỏi"),
                   ("Tùy chỉnh…", a["custom"], None, "Mở hộp Nhãn thông minh"),
                   ("Không hỏi lại", a["never"], None,
-                   "Không hỏi lại với lớp cùng cấu trúc (hỏi lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm)")]
+                   "Không hỏi lại với lớp cùng cấu trúc (hỏi lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · "
+                   "Đối tượng đang chọn)")]
                  ).show()
 
     # ------------------------------------------------------------------ đề nghị gắn nhãn (một thanh cho mọi lớp)
@@ -1366,7 +1367,8 @@ class LabelAsk(QObject):
             S.set_opt("lbl_offer", False)
             S.set_opt("lbl_offer_auto", False)
             _tdbar(self.iface.messageBar()).pushInfo(
-                "Forest and Parcel Toolkit", "Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm.")
+                "Forest and Parcel Toolkit", "Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · "
+                "Ảnh thực địa · Bắt điểm · Đối tượng đang chọn.")
 
         return {"ids": ids, "text": text, "tip": tip, "go": go, "label": label_now, "always": always,
                 "custom": lambda lid=None: self._custom(lid or ids[0]), "never_struct": never_struct,
@@ -1381,7 +1383,8 @@ class LabelAsk(QObject):
         QuickBar(self.iface, self.bars, a["text"], a["tip"], [
             (a["go"], a["label"], None, "Gắn nhãn theo gợi ý (trường có dữ liệu, tỷ lệ theo cỡ lô); có Hoàn tác"),
             ("Luôn tự gắn", a["always"], None, "Gắn ngay; từ nay lớp lô / thửa / ranh / OTC mới thêm tự gắn nhãn, "
-                                               "không hỏi (tắt ở Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm)"),
+                                               "không hỏi (tắt ở Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · "
+                                               "Đối tượng đang chọn)"),
             ("Tùy chỉnh…", lambda: a["custom"](), custom_menu,
              "Mở hộp Nhãn thông minh: chọn mẫu, trường, cỡ chữ, tỷ lệ"),
             ("Không hỏi lại", a["never_struct"], [("Không hỏi lại lớp cùng cấu trúc này", a["never_struct"]),

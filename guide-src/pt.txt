@@ -49,6 +49,8 @@ Ao selecionar talhões (por qualquer método de seleção do QGIS), o complement
 - uma caixa de informações: código do talhão, espécie, ano de plantio, área calculada da geometria e área registrada, perímetro, número de vértices;
 - a partir de 2 talhões, uma tabela-resumo (número de talhões, área total, grupos) num canto do mapa.
 **Talhões selecionados ▾** liga ou desliga e copia a tabela de coordenadas dos vértices ou a tabela-resumo (para colar no Excel). Medição: camadas VN-2000 / UTM são medidas no plano de projeção (como nos registros cadastrais); camadas em longitude–latitude, no elipsoide.
+**Mostrar o formulário ao selecionar um talhão** (ativado por padrão): selecionar um talhão abre o formulário de informações da camada; cada camada mantém um único formulário, que passa para o talhão selecionado em seguida; selecionar em outra camada abre o formulário dessa camada. Desative em Configurações ▸ Talhões selecionados · Painel Camadas.
+O botão **estilo de seleção** da barra de ferramentas Forest and Parcel Toolkit alterna a seleção entre transparente (só contorno grosso, imagem visível) e preenchida; a seta ajusta a opacidade, a espessura do contorno e uma cor automática que contrasta com a camada e o fundo.
 
 @truong-hien-them
 ## Campos adicionais na caixa de informações
@@ -103,6 +105,7 @@ Remove linhas vazias, linhas sem geometria, lascas que sobram após cortes, e co
 @tim-lo
 ## Procurar talhões em todas as camadas
 Digite um código de talhão, nome ou número (acentos opcionais); os resultados de todas as camadas visíveis aparecem na hora. Clique numa linha para dar zoom, clique duplo para selecionar. Exporte a lista para o Excel.
+A **barra rápida** num canto do mapa oferece a mesma busca: as sugestões aparecem enquanto digita (melhores correspondências primeiro: código do talhão, nome, número da parcela, proprietário…) e clicar na caixa vazia mostra o histórico; Enter ou um clique numa sugestão leva até lá. Também é possível digitar coordenadas nessa caixa.
 
 @tim-va-thay
 ## Localizar e substituir
@@ -119,7 +122,7 @@ Nos formulários de atributos, um botão ▾ ao lado de cada caixa sugere valore
 @thuc-dia
 ## Campo e coordenadas
 - **Capturar coordenadas**: clique no mapa para ler VN-2000 (meridiano central da província), WGS 84 (decimal, graus-minutos-segundos) e UTM; copie em qualquer formato; histórico dos últimos pontos.
-- **Ir para coordenadas**: digite coordenadas em qualquer um desses sistemas e vá até lá (opcionalmente adicione um ponto).
+- **Ir para coordenadas** (também na barra rápida num canto do mapa): cole qualquer sequência de coordenadas ou digite em duas caixas — detecção automática, graus decimais, graus-minutos-segundos, VN-2000 (meridiano central automático ou escolhido à mão), UTM (qualquer fuso), MGRS, o SRC do projeto ou qualquer SRC; se uma sequência puder ser lida de várias formas, as leituras aparecem sob a caixa; fixe o ponto temporariamente ou adicione-o a uma camada de pontos.
 - **Tabela de coordenadas…**: cole ou abra uma tabela (CSV / Excel) de pontos e construa pontos e polígonos; as áreas são calculadas e comparadas com os registros.
 - **Ler coordenadas de uma foto**: lê uma tabela de coordenadas de uma imagem no seu computador (Windows OCR, Tesseract se instalado, ou o leitor de dígitos integrado) — nenhuma imagem é enviada. Células duvidosas ficam em amarelo; confira sempre com o original.
 - **Gravar coordenadas na camada**: X (norte), Y (leste) VN-2000 e longitude, latitude WGS 84 do centro de cada talhão em campos, de uma vez (pré-visualize e grave; os valores anteriores podem ser restaurados).
@@ -140,6 +143,7 @@ Construa uma parcela a partir de uma lista de rumos e distâncias (colada do Exc
 ## Aderência
 - **Aderência apenas a esta camada**: vértices + segmentos da camada selecionada, aderência a outras camadas desligada.
 - **Por que a aderência não funciona?**: verifica as causas comuns (aderência desligada, camada não marcada, camada oculta, limites de escala, tolerância, nenhuma camada em edição) e corrige com um clique; predefinições para desenhar um talhão junto aos vizinhos ou vetorizar sobre imagens.
+- **Destaque da aderência**: o segmento de aderência acende e toda a feição recebe contorno da mesma cor, para ver qual linha está seguindo; um vértice de aderência ganha um anel luminoso (ativação e cor em Configurações ▸ Coordenadas · Fotos de campo · Aderência · Feições selecionadas).
 
 @lam-noi-lop
 ## Destaque da camada de trabalho e indicador de camada
@@ -155,13 +159,13 @@ Este complemento não inclui limites administrativos, por isso as verificações
 
 @cai-dat
 ## Configurações
-Menu **Forest and Parcel Toolkit ▸ Configurações…** (páginas: Idioma · Tabela de atributos · Camadas do mapa · Talhões selecionados e painel Camadas · Coordenadas, fotos de campo e aderência · Formulários, numeração de talhões e proteção de edição · Destaque da camada de trabalho). Pesquise opções pelo nome; **Padrões desta página** redefine a página exibida; nada é salvo até você clicar em Salvar.
+Menu **Forest and Parcel Toolkit ▸ Configurações…** (páginas: Idioma · Tabela de atributos · Camadas do mapa, verificação e estatísticas · Talhões selecionados e painel Camadas · Coordenadas, fotos de campo, aderência e feições selecionadas · Formulários, numeração de talhões e proteção de edição · Destaque da camada de trabalho · Barra rápida no mapa). Pesquise opções pelo nome; **Padrões desta página** redefine a página exibida; nada é salvo até você clicar em Salvar. O complemento não define atalhos de teclado; para atribuir os seus, use Configurações ▸ Atalhos de teclado… do QGIS.
 
 @loi
 ## Erros e diagnóstico
 Todo comando roda com uma proteção contra erros: se algo falhar, o QGIS continua funcionando e aparece uma mensagem curta; os detalhes completos estão em **Exibir ▸ Painéis ▸ Mensagens de log ▸ Forest and Parcel Toolkit**. Ao relatar um problema, inclua esse texto e a sua versão do QGIS.
 
 @lien-he
-## Contato e licença
-Tín Đông — telefone 0911 590 969 · 0328 874 774.
+## Autor e licença
+Autor: Tin Dong.
 Software livre sob a Licença Pública Geral GNU v2 ou posterior. O complemento não envia seus dados para lugar nenhum; os links de mapa (Google Maps / Google Earth / OpenStreetMap) só abrem o navegador quando você clica.

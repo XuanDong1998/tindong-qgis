@@ -615,15 +615,14 @@ def write_book(path: str, book: Book, st: dict, changes: list | None = None, reg
     s_bd = X.Sheet("Biến động", [X.Col("Loại biến động"), X.Col("fid cũ"), X.Col("fid mới"), X.Col("DT cũ (ha)", "f", 4),
                                  X.Col("DT mới (ha)", "f", 4), X.Col("Trường đổi"), X.Col("Mã nguyên nhân"),
                                  X.Col("Nguyên nhân"), X.Col("Duyệt lúc")],
-                   ch_rows or [["(chưa có kết quả biến động đã chốt — menu Kiểm tra · Biến động ▸ Biến động hằng năm)",
-                                "", "", None, None, "", "", "", ""]])
+                   ch_rows or [["(chưa có biến động đã chốt)", "", "", None, None, "", "", "", ""]])
     s_sl = X.Sheet("Sai lệch", [X.Col("Mã"), X.Col("Mức"), X.Col("Đối tượng"), X.Col("Nội dung", width=60),
                                 X.Col("Cách xử lý", width=50)],
                    [[c, SEV_NAME[s], who, msg, DISC[c][2]] for c, s, who, msg in book.disc])
     logs = (registry.d.get("log", []) if registry is not None else [])
     s_nk = X.Sheet("Nhật ký", [X.Col("Lúc"), X.Col("Việc"), X.Col("Chi tiết", width=70)], [list(x) for x in logs])
     meta = [("phien_ban_plugin", version), ("lop", book.layer_name), ("khoa_lop", book.layer_key),
-            ("dau_van_tay_lop", book.fp_layer), ("danh_sach", book.source_list),
+            ("dau_van_tay_lop", book.fp_layer), ("danh_sach", os.path.basename(book.source_list or "")),
             ("dau_van_tay_danh_sach", book.fp_list), ("dung_luc", book.built), ("den", book.light()),
             ("anh_xa_cot", json.dumps({k: v for k, v in book.mapping.items()}, ensure_ascii=False))]
     s_meta = X.Sheet("_meta", [X.Col("khoa"), X.Col("gia_tri", width=60)], [list(x) for x in meta], filter=False)

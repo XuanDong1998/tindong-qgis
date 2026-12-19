@@ -18,6 +18,7 @@ from ..core.log import note as _log_note
 from . import autostyle as AS
 from . import fit
 from . import thematic as TM
+from .. import i18n as I18N
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
@@ -268,9 +269,9 @@ class ThematicDialog(_td_QDialog):
             sw.setBackground(QColor(one or (TM.line_tone(col, img) if sty == "line" else col)))
             self.table.setItem(i, 0, sw)
             self.table.setItem(i, 1, QTableWidgetItem(lab))
-            for j, txt in ((2, f"{cnt:,}".replace(",", ".")),
-                           (3, TH.fmt_vn(size, 4, trim=False) if size is not None else "—"),
-                           (4, TH.fmt_vn(pct, 1, trim=False))):
+            for j, txt in ((2, I18N.num(cnt)),
+                           (3, I18N.loc_nums(TH.fmt_vn(size, 4, trim=False)) if size is not None else "—"),
+                           (4, I18N.loc_nums(TH.fmt_vn(pct, 1, trim=False)))):
                 it = QTableWidgetItem(txt)
                 it.setTextAlignment(ival(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter))
                 self.table.setItem(i, j, it)

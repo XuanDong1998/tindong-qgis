@@ -143,6 +143,29 @@ def layer_source(layer) -> SourceInfo:
     return info
 
 
+def share_label(layer) -> str:
+    """Nguồn dữ liệu ghi vào tệp xuất để chia sẻ (Excel, báo cáo): CHỈ tên tệp (và tên lớp con) — không ghi đường dẫn
+    trên máy (tên người dùng, thư mục), không ghi khóa / mật khẩu. CSDL: loại + tên CSDL; dịch vụ web: địa chỉ đã che."""
+    try:
+        info = layer_source(layer)
+    except Exception as _td_e:  # noqa: BLE001
+        _log_note("core.layer_src:share_label", _td_e)
+        return ""
+    kind = getattr(info, "kind", "")
+    if kind in ("memory", "virtual"):
+        return getattr(info, "detail", "") or kind
+    if kind == "db":
+        return getattr(info, "detail", "")
+    if kind == "web":
+        return getattr(info, "url", "")
+    path = getattr(info, "path", "") or ""
+    name = os.path.basename(str(path).replace("\\", "/").rstrip("/")) if path else ""
+    sub = getattr(info, "sublayer", "") or ""
+    if name and sub and sub != os.path.splitext(name)[0]:
+        return f"{name} | {sub}"
+    return name or mask_secrets(getattr(info, "url", "") or "")
+
+
 def open_folder_command(path: str, platform: str | None = None, select: bool = True) -> tuple[str, list]:
     """Lệnh mở thư mục chứa path (chọn sẵn tệp nếu được). Trả (chương trình, [tham số]) cho QProcess.startDetached.
 

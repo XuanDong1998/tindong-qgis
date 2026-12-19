@@ -281,7 +281,7 @@ class SeqDialog(_Base):
         self._presets = Q.presets(names) if self._spatial() else [p for p in Q.presets(names)
                                                                    if not any(c.key in Q.SPATIAL for c in p.crits)]
         for p in self._presets:
-            self.c_preset.addItem(p.name, p.name)
+            self.c_preset.addItem(p.name)                  # tên mẫu (chữ giao diện) — chọn theo thứ tự
         self.c_preset.setCurrentIndex(0)
         self.c_preset.blockSignals(False)
         self._dst_ui()

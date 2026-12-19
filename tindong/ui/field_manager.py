@@ -28,6 +28,7 @@ from ..core import fieldops as FO
 from ..core import layer_ident as LI
 from ..core.log import note as _log_note
 from . import fit
+from .. import i18n as I18N
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QToolButton as _td_QToolButton
 from ..i18n.qtx import tbar as _tdbar
 
@@ -197,7 +198,7 @@ class FieldManagerDialog(_td_QDialog):
             it = QTableWidgetItem(s.name)
             if locked:
                 it.setFlags(it.flags() & ~Qt.ItemFlag.ItemIsEditable)
-                it.setToolTip("Khóa của tệp — không đổi")
+                it.setToolTip(I18N.tr("Khóa của tệp — không đổi"))
             if base is None:
                 it.setForeground(QColor("#1b5e20"))
                 it.setToolTip("Trường mới" + (f" — chép từ {s.copy_of}" if s.copy_of else
@@ -240,10 +241,11 @@ class FieldManagerDialog(_td_QDialog):
                 d.setFlags(Qt.ItemFlag.ItemIsUserCheckable | Qt.ItemFlag.ItemIsEnabled)
                 d.setCheckState(Qt.CheckState.Checked if s.delete else Qt.CheckState.Unchecked)
             self.tbl.setItem(r, C_DEL, d)
-            smp = QTableWidgetItem(self.samples.get(s.orig or "", "") if s.orig else "(trường mới)")
+            smp = QTableWidgetItem(self.samples.get(s.orig or "", "")) if s.orig else \
+                I18N.uitem(QTableWidgetItem("(trường mới)"))
             smp.setFlags(Qt.ItemFlag.ItemIsEnabled)
             if s.orig in self.personal:
-                smp.setToolTip("Trường cá nhân — giá trị được che")
+                smp.setToolTip(I18N.tr("Trường cá nhân — giá trị được che"))
             self.tbl.setItem(r, C_SAMPLE, smp)
             if s.delete:
                 for c in (C_NAME, C_ALIAS, C_SAMPLE):

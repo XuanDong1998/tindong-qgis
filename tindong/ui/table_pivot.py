@@ -19,6 +19,7 @@ from ..core import xlsxw as X
 from . import attr_write as AW
 from .common import distance_area
 from ..core.log import note as _log_note
+from .. import i18n as I18N
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton
 
 TITLE = "Bảng tổng hợp diện tích — Forest and Parcel Toolkit"
@@ -189,10 +190,15 @@ class PivotDialog(_td_QDialog):
                              f"(diện tích {self.how}).")
 
     def _fmt(self, a) -> str:
+        """Số trong câu (kiểu Việt Nam — bộ dịch đổi theo ngôn ngữ giao diện)."""
         if a is None:
             return ""
         s = f"{a:,.{self.dec.value()}f}"
         return s.replace(",", "\u2009").replace(".", ",").replace("\u2009", ".")
+
+    def _cell(self, a) -> str:
+        """Số trong ô bảng: theo cách viết số của ngôn ngữ giao diện."""
+        return "" if a is None else I18N.num(a, self.dec.value())
 
     def headers(self, keys) -> list:
         return keys + ["Số lô", "Diện tích (ha)", "% diện tích"] + [f"Tổng {n}" for n in self.vals()]
@@ -208,7 +214,7 @@ class PivotDialog(_td_QDialog):
             cells = self._cells(r, len(keys))
             bold = r["kind"] != "row"
             for j, v in enumerate(cells):
-                it = QTableWidgetItem("" if v is None else (self._fmt(v) if isinstance(v, float) and j >= len(keys)
+                it = QTableWidgetItem("" if v is None else (self._cell(v) if isinstance(v, float) and j >= len(keys)
                                                              else str(v)))
                 if bold:
                     f = QFont()
@@ -248,7 +254,9 @@ class PivotDialog(_td_QDialog):
         for r in self.result:
             c = self._cells(r, len(keys))
             rows.append(X.Bold(c) if r["kind"] != "row" else c)
-        info = [["Lớp", lyr.name()], ["Nguồn", lyr.source()[:250]], ["Gom theo", ", ".join(keys)],
+        from ..core.layer_src import share_label
+
+        info = [["Lớp", lyr.name()], ["Nguồn", share_label(lyr)[:250]], ["Gom nhóm theo", ", ".join(keys)],
                 ["Diện tích", self.how], ["Lọc", self.expr.text().strip() or "(không)"],
                 ["Chỉ lô đang chọn", "có" if self.sel_only.isChecked() else "không"],
                 ["Lập lúc", dt.datetime.now().strftime("%d/%m/%Y %H:%M")],

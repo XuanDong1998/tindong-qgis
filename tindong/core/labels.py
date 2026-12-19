@@ -199,7 +199,10 @@ def area_expr(roles: dict, area_from: str = "auto", geom_m2: str = "$area") -> s
 
 
 def num(expr: str, places: int = 2) -> str:
-    return f"format_number({expr}, {places}, 'vi')"
+    """Số trên nhãn theo cách viết số của ngôn ngữ giao diện (tiếng Việt: 1.234,57; tiếng Anh: 1,234.57)."""
+    from .. import i18n as I18N
+
+    return f"format_number({expr}, {places}, '{I18N.num_locale()}')"
 
 
 def join(parts: list, sep: str) -> str:

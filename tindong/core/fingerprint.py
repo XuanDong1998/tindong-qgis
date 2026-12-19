@@ -125,6 +125,148 @@ FUZZY = {
     "village": r"^(ten)?(thon|ban|ap|xom|lang)(ban)?$",
 }
 
+# ---------------------------------------------------------------- tên trường của các nước khác
+# Tên chuẩn hóa (bỏ dấu, chữ thường, bỏ ký tự phân cách) hay gặp trong dữ liệu rừng trồng, địa chính, hành chính bằng
+# tiếng Anh, Indonesia / Malaysia, Philippines, Thái (phiên âm), Tây Ban Nha, Bồ Đào Nha, Pháp, Đức, Hà Lan, Ý.
+# Đứng SAU tên Việt Nam (tên Việt Nam vẫn ưu tiên). Tên nhập nhằng giữa các nước không đưa vào: “particella” (Ý: tiểu
+# khu rừng / thửa địa chính), “afdeling” (Hà Lan: phân khoảnh / Indonesia: phân trường), “plot” (ô mẫu / thửa đất),
+# “height”, “hoehe”, “altura” (chiều cao cây / độ cao địa hình — để cho độ cao), “estado”, “state” (tỉnh / tình trạng).
+# Quy ước tọa độ của plugin: X là Bắc, Y là Đông → northing là X, easting là Y.
+INTL = {
+    "tk": ["compartment", "compartmentno", "compartmentid", "comp", "compno", "compid", "compt", "cpt", "cptno",
+           "block", "blockno", "blockid", "blok", "noblok", "petak", "nopetak", "kompartemen", "kompartmen",
+           "compartimento", "compartiment", "abteilung", "vak", "particellaforestale"],
+    "k": ["subcompartment", "subcompartmentno", "subcomp", "subcompno", "subcpt", "subblock", "subblok", "anakpetak",
+          "subkompartemen", "subkompartmen", "subcompartimento", "souscompartiment", "unterabteilung",
+          "sottoparticella"],
+    "lo": ["stand", "standno", "standid", "standnumber", "lot", "lotno", "lotid", "lotnumber", "lote", "rodal",
+           "talhao", "bestand", "peuplement", "popolamento", "tegakan"],
+    "lot_name": ["standname", "standcode", "lotname", "lotcode", "nombrerodal", "codigorodal", "codrodal",
+                 "nometalhao", "codigotalhao", "codtalhao"],
+    "seq": ["seq", "seqno", "sequence", "serialno", "nourut"],
+    "area": ["areaha", "areah", "hectares", "hectare", "hect", "sizeha", "aream2", "areagis", "areacalc", "gisarea",
+             "calcarea", "polyarea", "luas", "luasha", "luasan", "luaslahan", "superficie", "superficieha", "sup",
+             "suph", "surface", "surfaceha", "flache", "flaeche", "flacheha", "flaecheha", "oppervlakte", "oppha"],
+    "area_doc": ["declaredarea", "areadeclared", "legalarea", "titlearea", "certarea", "luassertifikat",
+                 "luasdokumen"],
+    "year": ["plantyear", "plantingyear", "yearplanted", "yearplant", "plantedyear", "yrplanted", "yearofplanting",
+             "establishmentyear", "estyear", "yearestablished", "tahuntanam", "thntanam", "tahunpenanaman",
+             "anoplantio", "anodeplantio", "anoplantacion", "anodeplantacion", "anneeplantation",
+             "anneedeplantation", "pflanzjahr", "begrundungsjahr", "plantjaar", "aanplantjaar", "annoimpianto",
+             "annodiimpianto", "taonngpagtatanim"],
+    "month": ["plantmonth", "plantingmonth", "bulantanam", "mesplantio", "mesplantacion", "moisplantation"],
+    "species": ["species", "spp", "sp", "treespecies", "speciesname", "mainspecies", "plantedspecies",
+                "dominantspecies", "especie", "especies", "especieplantada", "essence", "essences",
+                "essenceprincipale", "baumart", "hauptbaumart", "boomsoort", "specie", "speciearborea", "jenis",
+                "jenistanaman", "jenispohon", "jeniskayu", "spesies", "uringpuno"],
+    "owner": ["owner", "ownername", "landowner", "landownername", "holder", "holdername", "farmer", "farmername",
+              "grower", "growername", "smallholder", "propietario", "nombrepropietario", "proprietario",
+              "nomeproprietario", "proprietaire", "nomproprietaire", "eigentumer", "eigentuemer", "besitzer",
+              "eigenaar", "pemilik", "namapemilik", "pemiliklahan", "petani", "namapetani", "mayari"],
+    "idno": ["nik", "noktp", "ktp", "nationalid", "nationalidno", "idcard", "idcardno", "nric", "mykad", "noic",
+             "icno", "passport", "passportno", "dni", "cpf", "cni", "ssn", "citizenid", "personalid", "philsys"],
+    "birth": ["birthyear", "yearofbirth", "yob", "dob", "birthdate", "dateofbirth", "fechanacimiento",
+              "fechadenacimiento", "datanascimento", "datadenascimento", "datenaissance", "datedenaissance",
+              "geburtsdatum", "geburtsjahr", "geboortedatum", "geboortejaar", "datanascita", "tanggallahir",
+              "tgllahir", "tahunlahir", "thnlahir"],
+    "village": ["village", "villagename", "dusun", "kampung", "kampong", "muban", "phum", "sitio", "purok", "aldea",
+                "vereda", "povoado", "hameau", "dorf", "dorp", "frazione"],
+    "commune": ["commune", "communename", "barangay", "brgy", "tambon", "khum", "sangkat", "mukim", "kelurahan",
+                "desa", "namadesa", "subdistrict", "municipality", "municipio", "municipalidad", "comune",
+                "gemeinde", "gemeente"],
+    "district": ["district", "districtname", "kecamatan", "amphoe", "amphur", "srok", "khan", "daerah", "distrito",
+                 "county", "kreis", "landkreis", "kabupaten", "regency"],
+    "province": ["province", "provincename", "provinsi", "propinsi", "changwat", "khet", "khoueng", "negeri",
+                 "provincia", "provinz", "provincie", "departamento", "departement", "kanton", "canton"],
+    "sheet": ["sheet", "sheetno", "mapsheet", "mapsheetno", "hoja", "folha", "feuille", "blatt", "kaartblad",
+              "foglio", "lembar", "nolembar"],
+    "parcel": ["parcel", "parcelno", "parcelid", "parcelnumber", "landparcel", "parcela", "parcelle", "flurstuck",
+               "flurstueck", "perceel", "perceelnummer", "particellacatastale", "persil", "nopersil", "nib",
+               "nobidang", "cadastralno"],
+    "landuse": ["landuse", "landusecode", "lulc", "landcover", "covertype", "foresttype", "standtype", "vegtype",
+                "usosuelo", "usodelsuelo", "coberturasuelo", "usosolo", "usodosolo", "occupationsol", "occsol",
+                "nutzung", "landnutzung", "bodenbedeckung", "landgebruik", "bodemgebruik", "usosuolo",
+                "penggunaanlahan", "tutupanlahan", "gunatanah"],
+    "plot": ["sampleplot", "sampleplotid", "sampleplotno"],
+    "d13": ["dbh", "dbhcm", "dbhmm", "diameter", "diam", "dap", "dapcm", "dhp", "bhd", "diametro", "diametre",
+            "durchmesser"],
+    "hvn": ["treeheight", "totalheight", "heighttotal", "htot", "ht", "hdom", "alturatotal", "alturaarbol",
+            "hauteurtotale", "baumhoehe", "baumhohe", "boomhoogte", "altezzatotale", "tinggipohon", "tinggitotal"],
+    "name": ["nombre", "nome", "nom", "naam", "nama", "pangalan"],
+    "road_class": ["roadtype", "roadclass", "kelasjalan", "jenisjalan", "tipovia", "tipodevia", "classeroute",
+                   "strassenklasse", "wegtype", "tipostrada"],
+    "water_class": ["watertype", "riverclass", "streamorder", "strahler", "jenissungai", "tiporio"],
+    "status": ["status", "statut", "zustand"],
+    "age_class": ["ageclass", "agegroup", "claseedad", "classeidade", "classedage", "altersklasse",
+                  "leeftijdsklasse", "kelasumur", "kumpulanumur"],
+    "age": ["age", "standage", "treeage", "edad", "idade", "alter", "leeftijd", "umur", "umurtegakan"],
+    "origin": ["origin", "standorigin", "origen", "origem", "origine"],
+    "canopy": ["canopy", "canopycover", "canopyclosure", "crowncover", "crownclosure", "coberturacopa", "couvert",
+               "kronenschluss", "tutupantajuk"],
+    "purpose": ["forestfunction", "fungsihutan", "fungsikawasan", "managementclass"],
+    "volume": ["volume", "vol", "volm3", "volumem3", "standvolume", "growingstock", "volumen", "vorrat"],
+    "owner_code": ["ownerid", "ownercode", "ownerno", "farmerid", "farmercode", "growerid"],
+    "owner_type": ["ownertype", "ownership", "ownershiptype", "tipopropietario", "tipoproprietario", "jenispemilik"],
+    "place": ["place", "placename", "location", "locality", "lokasi", "localidad", "lieu"],
+    "old_lot": ["oldlot", "oldstand", "previousstand", "prevstand"],
+    "x": ["northing", "north", "utmn", "utmy", "norte", "ycoordnorth"],
+    "y": ["easting", "east", "utme", "utmx", "este"],
+    "lon": ["longitud", "longitudine", "bujur", "longdd", "londd"],
+    "lat": ["latitud", "latitudine", "lintang", "latdd"],
+    "elev": ["alt", "altitude", "altitud", "altitudine", "ketinggian", "elevasi", "hoehe", "hohe", "hoogte", "quota",
+             "cota"],
+    "date": ["fecha", "datum", "tanggal", "tgl", "petsa", "surveydate"],
+    "dispute": ["dispute", "sengketa"],
+    "tenure": ["tenure", "landtenure", "statuslahan", "tenencia"],
+    "contract": ["contract", "kontrak", "contrato"],
+}
+
+
+def _merge_intl() -> None:
+    """Nối tên nước ngoài vào sau tên Việt Nam; tên đã thuộc vai trò khác thì bỏ (mỗi tên chỉ một vai trò)."""
+    seen = {p for pats in ROLES.values() for p in pats}
+    for role, names in INTL.items():
+        lst = ROLES.setdefault(role, [])
+        for n in names:
+            if n not in seen:
+                lst.append(n)
+                seen.add(n)
+
+
+_merge_intl()
+# Philippines: barangay là cấp xã, municipality / city là cấp huyện — khi đã có barangay thì municipality là huyện
+ROLES["district"] += ["municipality", "municipio", "municipalidad", "city", "citymunicipality"]
+ROLES["species"] += ["clone", "clon", "klon"]          # rừng trồng dòng vô tính (bạch đàn, keo): dòng = giống trồng
+
+_NO = r"(no|nr|num|number|id|code|nummer|numero|cod|codigo)?"
+FUZZY_INTL = {
+    "tk": r"^(comp|compartment|compt|cpt|block|blok|petak|kompart[ae]?men|compartimento|compartiment|abteilung)"
+          + _NO + r"\d*$",
+    "k": r"^(sub(comp|compartment|compt|cpt|block|blok)|anakpetak|subkompart[ae]?men|subcompartimento|"
+         r"souscompartiment|unterabteilung|sottoparticella)" + _NO + r"\d*$",
+    "lo": r"^(stand|lot|lote|rodal|talhao|bestand|peuplement|tegakan)" + _NO + r"\d*$",
+    "area": r"^(area|luas|luasan|superficie|surface|flache|flaeche|oppervlakte)(in)?(ha|hectares?|m2|sqm|gis|calc|"
+            r"calculated|computed|total|measured|map|lahan|tanam|bersih|netto|net)?\d*$|^size(in)?(ha|hectares?|m2)$|"
+            r"^hectares?\d*$",
+    "year": r"^(plant(ing|ed)?|establish(ment|ed)?|est)(year|yr)\d*$|^(year|yr)(planted|plant|ofplanting|"
+            r"ofestablishment|established|est)\d*$|^(tahun|thn)(tanam|penanaman)\d*$|^ano(de)?(plantio|plantacion)"
+            r"\d*$|^annee(de)?plantation\d*$|^(pflanz|begrundungs)jahr\d*$|^(aan)?plantjaar\d*$|"
+            r"^anno(di)?impianto\d*$",
+    "species": r"^(tree|main|planted|crop|dominant)?(species|spp?|specie|especies?|essences?|(haupt)?baumart|"
+               r"boomsoort|spesies)(name|code|planted|main|principale)?\d*$|^jenis(tanaman|pohon|kayu)?\d*$",
+    "owner": r"^(land|forest)?(owner|holder|farmer|grower|proprietario|propietario|proprietaire|eigentu(e)?mer|"
+             r"eigenaar|pemilik|petani)(name|nama|nombre|nome|nom)?\d*$|^(nama|nombre|nome|nom)(pemilik|petani|"
+             r"propietario|proprietario|proprietaire|owner)$",
+    "commune": r"^(commune|municipality|municipio|comune|gemeinde|gemeente|desa|kelurahan|barangay|brgy|tambon|"
+               r"khum|sangkat|mukim)(name|nama|code|id|kode)?$",
+    "district": r"^(district|kecamatan|kec|amphoe|amphur|srok|daerah|distrito|kreis|county)(name|nama|code|id|kode)?$",
+    "province": r"^(province|provinsi|propinsi|prov|changwat|khet|negeri|provincia|provinz|provincie)"
+                r"(name|nama|code|id|kode)?$",
+    "village": r"^(village|dusun|kampung|kampong|muban|phum|aldea|dorf|dorp)(name|nama)?$",
+}
+for _k, _p in FUZZY_INTL.items():
+    FUZZY[_k] = f"(?:{FUZZY[_k]})|(?:{_p})" if _k in FUZZY else _p
+
 # cấu trúc trường bản đồ hiện trạng / kiểm kê rừng thường gặp (MATINH… MALDLR, MALR3, CAPTUOI, CHURUNG…)
 SCHEMA_HT = {"matinh", "mahuyen", "maxa", "xa", "tk", "khoanh", "lo", "thuad", "tobando", "ddanh", "dtich", "nggocr",
              "ldlr", "maldlr", "sldlr", "namtr", "captuoi", "ktan", "nggocrt", "thanhrung", "mgo", "mtn", "mgolo",
@@ -156,6 +298,37 @@ PERSONAL_KINDS = {
                                               "ngaycapso"]),
     "thua": ("Tờ / thửa (liên kết GCN)", ["tobando", "thuadat", "sothua", "soto", "sotobando", "sothuadat"]),
 }
+# tên trường cá nhân của các nước khác (nối sau tên Việt Nam)
+PERSONAL_INTL = {
+    "ten": ["owner", "ownername", "landowner", "landownername", "farmer", "farmername", "grower", "growername",
+            "holdername", "smallholder", "propietario", "nombrepropietario", "proprietario", "nomeproprietario",
+            "proprietaire", "nomproprietaire", "eigentumer", "eigentuemer", "eigenaar", "pemilik", "namapemilik",
+            "petani", "namapetani", "mayari", "fullname", "personname", "contactname", "contactperson", "respondent",
+            "namalengkap", "nombrecompleto", "nomecompleto", "nomcomplet"],
+    "vochong": ["spouse", "spousename", "husband", "wife", "suami", "istri", "isteri", "conyuge", "conjuge", "epoux",
+                "epouse", "ehepartner", "echtgenoot", "coniuge", "asawa"],
+    "namsinh": ["birthyear", "yearofbirth", "yob", "dob", "birthdate", "dateofbirth", "fechanacimiento",
+                "fechadenacimiento", "datanascimento", "datadenascimento", "datenaissance", "datedenaissance",
+                "geburtsdatum", "geburtsjahr", "geboortedatum", "geboortejaar", "datanascita", "tanggallahir",
+                "tgllahir", "tahunlahir", "thnlahir", "ttl", "tempattanggallahir", "kapanganakan"],
+    "cccd": ["nik", "noktp", "ktp", "nationalid", "nationalidno", "idcard", "idcardno", "nric", "mykad", "noic",
+             "icno", "passport", "passportno", "dni", "nie", "cpf", "cni", "ssn", "citizenid", "personalid",
+             "philsys", "taxid", "npwp", "nif", "bsn", "codicefiscale"],
+    "ngaycap": ["issuedate", "dateofissue", "issueplace", "placeofissue", "fechaexpedicion", "dataemissao"],
+    "sdt": ["phone", "phoneno", "phonenumber", "tel", "telno", "telp", "telephone", "telefono", "telefone", "telepon",
+            "notelp", "notelepon", "nohp", "handphone", "mobile", "mobileno", "cell", "cellphone", "celular",
+            "whatsapp", "telefon", "telefoon", "telefonnummer", "telefoonnummer", "contactno", "contactnumber"],
+    "email": ["emailaddress", "correo", "correoelectronico", "courriel", "surel"],
+    "diachi": ["address", "addr", "homeaddress", "alamat", "direccion", "domicilio", "endereco", "morada", "adresse",
+               "anschrift", "adres", "indirizzo", "tirahan"],
+    "gcn": ["certificateno", "titleno", "titlenumber", "landtitle", "deedno", "sertifikat", "nosertifikat",
+            "nomorsertifikat", "shm"],
+    "thua": ["parcel", "parcelno", "parcelid", "persil", "nopersil", "nib", "flurstuck", "flurstueck", "perceel",
+             "perceelnummer"],
+}
+for _k, _names in PERSONAL_INTL.items():
+    _lab, _pats = PERSONAL_KINDS[_k]
+    _pats.extend(n for n in _names if n not in _pats)
 # mức nhạy: 3 = không bao giờ in/xuất ra ngoài nếu chưa che; 2 = che khi chia sẻ; 1 = bỏ khi ẩn danh
 SENSITIVITY = {"cccd": 3, "sdt": 3, "email": 3, "ngaycap": 3, "ten": 2, "vochong": 2, "namsinh": 2, "diachi": 2,
                "gcn": 2, "thua": 1}
@@ -163,6 +336,11 @@ SENSITIVITY = {"cccd": 3, "sdt": 3, "email": 3, "ngaycap": 3, "ten": 2, "vochong
 _ID_RE = re.compile(r"^\s*(\d{9}|\d{12})\s*$")
 _NUM_ID_RE = re.compile(r"^\d{9,12}$")
 _PHONE_RE = re.compile(r"^\s*(\+?84|0)[\s.]?\d{2,3}([\s.]?\d{3}){2}\d?\s*$")
+# số giấy tờ các nước: 13 chữ số (Thái Lan), 16 chữ số (NIK Indonesia), MyKad Malaysia 900101-14-5678
+_INTL_ID_RE = re.compile(r"^\s*(\d{13}|\d{16}|\d{6}-\d{2}-\d{4})\s*$")
+# số điện thoại các nước: có mã nước “+…” (8–15 chữ số) hoặc số trong nước bắt đầu bằng 0 (9–12 chữ số)
+_INTL_PHONE_RE = re.compile(r"^\s*(\+\d[\d\s().\-]{7,19}|0\d[\d\s.\-]{7,14})\s*$")
+_TIME_NAME_RE = re.compile(r"(time|date|ngay|created|modified|edit|update|timestamp|epoch|stamp|^ts|ts$|ms$)")
 _DATE_RE = re.compile(r"^\s*\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}\s*$")
 
 TD_RESULT_FIELDS = {"fidgoc", "tenlo", "trangthai", "trangthaima", "tiendopct", "sodot", "thangbatdau",
@@ -246,15 +424,23 @@ def personal_fields(field_names: list, samples: dict | None = None) -> dict:
                 out[n] = kind
                 break
         else:
-            # tên ghép: "Ten_Chu_Rung_Moi", "CCCD_ChuHo", "SDT_lien_he"…
-            if re.search(r"(cccd|cmnd|cancuoc|dinhdanh)", k):
+            # tên ghép: "Ten_Chu_Rung_Moi", "CCCD_ChuHo", "SDT_lien_he", "NIK_Pemilik", "Owner_Phone"…
+            if re.search(r"(cccd|cmnd|cancuoc|dinhdanh|ktp|nationalid|idcard|passport|mykad|nric|philsys)", k) or \
+                    re.match(r"^(no|nomor)?(nik|dni|cpf|ssn|nie)(no|number|nr)?\d*$", k):
                 out[n] = "cccd"
-            elif re.search(r"(dienthoai|^sdt|sdt$|mobile|phone)", k):
+            elif re.search(r"(dienthoai|^sdt|sdt$|mobile|phone|telefon|telefoon|telepon|telephone|handphone|whatsapp|"
+                           r"celular|^nohp|^telp|^tel$|^telno|contactno|contactnumber)", k):
                 out[n] = "sdt"
-            elif re.search(r"(hoten|churung|chuho|tenchu)", k):
+            elif re.search(r"(hoten|churung|chuho|tenchu|ownername|landowner|farmername|growername|holdername|"
+                           r"namapemilik|pemilik|propietario|proprietario|proprietaire|eigentu|eigenaar|fullname|"
+                           r"namalengkap|contactperson|contactname)", k):
                 out[n] = "ten"
-            elif re.search(r"(email)", k):
+            elif re.search(r"(email|correo|courriel|^surel)", k):
                 out[n] = "email"
+            elif re.search(r"(namsinh|ngaysinh|birth|lahir|nacimiento|nascimento|naissance|geburt|geboorte|nascita)", k):
+                out[n] = "namsinh"
+            elif re.search(r"(diachi|address|alamat|direccion|endereco|adresse|anschrift|indirizzo)", k):
+                out[n] = "diachi"
     if samples:
         for n, vals in samples.items():
             if n in out:
@@ -273,8 +459,9 @@ def personal_fields(field_names: list, samples: dict | None = None) -> dict:
             if len(v) < 3:
                 continue
             idre = _NUM_ID_RE if nums >= 0.6 * len(v) else _ID_RE  # cột số: CCCD mất số 0 đầu → 9–12 chữ số
-            ids = sum(1 for x in v if idre.match(x))
-            ph = sum(1 for x in v if _PHONE_RE.match(x))
+            timeish = bool(_TIME_NAME_RE.search(norm(n)))       # mốc thời gian tính bằng mili giây cũng 13 chữ số
+            ids = sum(1 for x in v if idre.match(x) or (not timeish and _INTL_ID_RE.match(x)))
+            ph = sum(1 for x in v if _PHONE_RE.match(x) or (not timeish and _INTL_PHONE_RE.match(x)))
             if ids >= 0.6 * len(v):
                 out[n] = "cccd"
             elif ph >= 0.6 * len(v):
@@ -291,6 +478,29 @@ def fingerprint(field_names: list) -> str:
 
 def detect_type(field_names: list, geom: str, n_features: int | None = None) -> tuple[str, float, dict, list]:
     """(loại, độ tin cậy 0–1, vai trò, [lý do]). geom: 'polygon' | 'line' | 'point' | 'none'."""
+    t, conf, r, why = _detect_type(field_names, geom, n_features)
+    return t, conf, fit_roles(t, geom, r), why
+
+
+GENERIC_SPECIES = ("loai", "jenis")  # tên trường chung chung: “loại” — chỉ là loài cây trên lớp lô / ô tiêu chuẩn
+
+
+def fit_roles(kind: str, geom: str, r: dict) -> dict:
+    """Trường chung chung “loai” chỉ là loài cây trên lớp vùng (lô, thửa) và ô tiêu chuẩn; trên lớp đường giao thông là
+    cấp / loại đường, lớp sông suối là loại sông suối; lớp đường, điểm khác: không coi là loài cây."""
+    f = r.get("species")
+    if f is None or norm(f) not in GENERIC_SPECIES or geom == "polygon" or kind in ("lo_rung", "otc", "thua_dat"):
+        return r
+    r = dict(r)
+    r.pop("species", None)
+    if kind == "giao_thong" and "road_class" not in r:
+        r["road_class"] = f
+    elif kind == "thuy_he" and "water_class" not in r:
+        r["water_class"] = f
+    return r
+
+
+def _detect_type(field_names: list, geom: str, n_features: int | None = None) -> tuple[str, float, dict, list]:
     r, _how = roles_full(field_names)
     nset = {norm(n) for n in field_names}
     why: list = []
@@ -317,9 +527,16 @@ def detect_type(field_names: list, geom: str, n_features: int | None = None) -> 
     if geom == "polygon" and schema_of(field_names) == "hien_trang":
         return "lo_rung", 0.97, r, [SCHEMAS["hien_trang"]]
     if geom == "line":
-        if "road_class" in r or any(re.search(r"(duong|road|highway|giaothong)", x) for x in nset):
+        osm_road = "fclass" in nset and bool(nset & {"oneway", "maxspeed", "bridge", "tunnel", "ref"})
+        osm_water = "fclass" in nset and "width" in nset and not osm_road
+        if "road_class" in r or osm_road or any(re.search(r"(duong|road|highway|giaothong|street|jalan|calle|"
+                                                          r"carretera|estrada|rodovia|strasse|strada|thanon|"
+                                                          r"^weg|weg$)", x) for x in nset):
             return "giao_thong", 0.7, r, ["lớp đường, có trường cấp / loại đường"]
-        if "water_class" in r or any(re.search(r"(song|suoi|kenh|waterway|thuy)", x) for x in nset):
+        if "water_class" in r or osm_water or any(re.search(r"(song|suoi|kenh|waterway|thuy|river|stream|canal|"
+                                                            r"sungai|creek|riviere|fleuve|fluss|rivier|fiume|"
+                                                            r"torrente|khlong|watercourse|waterloop|^rio|rio$|"
+                                                            r"^kali)", x) for x in nset):
             return "thuy_he", 0.7, r, ["lớp đường, có trường sông / suối"]
         if "elev" in r:
             return "duong_dong_muc", 0.75, r, [f"lớp đường, có trường độ cao ({r['elev']})"]
@@ -352,6 +569,8 @@ def detect_type(field_names: list, geom: str, n_features: int | None = None) -> 
         return "hanh_chinh", 0.7, r, ["có trường xã / huyện / tỉnh, ít trường khác"]
     if score_lo >= 0.25 and ("year" in r or "species" in r):
         return "lo_rung", 0.6, r, ["có trường năm trồng / loài cây"]
+    if geom == "polygon" and "year" in r and "species" in r:
+        return "lo_rung", 0.55, r, ["có trường năm trồng và loài cây"]
     if geom == "polygon":
         return "khac", 0.3, r, ["lớp vùng"]
     return "khac", 0.2, r, []

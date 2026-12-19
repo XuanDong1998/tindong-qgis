@@ -677,10 +677,9 @@
 "Gõ vài chữ (không cần dấu)…": "Tapez quelques lettres (accents inutiles)…",
 "Gõ để tìm. Nhấp một dòng: phóng tới; nhấp đúp: chọn đối tượng.": "Tapez pour rechercher. Clic sur une ligne : zoom dessus ; double-clic : sélectionner l'entité.",
 "Gạch chéo": "Hachuré",
-"Gần": "Fermer",
+"Gần": "Près",
 "Gắn ngay nhãn gợi ý tốt nhất theo dữ liệu của lớp (không mở hộp)": "Ajouter tout de suite les meilleures étiquettes suggérées pour les données de la couche (sans boîte de dialogue)",
 "Gắn ngay nhãn gợi ý tốt nhất theo dữ liệu của lớp: trường có dữ liệu, tỷ lệ theo cỡ lô": "Applique d'un coup les meilleures étiquettes suggérées pour les données de la couche : champs renseignés, échelle selon la taille des lots",
-"Gắn ngay; từ nay lớp lô / thửa / ranh / OTC mới thêm tự gắn nhãn, không hỏi (tắt ở Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm)": "Ajouter maintenant ; désormais les nouvelles couches de lots / parcelles / limites / placettes reçoivent des étiquettes automatiquement, sans demander (désactivable dans Paramètres ▸ Coordonnées · Photos de terrain · Accrochage)",
 "Gắn nhãn": "Ajouter des étiquettes",
 "Gắn nhãn nhanh cho lớp đang chọn (đang có nhãn thì tắt). Mũi tên: Nhãn thông minh…": "Étiquettes rapides pour la couche sélectionnée (si elle a déjà des étiquettes, les désactive). Flèche : Étiquettes intelligentes…",
 "Gắn nhãn theo gợi ý (trường có dữ liệu, tỷ lệ theo cỡ lô); có Hoàn tác": "Ajouter des étiquettes comme suggéré (champs renseignés, échelle selon la taille des lots) ; annulable",
@@ -816,7 +815,6 @@
 "Không giới hạn": "Sans limite",
 "Không hỏi lại": "Ne plus demander",
 "Không hỏi lại lớp cùng cấu trúc này": "Ne plus demander pour les couches de cette structure",
-"Không hỏi lại với lớp cùng cấu trúc (hỏi lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm)": "Ne plus demander pour les couches de même structure (pour redemander : Paramètres ▸ Coordonnées · Photos de terrain · Accrochage)",
 "Không lấy được gợi ý": "Impossible d'obtenir des suggestions",
 "Không lập được thống kê": "Impossible de calculer les statistiques",
 "Không mở được tệp ảnh để in (đã dời thư mục? dùng “Tìm lại thư mục ảnh”).": "Impossible d'ouvrir le fichier photo pour l'imprimer (dossier déplacé ? utilisez « Retrouver le dossier des photos »).",
@@ -1164,7 +1162,7 @@
 "Nhóm 1 (tiểu khu)": "Groupe 1 (compartiment)",
 "Nhóm 2 (khoảnh)": "Groupe 2 (sous-compartiment)",
 "Nhóm 3 (tùy chọn)": "Groupe 3 (facultatif)",
-"Nhóm thứ hai (ví dụ khoảnh trong tiểu khu)": "Second groupe (ex. compartiment dans le sous-compartiment)",
+"Nhóm thứ hai (ví dụ khoảnh trong tiểu khu)": "Second groupe (ex. sous-compartiment dans le compartiment)",
 "Nhóm đang thu gọn có chứa lớp đang làm việc được đánh dấu viền trái": "Un groupe replié contenant la couche de travail reçoit une barre gauche",
 "Nhóm đầu (theo thứ tự đọc) giữ mã, nhóm sau lấy số mới": "Le premier groupe (dans l'ordre de lecture) garde le code, les groupes suivants prennent de nouveaux numéros",
 "Nhóm, số lô, diện tích, tỷ lệ — dán vào Excel": "Groupe, lots, surface, part — coller dans Excel",
@@ -1305,7 +1303,7 @@
 "Sắp xếp mới → cũ": "Trier du plus récent au plus ancien",
 "Sắp xếp nhỏ → lớn": "Trier du plus petit au plus grand",
 "Sắp xếp tự nhiên (2 < 10, 2a < 2b, chữ theo bảng chữ tiếng Việt)": "Tri naturel (2 < 10, 2a < 2b, ordre alphabétique vietnamien)",
-"Số": "Nombres",
+"Số": "Numéro",
 "Số CCCD": "Numéro d'identité",
 "Số CCCD / CMND": "Numéro de carte d'identité",
 "Số bắt đầu khi đánh lại số thứ tự liên tục.": "Numéro de départ pour la renumérotation continue.",
@@ -2356,7 +2354,6 @@
 "Đã tắt gợi ý trên biểu mẫu. Bật lại: tích ô “Gợi ý” trên dòng Actions của hộp thuộc tính, hoặc menu Lớp bản đồ ▸ Gợi ý điền thuộc tính.": "Les suggestions dans les formulaires sont désactivées. Pour les réactiver : cochez « Suggérer » sur la ligne Actions de la boîte d'attributs, ou menu Couches de la carte ▸ Suggestions de remplissage des formulaires.",
 "Đã tắt nhãn của lớp.": "Les étiquettes de la couche sont désactivées.",
 "Đã tắt sửa topo.": "L'édition topologique est désactivée.",
-"Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm.": "Les propositions d'étiquettes à l'ajout de couches sont désactivées. Pour les réactiver : Paramètres ▸ Coordonnées · Photos de terrain · Accrochage.",
 "Đã tự điền ": "Rempli automatiquement ",
 "Đã điền ": "Rempli ",
 "Đã để chỉ đọc: ": "Passé en lecture seule : ",
@@ -2483,7 +2480,388 @@
 "— trường —": "— champ —",
 "“fid” là khóa của GeoPackage — chọn tên khác": "« fid » est la clé GeoPackage — choisissez un autre nom",
 "↔ trường của lớp": "↔ champ de la couche",
-"ⓘ Giải thích": "ⓘ Explication"
+"ⓘ Giải thích": "ⓘ Explication",
+"Dấu thập phân là dấu phẩy (1.234,56)": "Virgule décimale (1.234,56)",
+"Tác giả": "Auteur",
+"Lô đang mở trên bảng thông tin có ô đã sửa nhưng chưa ghi được (xem ô báo đỏ) — sửa hoặc bấm Cancel rồi chọn lô khác.": "Le lot ouvert dans le formulaire a des champs modifiés qui n’ont pas pu être enregistrés (voir les champs en rouge) — corrigez-les ou cliquez sur Annuler, puis sélectionnez un autre lot.",
+"Loại": "Type",
+"Thời gian": "Heure",
+"Đã bỏ qua": "Ignoré",
+"Chưa kiểm": "Non vérifié",
+"Tô sáng chỗ bắt điểm (cạnh / đỉnh đang bắt)": "Mettre en évidence l’accrochage (segment / sommet)",
+"Bắt vào cạnh: đoạn cạnh sáng lên và viền cả đối tượng hiện cùng màu — biết đang bắt theo đường nào; bắt vào đỉnh: đỉnh nổi một vòng sáng": "Accrochage à un segment : le segment s’illumine et toute l’entité est soulignée de la même couleur, pour voir le long de quelle ligne vous accrochez ; accrochage à un sommet : le sommet reçoit un anneau lumineux",
+"Tự động (khác màu của lớp đang bắt)": "Automatique (différente des couleurs de la couche accrochée)",
+"Chọn màu…": "Choisir une couleur…",
+"Màu tô sáng chỗ bắt điểm": "Couleur de mise en évidence de l’accrochage",
+"Đổi nhanh kiểu tô đối tượng đang chọn (trong suốt ↔ tô màu)": "Bascule rapide du style de sélection (transparent ↔ rempli)",
+"Bấm: đổi nhanh TRONG SUỐT (chỉ viền nổi) ↔ TÔ MÀU cho đối tượng đang chọn ở mọi lớp; màu tự động khác màu của lớp và nền bản đồ": "Clic : bascule les entités sélectionnées entre TRANSPARENT (contour marqué seul) et REMPLI dans toutes les couches ; la couleur est choisie automatiquement pour se distinguer de la couche et du fond de carte",
+"Chọn lô là hiện bảng thông tin": "Afficher le formulaire d’attributs à la sélection d’un lot",
+"Bấm chọn một lô trên bản đồ là bảng thuộc tính hiện ngay — mỗi lớp một bảng: bấm lô khác cùng lớp, vẫn bảng đó đổi sang lô mới; lớp đang sửa thì sửa được (có Gợi ý điền)": "Cliquez sur un lot de la carte et son formulaire d’attributs apparaît aussitôt — un formulaire par couche : cliquez sur un autre lot de la même couche et le même formulaire passe à ce lot ; modifiable quand la couche est en édition (avec suggestions de saisie)",
+"Thanh nhanh trên bản đồ": "Barre rapide sur la carte",
+"Thanh nổi ở góc bản đồ: Tới tọa độ (mọi hệ tọa độ, một ô hoặc hai ô) và Tìm lô / đối tượng trên mọi lớp với gợi ý khi gõ; tùy chọn ở Cài đặt ▸ Thanh nhanh trên bản đồ": "Barre flottante dans un coin de la carte : Aller aux coordonnées (tout système de coordonnées, une case ou deux) et Rechercher des lots / entités dans toutes les couches avec suggestions pendant la saisie ; options dans Paramètres ▸ Barre rapide sur la carte",
+"Ô Tới tọa độ trên thanh nhanh: dán chuỗi bất kỳ hoặc gõ X, Y theo hệ chọn (độ, độ-phút-giây, VN-2000, UTM, MGRS, hệ của dự án, EPSG…) → phóng tới, ghim, thêm điểm": "Case Aller aux coordonnées de la barre rapide : collez n’importe quel texte ou tapez X, Y dans le système choisi (degrés, degrés-minutes-secondes, VN-2000, UTM, MGRS, SCR du projet, EPSG…) → y aller, épingler, ajouter un point",
+"Đã ẩn thanh nhanh. Bật lại: menu Forest and Parcel Toolkit ▸ Lớp bản đồ ▸ Thanh nhanh trên bản đồ.": "Barre rapide masquée. Pour la réafficher : menu Forest and Parcel Toolkit ▸ Couches de la carte ▸ Barre rapide sur la carte.",
+"Kiểu tô đối tượng đang chọn: bấm để đổi trong suốt ↔ tô màu": "Style de sélection : cliquez pour basculer transparent ↔ rempli",
+"Đối tượng đang chọn — bấm: đổi nhanh TRONG SUỐT (chỉ viền nổi) ↔ TÔ MÀU; mũi tên: độ đục, độ dày viền, màu tự động tương phản, kiểu mặc định của QGIS": "Entités sélectionnées — clic : basculer TRANSPARENT (contour marqué seul) ↔ REMPLI ; flèche : opacité, épaisseur du contour, couleur contrastée automatique, style QGIS par défaut",
+"Độ đục": "Opacité",
+"0 % = trong suốt (chỉ viền); kéo lên để tô màu đậm dần": "0 % = transparent (contour seul) ; faites glisser vers le haut pour un remplissage plus soutenu",
+"Viền": "Contour",
+"Độ dày viền của đối tượng đang chọn": "Épaisseur du contour des entités sélectionnées",
+"Màu tự động (khác màu của lớp và nền bản đồ)": "Couleur automatique (différente de la couche et du fond de carte)",
+"Tìm lại màu tương phản ngay": "Choisir à nouveau une couleur contrastée maintenant",
+"Sau khi đổi ảnh nền hoặc tới vùng khác: chọn lại màu khác hẳn màu của lớp và nền quanh chỗ chọn": "Après avoir changé l’image de fond ou être allé dans une autre zone : choisir à nouveau une couleur nettement différente de la couche et du fond autour de la sélection",
+"QGIS này chưa có kiểu tô riêng cho đối tượng đang chọn (cần QGIS 3.34 trở lên).": "Ce QGIS n’a pas de style de sélection par couche (QGIS 3.34 ou plus récent est nécessaire).",
+"Đối tượng đang chọn: kiểu mặc định của QGIS (màu chọn của dự án).": "Entités sélectionnées : style QGIS par défaut (couleur de sélection du projet).",
+"Trong suốt — chỉ viền nổi (nhìn xuyên xuống ảnh nền)": "Transparent — contour marqué seul (on voit l’image de fond au travers)",
+"Kiểu mặc định của QGIS (màu chọn của dự án)": "Style QGIS par défaut (couleur de sélection du projet)",
+"Đối tượng đang chọn: trong suốt, chỉ viền nổi": "Entités sélectionnées : transparentes, contour marqué seul",
+"Ranh hành chính (nội bộ)": "Limites administratives (internes)",
+"Đang chuẩn bị ranh xã / tỉnh…": "Préparation des limites de communes / provinces…",
+"Chưa có ranh trên máy này (đang chờ giải nén ranh có sẵn).": "Pas encore de limites sur cet ordinateur (en attente de la décompression des limites fournies).",
+"Chưa có ranh xã / tỉnh: nạp gói dữ liệu riêng (Công cụ ▸ Nạp gói dữ liệu riêng…) hoặc nạp ranh từ thư mục của bạn.": "Pas encore de limites de communes / provinces : chargez un paquet de données privé (Outils ▸ Charger un paquet de données privé…) ou chargez des limites depuis votre propre dossier.",
+"Chưa có chỉ mục ranh xã / tỉnh để hiện.": "Pas encore d’index de limites de communes / provinces à afficher.",
+"Ranh tỉnh": "Limites des provinces",
+"Ranh xã / phường": "Limites des communes / quartiers",
+"đã sẵn sàng": "prêt",
+"Bảng thông tin lô (Feature Attributes)": "Formulaire d’informations du lot (Attributs de l’entité)",
+"Chọn lô là hiện bảng thông tin (bật sẵn khi cài)": "Afficher le formulaire à la sélection d’un lot (activé par défaut après l’installation)",
+"Tô sáng chỗ bắt điểm: cạnh đang bắt sáng lên và viền cả đối tượng; đỉnh đang bắt nổi một vòng sáng": "Mettre en évidence l’accrochage : le segment accroché s’illumine et toute l’entité est soulignée ; un sommet accroché reçoit un anneau lumineux",
+"Màu tự động (khác màu của lớp và nền bản đồ quanh chỗ chọn)": "Couleur automatique (différente de la couche et du fond de carte autour de la sélection)",
+"Độ đục khi tô màu": "Opacité du remplissage",
+"Hiện thanh nhanh ở góc khung bản đồ": "Afficher la barre rapide dans un coin de la carte",
+"Thu gọn — chỉ còn nút tròn (bấm nút tròn để mở thanh)": "Repliée — seulement le bouton rond (cliquez dessus pour ouvrir la barre)",
+"Ô Tới tọa độ (cũng là lệnh Nhảy tới tọa độ…)": "Case Aller aux coordonnées (aussi la commande Sauter aux coordonnées…)",
+"Ô Tìm lô / đối tượng trên mọi lớp (gợi ý khi gõ)": "Case Rechercher des lots / entités dans toutes les couches (suggestions pendant la saisie)",
+"Vị trí": "Position",
+"Tới tọa độ": "Aller aux coordonnées",
+"Múi UTM khi gõ hai số Đông, Bắc: auto = theo giữa bản đồ; hoặc ví dụ 48N, 49N, 31N, 55S": "Fuseau UTM quand vous tapez deux nombres Est, Nord : auto = d’après le centre de la carte ; ou p. ex. 48N, 49N, 31N, 55S",
+"Chọn hệ tọa độ…": "Choisir le système de coordonnées…",
+"Hệ tọa độ mặc định": "Système de coordonnées par défaut",
+"Thứ tự hai ô — độ, độ-phút-giây": "Ordre des deux cases — degrés, degrés-minutes-secondes",
+"Thứ tự hai ô — VN-2000": "Ordre des deux cases — VN-2000",
+"Thứ tự hai ô — UTM, hệ mét khác": "Ordre des deux cases — UTM, autres systèmes métriques",
+"Hệ khác": "Autre SCR",
+"Khi tới, phóng tới tỷ lệ": "En y allant, zoomer à l’échelle",
+"Ghim điểm khi tới": "Épingler le point en y allant",
+"Tìm lô / đối tượng trên mọi lớp": "Rechercher des lots / entités dans toutes les couches",
+"Chọn luôn đối tượng khi bấm một gợi ý (không chỉ phóng tới, nháy sáng)": "Sélectionner aussi l’entité au clic sur une suggestion (pas seulement zoomer et clignoter)",
+"Nhớ lịch sử tìm và tọa độ (hiện khi bấm vào ô đang trống)": "Mémoriser l’historique des recherches et des coordonnées (affiché au clic dans une case vide)",
+"Số gợi ý tối đa": "Nombre maximal de suggestions",
+"Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn": "Coordonnées · Photos de terrain · Accrochage · Entités sélectionnées",
+"Bấm chọn một lô trên bản đồ → bảng thuộc tính của lớp đó hiện ra. Bấm lô khác cùng lớp → vẫn bảng đó, chỉ đổi sang thông tin lô mới; lô của lớp khác → bảng riêng của lớp đó. Lớp đang sửa thì sửa được ngay trên bảng (ô vừa sửa được ghi vào lớp trước khi chuyển lô).": "Cliquez sur un lot de la carte → le formulaire d’attributs de cette couche apparaît. Cliquez sur un autre lot de la même couche → le même formulaire passe au nouveau lot ; un lot d’une autre couche → le formulaire propre à cette couche. Sur une couche en édition, vous pouvez modifier directement dans le formulaire (les champs modifiés sont écrits dans la couche avant de changer de lot).",
+"Đổi nhanh trên bản đồ: nút Kiểu tô đối tượng đang chọn trên thanh công cụ hoặc thanh nhanh (bấm: trong suốt ↔ tô màu; thanh trượt: độ đục).": "Bascule rapide sur la carte : le bouton Style de sélection de la barre d’outils (clic : transparent ↔ rempli ; curseur : opacité).",
+"Tự chọn: theo hệ VN-2000 của dự án, không có thì theo tỉnh ở giữa bản đồ": "Automatique : d’après le SCR VN-2000 du projet, sinon d’après la province au centre de la carte",
+"Gợi ý như Google Maps: bấm vào ô trống để thấy lịch sử; gõ vài chữ (không cần dấu) để thấy lô, chủ, số thửa, tên khớp nhất trên các lớp; gõ tọa độ vào ô tìm cũng được. Lên / Xuống để chọn, Enter để tới. Không đưa số giấy tờ, năm sinh vào gợi ý; lịch sử không lưu chuỗi giống số giấy tờ / số điện thoại.": "Suggestions comme dans Google Maps : cliquez dans une case vide pour voir l’historique ; tapez quelques lettres (accents facultatifs) pour voir les lots, propriétaires, numéros de parcelle et noms les plus proches dans les couches ; vous pouvez aussi taper des coordonnées dans la case de recherche. Haut / Bas pour choisir, Entrée pour y aller. Les numéros d’identité et années de naissance ne sont jamais suggérés ; l’historique n’enregistre jamais un texte ressemblant à un numéro d’identité ou de téléphone.",
+"Phím tắt: plugin không đặt phím tắt mặc định nào. Muốn gán phím cho một lệnh (ví dụ Nhảy tới tọa độ…): QGIS ▸ Cài đặt ▸ Phím tắt (Settings ▸ Keyboard Shortcuts), gõ tên lệnh để tìm.": "Raccourcis : l’extension ne définit aucun raccourci clavier par défaut. Pour attribuer une touche à une commande (p. ex. Sauter aux coordonnées…) : QGIS ▸ Préférences ▸ Raccourcis clavier, tapez le nom de la commande pour la trouver.",
+"Màu tô sáng: tự động (khác màu của lớp đang bắt)": "Couleur de mise en évidence : automatique (différente de la couche accrochée)",
+"Màu tô sáng: hồng sen": "Couleur de mise en évidence : magenta",
+"Trong suốt — chỉ viền nổi": "Transparent — contour marqué seul",
+"Hệ khác (EPSG…)": "Autre SCR (EPSG…)",
+" <b style='color:#b71c1c'>Hình tự cắt — kiểm lại góc / cạnh.</b>": " <b style='color:#b71c1c'>Forme qui se recoupe — vérifiez les angles / côtés.</b>",
+"Trên, phải": "En haut à droite",
+"Dưới, trái": "En bas à gauche",
+"Dưới, phải": "En bas à droite",
+"Tự nhận: dán chuỗi tọa độ bất kỳ — độ thập phân, độ-phút-giây, VN-2000 X Y, UTM, MGRS": "Détection automatique : collez n’importe quel texte de coordonnées — degrés décimaux, degrés-minutes-secondes, VN-2000 X Y, UTM, MGRS",
+"Độ": "Degrés",
+"WGS 84 — độ thập phân (vĩ độ, kinh độ)": "WGS 84 — degrés décimaux (latitude, longitude)",
+"WGS 84 — độ-phút-giây, ví dụ 21°02′04″N 105°51′04″E": "WGS 84 — degrés-minutes-secondes, p. ex. 21°02′04″N 105°51′04″E",
+"VN-2000 TM-3: X (Bắc), Y (Đông), mét — kinh tuyến trục theo dự án, theo tỉnh hoặc chọn tay": "VN-2000 TM-3 : X (Nord), Y (Est), mètres — méridien central d’après le projet, d’après la province ou choisi à la main",
+"UTM (WGS 84): Đông (E), Bắc (N), mét — chọn múi ở nút bên cạnh": "UTM (WGS 84) : Est (E), Nord (N), mètres — choisissez le fuseau avec le bouton à côté",
+"Lưới MGRS, ví dụ 48QWJ 88123 25456": "Carroyage MGRS, p. ex. 48QWJ 88123 25456",
+"Hệ của dự án": "SCR du projet",
+"Hệ tọa độ của dự án (project) đang mở": "Système de coordonnées de référence du projet ouvert",
+"Hệ khác…": "Autre SCR…",
+"Một hệ tọa độ bất kỳ (EPSG…) — chọn ở nút bên cạnh": "N’importe quel système de coordonnées de référence (EPSG…) — choisissez-le avec le bouton à côté",
+"Tự động — Tự nhận, MGRS: một ô; hệ khác: hai ô": "Automatique — Détection automatique, MGRS : une case ; autres systèmes : deux cases",
+"Luôn một ô (dán chuỗi tọa độ)": "Toujours une case (coller le texte des coordonnées)",
+"Ghim tạm (nút Xóa để bỏ)": "Épingle temporaire (le bouton Effacer la retire)",
+"Thêm điểm vào lớp “Điểm nhảy tới”": "Ajouter un point à la couche « Points de saut »",
+"Giữ tỷ lệ đang xem": "Garder l’échelle actuelle",
+"Vĩ độ trước, kinh độ sau (21,0345 105,8512)": "Latitude d’abord, longitude ensuite (21.0345 105.8512)",
+"Kinh độ trước, vĩ độ sau (105,8512 21,0345)": "Longitude d’abord, latitude ensuite (105.8512 21.0345)",
+"X (Bắc) trước, Y (Đông) sau — như hồ sơ địa chính": "X (Nord) d’abord, Y (Est) ensuite — comme dans les registres cadastraux",
+"Y (Đông) trước, X (Bắc) sau": "Y (Est) d’abord, X (Nord) ensuite",
+"X (Đông) trước, Y (Bắc) sau": "X (Est) d’abord, Y (Nord) ensuite",
+"Y (Bắc) trước, X (Đông) sau": "Y (Nord) d’abord, X (Est) ensuite",
+"Hiện / ẩn từng ô, kiểu nhập tọa độ, vị trí thanh, cài đặt": "Afficher / masquer chaque case, mode de saisie des coordonnées, position de la barre, paramètres",
+"Kiểu nhập tọa độ": "Mode de saisie des coordonnées",
+"Vị trí trên bản đồ": "Position sur la carte",
+"Xóa lịch sử tìm và tọa độ": "Effacer l’historique des recherches et des coordonnées",
+"Cài đặt thanh nhanh…": "Paramètres de la barre rapide…",
+"Đã xóa lịch sử tìm và tọa độ của thanh nhanh.": "Historique des recherches et des coordonnées de la barre rapide effacé.",
+"Đổi thứ tự hai ô (ô trước ↔ ô sau)": "Inverser l’ordre des deux cases (première ↔ seconde)",
+"Hệ tọa độ của ô nhập": "Système de coordonnées de la saisie",
+"Tới": "Aller",
+"Ghim điểm khi tới: ghim tạm / thêm vào lớp “Điểm nhảy tới” / không ghim": "Épingler le point en y allant : épingle temporaire / ajout à la couche « Points de saut » / aucune épingle",
+"Xóa ghim và xóa ô tọa độ": "Retirer les épingles et vider les cases de coordonnées",
+"Thêm điểm vừa tới vào lớp “Điểm nhảy tới”": "Ajouter le point qui vient d’être atteint à la couche « Points de saut »",
+"Đã thêm điểm vào lớp “Điểm nhảy tới”.": "Point ajouté à la couche « Points de saut ».",
+"Tìm lô, chủ, số thửa, tên… (không cần dấu)": "Rechercher lot, propriétaire, numéro de parcelle, nom… (accents facultatifs)",
+"Ô Tới tọa độ": "Case Aller aux coordonnées",
+"Ô Tìm lô / đối tượng trên mọi lớp": "Case Rechercher des lots / entités",
+"Dán tọa độ: 21,0345 105,8512 · X=2.325.456 Y=588.123 · 48Q 588123 2325456…": "Collez des coordonnées : 21.0345 105.8512 · X=2,325,456 Y=588,123 · 48Q 588123 2325456…",
+"MGRS, ví dụ 48QWJ 88123 25456": "MGRS, p. ex. 48QWJ 88123 25456",
+"Kinh tuyến trục tự chọn: theo hệ VN-2000 của dự án, không có thì theo tỉnh ở giữa bản đồ": "Méridien central choisi automatiquement : d’après le SCR VN-2000 du projet, sinon d’après la province au centre de la carte",
+"Múi UTM (1–60) và bán cầu, ví dụ 48N, 31N, 55S:": "Fuseau UTM (1–60) et hémisphère, p. ex. 48N, 31N, 55S :",
+"Múi UTM chưa đúng — gõ số múi 1–60 và N / S, ví dụ 48N.": "Fuseau UTM non valide — tapez un numéro de fuseau 1–60 et N / S, p. ex. 48N.",
+"Mở thanh nhanh": "Ouvrir la barre rapide",
+"Thu gọn thanh nhanh": "Replier la barre rapide",
+"Tọa độ thứ nhất": "Première coordonnée",
+"Tọa độ thứ hai": "Seconde coordonnée",
+"Vĩ độ 21°02′04″N": "Latitude 21°02′04″N",
+"Kinh độ 105°51′04″E": "Longitude 105°51′04″E",
+"Múi tự chọn theo giữa bản đồ": "Fuseau d’après le centre de la carte",
+"Chưa đọc được tọa độ — xem lại ô nhập và hệ tọa độ đang chọn.": "Impossible de lire les coordonnées — vérifiez la saisie et le système de coordonnées choisi.",
+"Tìm gần đây": "Recherche récente",
+"Đông E (m)": "Est E (m)",
+"Bắc N (m)": "Nord N (m)",
+"KTT tự chọn": "Méridien auto",
+"Múi tự chọn": "Fuseau auto",
+"Chọn hệ…": "Choisir le SCR…",
+"X / Y ghi đảo, đã đổi lại": "X / Y étaient inversés, corrigé",
+"Chưa đọc được tọa độ — xem lại chữ gõ và hệ tọa độ đang chọn": "Impossible de lire les coordonnées — vérifiez ce que vous avez tapé et le système de coordonnées choisi",
+"Mở khung Tìm lô, đối tượng trên mọi lớp (lọc theo trường, kiểu khớp)": "Ouvrir le panneau Rechercher des lots, entités dans toutes les couches (filtrer par champ, mode de correspondance)",
+"Không thấy ở các lớp đang tìm": "Introuvable dans les couches recherchées",
+"Chưa tới được tọa độ": "Impossible d’aller aux coordonnées",
+"Đang đọc lớp": "Lecture de la couche",
+"Tìm đầy đủ trên mọi lớp": "Recherche complète dans toutes les couches",
+"ranh có sẵn trong plugin đã sẵn sàng": "les limites fournies avec l’extension sont prêtes",
+"bộ đệm còn mới": "le cache est à jour",
+"Chưa có gói ranh xã / tỉnh (thiếu ranh_vn.json hoặc ranh_vn.gpkg.xz): nạp gói dữ liệu riêng hoặc nạp ranh từ thư mục của bạn.": "Pas de paquet de limites de communes / provinces (ranh_vn.json ou ranh_vn.gpkg.xz manquant) : chargez un paquet de données privé ou chargez des limites depuis votre propre dossier.",
+"đang dùng ranh nạp từ thư mục": "utilisation de limites chargées depuis un dossier",
+"chưa có ranh trên máy này": "pas de limites sur cet ordinateur",
+"chuyển sang ranh có sẵn trong plugin": "passage aux limites fournies avec l’extension",
+"plugin có bản ranh mới": "l’extension a des limites plus récentes",
+"chưa chọn thư mục ranh": "aucun dossier de limites choisi",
+"thư mục không có tệp ranh tỉnh / xã": "le dossier n’a pas de fichier de limites de provinces / communes",
+"chưa có bộ đệm": "pas encore de cache",
+"tệp ranh đã đổi": "le fichier de limites a changé",
+"đổi thư mục ranh": "dossier de limites changé",
+"Chưa có chỉ mục ranh.": "Pas encore d’index de limites.",
+"theo tên tệp": "d’après le nom du fichier",
+"Gói ranh bị hỏng (sai mã kiểm tra). Nạp lại gói dữ liệu riêng.": "Le paquet de limites est endommagé (somme de contrôle incorrecte). Chargez de nouveau le paquet de données privé.",
+"không thấy thư mục ranh, dùng bộ đệm đã có": "dossier de limites introuvable, utilisation du cache existant",
+"không thấy thư mục ranh": "dossier de limites introuvable",
+"< 1 năm": "< 1 an",
+"Điện thoại": "Téléphone",
+"Loại sở hữu / sử dụng": "Type de propriété / d’usage",
+"Sản phẩm chính": "Produits principaux",
+"Mã chứng chỉ phụ": "Code de sous-certificat",
+"Đã có đồng ý xử lý dữ liệu cá nhân": "Consentement au traitement des données personnelles enregistré",
+"Diện tích khai (ha)": "Superficie déclarée (ha)",
+"Số tham chiếu EUDR": "Numéro de référence EUDR",
+"Thành viên không có lô trên lớp": "Membre sans lot sur la couche",
+"Kiểm danh sách hoặc bổ sung lô": "Vérifiez la liste ou ajoutez des lots",
+"Lô không ghép được với thành viên": "Lot non associé à un membre",
+"Bổ sung thành viên hoặc sửa họ tên / CCCD trên lớp": "Ajoutez le membre ou corrigez le nom / numéro d’identité sur la couche",
+"Diện tích khai lệch diện tích lô": "La superficie déclarée diffère de celle du lot",
+"Đối chiếu diện tích khai với diện tích đo": "Comparez la superficie déclarée à la superficie mesurée",
+"CCCD và họ tên mâu thuẫn giữa danh sách và lớp": "Numéro d’identité et nom en conflit entre la liste et la couche",
+"Xác minh giấy tờ, sửa bên sai": "Vérifiez les documents, corrigez le côté erroné",
+"Đã ra nhóm nhưng lớp còn lô": "A quitté le groupe mais la couche a encore des lots",
+"Đưa lô ra khỏi lớp nhóm hoặc sửa ngày ra": "Retirez les lots de la couche du groupe ou corrigez la date de sortie",
+"Thiếu mục FSC 10.1 a (liên hệ, ngày vào, loại sở hữu, sản phẩm chính)": "Éléments FSC 10.1 a manquants (contact, date d’adhésion, type de propriété, produits principaux)",
+"Bổ sung danh sách": "Complétez la liste",
+"Thiếu khóa nhận diện (mã, CCCD, họ tên)": "Aucune clé d’identification (code, numéro d’identité, nom)",
+"Bổ sung ít nhất họ tên + năm sinh hoặc CCCD": "Ajoutez au moins le nom + l’année de naissance ou le numéro d’identité",
+"Diện tích giấy chứng nhận nhỏ hơn diện tích lô": "Superficie du certificat inférieure à celle du lot",
+"Đối chiếu GCN với ranh đo": "Comparez le certificat d’usage du sol à la limite mesurée",
+"Chưa ghi nhận đồng ý xử lý dữ liệu cá nhân": "Aucun consentement au traitement des données personnelles enregistré",
+"Lấy và lưu đồng ý theo Luật 91/2025/QH15, NĐ 356/2025/NĐ-CP": "Obtenez et conservez le consentement selon la loi 91/2025/QH15 et le décret 356/2025/NĐ-CP",
+"1–2 năm": "1–2 ans",
+"3–4 năm": "3–4 ans",
+"5–6 năm": "5–6 ans",
+"7–8 năm": "7–8 ans",
+"≥ 9 năm": "≥ 9 ans",
+"(chưa rõ)": "(inconnu)",
+"Theo năm trồng - loài": "Par année de plantation - essence",
+"Biến động": "Changements",
+"Sai lệch": "Écarts",
+"Nhật ký": "Journal",
+"Cập nhật lúc": "Mis à jour le",
+"Số thành viên": "Nombre de membres",
+"  đang tham gia": "  actifs",
+"  đã ra nhóm": "  sortis du groupe",
+"Tổng diện tích lô (ha, đo trên lớp)": "Superficie totale des lots (ha, mesurée sur la couche)",
+"Diện tích bình quân / thành viên (ha)": "Superficie moyenne / membre (ha)",
+"Diện tích nhỏ nhất / trung vị / lớn nhất của thành viên (ha)": "Superficie minimale / médiane / maximale par membre (ha)",
+"Lô chưa ghép được thành viên": "Lots non associés à un membre",
+"Trạng thái sổ": "État du registre",
+"Lưu giữ hồ sơ": "Conservation des dossiers",
+"FSC-STD-30-005 V2-1 khoản 10.2: lưu hồ sơ thành viên tối thiểu 5 năm": "FSC-STD-30-005 V2-1 clause 10.2 : conserver les dossiers des membres au moins 5 ans",
+"Nguồn đối chiếu FSC": "Référence FSC",
+"FSC-STD-30-005 V2-1 khoản 10.1 a: tên, liên hệ, ngày vào / ra và lý do, số lượng và diện tích đơn vị quản lý, vị trí, loại sở hữu, sản phẩm chính, mã chứng chỉ phụ": "FSC-STD-30-005 V2-1 clause 10.1 a : nom, contact, dates d’adhésion / de sortie et motif, nombre et superficie des unités d’aménagement, localisation, type de propriété, produits principaux, code de sous-certificat",
+"Diện tích đo (ha)": "Superficie mesurée (ha)",
+"Diện tích ghi (ha)": "Superficie enregistrée (ha)",
+"X (hệ lớp)": "X (SCR de la couche)",
+"Y (hệ lớp)": "Y (SCR de la couche)",
+"Sổ nhóm": "Registre du groupe",
+"Số CCCD hoặc họ tên trên lớp khác danh sách thành viên": "Le numéro d’identité ou le nom sur la couche diffère de la liste des membres",
+"Không tìm được thành viên theo mã / CCCD / họ tên + năm sinh": "Aucun membre trouvé par code / numéro d’identité / nom + année de naissance",
+"Chưa có cột / giá trị “Đã có đồng ý” trong danh sách": "Pas de colonne / valeur « Consentement donné » dans la liste",
+"(gom từ thuộc tính lớp lô)": "(recueilli des attributs de la couche des lots)",
+"Sổ chứa dữ liệu cá nhân (Luật 91/2025/QH15): chỉ dùng nội bộ nhóm; gửi ra ngoài dùng “Xuất bản chia sẻ”. CCCD ": "Le registre contient des données personnelles (loi 91/2025/QH15) : usage interne au groupe uniquement ; pour l’envoyer à l’extérieur, utilisez « Publier une copie partagée ». Numéro d’identité ",
+"Đã ra": "Sorti",
+"Đang tham gia": "Actif",
+"Kinh độ tâm": "Longitude du centre",
+"Vĩ độ tâm": "Latitude du centre",
+"Loại sở hữu": "Type de propriété",
+"Đồng ý xử lý DLCN": "Consentement données personnelles",
+"Nhóm tuổi": "Classe d’âge",
+"Loại biến động": "Type de changement",
+"Trường đổi": "Champs modifiés",
+"Duyệt lúc": "Approuvé le",
+"Cách xử lý": "Comment corriger",
+"Việc": "Action",
+"Thiếu cả mã thành viên, CCCD và họ tên": "Code de membre, numéro d’identité et nom tous manquants",
+"Có trong danh sách nhưng không có lô nào trên lớp": "Dans la liste mais sans aucun lot sur la couche",
+"loại sở hữu": "type de propriété",
+"sản phẩm chính": "produits principaux",
+"Khớp, không sai lệch": "Concordant, aucun écart",
+"Có sai lệch cần xem": "Écarts à examiner",
+"Có sai lệch nghiêm trọng": "Écarts graves",
+"in đủ": "imprimé en entier",
+"đã che, chỉ còn 4 số cuối": "masqué, seulement les 4 derniers chiffres",
+"(chưa có biến động đã chốt)": "(pas encore de changements approuvés)",
+"Thiếu: ": "Manquant : ",
+"Cục Kiểm lâm — Sổ tay hướng dẫn kỹ thuật kiểm kê rừng (bảng trường dữ liệu lô); malr3 khớp TCVN 11565:2016": "Département de la protection des forêts du Vietnam — Manuel technique d’inventaire forestier (table des champs de données du lot) ; malr3 correspond à TCVN 11565:2016",
+"Tình trạng thành rừng": "État d’établissement de la forêt",
+"Điều kiện lập địa": "Condition de station",
+"Loại rừng theo mục đích sử dụng": "Type de forêt selon l’usage",
+"Mục đích sử dụng (mã)": "Usage (code)",
+"Mục đích sử dụng (ký hiệu)": "Usage (symbole)",
+"Đối tượng sử dụng": "Type d’utilisateur / propriétaire",
+"Tình trạng tranh chấp": "État de litige",
+"Tình trạng quyền sử dụng đất": "État du droit d’usage du sol",
+"Tình trạng khoán": "État de contractualisation",
+"Tình trạng quy hoạch": "État de planification",
+"Tình trạng nguyên sinh": "État de forêt primaire",
+"Rừng tự nhiên": "Forêt naturelle",
+"Diện tích chưa có rừng": "Superficie sans forêt",
+"Trồng trên đất chưa có rừng": "Planté sur terrain sans forêt",
+"Trồng trên đất đã có rừng": "Planté sur terrain avec forêt",
+"Tái sinh chồi từ rừng trồng": "Régénération par rejets de plantation",
+"Đã thành rừng": "Établi comme forêt",
+"Chưa thành rừng": "Pas encore établi comme forêt",
+"Núi đất (NDAT)": "Montagne de terre (NDAT)",
+"Núi đá (NDA)": "Montagne calcaire (NDA)",
+"Ngập mặn (NM)": "Mangrove / salé (NM)",
+"Ngập phèn (NP)": "Inondé sulfaté acide (NP)",
+"Ngập ngọt (NG)": "Inondé d’eau douce (NG)",
+"Phòng hộ": "Protection",
+"Đặc dụng": "Usage spécial",
+"Sản xuất": "Production",
+"Rừng sử dụng cho mục đích khác": "Forêt utilisée à d’autres fins",
+"Vườn quốc gia (VQG)": "Parc national (VQG)",
+"Khu dự trữ thiên nhiên (DTTN)": "Réserve naturelle (DTTN)",
+"Khu bảo tồn loài - sinh cảnh (BTSC)": "Aire de conservation des espèces - habitats (BTSC)",
+"Khu bảo vệ cảnh quan (BVCQ)": "Aire de protection du paysage (BVCQ)",
+"Khu rừng nghiên cứu, thực nghiệm khoa học (NCKH)": "Forêt de recherche et d’expérimentation scientifique (NCKH)",
+"Vườn thực vật quốc gia (TVQG)": "Jardin botanique national (TVQG)",
+"Rừng giống quốc gia (RGQG)": "Forêt semencière nationale (RGQG)",
+"Rừng phòng hộ đầu nguồn (PHDN)": "Forêt de protection des bassins versants (PHDN)",
+"Rừng bảo vệ nguồn nước của cộng đồng dân cư (BVNN)": "Forêt communautaire de protection des sources d’eau (BVNN)",
+"Phòng hộ biên giới (PHBG)": "Protection frontalière (PHBG)",
+"Rừng phòng hộ chắn gió, chắn cát (PHCC)": "Forêt de protection contre le vent et le sable (PHCC)",
+"Rừng phòng hộ chắn sóng, lấn biển (PHCS)": "Forêt de protection contre les vagues et de conquête sur la mer (PHCS)",
+"Rừng sản xuất gỗ lớn (SXGL)": "Forêt de production de gros bois (SXGL)",
+"Rừng sản xuất gỗ nhỏ (SXGN)": "Forêt de production de petit bois (SXGN)",
+"Rừng sản xuất khác (SXK)": "Autre forêt de production (SXK)",
+"Rừng sử dụng cho mục đích khác (MĐK)": "Forêt utilisée à d’autres fins (MĐK)",
+"Vườn quốc gia": "Parc national",
+"Khu dự trữ thiên nhiên": "Réserve naturelle",
+"Khu bảo tồn loài - sinh cảnh": "Aire de conservation des espèces - habitats",
+"Khu bảo vệ cảnh quan": "Aire de protection du paysage",
+"Khu rừng nghiên cứu, thực nghiệm khoa học": "Forêt de recherche et d’expérimentation scientifique",
+"Vườn thực vật quốc gia": "Jardin botanique national",
+"Rừng giống quốc gia": "Forêt semencière nationale",
+"Rừng phòng hộ đầu nguồn": "Forêt de protection des bassins versants",
+"Rừng bảo vệ nguồn nước của cộng đồng dân cư": "Forêt communautaire de protection des sources d’eau",
+"Phòng hộ biên giới": "Protection frontalière",
+"Rừng phòng hộ chắn gió, chắn cát": "Forêt de protection contre le vent et le sable",
+"Rừng phòng hộ chắn sóng, lấn biển": "Forêt de protection contre les vagues et de conquête sur la mer",
+"Rừng sản xuất gỗ lớn": "Forêt de production de gros bois",
+"Rừng sản xuất gỗ nhỏ": "Forêt de production de petit bois",
+"Rừng sản xuất khác": "Autre forêt de production",
+"Ban quản lý rừng đặc dụng": "Conseil de gestion de forêt à usage spécial",
+"Ban quản lý rừng phòng hộ": "Conseil de gestion de forêt de protection",
+"Tổ chức kinh tế": "Organisation économique",
+"Lực lượng vũ trang (công an)": "Forces armées (police)",
+"Lực lượng vũ trang (quân đội)": "Forces armées (armée)",
+"Tổ chức KH, CN, GDĐT và DN": "Organisations et entreprises de science, technologie et éducation",
+"Hộ gia đình, cá nhân trong nước": "Ménages et particuliers nationaux",
+"Cộng đồng dân cư": "Communauté locale",
+"Doanh nghiệp đầu tư nước ngoài": "Entreprise à investissement étranger",
+"Không tranh chấp": "Pas de litige",
+"Giấy chứng nhận quyền sử dụng đất": "Certificat de droit d’usage du sol",
+"Quyết định": "Décision",
+"Giấy tờ khác": "Autres documents",
+"Không có giấy tờ": "Aucun document",
+"Nhận khoán": "Sous contrat",
+"Không nhận khoán": "Pas sous contrat",
+"Trong quy hoạch 3 loại rừng": "Dans le plan des 3 types de forêt",
+"Ngoài quy hoạch 3 loại rừng": "Hors du plan des 3 types de forêt",
+"Rừng nguyên sinh": "Forêt primaire",
+"Không phải rừng nguyên sinh": "Pas une forêt primaire",
+"tính từ hình của mỗi lô": "calculé d’après la forme de chaque lot",
+"lần nhập trước": "saisie précédente",
+"loài hay gặp (gợi ý chung)": "essences courantes (suggestion générale)",
+"theo khoảnh của từng lô; lô đã có mã giữ nguyên": "d’après le sous-compartiment de chaque lot ; les lots qui ont déjà un code sont conservés",
+"tên xã cũ trước sáp nhập (dữ liệu đang dùng)": "ancien nom de commune avant la fusion (données en usage)",
+" — chủ trùng tên, xem kỹ": " — propriétaires homonymes, vérifiez attentivement",
+"bên cạnh": "voisin",
+"Màu tô sáng": "Couleur de mise en évidence",
+"Tô màu đối tượng đang chọn": "Remplir les entités sélectionnées",
+"Forest and Parcel Toolkit · ranh xã / tỉnh": "Forest and Parcel Toolkit · limites de communes / provinces",
+"Múi UTM": "Fuseau UTM",
+"Tìm trong": "Rechercher dans",
+"Màu tô sáng: xanh lơ": "Couleur de mise en évidence : cyan",
+"Màu tô sáng: vàng chanh": "Couleur de mise en évidence : jaune citron",
+"Màu tô sáng: đỏ": "Couleur de mise en évidence : rouge",
+"Tô màu": "Rempli",
+"Trên, trái": "En haut à gauche",
+"Luôn hai ô (X, Y)": "Toujours deux cases (X, Y)",
+"Không ghim": "Aucune épingle",
+"Múi khác…": "Autre fuseau…",
+"Múi": "Fuseau",
+"plugin không kèm gói ranh": "l’extension ne comprend pas de paquet de limites",
+"Ngày vào nhóm": "Date d’adhésion",
+"Ngày ra nhóm": "Date de sortie",
+"Lý do ra nhóm": "Motif de sortie",
+"Thành viên": "Membres",
+"Theo xã - thôn": "Par commune - village",
+"Danh sách thành viên": "Liste des membres",
+"Mã TV": "Code de membre",
+"Ngày ra": "Date de sortie",
+"Lý do ra": "Motif de sortie",
+"Mã nguyên nhân": "Code de cause",
+"Nguyên nhân": "Cause",
+"ngày vào": "date d’adhésion",
+"Bãi cát (CAT)": "Terrain sableux (CAT)",
+"UBND xã": "Comité populaire de la commune",
+"; chưa có ranh": "; pas encore de limites",
+"chuỗi không ghi được bằng TCVN3": "chaîne impossible à écrire en TCVN3",
+"Không hỏi lại với lớp cùng cấu trúc (hỏi lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn)": "Ne plus demander pour les couches de même structure (pour redemander : Paramètres ▸ Coordonnées · Photos de terrain · Accrochage · Entités sélectionnées)",
+"Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn.": "Les propositions d'étiquettes à l'ajout de couches sont désactivées. Pour les réactiver : Paramètres ▸ Coordonnées · Photos de terrain · Accrochage · Entités sélectionnées.",
+"Gắn ngay; từ nay lớp lô / thửa / ranh / OTC mới thêm tự gắn nhãn, không hỏi (tắt ở Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn)": "Ajouter maintenant ; désormais les nouvelles couches de lots / parcelles / limites / placettes reçoivent des étiquettes automatiquement, sans demander (désactivable dans Paramètres ▸ Coordonnées · Photos de terrain · Accrochage · Entités sélectionnées)",
+"có trường năm trồng và loài cây": "a des champs année de plantation et essence",
+"Số lượng": "Nombre",
+"Trang tính": "Feuille",
+"Dung sai bắt điểm": "Tolérance d'accrochage",
+"Cam tươi": "Orange vif",
+"Cam đậm": "Orange foncé",
+"Chu vi / chiều dài": "Périmètre / longueur",
+"Gom nhóm theo": "Regroupé par",
+"Đã xong": "Terminé",
+"Bảng": "Tableau",
+"TK": "Comp",
+"K": "Ss-comp",
+"Gần hơn": "Plus près",
+"Xa hơn": "Plus loin",
+"DT cũ (ha)": "Ancienne surface (ha)",
+"DT mới (ha)": "Nouvelle surface (ha)",
+"Kiểu tô đối tượng đang chọn": "Style de sélection",
+"Màu tô đối tượng đang chọn": "Couleur de remplissage de la sélection"
 },
 "lang": "fr",
 "mau": [
@@ -3146,10 +3524,6 @@
 [
 "cùng kinh tuyến trục với lớp “{0}” đang mở",
 "même méridien central que la couche ouverte « {0} »"
-],
-[
-"giá trị: {0}% bắt đầu “Xã / Phường / Thị trấn”",
-"valeurs : {0} % commencent par « Commune / Quartier / Bourg »"
 ],
 [
 "giá trị: {0}% là họ tên / hộ / tổ chức",
@@ -6170,6 +6544,254 @@
 [
 "Lớp “{0}” không có trường nào để tô theo.",
 "La couche « {0} » n'a pas de champ à colorer."
+],
+[
+" <b style='color:#b71c1c'>Chưa sửa cấu trúc được: {0}.</b>",
+" <b style='color:#b71c1c'>Impossible de modifier la structure : {0}.</b>"
+],
+[
+" ở “{0}”",
+" dans « {0} »"
+],
+[
+"<dữ liệu nhị phân {0} byte>",
+"<données binaires {0} octets>"
+],
+[
+"bảng còn {0} dòng nhưng danh sách cột «{1}» rỗng (nguồn {2})",
+"la table a encore {0} lignes mais la liste des valeurs de la colonne «{1}» est vide (source {2})"
+],
+[
+" — {0} lớp.",
+" — {0} couches."
+],
+[
+"Đối tượng đang chọn: tô màu, độ đục {0} %",
+"Entités sélectionnées : remplies, opacité {0} %"
+],
+[
+"Nạp từ thư mục {0}: {1} · {2}",
+"Chargé depuis le dossier {0} : {1} · {2}"
+],
+[
+"Gói dữ liệu riêng: {0}{1}",
+"Paquet de données privé : {0}{1}"
+],
+[
+"{0} tỉnh: {1}",
+"{0} provinces : {1}"
+],
+[
+" · dữ liệu {0}/{1}/{2}",
+" · données {0}/{1}/{2}"
+],
+[
+"Chưa chuẩn bị được ranh xã / tỉnh: {0}",
+"Impossible de préparer les limites de communes / provinces : {0}"
+],
+[
+"Đã nạp ranh từ thư mục: {0} ({1} giây). Plugin giữ bản này trong hồ sơ QGIS; thư mục gốc không cần nữa.",
+"Limites chargées depuis le dossier : {0} ({1} s). L’extension garde cette copie dans le profil QGIS ; le dossier d’origine n’est plus nécessaire."
+],
+[
+"Tên xã của vùng: {0}",
+"Nom de la commune de la zone : {0}"
+],
+[
+"Ranh xã / tỉnh đã sẵn sàng: {0}. Tìm xã ngay trong khung Ảnh vệ tinh.",
+"Limites de communes / provinces prêtes : {0}. Trouvez une commune directement dans le panneau Image satellite."
+],
+[
+"Màu tô sáng: màu đã chọn ({0})",
+"Couleur de mise en évidence : couleur choisie ({0})"
+],
+[
+"<span style='color:#b71c1c'>Không tính được: {0}</span>",
+"<span style='color:#b71c1c'>Calcul impossible : {0}</span>"
+],
+[
+"Ẩn thanh nhanh (bật lại: menu {0} ▸ Lớp bản đồ ▸ Thanh nhanh trên bản đồ)",
+"Masquer la barre rapide (pour la réactiver : menu {0} ▸ Couches de la carte ▸ Barre rapide sur la carte)"
+],
+[
+"<h1>{0}</h1><p>{1} ảnh, {2} nhóm. Lập {3} bằng Forest and Parcel Toolkit.</p>",
+"<h1>{0}</h1><p>{1} photos, {2} groupes. Créé le {3} avec Forest and Parcel Toolkit.</p>"
+],
+[
+"{0} · lập {1} · {2} MB",
+"{0} · créé le {1} · {2} Mo"
+],
+[
+"Không thấy tệp ranh tỉnh / xã nào (GeoJSON, GeoPackage, Shapefile, FlatGeobuf) trong thư mục {0}",
+"Aucun fichier de limites de provinces / communes (GeoJSON, GeoPackage, Shapefile, FlatGeobuf) dans le dossier {0}"
+],
+[
+"Không tạo được tệp bộ đệm {0}",
+"Impossible de créer le fichier de cache {0}"
+],
+[
+"Đọc ranh {0}: {1}",
+"Lecture des limites {0} : {1}"
+],
+[
+"Gói ranh trong plugin không đủ đơn vị ({0} ≠ {1}). Cài lại plugin.",
+"Le paquet de limites de l’extension est incomplet ({0} ≠ {1}). Réinstallez l’extension."
+],
+[
+"{0} tỉnh",
+"{0} provinces"
+],
+[
+"gồm {0}",
+"dont {0}"
+],
+[
+"Không mở được {0}",
+"Impossible d’ouvrir {0}"
+],
+[
+"{0} xã / phường / đặc khu",
+"{0} communes / quartiers / zones spéciales"
+],
+[
+"(ẩn danh {0})",
+"(anonyme {0})"
+],
+[
+"Đã ra nhóm nhưng lớp còn {0} lô",
+"A quitté le groupe mais la couche a encore {0} lots"
+],
+[
+"Khai {0} ha, lô đo {1} ha",
+"Déclaré {0} ha, lot mesuré {1} ha"
+],
+[
+"mọi lô trong lớp ({0} lô)",
+"tous les lots de la couche ({0} lots)"
+],
+[
+"Tính riêng cho từng lô ({0} lô)",
+"Calculé pour chaque lot ({0} lots)"
+],
+[
+"Tỉnh {0}",
+"Province {0}"
+],
+[
+"Đánh số tiếp theo cho {0} lô chưa có số (trên → dưới, trái → phải)",
+"Numéroter à la suite {0} lots sans numéro (de haut en bas, de gauche à droite)"
+],
+[
+"như {0} lô khác của chủ này",
+"comme {0} autres lots de ce propriétaire"
+],
+[
+"chú giải · {0} lô",
+"légende · {0} lots"
+],
+[
+"Theo vị trí từng lô ({0} {1})",
+"D’après l’emplacement de chaque lot ({0} {1})"
+],
+[
+"Theo lớp khác cho từng lô ({0} giá trị)",
+"D’après une autre couche pour chaque lot ({0} valeurs)"
+],
+[
+"{0} xã: {1} ({2})",
+"{0} communes : {1} ({2})"
+],
+[
+"Ranh xã / tỉnh: {0}",
+"Limites de communes / provinces : {0}"
+],
+[
+"Ranh xã / tỉnh: {0}.",
+"Limites de communes / provinces : {0}."
+],
+[
+"mã {0}",
+"code {0}"
+],
+[
+"dòng {0}",
+"ligne {0}"
+],
+[
+"{0} thành viên",
+"{0} membres"
+],
+[
+"GCN {0} ha < lô {1} ha",
+"Certificat {0} ha < lot {1} ha"
+],
+[
+"{0}/{1} lô {2}",
+"{0}/{1} lots {2}"
+],
+[
+"Xã {0}",
+"Commune {0}"
+],
+[
+"ký tự «{0}» không có trong bảng mã TCVN3",
+"le caractère «{0}» n’existe pas dans la table de codes TCVN3"
+],
+[
+"ký tự «{0}» không ghi được bằng bảng mã {1} của lớp",
+"le caractère «{0}» ne peut pas être écrit avec la table de codes {1} de la couche"
+],
+[
+"giá trị: {0}% là tên cấp xã (Xã, Phường, Desa, Barangay, Tambon…)",
+"valeurs : {0} % sont des noms de niveau commune (Xã, Phường, Desa, Barangay, Tambon…)"
+],
+[
+"giá trị: {0}% là tên cấp huyện (Huyện, Quận, Kecamatan, Amphoe…)",
+"valeurs : {0} % sont des noms de niveau district (Huyện, Quận, Kecamatan, Amphoe…)"
+],
+[
+"giá trị: {0}% là tên cấp tỉnh (Tỉnh, Provinsi, Changwat…)",
+"valeurs : {0} % sont des noms de niveau province (Tỉnh, Provinsi, Changwat…)"
+],
+[
+"theo {0} = {1} ({2}/{3} lô)",
+"selon {0} = {1} ({2}/{3} lots)"
+],
+[
+"{0} ({1}% diện tích lô)",
+"{0} ({1}% de la surface du lot)"
+],
+[
+"Đối tượng đang chọn: tô màu, độ đục {0} % — {1} lớp.",
+"Entités sélectionnées : remplies, opacité {0} % — couches : {1}."
+],
+[
+"Đối tượng đang chọn: trong suốt, chỉ viền nổi — {0} lớp.",
+"Entités sélectionnées : transparentes, contour marqué seul — couches : {0}."
+],
+[
+"khoảng {0}–{1}; giá trị lúc mở hộp: {2}.",
+"plage {0}–{1} ; valeur à l'ouverture de la boîte de dialogue : {2}."
+],
+[
+"{0}: khoảng {1}–{2}; giá trị lúc mở hộp: {3}.",
+"{0} : plage {1}–{2} ; valeur à l'ouverture de la boîte de dialogue : {3}."
+],
+[
+"khoảng {0}–{1} ({2} = “{3}”); giá trị lúc mở hộp: {4}.",
+"plage {0}–{1} ({2} = « {3} ») ; valeur à l'ouverture de la boîte de dialogue : {4}."
+],
+[
+"{0}: khoảng {1}–{2} ({3} = “{4}”); giá trị lúc mở hộp: {5}.",
+"{0} : plage {1}–{2} ({3} = « {4} ») ; valeur à l'ouverture de la boîte de dialogue : {5}."
+],
+[
+"“{0}” theo {1}, {2} nhóm{3}",
+"« {0} » par {1}, {2} groupes{3}"
+],
+[
+"Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
+"Coloré {0}. Ancien style : clic droit sur la couche ▸ Styles ▸ « {1} ». Changer la façon de colorer les couches : Paramètres ▸ Couches de la carte."
 ]
 ]
 }

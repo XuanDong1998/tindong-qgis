@@ -24,7 +24,7 @@ from .attr_brush_tool import PickFeatureTool
 from ..i18n.qtx import QDockWidget as _td_QDockWidget, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 
 TITLE = "Chổi thuộc tính · Gán nhanh"
-HEAD = ["Lô (fid)", "Trường", "Trước", "Sau"]
+HEAD = ["Lô (fid)", "Trường", "Giá trị cũ", "Giá trị mới"]
 PAIRS = 3
 MAX_VALUES = 200
 

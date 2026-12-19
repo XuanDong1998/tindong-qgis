@@ -49,6 +49,8 @@ Al seleccionar rodales (con cualquier método de selección de QGIS), el complem
 - un recuadro de información: código de rodal, especie, año de plantación, superficie calculada de la geometría y superficie registrada, perímetro, número de vértices;
 - a partir de 2 rodales, una tabla resumen (número de rodales, superficie total, grupos) en una esquina del mapa.
 **Rodales seleccionados ▾** lo activa o desactiva y copia la tabla de coordenadas de vértices o la tabla resumen (para pegar en Excel). Medición: las capas VN-2000 / UTM se miden en el plano de proyección (como en los registros catastrales); las capas en longitud–latitud, sobre el elipsoide.
+**Mostrar el formulario al seleccionar un rodal** (activado por defecto): al seleccionar un rodal se abre el formulario de información de la capa; cada capa mantiene un único formulario, que pasa al rodal que seleccione después; seleccionar en otra capa abre el formulario de esa capa. Desactívelo en Configuración ▸ Rodales seleccionados · Panel Capas.
+El botón de **estilo de selección** de la barra de herramientas Forest and Parcel Toolkit cambia la selección entre transparente (solo contorno grueso, se ve la imagen) y rellena; su flecha ajusta la opacidad, el grosor del contorno y un color automático que contrasta con la capa y el fondo.
 
 @truong-hien-them
 ## Campos adicionales en el recuadro de información
@@ -103,6 +105,7 @@ Elimina filas vacías, filas sin geometría, astillas que quedan tras cortar, y 
 @tim-lo
 ## Buscar rodales en todas las capas
 Escriba un código de rodal, un nombre o un número (acentos opcionales); los resultados de todas las capas visibles aparecen al instante. Clic en una fila para hacer zoom, doble clic para seleccionar. Exporte la lista a Excel.
+La **barra rápida** en una esquina del mapa ofrece la misma búsqueda: las sugerencias aparecen al escribir (primero las mejores coincidencias: código de rodal, nombre, número de parcela, propietario…) y al hacer clic en la casilla vacía se muestra el historial; pulse Intro o haga clic en una sugerencia para ir allí. También puede escribir coordenadas en esta casilla.
 
 @tim-va-thay
 ## Buscar y reemplazar
@@ -119,7 +122,7 @@ En los formularios de atributos, un botón ▾ junto a cada casilla sugiere valo
 @thuc-dia
 ## Trabajo de campo y coordenadas
 - **Capturar coordenadas**: haga clic en el mapa para leer VN-2000 (meridiano central de la provincia), WGS 84 (decimal, grados-minutos-segundos) y UTM; copie en cualquier formato; historial de los últimos puntos.
-- **Ir a coordenadas**: escriba coordenadas en cualquiera de estos sistemas y salte allí (opcionalmente añada un punto).
+- **Ir a coordenadas** (también en la barra rápida de una esquina del mapa): pegue cualquier cadena de coordenadas o escriba en dos casillas — detección automática, grados decimales, grados-minutos-segundos, VN-2000 (meridiano central automático o elegido a mano), UTM (cualquier huso), MGRS, el SRC del proyecto o cualquier SRC; si una cadena admite varias lecturas, se listan bajo la casilla; fije el punto temporalmente o añádalo a una capa de puntos.
 - **Tabla de coordenadas…**: pegue o abra una tabla (CSV / Excel) de puntos y construya puntos y polígonos; las superficies se calculan y se comparan con los registros.
 - **Leer coordenadas de una foto**: lee una tabla de coordenadas de una imagen en su equipo (Windows OCR, Tesseract si está instalado, o el lector de dígitos integrado) — no se envía ninguna imagen. Las celdas dudosas se marcan en amarillo; compruebe siempre con el original.
 - **Escribir coordenadas en la capa**: X (norte), Y (este) VN-2000 y longitud, latitud WGS 84 del centro de cada rodal en campos, de una vez (vista previa y escritura; los valores anteriores pueden restaurarse).
@@ -140,6 +143,7 @@ Construya una parcela a partir de una lista de rumbos y distancias (pegada desde
 ## Autoensamblado
 - **Autoensamblado solo a esta capa**: vértices + segmentos de la capa seleccionada, autoensamblado a otras capas desactivado.
 - **¿Por qué no funciona el autoensamblado?**: comprueba las causas habituales (autoensamblado desactivado, capa no marcada, capa oculta, límites de escala, tolerancia, ninguna capa en edición) y las corrige con un clic; ajustes predefinidos para dibujar un rodal junto a sus vecinos o digitalizar sobre imágenes.
+- **Resaltado del autoensamblado**: el segmento al que se ajusta se ilumina y todo el objeto se contornea del mismo color, para ver qué línea sigue; un vértice ajustado recibe un anillo luminoso (activación y color en Configuración ▸ Coordenadas · Fotos de campo · Autoensamblado · Objetos seleccionados).
 
 @lam-noi-lop
 ## Resaltado de la capa de trabajo e indicador de capa
@@ -155,13 +159,13 @@ Este complemento no incluye límites administrativos, por lo que las comprobacio
 
 @cai-dat
 ## Configuración
-Menú **Forest and Parcel Toolkit ▸ Configuración…** (páginas: Idioma · Tabla de atributos · Capas del mapa · Rodales seleccionados y panel Capas · Coordenadas, fotos de campo y autoensamblado · Formularios, numeración de rodales y protección de edición · Resaltado de la capa de trabajo). Busque opciones por nombre; **Valores predeterminados de esta página** restablece la página mostrada; nada se guarda hasta que haga clic en Guardar.
+Menú **Forest and Parcel Toolkit ▸ Configuración…** (páginas: Idioma · Tabla de atributos · Capas del mapa, comprobación y estadísticas · Rodales seleccionados y panel Capas · Coordenadas, fotos de campo, autoensamblado y objetos seleccionados · Formularios, numeración de rodales y protección de edición · Resaltado de la capa de trabajo · Barra rápida en el mapa). Busque opciones por nombre; **Valores predeterminados de esta página** restablece la página mostrada; nada se guarda hasta que haga clic en Guardar. El complemento no define atajos de teclado; para asignar los suyos, use Configuración ▸ Atajos de teclado… de QGIS.
 
 @loi
 ## Errores y diagnóstico
 Cada comando se ejecuta con una protección de errores: si algo falla, QGIS sigue funcionando y aparece un mensaje breve; los detalles completos están en **Ver ▸ Paneles ▸ Mensajes de registro ▸ Forest and Parcel Toolkit**. Al informar de un problema, incluya ese texto y su versión de QGIS.
 
 @lien-he
-## Contacto y licencia
-Tín Đông — teléfono 0911 590 969 · 0328 874 774.
+## Autor y licencia
+Autor: Tin Dong.
 Software libre bajo la Licencia Pública General GNU v2 o posterior. El complemento no envía sus datos a ninguna parte; los enlaces de mapas (Google Maps / Google Earth / OpenStreetMap) solo abren su navegador cuando usted hace clic.

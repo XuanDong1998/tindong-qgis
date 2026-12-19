@@ -44,6 +44,10 @@ class Hub(QObject):
         self.layer_menu = None
         self.snap = None
         self.snap_menu = None
+        self.selstyle = None
+        self.selstyle_menu = None
+        self.quickbar = None
+        self.info_sel = None
         self.coord_dock = None
         self.photo_dock = None
         self.form_assist = None
@@ -66,6 +70,7 @@ class Hub(QObject):
         """Create every command; returns the menu groups {"ly", "field", "qa", "table"} (None = separator)."""
         def act(key, text, slot, tip="", icon=None, checkable=False, checked=False):
             a = _td_QAction(icon or QIcon(), text, mw)
+            a.setObjectName(f"tdpub_cmd_{key}")     # tên cố định: phím người dùng tự gán ở QGIS giữ qua mọi ngôn ngữ
             if checkable:
                 a.setCheckable(True)
                 a.setChecked(bool(checked))
@@ -105,6 +110,11 @@ class Hub(QObject):
               act("selinfo", "Thông tin lô đang chọn trên bản đồ", lambda: self.set_sel_info(not S.opt("si_on")),
                   "Lô đang chọn: viền sáng màu riêng, đỉnh đánh số như trích lục, độ dài cạnh, diện tích, chu vi",
                   self.icons["selinfo"], checkable=True, checked=S.opt("si_on")),
+              act("info_on_select", "Chọn lô là hiện bảng thông tin", lambda: self.set_info_on_select(
+                  not S.opt("info_on_select")),
+                  "Bấm chọn một lô trên bản đồ là bảng thuộc tính hiện ngay — mỗi lớp một bảng: bấm lô khác cùng lớp, "
+                  "vẫn bảng đó đổi sang lô mới; lớp đang sửa thì sửa được (có Gợi ý điền)",
+                  self.icons["selinfo"], checkable=True, checked=S.opt("info_on_select")),
               act("textconv", "Chuyển mã chữ && Lưu thành…", lambda: self.open_textconv(None),
                   "Unicode, TCVN3, VNI, VIQR, Unicode tổ hợp, CP1258, không dấu; sửa lỗi bảng mã; tại chỗ hoặc ra "
                   "GeoPackage, Shapefile, GeoJSON, KML, CSV, Excel, MapInfo, DXF", self.icons["textconv"]),
@@ -157,6 +167,11 @@ class Hub(QObject):
                   "nguyên biểu tượng chỉ báo của QGIS", checkable=True, checked=S.opt("lh_on")),
               act("lh460_set", "Cài đặt làm nổi lớp đang làm việc…", lambda: self.lh_settings(),
                   "Màu nền, màu nền khi đang sửa, màu chữ, màu viền, độ dày viền trái"),
+              self._selstyle_entry(mw, act),
+              act("quickbar", "Thanh nhanh trên bản đồ", lambda: self.set_quickbar(not S.opt("qb_on"), say=True),
+                  "Thanh nổi ở góc bản đồ: Tới tọa độ (mọi hệ tọa độ, một ô hoặc hai ô) và Tìm lô / đối tượng trên mọi "
+                  "lớp với gợi ý khi gõ; tùy chọn ở Cài đặt ▸ Thanh nhanh trên bản đồ", checkable=True,
+                  checked=S.opt("qb_on")),
               None,
               # ---- find, replace, brush
               act("find490", "Tìm lô trên mọi lớp…", self.open_find,
@@ -185,7 +200,8 @@ class Hub(QObject):
                      "Bấm vào bản đồ → tọa độ mọi hệ, tỉnh, kinh tuyến trục, lô; chép một bấm; mở Google Maps / Earth",
                      self.icons["coords"]),
                  act("coord_jump", "Nhảy tới tọa độ…", lambda: self.open_jump(),
-                     "Dán chuỗi tọa độ bất kỳ (độ phút giây, UTM, MGRS, VN-2000 X/Y) → phóng tới, thêm điểm"),
+                     "Ô Tới tọa độ trên thanh nhanh: dán chuỗi bất kỳ hoặc gõ X, Y theo hệ chọn (độ, độ-phút-giây, "
+                     "VN-2000, UTM, MGRS, hệ của dự án, EPSG…) → phóng tới, ghim, thêm điểm"),
                  act("coord_table", "Bảng tọa độ…", lambda: self.open_coord_table(),
                      "Dán / mở CSV, Excel → kiểm X/Y đảo, trùng, tự cắt, diện tích → điểm + vùng; xuất Excel mọi hệ"),
                  act("coord_ocr", "Đọc tọa độ từ ảnh chụp (không dùng AI)…", lambda: self.open_coord_ocr(),
@@ -224,6 +240,89 @@ class Hub(QObject):
 
     def _fill_snap_menu(self):
         self.ensure_snap().make_menu(None, self.snap_menu)
+
+    def _selstyle_entry(self, mw, act):
+        """Kiểu tô đối tượng đang chọn: lệnh đổi nhanh (nút trên thanh công cụ) + menu con (độ đục, viền, màu)."""
+        act("selstyle", "Đổi nhanh kiểu tô đối tượng đang chọn (trong suốt ↔ tô màu)",
+            lambda: self.ensure_selstyle().toggle(),
+            "Bấm: đổi nhanh TRONG SUỐT (chỉ viền nổi) ↔ TÔ MÀU cho đối tượng đang chọn ở mọi lớp; màu tự động khác "
+            "màu của lớp và nền bản đồ")
+        self.selstyle_menu = QMenu("Kiểu tô đối tượng đang chọn", mw)
+        self.selstyle_menu.aboutToShow.connect(self._fill_selstyle_menu)
+        self.a["selstyle_menu"] = self.selstyle_menu.menuAction()
+        self._fill_selstyle_menu()
+        return self.selstyle_menu.menuAction()
+
+    def _fill_selstyle_menu(self):
+        m = self.ensure_selstyle().make_menu(None, self.selstyle_menu)
+        m.insertAction(m.actions()[0] if m.actions() else None, self.a["selstyle"])
+        if len(m.actions()) > 1:
+            m.insertSeparator(m.actions()[1])
+
+    def set_info_on_select(self, on: bool):
+        S.set_opt("info_on_select", bool(on))
+        a = self.a.get("info_on_select")
+        if a is not None and a.isChecked() != bool(on):
+            a.blockSignals(True)
+            a.setChecked(bool(on))
+            a.blockSignals(False)
+        if on and self.info_sel is None and self.iface is not None:
+            from .info_on_select import InfoOnSelect
+
+            self.info_sel = InfoOnSelect(self.iface, self)
+            self.info_sel.start()
+
+    def set_quickbar(self, on: bool, say: bool = False):
+        """Hiện / ẩn thanh nhanh trên bản đồ (nhớ cài đặt)."""
+        S.set_opt("qb_on", bool(on))
+        a = self.a.get("quickbar")
+        if a is not None and a.isChecked() != bool(on):
+            a.blockSignals(True)
+            a.setChecked(bool(on))
+            a.blockSignals(False)
+        if on:
+            if self.quickbar is None and self.iface is not None and self.iface.mapCanvas() is not None:
+                from .quickbar import QuickBar
+
+                self.quickbar = QuickBar(self.iface, self)
+            if self.quickbar is not None:
+                self.quickbar.show()
+                self.quickbar.raise_()
+        elif self.quickbar is not None:
+            self.quickbar.stop()
+            self.quickbar = None
+            if say and self.bar is not None:
+                self.bar.pushInfo("Forest and Parcel Toolkit", "Đã ẩn thanh nhanh. Bật lại: menu Forest and Parcel "
+                                  "Toolkit ▸ Lớp bản đồ ▸ Thanh nhanh trên bản đồ.")
+        return self.quickbar
+
+    def _hook_jump(self, on: bool = True):
+        """Nút “Nhảy tới tọa độ…” của khung Tọa độ cũng mở ô Tới tọa độ trên thanh nhanh."""
+        from . import coord_tools as CT
+
+        if on:
+            CT.JUMP_HOOK["fn"] = self._jump_bar
+        else:
+            CT.JUMP_HOOK.pop("fn", None)
+
+    def refresh_quickbar(self):
+        if self.quickbar is not None:
+            try:
+                self.quickbar.rebuild()
+            except RuntimeError:
+                self.quickbar = None
+        if bool(S.opt("qb_on")) != (self.quickbar is not None):
+            self.set_quickbar(bool(S.opt("qb_on")))
+
+    def ensure_selstyle(self):
+        if self.selstyle is None:
+            from .sel_style import SelStyle
+
+            self.selstyle = SelStyle(self.iface)
+            self.selstyle.button_action = self.a.get("selstyle")
+            if self.selstyle.button_action is not None:
+                self.selstyle.button_action.setIcon(self.selstyle.icon())
+        return self.selstyle
 
     # ------------------------------------------------------------------------------------------------- life cycle
     def start(self, adopt: list | None = None):
@@ -283,6 +382,10 @@ class Hub(QObject):
         run("layer_menu", _menu)
         run("layer_toolbar", _toolbar)
         run("snap", lambda: self.ensure_snap().start())
+        run("sel_style", lambda: self.ensure_selstyle().start())
+        run("info_on_select", lambda: self.set_info_on_select(True) if S.opt("info_on_select") else None)
+        run("quickbar", lambda: self.set_quickbar(True) if S.opt("qb_on") else None)
+        run("jump_hook", self._hook_jump)
         run("form_assist", _form)
         run("edit_guard", _guard)
         run("pointer", lambda: self._start_pointer() if S.opt("lp_on") else None)
@@ -350,6 +453,16 @@ class Hub(QObject):
         if self.snap is not None:
             run("snap", self.snap.stop)
             self.snap = None
+        run("jump_hook", lambda: self._hook_jump(False))
+        if self.quickbar is not None:
+            run("quickbar", self.quickbar.stop)
+            self.quickbar = None
+        if self.info_sel is not None:
+            run("info_on_select", self.info_sel.stop)
+            self.info_sel = None
+        if self.selstyle is not None:
+            run("sel_style", self.selstyle.stop)
+            self.selstyle = None
         for obj in (self.layer_toolbar, self.sel_info, self.autostyler, self.layer_menu):
             if obj is not None:
                 run(type(obj).__name__, obj.stop)
@@ -397,6 +510,11 @@ class Hub(QObject):
             run("pointer", self.pointer.forget)
         self.pointer = None
         self.pick_tool = None
+        if self.selstyle is not None:
+            run("sel_style", lambda: (self.selstyle.timer.stop(), self.selstyle.live.stop()))
+        self.selstyle = None
+        self.quickbar = None
+        self.info_sel = None
         if self.edit_guard is not None:
             run("edit_guard", self.edit_guard.forget_all)
         self.edit_guard = None
@@ -872,7 +990,19 @@ class Hub(QObject):
             self.coord_dock.b_capture.setChecked(True)
         return self.coord_dock
 
+    def _jump_bar(self):
+        """Ô Tới tọa độ trên thanh nhanh (hiện thanh nếu đang ẩn, đặt con trỏ vào ô); None nếu không có khung bản đồ."""
+        qb = self.quickbar if self.quickbar is not None else self.set_quickbar(True)
+        if qb is None:
+            return None
+        qb.focus_goto()
+        return qb
+
     def open_jump(self):
+        """Nhảy tới tọa độ = ô Tới tọa độ trên thanh nhanh; không có khung bản đồ (kiểm thử) thì mở hộp cũ."""
+        r = self._jump_bar()
+        if r is not None:
+            return r
         from .coord_tools import open_jump
 
         return open_jump(self.iface, self.coord_dock, self.dialogs)
@@ -1176,6 +1306,11 @@ class Hub(QObject):
     # ------------------------------------------------------------------------------------------------- settings
     def after_settings(self):
         """Settings changed: rebuild layers-panel buttons, refresh selected-lot info, sync check marks."""
+        try:
+            self.refresh_quickbar()
+            self.set_info_on_select(bool(S.opt("info_on_select")))
+        except Exception as _td_e:  # noqa: BLE001
+            _log_note("ui.hub:after_settings/quickbar", _td_e)
         if self.layer_toolbar is not None:
             self.layer_toolbar.rebuild()
         elif S.opt("lt_on"):

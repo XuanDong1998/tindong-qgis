@@ -71,7 +71,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <li><a href="#kiem-tra-lop">Comprobación de capas y estadísticas</a></li>
 <li><a href="#cai-dat">Configuración</a></li>
 <li><a href="#loi">Errores y diagnóstico</a></li>
-<li><a href="#lien-he">Contacto y licencia</a></li>
+<li><a href="#lien-he">Autor y licencia</a></li>
 </ol></div>
 <section id="gioi-thieu">
 <h2>Primeros pasos</h2>
@@ -110,6 +110,8 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Al seleccionar rodales (con cualquier método de selección de QGIS), el complemento dibuja en el mapa — sin añadir capas ni modificar datos:</p>
 <ul><li>un contorno brillante de otro color, los vértices, sus números (como en un extracto catastral, empezando cerca de la esquina noroeste), las longitudes de los lados y, opcionalmente, los rumbos;</li><li>un recuadro de información: código de rodal, especie, año de plantación, superficie calculada de la geometría y superficie registrada, perímetro, número de vértices;</li><li>a partir de 2 rodales, una tabla resumen (número de rodales, superficie total, grupos) en una esquina del mapa.</li></ul>
 <p><b>Rodales seleccionados ▾</b> lo activa o desactiva y copia la tabla de coordenadas de vértices o la tabla resumen (para pegar en Excel). Medición: las capas VN-2000 / UTM se miden en el plano de proyección (como en los registros catastrales); las capas en longitud–latitud, sobre el elipsoide.</p>
+<p><b>Mostrar el formulario al seleccionar un rodal</b> (activado por defecto): al seleccionar un rodal se abre el formulario de información de la capa; cada capa mantiene un único formulario, que pasa al rodal que seleccione después; seleccionar en otra capa abre el formulario de esa capa. Desactívelo en Configuración ▸ Rodales seleccionados · Panel Capas.</p>
+<p>El botón de <b>estilo de selección</b> de la barra de herramientas Forest and Parcel Toolkit cambia la selección entre transparente (solo contorno grueso, se ve la imagen) y rellena; su flecha ajusta la opacidad, el grosor del contorno y un color automático que contrasta con la capa y el fondo.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="truong-hien-them">
@@ -167,6 +169,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="tim-lo">
 <h2>Buscar rodales en todas las capas</h2>
 <p>Escriba un código de rodal, un nombre o un número (acentos opcionales); los resultados de todas las capas visibles aparecen al instante. Clic en una fila para hacer zoom, doble clic para seleccionar. Exporte la lista a Excel.</p>
+<p>La <b>barra rápida</b> en una esquina del mapa ofrece la misma búsqueda: las sugerencias aparecen al escribir (primero las mejores coincidencias: código de rodal, nombre, número de parcela, propietario…) y al hacer clic en la casilla vacía se muestra el historial; pulse Intro o haga clic en una sugerencia para ir allí. También puede escribir coordenadas en esta casilla.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="tim-va-thay">
@@ -186,7 +189,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="thuc-dia">
 <h2>Trabajo de campo y coordenadas</h2>
-<ul><li><b>Capturar coordenadas</b>: haga clic en el mapa para leer VN-2000 (meridiano central de la provincia), WGS 84 (decimal, grados-minutos-segundos) y UTM; copie en cualquier formato; historial de los últimos puntos.</li><li><b>Ir a coordenadas</b>: escriba coordenadas en cualquiera de estos sistemas y salte allí (opcionalmente añada un punto).</li><li><b>Tabla de coordenadas…</b>: pegue o abra una tabla (CSV / Excel) de puntos y construya puntos y polígonos; las superficies se calculan y se comparan con los registros.</li><li><b>Leer coordenadas de una foto</b>: lee una tabla de coordenadas de una imagen en su equipo (Windows OCR, Tesseract si está instalado, o el lector de dígitos integrado) — no se envía ninguna imagen. Las celdas dudosas se marcan en amarillo; compruebe siempre con el original.</li><li><b>Escribir coordenadas en la capa</b>: X (norte), Y (este) VN-2000 y longitud, latitud WGS 84 del centro de cada rodal en campos, de una vez (vista previa y escritura; los valores anteriores pueden restaurarse).</li><li><b>Sistemas de coordenadas VN-2000</b>: detecta VN-2000 al abrir capas y usa los sistemas VN-2000 integrados de QGIS (códigos EPSG) en lugar de definiciones personalizadas; el archivo no se modifica y el original puede restaurarse.</li></ul>
+<ul><li><b>Capturar coordenadas</b>: haga clic en el mapa para leer VN-2000 (meridiano central de la provincia), WGS 84 (decimal, grados-minutos-segundos) y UTM; copie en cualquier formato; historial de los últimos puntos.</li><li><b>Ir a coordenadas</b> (también en la barra rápida de una esquina del mapa): pegue cualquier cadena de coordenadas o escriba en dos casillas — detección automática, grados decimales, grados-minutos-segundos, VN-2000 (meridiano central automático o elegido a mano), UTM (cualquier huso), MGRS, el SRC del proyecto o cualquier SRC; si una cadena admite varias lecturas, se listan bajo la casilla; fije el punto temporalmente o añádalo a una capa de puntos.</li><li><b>Tabla de coordenadas…</b>: pegue o abra una tabla (CSV / Excel) de puntos y construya puntos y polígonos; las superficies se calculan y se comparan con los registros.</li><li><b>Leer coordenadas de una foto</b>: lee una tabla de coordenadas de una imagen en su equipo (Windows OCR, Tesseract si está instalado, o el lector de dígitos integrado) — no se envía ninguna imagen. Las celdas dudosas se marcan en amarillo; compruebe siempre con el original.</li><li><b>Escribir coordenadas en la capa</b>: X (norte), Y (este) VN-2000 y longitud, latitud WGS 84 del centro de cada rodal en campos, de una vez (vista previa y escritura; los valores anteriores pueden restaurarse).</li><li><b>Sistemas de coordenadas VN-2000</b>: detecta VN-2000 al abrir capas y usa los sistemas VN-2000 integrados de QGIS (códigos EPSG) en lugar de definiciones personalizadas; el archivo no se modifica y el original puede restaurarse.</li></ul>
 <p>Los meridianos centrales siguen la tabla oficial de la Circular 26/2024, modificada por la Circular 23/2025; las transformaciones usan los 7 parámetros de la Decisión 05/2007.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
@@ -202,7 +205,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="bat-diem">
 <h2>Autoensamblado</h2>
-<ul><li><b>Autoensamblado solo a esta capa</b>: vértices + segmentos de la capa seleccionada, autoensamblado a otras capas desactivado.</li><li><b>¿Por qué no funciona el autoensamblado?</b>: comprueba las causas habituales (autoensamblado desactivado, capa no marcada, capa oculta, límites de escala, tolerancia, ninguna capa en edición) y las corrige con un clic; ajustes predefinidos para dibujar un rodal junto a sus vecinos o digitalizar sobre imágenes.</li></ul>
+<ul><li><b>Autoensamblado solo a esta capa</b>: vértices + segmentos de la capa seleccionada, autoensamblado a otras capas desactivado.</li><li><b>¿Por qué no funciona el autoensamblado?</b>: comprueba las causas habituales (autoensamblado desactivado, capa no marcada, capa oculta, límites de escala, tolerancia, ninguna capa en edición) y las corrige con un clic; ajustes predefinidos para dibujar un rodal junto a sus vecinos o digitalizar sobre imágenes.</li><li><b>Resaltado del autoensamblado</b>: el segmento al que se ajusta se ilumina y todo el objeto se contornea del mismo color, para ver qué línea sigue; un vértice ajustado recibe un anillo luminoso (activación y color en Configuración ▸ Coordenadas · Fotos de campo · Autoensamblado · Objetos seleccionados).</li></ul>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="lam-noi-lop">
@@ -219,7 +222,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="cai-dat">
 <h2>Configuración</h2>
-<p>Menú <b>Forest and Parcel Toolkit ▸ Configuración…</b> (páginas: Idioma · Tabla de atributos · Capas del mapa · Rodales seleccionados y panel Capas · Coordenadas, fotos de campo y autoensamblado · Formularios, numeración de rodales y protección de edición · Resaltado de la capa de trabajo). Busque opciones por nombre; <b>Valores predeterminados de esta página</b> restablece la página mostrada; nada se guarda hasta que haga clic en Guardar.</p>
+<p>Menú <b>Forest and Parcel Toolkit ▸ Configuración…</b> (páginas: Idioma · Tabla de atributos · Capas del mapa, comprobación y estadísticas · Rodales seleccionados y panel Capas · Coordenadas, fotos de campo, autoensamblado y objetos seleccionados · Formularios, numeración de rodales y protección de edición · Resaltado de la capa de trabajo · Barra rápida en el mapa). Busque opciones por nombre; <b>Valores predeterminados de esta página</b> restablece la página mostrada; nada se guarda hasta que haga clic en Guardar. El complemento no define atajos de teclado; para asignar los suyos, use Configuración ▸ Atajos de teclado… de QGIS.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="loi">
@@ -228,12 +231,12 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="lien-he">
-<h2>Contacto y licencia</h2>
-<p>Tín Đông — teléfono 0911 590 969 · 0328 874 774.</p>
+<h2>Autor y licencia</h2>
+<p>Autor: Tin Dong.</p>
 <p>Software libre bajo la Licencia Pública General GNU v2 o posterior. El complemento no envía sus datos a ninguna parte; los enlaces de mapas (Google Maps / Google Earth / OpenStreetMap) solo abren su navegador cuando usted hace clic.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · Versión 1.0.0</footer>
+<footer>Forest and Parcel Toolkit · Versión 1.0.3</footer>
 </main>
 </body>
 </html>

@@ -677,10 +677,9 @@
 "Gõ vài chữ (không cần dấu)…": "Type a few letters (no diacritics needed)…",
 "Gõ để tìm. Nhấp một dòng: phóng tới; nhấp đúp: chọn đối tượng.": "Type to search. Click a row: zoom to it; double-click: select the feature.",
 "Gạch chéo": "Hatched",
-"Gần": "Close",
+"Gần": "Near",
 "Gắn ngay nhãn gợi ý tốt nhất theo dữ liệu của lớp (không mở hộp)": "Add the best suggested labels for the layer's data right away (no dialog)",
 "Gắn ngay nhãn gợi ý tốt nhất theo dữ liệu của lớp: trường có dữ liệu, tỷ lệ theo cỡ lô": "Applies the best suggested labels for the layer's data at once: populated fields, scale by lot size",
-"Gắn ngay; từ nay lớp lô / thửa / ranh / OTC mới thêm tự gắn nhãn, không hỏi (tắt ở Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm)": "Add now; from now on new lot / parcel / boundary / sample plot layers get labels automatically, without asking (turn off in Settings ▸ Coordinates · Field photos · Snapping)",
 "Gắn nhãn": "Add labels",
 "Gắn nhãn nhanh cho lớp đang chọn (đang có nhãn thì tắt). Mũi tên: Nhãn thông minh…": "Quick labels for the selected layer (if it already has labels, turns them off). Arrow: Smart labels…",
 "Gắn nhãn theo gợi ý (trường có dữ liệu, tỷ lệ theo cỡ lô); có Hoàn tác": "Add labels as suggested (fields with data, scale by lot size); can be undone",
@@ -816,7 +815,6 @@
 "Không giới hạn": "No limit",
 "Không hỏi lại": "Do not ask again",
 "Không hỏi lại lớp cùng cấu trúc này": "Do not ask again for layers with this structure",
-"Không hỏi lại với lớp cùng cấu trúc (hỏi lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm)": "Do not ask again for layers with the same structure (to ask again: Settings ▸ Coordinates · Field photos · Snapping)",
 "Không lấy được gợi ý": "Could not get suggestions",
 "Không lập được thống kê": "Could not compute the statistics",
 "Không mở được tệp ảnh để in (đã dời thư mục? dùng “Tìm lại thư mục ảnh”).": "Cannot open the photo file to print (folder moved? use “Find the photo folder again”).",
@@ -1164,7 +1162,7 @@
 "Nhóm 1 (tiểu khu)": "Group 1 (compartment)",
 "Nhóm 2 (khoảnh)": "Group 2 (sub-compartment)",
 "Nhóm 3 (tùy chọn)": "Group 3 (optional)",
-"Nhóm thứ hai (ví dụ khoảnh trong tiểu khu)": "Second group (e.g. compartment within sub-compartment)",
+"Nhóm thứ hai (ví dụ khoảnh trong tiểu khu)": "Second group (e.g. sub-compartment within compartment)",
 "Nhóm đang thu gọn có chứa lớp đang làm việc được đánh dấu viền trái": "A collapsed group that contains the working layer gets a left bar",
 "Nhóm đầu (theo thứ tự đọc) giữ mã, nhóm sau lấy số mới": "The first group (in reading order) keeps the code, later groups take new numbers",
 "Nhóm, số lô, diện tích, tỷ lệ — dán vào Excel": "Group, lots, area, share — paste into Excel",
@@ -1305,7 +1303,7 @@
 "Sắp xếp mới → cũ": "Sort newest → oldest",
 "Sắp xếp nhỏ → lớn": "Sort smallest → largest",
 "Sắp xếp tự nhiên (2 < 10, 2a < 2b, chữ theo bảng chữ tiếng Việt)": "Natural sort (2 < 10, 2a < 2b, Vietnamese alphabet order)",
-"Số": "Numbers",
+"Số": "Number",
 "Số CCCD": "Citizen ID number",
 "Số CCCD / CMND": "Citizen ID / ID card number",
 "Số bắt đầu khi đánh lại số thứ tự liên tục.": "Start number when renumbering continuously.",
@@ -2356,7 +2354,6 @@
 "Đã tắt gợi ý trên biểu mẫu. Bật lại: tích ô “Gợi ý” trên dòng Actions của hộp thuộc tính, hoặc menu Lớp bản đồ ▸ Gợi ý điền thuộc tính.": "Suggestions in forms are off. To turn them back on: tick “Suggest” on the Actions row of the attribute dialog, or Map layers menu ▸ Attribute fill suggestions in forms.",
 "Đã tắt nhãn của lớp.": "The layer's labels are off.",
 "Đã tắt sửa topo.": "Topological editing is off.",
-"Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm.": "Label offers when adding layers are off. To turn them back on: Settings ▸ Coordinates · Field photos · Snapping.",
 "Đã tự điền ": "Filled automatically ",
 "Đã điền ": "Filled ",
 "Đã để chỉ đọc: ": "Set to read-only: ",
@@ -2483,7 +2480,389 @@
 "— trường —": "— field —",
 "“fid” là khóa của GeoPackage — chọn tên khác": "“fid” is the GeoPackage key — choose another name",
 "↔ trường của lớp": "↔ layer field",
-"ⓘ Giải thích": "ⓘ Explanation"
+"ⓘ Giải thích": "ⓘ Explanation",
+"Lô đang mở trên bảng thông tin có ô đã sửa nhưng chưa ghi được (xem ô báo đỏ) — sửa hoặc bấm Cancel rồi chọn lô khác.": "The lot open in the info form has edited fields that could not be saved (see the fields marked red) — fix them or press Cancel, then select another lot.",
+"Loại": "Type",
+"Tô sáng chỗ bắt điểm (cạnh / đỉnh đang bắt)": "Highlight what is snapped (segment / vertex)",
+"Bắt vào cạnh: đoạn cạnh sáng lên và viền cả đối tượng hiện cùng màu — biết đang bắt theo đường nào; bắt vào đỉnh: đỉnh nổi một vòng sáng": "Snapping to a segment: the segment lights up and the whole feature is outlined in the same colour, so you can see which line you are snapping along; snapping to a vertex: the vertex gets a glowing ring",
+"Màu tô sáng": "Highlight colour",
+"Tự động (khác màu của lớp đang bắt)": "Automatic (different from the snapped layer's colours)",
+"Chọn màu…": "Choose colour…",
+"Màu tô sáng chỗ bắt điểm": "Snap highlight colour",
+"Đổi nhanh kiểu tô đối tượng đang chọn (trong suốt ↔ tô màu)": "Quick switch of the selection style (transparent ↔ filled)",
+"Bấm: đổi nhanh TRONG SUỐT (chỉ viền nổi) ↔ TÔ MÀU cho đối tượng đang chọn ở mọi lớp; màu tự động khác màu của lớp và nền bản đồ": "Click: switch selected features between TRANSPARENT (bold outline only) and FILLED in every layer; the colour is chosen automatically to differ from the layer and the map background",
+"Chọn lô là hiện bảng thông tin": "Show the attribute form when a lot is selected",
+"Bấm chọn một lô trên bản đồ là bảng thuộc tính hiện ngay — mỗi lớp một bảng: bấm lô khác cùng lớp, vẫn bảng đó đổi sang lô mới; lớp đang sửa thì sửa được (có Gợi ý điền)": "Click a lot on the map and its attribute form appears at once — one form per layer: click another lot of the same layer and the same form switches to it; editable when the layer is in edit mode (with fill suggestions)",
+"Thanh nhanh trên bản đồ": "Quick bar on the map",
+"Đã ẩn thanh nhanh. Bật lại: menu Forest and Parcel Toolkit ▸ Lớp bản đồ ▸ Thanh nhanh trên bản đồ.": "Quick bar hidden. To show it again: Forest and Parcel Toolkit menu ▸ Map layers ▸ Quick bar on the map.",
+"Kiểu tô đối tượng đang chọn: bấm để đổi trong suốt ↔ tô màu": "Selection style: click to switch transparent ↔ filled",
+"Đối tượng đang chọn — bấm: đổi nhanh TRONG SUỐT (chỉ viền nổi) ↔ TÔ MÀU; mũi tên: độ đục, độ dày viền, màu tự động tương phản, kiểu mặc định của QGIS": "Selected features — click: switch TRANSPARENT (bold outline only) ↔ FILLED; arrow: opacity, outline width, automatic contrasting colour, QGIS default style",
+"Độ đục": "Opacity",
+"0 % = trong suốt (chỉ viền); kéo lên để tô màu đậm dần": "0 % = transparent (outline only); drag up for a stronger fill",
+"Viền": "Outline",
+"Độ dày viền của đối tượng đang chọn": "Outline width of selected features",
+"Màu tự động (khác màu của lớp và nền bản đồ)": "Automatic colour (different from the layer and the map background)",
+"Tìm lại màu tương phản ngay": "Pick a contrasting colour again now",
+"Sau khi đổi ảnh nền hoặc tới vùng khác: chọn lại màu khác hẳn màu của lớp và nền quanh chỗ chọn": "After changing the base image or moving to another area: choose again a colour that clearly differs from the layer and the background around the selection",
+"QGIS này chưa có kiểu tô riêng cho đối tượng đang chọn (cần QGIS 3.34 trở lên).": "This QGIS has no per-layer selection style (QGIS 3.34 or later is needed).",
+"Đối tượng đang chọn: kiểu mặc định của QGIS (màu chọn của dự án).": "Selected features: QGIS default style (project selection colour).",
+"Tô màu đối tượng đang chọn": "Fill selected features",
+"Trong suốt — chỉ viền nổi (nhìn xuyên xuống ảnh nền)": "Transparent — bold outline only (see the base image through it)",
+"Kiểu mặc định của QGIS (màu chọn của dự án)": "QGIS default style (project selection colour)",
+"Đối tượng đang chọn: trong suốt, chỉ viền nổi": "Selected features: transparent, bold outline only",
+"Bảng thông tin lô (Feature Attributes)": "Lot info form (Feature Attributes)",
+"Chọn lô là hiện bảng thông tin (bật sẵn khi cài)": "Show the info form when a lot is selected (on by default after install)",
+"Tô sáng chỗ bắt điểm: cạnh đang bắt sáng lên và viền cả đối tượng; đỉnh đang bắt nổi một vòng sáng": "Highlight what is snapped: the snapped segment lights up and the whole feature is outlined; a snapped vertex gets a glowing ring",
+"Màu tự động (khác màu của lớp và nền bản đồ quanh chỗ chọn)": "Automatic colour (different from the layer and the map background around the selection)",
+"Độ đục khi tô màu": "Fill opacity",
+"Hiện thanh nhanh ở góc khung bản đồ": "Show the quick bar in a corner of the map",
+"Thu gọn — chỉ còn nút tròn (bấm nút tròn để mở thanh)": "Collapsed — only the round button (click it to open the bar)",
+"Ô Tới tọa độ (cũng là lệnh Nhảy tới tọa độ…)": "Go-to-coordinates box (also the Jump to coordinates… command)",
+"Ô Tìm lô / đối tượng trên mọi lớp (gợi ý khi gõ)": "Find lots / features on all layers box (suggestions as you type)",
+"Vị trí": "Position",
+"Tới tọa độ": "Go to coordinates",
+"Múi UTM khi gõ hai số Đông, Bắc: auto = theo giữa bản đồ; hoặc ví dụ 48N, 49N, 31N, 55S": "UTM zone when you type two numbers Easting, Northing: auto = from the map centre; or e.g. 48N, 49N, 31N, 55S",
+"Chọn hệ tọa độ…": "Choose coordinate system…",
+"Hệ tọa độ mặc định": "Default coordinate system",
+"Thứ tự hai ô — độ, độ-phút-giây": "Order of the two boxes — degrees, degrees-minutes-seconds",
+"Thứ tự hai ô — VN-2000": "Order of the two boxes — VN-2000",
+"Thứ tự hai ô — UTM, hệ mét khác": "Order of the two boxes — UTM, other metric systems",
+"Múi UTM": "UTM zone",
+"Hệ khác": "Other CRS",
+"Khi tới, phóng tới tỷ lệ": "When going there, zoom to scale",
+"Ghim điểm khi tới": "Pin the point when going there",
+"Tìm lô / đối tượng trên mọi lớp": "Find lots / features on all layers",
+"Chọn luôn đối tượng khi bấm một gợi ý (không chỉ phóng tới, nháy sáng)": "Also select the feature when a suggestion is clicked (not only zoom and flash)",
+"Nhớ lịch sử tìm và tọa độ (hiện khi bấm vào ô đang trống)": "Remember search and coordinate history (shown when you click an empty box)",
+"Tìm trong": "Search in",
+"Số gợi ý tối đa": "Maximum suggestions",
+"Bấm chọn một lô trên bản đồ → bảng thuộc tính của lớp đó hiện ra. Bấm lô khác cùng lớp → vẫn bảng đó, chỉ đổi sang thông tin lô mới; lô của lớp khác → bảng riêng của lớp đó. Lớp đang sửa thì sửa được ngay trên bảng (ô vừa sửa được ghi vào lớp trước khi chuyển lô).": "Click a lot on the map → that layer's attribute form appears. Click another lot of the same layer → the same form switches to the new lot; a lot of another layer → that layer's own form. On a layer in edit mode you can edit right on the form (edited fields are written to the layer before switching lots).",
+"Tự chọn: theo hệ VN-2000 của dự án, không có thì theo tỉnh ở giữa bản đồ": "Automatic: from the project's VN-2000 CRS, otherwise from the province at the map centre",
+"Gợi ý như Google Maps: bấm vào ô trống để thấy lịch sử; gõ vài chữ (không cần dấu) để thấy lô, chủ, số thửa, tên khớp nhất trên các lớp; gõ tọa độ vào ô tìm cũng được. Lên / Xuống để chọn, Enter để tới. Không đưa số giấy tờ, năm sinh vào gợi ý; lịch sử không lưu chuỗi giống số giấy tờ / số điện thoại.": "Suggestions like Google Maps: click an empty box to see the history; type a few letters (accents optional) to see the best-matching lots, owners, parcel numbers, names on the layers; you can also type coordinates in the search box. Up / Down to choose, Enter to go. ID numbers and birth years are never suggested; the history never stores text that looks like an ID or phone number.",
+"Phím tắt: plugin không đặt phím tắt mặc định nào. Muốn gán phím cho một lệnh (ví dụ Nhảy tới tọa độ…): QGIS ▸ Cài đặt ▸ Phím tắt (Settings ▸ Keyboard Shortcuts), gõ tên lệnh để tìm.": "Shortcuts: the plugin sets no default keyboard shortcuts. To give a command a key (e.g. Jump to coordinates…): QGIS ▸ Settings ▸ Keyboard Shortcuts, type the command name to find it.",
+"Tô màu": "Filled",
+"Trong suốt — chỉ viền nổi": "Transparent — bold outline only",
+"Hệ khác (EPSG…)": "Other CRS (EPSG…)",
+"Trên, trái": "Top left",
+"Trên, phải": "Top right",
+"Dưới, trái": "Bottom left",
+"Dưới, phải": "Bottom right",
+"Tự nhận: dán chuỗi tọa độ bất kỳ — độ thập phân, độ-phút-giây, VN-2000 X Y, UTM, MGRS": "Auto-detect: paste any coordinate text — decimal degrees, degrees-minutes-seconds, VN-2000 X Y, UTM, MGRS",
+"Độ": "Degrees",
+"WGS 84 — độ thập phân (vĩ độ, kinh độ)": "WGS 84 — decimal degrees (latitude, longitude)",
+"WGS 84 — độ-phút-giây, ví dụ 21°02′04″N 105°51′04″E": "WGS 84 — degrees-minutes-seconds, e.g. 21°02′04″N 105°51′04″E",
+"VN-2000 TM-3: X (Bắc), Y (Đông), mét — kinh tuyến trục theo dự án, theo tỉnh hoặc chọn tay": "VN-2000 TM-3: X (North), Y (East), metres — central meridian from the project, from the province or chosen by hand",
+"UTM (WGS 84): Đông (E), Bắc (N), mét — chọn múi ở nút bên cạnh": "UTM (WGS 84): Easting (E), Northing (N), metres — choose the zone with the button next to it",
+"Lưới MGRS, ví dụ 48QWJ 88123 25456": "MGRS grid, e.g. 48QWJ 88123 25456",
+"Hệ của dự án": "Project CRS",
+"Hệ tọa độ của dự án (project) đang mở": "Coordinate reference system of the open project",
+"Hệ khác…": "Other CRS…",
+"Một hệ tọa độ bất kỳ (EPSG…) — chọn ở nút bên cạnh": "Any coordinate reference system (EPSG…) — choose it with the button next to it",
+"Tự động — Tự nhận, MGRS: một ô; hệ khác: hai ô": "Automatic — Auto-detect, MGRS: one box; other systems: two boxes",
+"Luôn một ô (dán chuỗi tọa độ)": "Always one box (paste coordinate text)",
+"Luôn hai ô (X, Y)": "Always two boxes (X, Y)",
+"Ghim tạm (nút Xóa để bỏ)": "Temporary pin (Clear button removes it)",
+"Thêm điểm vào lớp “Điểm nhảy tới”": "Add a point to the “Jump points” layer",
+"Không ghim": "No pin",
+"Giữ tỷ lệ đang xem": "Keep the current scale",
+"Vĩ độ trước, kinh độ sau (21,0345 105,8512)": "Latitude first, longitude second (21.0345 105.8512)",
+"Kinh độ trước, vĩ độ sau (105,8512 21,0345)": "Longitude first, latitude second (105.8512 21.0345)",
+"X (Bắc) trước, Y (Đông) sau — như hồ sơ địa chính": "X (North) first, Y (East) second — as in cadastral records",
+"Y (Đông) trước, X (Bắc) sau": "Y (East) first, X (North) second",
+"X (Đông) trước, Y (Bắc) sau": "X (East) first, Y (North) second",
+"Y (Bắc) trước, X (Đông) sau": "Y (North) first, X (East) second",
+"Hiện / ẩn từng ô, kiểu nhập tọa độ, vị trí thanh, cài đặt": "Show / hide each box, coordinate input style, bar position, settings",
+"Kiểu nhập tọa độ": "Coordinate input style",
+"Vị trí trên bản đồ": "Position on the map",
+"Xóa lịch sử tìm và tọa độ": "Clear search and coordinate history",
+"Cài đặt thanh nhanh…": "Quick bar settings…",
+"Đã xóa lịch sử tìm và tọa độ của thanh nhanh.": "Cleared the quick bar's search and coordinate history.",
+"Đổi thứ tự hai ô (ô trước ↔ ô sau)": "Swap the order of the two boxes (first ↔ second)",
+"Hệ tọa độ của ô nhập": "Coordinate system of the input",
+"Tới": "Go",
+"Ghim điểm khi tới: ghim tạm / thêm vào lớp “Điểm nhảy tới” / không ghim": "Pin the point when going there: temporary pin / add to the “Jump points” layer / no pin",
+"Xóa ghim và xóa ô tọa độ": "Clear pins and the coordinate boxes",
+"Thêm điểm vừa tới vào lớp “Điểm nhảy tới”": "Add the point just reached to the “Jump points” layer",
+"Đã thêm điểm vào lớp “Điểm nhảy tới”.": "Added the point to the “Jump points” layer.",
+"Tìm lô, chủ, số thửa, tên… (không cần dấu)": "Find lot, owner, parcel number, name… (accents optional)",
+"Ô Tới tọa độ": "Go-to-coordinates box",
+"Ô Tìm lô / đối tượng trên mọi lớp": "Find lots / features box",
+"Dán tọa độ: 21,0345 105,8512 · X=2.325.456 Y=588.123 · 48Q 588123 2325456…": "Paste coordinates: 21.0345 105.8512 · X=2,325,456 Y=588,123 · 48Q 588123 2325456…",
+"MGRS, ví dụ 48QWJ 88123 25456": "MGRS, e.g. 48QWJ 88123 25456",
+"Kinh tuyến trục tự chọn: theo hệ VN-2000 của dự án, không có thì theo tỉnh ở giữa bản đồ": "Central meridian chosen automatically: from the project's VN-2000 CRS, otherwise from the province at the map centre",
+"Múi UTM (1–60) và bán cầu, ví dụ 48N, 31N, 55S:": "UTM zone (1–60) and hemisphere, e.g. 48N, 31N, 55S:",
+"Múi UTM chưa đúng — gõ số múi 1–60 và N / S, ví dụ 48N.": "UTM zone not valid — type a zone number 1–60 and N / S, e.g. 48N.",
+"Mở thanh nhanh": "Open the quick bar",
+"Thu gọn thanh nhanh": "Collapse the quick bar",
+"Tọa độ thứ nhất": "First coordinate",
+"Tọa độ thứ hai": "Second coordinate",
+"Vĩ độ 21°02′04″N": "Latitude 21°02′04″N",
+"Kinh độ 105°51′04″E": "Longitude 105°51′04″E",
+"Múi tự chọn theo giữa bản đồ": "Zone from the map centre",
+"Múi khác…": "Other zone…",
+"Chưa đọc được tọa độ — xem lại ô nhập và hệ tọa độ đang chọn.": "Could not read the coordinates — check the input and the selected coordinate system.",
+"Tìm gần đây": "Recent search",
+"Đông E (m)": "Easting E (m)",
+"Bắc N (m)": "Northing N (m)",
+"KTT tự chọn": "Auto meridian",
+"Múi tự chọn": "Auto zone",
+"Chọn hệ…": "Choose CRS…",
+"X / Y ghi đảo, đã đổi lại": "X / Y were swapped, corrected",
+"Chưa đọc được tọa độ — xem lại chữ gõ và hệ tọa độ đang chọn": "Could not read the coordinates — check what you typed and the selected coordinate system",
+"Mở khung Tìm lô, đối tượng trên mọi lớp (lọc theo trường, kiểu khớp)": "Open the Find lots, features on all layers panel (filter by field, match mode)",
+"Không thấy ở các lớp đang tìm": "Not found in the searched layers",
+"Múi": "Zone",
+"Chưa tới được tọa độ": "Could not go to the coordinates",
+"Đang đọc lớp": "Reading layer",
+"Tìm đầy đủ trên mọi lớp": "Full search on all layers",
+"Việc": "Action",
+"Dấu thập phân là dấu phẩy (1.234,56)": "Decimal comma (1.234,56)",
+"Tác giả": "Author",
+"Thời gian": "Time",
+"Đã bỏ qua": "Skipped",
+"Chưa kiểm": "Not checked",
+"Thanh nổi ở góc bản đồ: Tới tọa độ (mọi hệ tọa độ, một ô hoặc hai ô) và Tìm lô / đối tượng trên mọi lớp với gợi ý khi gõ; tùy chọn ở Cài đặt ▸ Thanh nhanh trên bản đồ": "Floating bar in a map corner: Go to coordinates (any coordinate system, one box or two) and Find lots / features on all layers with suggestions as you type; options in Settings ▸ Quick bar on the map",
+"Ô Tới tọa độ trên thanh nhanh: dán chuỗi bất kỳ hoặc gõ X, Y theo hệ chọn (độ, độ-phút-giây, VN-2000, UTM, MGRS, hệ của dự án, EPSG…) → phóng tới, ghim, thêm điểm": "Go-to-coordinates box on the quick bar: paste any text or type X, Y in the chosen system (degrees, degrees-minutes-seconds, VN-2000, UTM, MGRS, project CRS, EPSG…) → zoom there, pin, add a point",
+"Ranh hành chính (nội bộ)": "Administrative boundaries (internal)",
+"Forest and Parcel Toolkit · ranh xã / tỉnh": "Forest and Parcel Toolkit · commune / province boundaries",
+"Đang chuẩn bị ranh xã / tỉnh…": "Preparing commune / province boundaries…",
+"Chưa có ranh trên máy này (đang chờ giải nén ranh có sẵn).": "No boundaries on this computer yet (waiting to unpack the bundled boundaries).",
+"Chưa có ranh xã / tỉnh: nạp gói dữ liệu riêng (Công cụ ▸ Nạp gói dữ liệu riêng…) hoặc nạp ranh từ thư mục của bạn.": "No commune / province boundaries yet: load a private data package (Tools ▸ Load private data package…) or load boundaries from your own folder.",
+"Chưa có chỉ mục ranh xã / tỉnh để hiện.": "No commune / province boundary index to show yet.",
+"Ranh tỉnh": "Province boundaries",
+"Ranh xã / phường": "Commune / ward boundaries",
+"đã sẵn sàng": "ready",
+"Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn": "Coordinates · Field photos · Snapping · Selected features",
+"Đổi nhanh trên bản đồ: nút Kiểu tô đối tượng đang chọn trên thanh công cụ hoặc thanh nhanh (bấm: trong suốt ↔ tô màu; thanh trượt: độ đục).": "Quick switch on the map: the Selection style button on the toolbar (click: transparent ↔ filled; slider: opacity).",
+"Màu tô sáng: tự động (khác màu của lớp đang bắt)": "Highlight colour: automatic (differs from the snapped layer)",
+"Màu tô sáng: hồng sen": "Highlight colour: magenta",
+"Màu tô sáng: xanh lơ": "Highlight colour: cyan",
+"Màu tô sáng: vàng chanh": "Highlight colour: lime yellow",
+"Màu tô sáng: đỏ": "Highlight colour: red",
+" <b style='color:#b71c1c'>Hình tự cắt — kiểm lại góc / cạnh.</b>": " <b style='color:#b71c1c'>Self-intersecting shape — check the angles / sides.</b>",
+"ranh có sẵn trong plugin đã sẵn sàng": "boundaries bundled with the plugin are ready",
+"bộ đệm còn mới": "cache is up to date",
+"Chưa có gói ranh xã / tỉnh (thiếu ranh_vn.json hoặc ranh_vn.gpkg.xz): nạp gói dữ liệu riêng hoặc nạp ranh từ thư mục của bạn.": "No commune / province boundary package (ranh_vn.json or ranh_vn.gpkg.xz missing): load a private data package or load boundaries from your own folder.",
+"đang dùng ranh nạp từ thư mục": "using boundaries loaded from a folder",
+"chưa có ranh trên máy này": "no boundaries on this computer",
+"chuyển sang ranh có sẵn trong plugin": "switching to the boundaries bundled with the plugin",
+"plugin có bản ranh mới": "the plugin has newer boundaries",
+"chưa chọn thư mục ranh": "no boundary folder chosen",
+"thư mục không có tệp ranh tỉnh / xã": "the folder has no province / commune boundary file",
+"chưa có bộ đệm": "no cache yet",
+"tệp ranh đã đổi": "the boundary file has changed",
+"đổi thư mục ranh": "boundary folder changed",
+"Chưa có chỉ mục ranh.": "No boundary index yet.",
+"theo tên tệp": "by file name",
+"Gói ranh bị hỏng (sai mã kiểm tra). Nạp lại gói dữ liệu riêng.": "The boundary package is damaged (checksum mismatch). Load the private data package again.",
+"plugin không kèm gói ranh": "the plugin has no boundary package",
+"không thấy thư mục ranh, dùng bộ đệm đã có": "boundary folder not found, using the existing cache",
+"không thấy thư mục ranh": "boundary folder not found",
+"; chưa có ranh": "; no boundaries yet",
+"< 1 năm": "< 1 year",
+"Điện thoại": "Phone",
+"Ngày vào nhóm": "Date joined",
+"Ngày ra nhóm": "Date left",
+"Lý do ra nhóm": "Reason for leaving",
+"Loại sở hữu / sử dụng": "Ownership / use type",
+"Sản phẩm chính": "Main products",
+"Mã chứng chỉ phụ": "Sub-certificate code",
+"Đã có đồng ý xử lý dữ liệu cá nhân": "Consent to personal data processing recorded",
+"Diện tích khai (ha)": "Declared area (ha)",
+"Số tham chiếu EUDR": "EUDR reference number",
+"Thành viên không có lô trên lớp": "Member with no lot on the layer",
+"Kiểm danh sách hoặc bổ sung lô": "Check the list or add lots",
+"Lô không ghép được với thành viên": "Lot not matched to a member",
+"Bổ sung thành viên hoặc sửa họ tên / CCCD trên lớp": "Add the member or fix the name / ID number on the layer",
+"Diện tích khai lệch diện tích lô": "Declared area differs from lot area",
+"Đối chiếu diện tích khai với diện tích đo": "Compare the declared area with the measured area",
+"CCCD và họ tên mâu thuẫn giữa danh sách và lớp": "ID number and name conflict between the list and the layer",
+"Xác minh giấy tờ, sửa bên sai": "Verify the documents, fix the wrong side",
+"Đã ra nhóm nhưng lớp còn lô": "Left the group but the layer still has lots",
+"Đưa lô ra khỏi lớp nhóm hoặc sửa ngày ra": "Remove the lots from the group layer or fix the leaving date",
+"Thiếu mục FSC 10.1 a (liên hệ, ngày vào, loại sở hữu, sản phẩm chính)": "FSC 10.1 a items missing (contact, date joined, ownership type, main products)",
+"Bổ sung danh sách": "Complete the list",
+"Thiếu khóa nhận diện (mã, CCCD, họ tên)": "No identifying key (code, ID number, name)",
+"Bổ sung ít nhất họ tên + năm sinh hoặc CCCD": "Add at least the name + birth year or the ID number",
+"Diện tích giấy chứng nhận nhỏ hơn diện tích lô": "Certificate area smaller than the lot area",
+"Đối chiếu GCN với ranh đo": "Compare the land-use certificate with the measured boundary",
+"Chưa ghi nhận đồng ý xử lý dữ liệu cá nhân": "No consent to personal data processing recorded",
+"Lấy và lưu đồng ý theo Luật 91/2025/QH15, NĐ 356/2025/NĐ-CP": "Obtain and keep the consent under Law 91/2025/QH15 and Decree 356/2025/NĐ-CP",
+"1–2 năm": "1–2 years",
+"3–4 năm": "3–4 years",
+"5–6 năm": "5–6 years",
+"7–8 năm": "7–8 years",
+"≥ 9 năm": "≥ 9 years",
+"(chưa rõ)": "(unknown)",
+"Thành viên": "Members",
+"Theo xã - thôn": "By commune - village",
+"Theo năm trồng - loài": "By planting year - species",
+"Biến động": "Changes",
+"Sai lệch": "Discrepancies",
+"Nhật ký": "Log",
+"Danh sách thành viên": "Member list",
+"Cập nhật lúc": "Updated at",
+"Số thành viên": "Number of members",
+"  đang tham gia": "  active",
+"  đã ra nhóm": "  left the group",
+"Tổng diện tích lô (ha, đo trên lớp)": "Total lot area (ha, measured on the layer)",
+"Diện tích bình quân / thành viên (ha)": "Average area / member (ha)",
+"Diện tích nhỏ nhất / trung vị / lớn nhất của thành viên (ha)": "Smallest / median / largest member area (ha)",
+"Lô chưa ghép được thành viên": "Lots not matched to a member",
+"Trạng thái sổ": "Register status",
+"Lưu giữ hồ sơ": "Record keeping",
+"FSC-STD-30-005 V2-1 khoản 10.2: lưu hồ sơ thành viên tối thiểu 5 năm": "FSC-STD-30-005 V2-1 clause 10.2: keep member records for at least 5 years",
+"Nguồn đối chiếu FSC": "FSC reference",
+"FSC-STD-30-005 V2-1 khoản 10.1 a: tên, liên hệ, ngày vào / ra và lý do, số lượng và diện tích đơn vị quản lý, vị trí, loại sở hữu, sản phẩm chính, mã chứng chỉ phụ": "FSC-STD-30-005 V2-1 clause 10.1 a: name, contact, dates joined / left and reason, number and area of management units, location, ownership type, main products, sub-certificate code",
+"Mã TV": "Member code",
+"Diện tích đo (ha)": "Measured area (ha)",
+"Diện tích ghi (ha)": "Recorded area (ha)",
+"X (hệ lớp)": "X (layer CRS)",
+"Y (hệ lớp)": "Y (layer CRS)",
+"Sổ nhóm": "Group register",
+"Số CCCD hoặc họ tên trên lớp khác danh sách thành viên": "ID number or name on the layer differs from the member list",
+"Không tìm được thành viên theo mã / CCCD / họ tên + năm sinh": "No member found by code / ID number / name + birth year",
+"Chưa có cột / giá trị “Đã có đồng ý” trong danh sách": "No “Consent given” column / value in the list",
+"(gom từ thuộc tính lớp lô)": "(gathered from the lot layer attributes)",
+"Sổ chứa dữ liệu cá nhân (Luật 91/2025/QH15): chỉ dùng nội bộ nhóm; gửi ra ngoài dùng “Xuất bản chia sẻ”. CCCD ": "The register contains personal data (Law 91/2025/QH15): for internal group use only; to send it out use “Publish shared copy”. ID number ",
+"Đã ra": "Left",
+"Đang tham gia": "Active",
+"Ngày ra": "Date left",
+"Lý do ra": "Reason left",
+"Kinh độ tâm": "Centre longitude",
+"Vĩ độ tâm": "Centre latitude",
+"Loại sở hữu": "Ownership type",
+"Đồng ý xử lý DLCN": "Personal data consent",
+"Nhóm tuổi": "Age group",
+"Loại biến động": "Change type",
+"Trường đổi": "Fields changed",
+"Mã nguyên nhân": "Cause code",
+"Nguyên nhân": "Cause",
+"Duyệt lúc": "Approved at",
+"Cách xử lý": "How to fix",
+"Thiếu cả mã thành viên, CCCD và họ tên": "Member code, ID number and name all missing",
+"Có trong danh sách nhưng không có lô nào trên lớp": "In the list but has no lot on the layer",
+"ngày vào": "date joined",
+"loại sở hữu": "ownership type",
+"sản phẩm chính": "main products",
+"Khớp, không sai lệch": "Matches, no discrepancy",
+"Có sai lệch cần xem": "Discrepancies to review",
+"Có sai lệch nghiêm trọng": "Serious discrepancies",
+"in đủ": "printed in full",
+"đã che, chỉ còn 4 số cuối": "masked, only the last 4 digits",
+"(chưa có biến động đã chốt)": "(no approved changes yet)",
+"Thiếu: ": "Missing: ",
+"Cục Kiểm lâm — Sổ tay hướng dẫn kỹ thuật kiểm kê rừng (bảng trường dữ liệu lô); malr3 khớp TCVN 11565:2016": "Vietnam Forest Protection Department — Forest inventory technical handbook (lot data field table); malr3 matches TCVN 11565:2016",
+"Tình trạng thành rừng": "Forest establishment status",
+"Điều kiện lập địa": "Site condition",
+"Loại rừng theo mục đích sử dụng": "Forest type by use purpose",
+"Mục đích sử dụng (mã)": "Use purpose (code)",
+"Mục đích sử dụng (ký hiệu)": "Use purpose (symbol)",
+"Đối tượng sử dụng": "User / owner type",
+"Tình trạng tranh chấp": "Dispute status",
+"Tình trạng quyền sử dụng đất": "Land-use right status",
+"Tình trạng khoán": "Contracting status",
+"Tình trạng quy hoạch": "Planning status",
+"Tình trạng nguyên sinh": "Primary forest status",
+"Diện tích chưa có rừng": "Area without forest",
+"Trồng trên đất chưa có rừng": "Planted on land without forest",
+"Trồng trên đất đã có rừng": "Planted on land with forest",
+"Tái sinh chồi từ rừng trồng": "Coppice regeneration from plantation",
+"Đã thành rừng": "Established as forest",
+"Chưa thành rừng": "Not yet established as forest",
+"Núi đất (NDAT)": "Earth mountain (NDAT)",
+"Núi đá (NDA)": "Limestone mountain (NDA)",
+"Ngập mặn (NM)": "Mangrove / saline (NM)",
+"Ngập phèn (NP)": "Acid sulphate flooded (NP)",
+"Ngập ngọt (NG)": "Freshwater flooded (NG)",
+"Bãi cát (CAT)": "Sandy land (CAT)",
+"Phòng hộ": "Protection",
+"Đặc dụng": "Special-use",
+"Sản xuất": "Production",
+"Rừng sử dụng cho mục đích khác": "Forest used for other purposes",
+"Vườn quốc gia (VQG)": "National park (VQG)",
+"Khu dự trữ thiên nhiên (DTTN)": "Nature reserve (DTTN)",
+"Khu bảo tồn loài - sinh cảnh (BTSC)": "Species - habitat conservation area (BTSC)",
+"Khu bảo vệ cảnh quan (BVCQ)": "Landscape protection area (BVCQ)",
+"Khu rừng nghiên cứu, thực nghiệm khoa học (NCKH)": "Scientific research and experiment forest (NCKH)",
+"Vườn thực vật quốc gia (TVQG)": "National botanical garden (TVQG)",
+"Rừng giống quốc gia (RGQG)": "National seed forest (RGQG)",
+"Rừng phòng hộ đầu nguồn (PHDN)": "Watershed protection forest (PHDN)",
+"Rừng bảo vệ nguồn nước của cộng đồng dân cư (BVNN)": "Community water-source protection forest (BVNN)",
+"Phòng hộ biên giới (PHBG)": "Border protection (PHBG)",
+"Rừng phòng hộ chắn gió, chắn cát (PHCC)": "Wind and sand break protection forest (PHCC)",
+"Rừng phòng hộ chắn sóng, lấn biển (PHCS)": "Wave break and land reclamation protection forest (PHCS)",
+"Rừng sản xuất gỗ lớn (SXGL)": "Large-timber production forest (SXGL)",
+"Rừng sản xuất gỗ nhỏ (SXGN)": "Small-timber production forest (SXGN)",
+"Rừng sản xuất khác (SXK)": "Other production forest (SXK)",
+"Rừng sử dụng cho mục đích khác (MĐK)": "Forest used for other purposes (MĐK)",
+"Vườn quốc gia": "National park",
+"Khu dự trữ thiên nhiên": "Nature reserve",
+"Khu bảo tồn loài - sinh cảnh": "Species - habitat conservation area",
+"Khu bảo vệ cảnh quan": "Landscape protection area",
+"Khu rừng nghiên cứu, thực nghiệm khoa học": "Scientific research and experiment forest",
+"Vườn thực vật quốc gia": "National botanical garden",
+"Rừng giống quốc gia": "National seed forest",
+"Rừng phòng hộ đầu nguồn": "Watershed protection forest",
+"Rừng bảo vệ nguồn nước của cộng đồng dân cư": "Community water-source protection forest",
+"Phòng hộ biên giới": "Border protection",
+"Rừng phòng hộ chắn gió, chắn cát": "Wind and sand break protection forest",
+"Rừng phòng hộ chắn sóng, lấn biển": "Wave break and land reclamation protection forest",
+"Rừng sản xuất gỗ lớn": "Large-timber production forest",
+"Rừng sản xuất gỗ nhỏ": "Small-timber production forest",
+"Rừng sản xuất khác": "Other production forest",
+"MĐK": "MĐK",
+"Ban quản lý rừng đặc dụng": "Special-use forest management board",
+"Ban quản lý rừng phòng hộ": "Protection forest management board",
+"Tổ chức kinh tế": "Economic organisation",
+"Lực lượng vũ trang (công an)": "Armed forces (police)",
+"Lực lượng vũ trang (quân đội)": "Armed forces (army)",
+"Tổ chức KH, CN, GDĐT và DN": "Science, technology, education organisations and enterprises",
+"Hộ gia đình, cá nhân trong nước": "Domestic households and individuals",
+"Cộng đồng dân cư": "Local community",
+"Doanh nghiệp đầu tư nước ngoài": "Foreign-invested enterprise",
+"UBND xã": "Commune People's Committee",
+"Không tranh chấp": "No dispute",
+"Giấy chứng nhận quyền sử dụng đất": "Land-use right certificate",
+"Quyết định": "Decision",
+"Giấy tờ khác": "Other papers",
+"Không có giấy tờ": "No papers",
+"Nhận khoán": "Contracted",
+"Không nhận khoán": "Not contracted",
+"Trong quy hoạch 3 loại rừng": "Within the 3-forest-type plan",
+"Ngoài quy hoạch 3 loại rừng": "Outside the 3-forest-type plan",
+"Rừng nguyên sinh": "Primary forest",
+"Không phải rừng nguyên sinh": "Not primary forest",
+"tính từ hình của mỗi lô": "computed from each lot's shape",
+"lần nhập trước": "previous entry",
+"loài hay gặp (gợi ý chung)": "common species (general suggestion)",
+"theo khoảnh của từng lô; lô đã có mã giữ nguyên": "by each lot's sub-compartment; lots that already have a code are kept",
+"tên xã cũ trước sáp nhập (dữ liệu đang dùng)": "old commune name before the merger (data in use)",
+" — chủ trùng tên, xem kỹ": " — owners with the same name, check carefully",
+"bên cạnh": "next to it",
+"TK": "Cpt",
+"K": "Subcpt",
+"chuỗi không ghi được bằng TCVN3": "string cannot be written in TCVN3",
+"Rừng tự nhiên": "Natural forest",
+"Không hỏi lại với lớp cùng cấu trúc (hỏi lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn)": "Do not ask again for layers with the same structure (to ask again: Settings ▸ Coordinates · Field photos · Snapping · Selected features)",
+"Đã tắt đề nghị gắn nhãn khi thêm lớp. Bật lại: Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn.": "Label offers when adding layers are off. To turn them back on: Settings ▸ Coordinates · Field photos · Snapping · Selected features.",
+"Gắn ngay; từ nay lớp lô / thửa / ranh / OTC mới thêm tự gắn nhãn, không hỏi (tắt ở Cài đặt ▸ Tọa độ · Ảnh thực địa · Bắt điểm · Đối tượng đang chọn)": "Add now; from now on new lot / parcel / boundary / sample plot layers get labels automatically, without asking (turn off in Settings ▸ Coordinates · Field photos · Snapping · Selected features)",
+"có trường năm trồng và loài cây": "has planting year and species fields",
+"Số lượng": "Count",
+"Trang tính": "Worksheet",
+"Dung sai bắt điểm": "Snap tolerance",
+"Cam tươi": "Bright orange",
+"Cam đậm": "Dark orange",
+"Chu vi / chiều dài": "Perimeter / length",
+"Gom nhóm theo": "Grouped by",
+"Đã xong": "Done",
+"Bảng": "Table",
+"Gần hơn": "Closer",
+"Xa hơn": "Farther",
+"DT cũ (ha)": "Old area (ha)",
+"DT mới (ha)": "New area (ha)",
+"Kiểu tô đối tượng đang chọn": "Selection style",
+"Màu tô đối tượng đang chọn": "Selection fill colour"
 },
 "lang": "en",
 "mau": [
@@ -3146,10 +3525,6 @@
 [
 "cùng kinh tuyến trục với lớp “{0}” đang mở",
 "same central meridian as the open layer “{0}”"
-],
-[
-"giá trị: {0}% bắt đầu “Xã / Phường / Thị trấn”",
-"values: {0}% start with “Commune / Ward / Town”"
 ],
 [
 "giá trị: {0}% là họ tên / hộ / tổ chức",
@@ -6170,6 +6545,254 @@
 [
 "Lớp “{0}” không có trường nào để tô theo.",
 "Layer “{0}” has no field to color by."
+],
+[
+" <b style='color:#b71c1c'>Chưa sửa cấu trúc được: {0}.</b>",
+" <b style='color:#b71c1c'>Could not change the structure: {0}.</b>"
+],
+[
+" ở “{0}”",
+" in “{0}”"
+],
+[
+"<dữ liệu nhị phân {0} byte>",
+"<binary data {0} bytes>"
+],
+[
+"bảng còn {0} dòng nhưng danh sách cột «{1}» rỗng (nguồn {2})",
+"the table still has {0} rows but the value list of column «{1}» is empty (source {2})"
+],
+[
+" — {0} lớp.",
+" — {0} layers."
+],
+[
+"Đối tượng đang chọn: tô màu, độ đục {0} %",
+"Selected features: filled, opacity {0} %"
+],
+[
+"Nạp từ thư mục {0}: {1} · {2}",
+"Loaded from folder {0}: {1} · {2}"
+],
+[
+"{0} xã: {1} ({2})",
+"{0} communes: {1} ({2})"
+],
+[
+"Gói dữ liệu riêng: {0}{1}",
+"Private data package: {0}{1}"
+],
+[
+"{0} tỉnh: {1}",
+"{0} provinces: {1}"
+],
+[
+" · dữ liệu {0}/{1}/{2}",
+" · data {0}/{1}/{2}"
+],
+[
+"Ranh xã / tỉnh: {0}",
+"Commune / province boundaries: {0}"
+],
+[
+"Chưa chuẩn bị được ranh xã / tỉnh: {0}",
+"Could not prepare commune / province boundaries: {0}"
+],
+[
+"Đã nạp ranh từ thư mục: {0} ({1} giây). Plugin giữ bản này trong hồ sơ QGIS; thư mục gốc không cần nữa.",
+"Loaded boundaries from folder: {0} ({1} s). The plugin keeps this copy in the QGIS profile; the original folder is no longer needed."
+],
+[
+"Tên xã của vùng: {0}",
+"Commune name of the area: {0}"
+],
+[
+"Ranh xã / tỉnh đã sẵn sàng: {0}. Tìm xã ngay trong khung Ảnh vệ tinh.",
+"Commune / province boundaries ready: {0}. Find a commune right in the Satellite image panel."
+],
+[
+"Ranh xã / tỉnh: {0}.",
+"Commune / province boundaries: {0}."
+],
+[
+"Màu tô sáng: màu đã chọn ({0})",
+"Highlight colour: chosen colour ({0})"
+],
+[
+"<span style='color:#b71c1c'>Không tính được: {0}</span>",
+"<span style='color:#b71c1c'>Could not compute: {0}</span>"
+],
+[
+"Ẩn thanh nhanh (bật lại: menu {0} ▸ Lớp bản đồ ▸ Thanh nhanh trên bản đồ)",
+"Hide the quick bar (turn it back on: {0} menu ▸ Map layers ▸ Quick bar on the map)"
+],
+[
+"<h1>{0}</h1><p>{1} ảnh, {2} nhóm. Lập {3} bằng Forest and Parcel Toolkit.</p>",
+"<h1>{0}</h1><p>{1} photos, {2} groups. Made {3} with Forest and Parcel Toolkit.</p>"
+],
+[
+"{0} · lập {1} · {2} MB",
+"{0} · built {1} · {2} MB"
+],
+[
+"Không thấy tệp ranh tỉnh / xã nào (GeoJSON, GeoPackage, Shapefile, FlatGeobuf) trong thư mục {0}",
+"No province / commune boundary file (GeoJSON, GeoPackage, Shapefile, FlatGeobuf) in folder {0}"
+],
+[
+"Không tạo được tệp bộ đệm {0}",
+"Could not create the cache file {0}"
+],
+[
+"mã {0}",
+"code {0}"
+],
+[
+"Đọc ranh {0}: {1}",
+"Reading boundaries {0}: {1}"
+],
+[
+"Gói ranh trong plugin không đủ đơn vị ({0} ≠ {1}). Cài lại plugin.",
+"The boundary package in the plugin is incomplete ({0} ≠ {1}). Reinstall the plugin."
+],
+[
+"{0} tỉnh",
+"{0} provinces"
+],
+[
+"gồm {0}",
+"including {0}"
+],
+[
+"Không mở được {0}",
+"Could not open {0}"
+],
+[
+"{0} xã / phường / đặc khu",
+"{0} communes / wards / special zones"
+],
+[
+"(ẩn danh {0})",
+"(anonymous {0})"
+],
+[
+"dòng {0}",
+"row {0}"
+],
+[
+"{0} thành viên",
+"{0} members"
+],
+[
+"Đã ra nhóm nhưng lớp còn {0} lô",
+"Left the group but the layer still has {0} lots"
+],
+[
+"GCN {0} ha < lô {1} ha",
+"Certificate {0} ha < lot {1} ha"
+],
+[
+"Khai {0} ha, lô đo {1} ha",
+"Declared {0} ha, lot measured {1} ha"
+],
+[
+"mọi lô trong lớp ({0} lô)",
+"all lots in the layer ({0} lots)"
+],
+[
+"Tính riêng cho từng lô ({0} lô)",
+"Computed for each lot ({0} lots)"
+],
+[
+"{0}/{1} lô {2}",
+"{0}/{1} lots {2}"
+],
+[
+"Tỉnh {0}",
+"Province {0}"
+],
+[
+"Đánh số tiếp theo cho {0} lô chưa có số (trên → dưới, trái → phải)",
+"Number next for {0} lots without a number (top → bottom, left → right)"
+],
+[
+"như {0} lô khác của chủ này",
+"like {0} other lots of this owner"
+],
+[
+"chú giải · {0} lô",
+"legend · {0} lots"
+],
+[
+"Theo vị trí từng lô ({0} {1})",
+"By the location of each lot ({0} {1})"
+],
+[
+"Theo lớp khác cho từng lô ({0} giá trị)",
+"From another layer for each lot ({0} values)"
+],
+[
+"Xã {0}",
+"Commune {0}"
+],
+[
+"ký tự «{0}» không có trong bảng mã TCVN3",
+"character «{0}» is not in the TCVN3 code table"
+],
+[
+"ký tự «{0}» không ghi được bằng bảng mã {1} của lớp",
+"character «{0}» cannot be written with the layer’s {1} code table"
+],
+[
+"giá trị: {0}% là tên cấp xã (Xã, Phường, Desa, Barangay, Tambon…)",
+"values: {0}% are commune-level names (Xã, Phường, Desa, Barangay, Tambon…)"
+],
+[
+"giá trị: {0}% là tên cấp huyện (Huyện, Quận, Kecamatan, Amphoe…)",
+"values: {0}% are district-level names (Huyện, Quận, Kecamatan, Amphoe…)"
+],
+[
+"giá trị: {0}% là tên cấp tỉnh (Tỉnh, Provinsi, Changwat…)",
+"values: {0}% are province-level names (Tỉnh, Provinsi, Changwat…)"
+],
+[
+"theo {0} = {1} ({2}/{3} lô)",
+"based on {0} = {1} ({2}/{3} lots)"
+],
+[
+"{0} ({1}% diện tích lô)",
+"{0} ({1}% of the lot area)"
+],
+[
+"Đối tượng đang chọn: tô màu, độ đục {0} % — {1} lớp.",
+"Selected features: filled, opacity {0} % — layers: {1}."
+],
+[
+"Đối tượng đang chọn: trong suốt, chỉ viền nổi — {0} lớp.",
+"Selected features: transparent, bold outline only — layers: {0}."
+],
+[
+"khoảng {0}–{1}; giá trị lúc mở hộp: {2}.",
+"range {0}–{1}; value when the dialog opened: {2}."
+],
+[
+"{0}: khoảng {1}–{2}; giá trị lúc mở hộp: {3}.",
+"{0}: range {1}–{2}; value when the dialog opened: {3}."
+],
+[
+"khoảng {0}–{1} ({2} = “{3}”); giá trị lúc mở hộp: {4}.",
+"range {0}–{1} ({2} = “{3}”); value when the dialog opened: {4}."
+],
+[
+"{0}: khoảng {1}–{2} ({3} = “{4}”); giá trị lúc mở hộp: {5}.",
+"{0}: range {1}–{2} ({3} = “{4}”); value when the dialog opened: {5}."
+],
+[
+"“{0}” theo {1}, {2} nhóm{3}",
+"“{0}” by {1}, {2} groups{3}"
+],
+[
+"Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
+"Colored {0}. Old style: right-click the layer ▸ Styles ▸ “{1}”. Change how layers are colored: Settings ▸ Map layers."
 ]
 ]
 }

@@ -1,37 +1,163 @@
 {
- "ghi_chu": "Mã loại đất loại rừng (ldlr) của CSDL kiểm kê rừng — nhóm dùng cho Giám sát biến động rừng: TN rừng tự nhiên, RT rừng trồng, CCR đất lâm nghiệp chưa có rừng, KHAC ngoài lâm nghiệp / không có rừng. 'xac_minh': false = nghĩa của mã chưa đối chiếu được bảng thuộc tính gốc (theo gói Giám sát biến động rừng v1.0.0 và danh mục kiểm kê 2016 Quảng Ninh). Anh sửa / thêm mã ở tệp này (không cần sửa mã). Mã không có ở đây được đoán theo ký hiệu trạng thái (bangchung/official.classify).",
- "nguon": "Gói Giám sát biến động rừng v1.0.0 (Tín Đông) — CSDL kiểm kê rừng 2016 tỉnh Quảng Ninh; bảng thuộc tính bản đồ rừng 2017 Quảng Ninh – Thanh Hóa",
+ "ghi_chu": "Mã loại đất loại rừng (ldlr) của CSDL kiểm kê rừng, xếp theo nhóm: TN rừng tự nhiên, RT rừng trồng, CCR đất lâm nghiệp chưa có rừng, KHAC ngoài lâm nghiệp / không có rừng. 'xac_minh': false = nghĩa của mã chưa đối chiếu được với bảng thuộc tính gốc (danh mục kiểm kê 2016 Quảng Ninh). Có thể sửa / thêm mã ở tệp này mà không cần sửa mã nguồn. Mã không có ở đây được đoán theo ký hiệu trạng thái.",
+ "nguon": "CSDL kiểm kê rừng 2016 tỉnh Quảng Ninh; bảng thuộc tính bản đồ rừng 2017 Quảng Ninh – Thanh Hóa",
  "ngay_tra": "2026-12-07",
- "nhom": {"TN": "Rừng tự nhiên", "RT": "Rừng trồng", "CCR": "Đất lâm nghiệp chưa có rừng", "KHAC": "Ngoài lâm nghiệp, không có rừng"},
- "mau": {"TN": "#1b7837", "RT": "#7fbc41", "CCR": "#e6c35c", "KHAC": "#d9d9d9"},
+ "nhom": {
+  "TN": "Rừng tự nhiên",
+  "RT": "Rừng trồng",
+  "CCR": "Đất lâm nghiệp chưa có rừng",
+  "KHAC": "Ngoài lâm nghiệp, không có rừng"
+ },
+ "mau": {
+  "TN": "#1b7837",
+  "RT": "#7fbc41",
+  "CCR": "#e6c35c",
+  "KHAC": "#d9d9d9"
+ },
  "ma": {
-  "TXG": {"ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh giàu", "nhom": "TN", "xac_minh": true},
-  "TXB": {"ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh trung bình", "nhom": "TN", "xac_minh": true},
-  "TXN": {"ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh nghèo", "nhom": "TN", "xac_minh": true},
-  "TXK": {"ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh nghèo kiệt", "nhom": "TN", "xac_minh": true},
-  "TXP": {"ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh phục hồi", "nhom": "TN", "xac_minh": true},
-  "RNMP": {"ten": "Rừng gỗ tự nhiên ngập mặn phục hồi", "nhom": "TN", "xac_minh": false},
-  "HG1": {"ten": "Rừng hỗn giao gỗ – tre nứa tự nhiên núi đất (gỗ là chính)", "nhom": "TN", "xac_minh": true},
-  "HG2": {"ten": "Rừng hỗn giao tre nứa – gỗ tự nhiên núi đất (tre nứa là chính)", "nhom": "TN", "xac_minh": true},
-  "TLU": {"ten": "Rừng tre / luồng tự nhiên núi đất", "nhom": "TN", "xac_minh": false},
-  "NUA": {"ten": "Rừng nứa tự nhiên núi đất", "nhom": "TN", "xac_minh": true},
-  "TNK": {"ten": "Rừng tre nứa khác tự nhiên núi đất", "nhom": "TN", "xac_minh": true},
-  "RTG": {"ten": "Rừng gỗ trồng núi đất", "nhom": "RT", "xac_minh": true, "chu_ky": true},
-  "RTK": {"ten": "Rừng trồng khác núi đất", "nhom": "RT", "xac_minh": true, "chu_ky": true},
-  "RTM": {"ten": "Rừng gỗ trồng ngập mặn", "nhom": "RT", "xac_minh": false},
-  "RTC": {"ten": "Rừng gỗ trồng đất cát", "nhom": "RT", "xac_minh": false, "chu_ky": true},
-  "RTTN": {"ten": "Rừng tre nứa trồng núi đất", "nhom": "RT", "xac_minh": true, "chu_ky": true},
-  "DTR": {"ten": "Đất đã trồng rừng trên núi đất (chưa thành rừng)", "nhom": "CCR", "xac_minh": true},
-  "DTRM": {"ten": "Đất đã trồng rừng trên đất ngập mặn (chưa thành rừng)", "nhom": "CCR", "xac_minh": false},
-  "DT1": {"ten": "Đất trống núi đất (không có cây gỗ tái sinh)", "nhom": "CCR", "xac_minh": true},
-  "DT1D": {"ten": "Đất trống núi đá", "nhom": "CCR", "xac_minh": true},
-  "DT1M": {"ten": "Đất trống ngập mặn", "nhom": "CCR", "xac_minh": true},
-  "DT2": {"ten": "Đất có cây gỗ tái sinh núi đất", "nhom": "CCR", "xac_minh": true},
-  "DT2D": {"ten": "Đất có cây gỗ tái sinh núi đá", "nhom": "CCR", "xac_minh": false},
-  "DT2M": {"ten": "Đất có cây gỗ tái sinh ngập mặn", "nhom": "CCR", "xac_minh": true},
-  "BC1": {"ten": "Bãi cát", "nhom": "CCR", "xac_minh": true},
-  "NL": {"ten": "Đất nông nghiệp trong lâm nghiệp (không có rừng)", "nhom": "KHAC", "xac_minh": false},
-  "MN": {"ten": "Mặt nước", "nhom": "KHAC", "xac_minh": true},
-  "DKH": {"ten": "Đất khác (dân cư, giao thông, khai khoáng…)", "nhom": "KHAC", "xac_minh": true}
+  "TXG": {
+   "ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh giàu",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "TXB": {
+   "ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh trung bình",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "TXN": {
+   "ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh nghèo",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "TXK": {
+   "ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh nghèo kiệt",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "TXP": {
+   "ten": "Rừng gỗ tự nhiên núi đất lá rộng thường xanh phục hồi",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "RNMP": {
+   "ten": "Rừng gỗ tự nhiên ngập mặn phục hồi",
+   "nhom": "TN",
+   "xac_minh": false
+  },
+  "HG1": {
+   "ten": "Rừng hỗn giao gỗ – tre nứa tự nhiên núi đất (gỗ là chính)",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "HG2": {
+   "ten": "Rừng hỗn giao tre nứa – gỗ tự nhiên núi đất (tre nứa là chính)",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "TLU": {
+   "ten": "Rừng tre / luồng tự nhiên núi đất",
+   "nhom": "TN",
+   "xac_minh": false
+  },
+  "NUA": {
+   "ten": "Rừng nứa tự nhiên núi đất",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "TNK": {
+   "ten": "Rừng tre nứa khác tự nhiên núi đất",
+   "nhom": "TN",
+   "xac_minh": true
+  },
+  "RTG": {
+   "ten": "Rừng gỗ trồng núi đất",
+   "nhom": "RT",
+   "xac_minh": true,
+   "chu_ky": true
+  },
+  "RTK": {
+   "ten": "Rừng trồng khác núi đất",
+   "nhom": "RT",
+   "xac_minh": true,
+   "chu_ky": true
+  },
+  "RTM": {
+   "ten": "Rừng gỗ trồng ngập mặn",
+   "nhom": "RT",
+   "xac_minh": false
+  },
+  "RTC": {
+   "ten": "Rừng gỗ trồng đất cát",
+   "nhom": "RT",
+   "xac_minh": false,
+   "chu_ky": true
+  },
+  "RTTN": {
+   "ten": "Rừng tre nứa trồng núi đất",
+   "nhom": "RT",
+   "xac_minh": true,
+   "chu_ky": true
+  },
+  "DTR": {
+   "ten": "Đất đã trồng rừng trên núi đất (chưa thành rừng)",
+   "nhom": "CCR",
+   "xac_minh": true
+  },
+  "DTRM": {
+   "ten": "Đất đã trồng rừng trên đất ngập mặn (chưa thành rừng)",
+   "nhom": "CCR",
+   "xac_minh": false
+  },
+  "DT1": {
+   "ten": "Đất trống núi đất (không có cây gỗ tái sinh)",
+   "nhom": "CCR",
+   "xac_minh": true
+  },
+  "DT1D": {
+   "ten": "Đất trống núi đá",
+   "nhom": "CCR",
+   "xac_minh": true
+  },
+  "DT1M": {
+   "ten": "Đất trống ngập mặn",
+   "nhom": "CCR",
+   "xac_minh": true
+  },
+  "DT2": {
+   "ten": "Đất có cây gỗ tái sinh núi đất",
+   "nhom": "CCR",
+   "xac_minh": true
+  },
+  "DT2D": {
+   "ten": "Đất có cây gỗ tái sinh núi đá",
+   "nhom": "CCR",
+   "xac_minh": false
+  },
+  "DT2M": {
+   "ten": "Đất có cây gỗ tái sinh ngập mặn",
+   "nhom": "CCR",
+   "xac_minh": true
+  },
+  "BC1": {
+   "ten": "Bãi cát",
+   "nhom": "CCR",
+   "xac_minh": true
+  },
+  "NL": {
+   "ten": "Đất nông nghiệp trong lâm nghiệp (không có rừng)",
+   "nhom": "KHAC",
+   "xac_minh": false
+  },
+  "MN": {
+   "ten": "Mặt nước",
+   "nhom": "KHAC",
+   "xac_minh": true
+  },
+  "DKH": {
+   "ten": "Đất khác (dân cư, giao thông, khai khoáng…)",
+   "nhom": "KHAC",
+   "xac_minh": true
+  }
  }
 }

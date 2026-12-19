@@ -161,7 +161,7 @@ def save_zoom_options(**kw) -> None:
 MARK_STYLES = ("outline", "fill", "hatch")  # viền đậm | viền đậm + tô nhạt | gạch chéo
 
 
-MARK_COLORS = (("#ff1744", "Đỏ"), ("#ff9100", "Cam"), ("#d500f9", "Tím hồng"), ("#00e5ff", "Xanh lơ"),
+MARK_COLORS = (("#ff1744", "Đỏ"), ("#ff9100", "Cam tươi"), ("#d500f9", "Tím hồng"), ("#00e5ff", "Xanh lơ"),
                ("#ffffff", "Trắng"))
 
 
@@ -491,8 +491,33 @@ OPT_DEFAULTS = {
     "ph_dir": "",
     "ph_tz": 7.0,
     "snap_tip": True,
+    "snap_glow": True,
+    "snap_glow_color": "auto",
     "snap_check_edit": True,
     "snap_last": "",
+    "sel_mode": "qgis",
+    "sel_opacity": 35,
+    "sel_last_opacity": 35,
+    "sel_width": 0.8,
+    "sel_auto": True,
+    "sel_color": "#FF00FF",
+    "info_on_select": True,
+    "qb_on": True,
+    "qb_pos": "tl",
+    "qb_collapsed": False,
+    "qb_goto_sys": "auto",
+    "qb_pin": "pin",
+    "qb_show_goto": True,
+    "qb_show_find": True,
+    "qb_goto_input": "auto",
+    "qb_goto_ktt": "auto",
+    "qb_goto_utm": "auto",
+    "qb_goto_crs": "",
+    "qb_goto_scale": 5000,
+    "qb_hist_on": True,
+    "qb_find_scope": "visible",
+    "qb_find_max": 8,
+    "qb_find_select": False,
     "ui_lang": "auto",
     "lp_on": True,
     "lp_hover": True,
@@ -512,9 +537,27 @@ OPT_DEFAULTS = {
 }
 
 
+# mặc định theo ngôn ngữ giao diện (khi người dùng chưa tự đặt): số tọa độ viết dấu phẩy thập phân hay không
+DYNAMIC_DEFAULTS = {"coord_vn_num": lambda: _lang_comma()}
+
+
+def _lang_comma() -> bool:
+    try:
+        from . import i18n as I18N
+
+        return I18N.comma_decimal()
+    except Exception as e:  # noqa: BLE001
+        _log_note("settings:_lang_comma", e)
+        return True
+
+
 def opt(name: str):
     """Giá trị cài đặt 1.14.0 theo kiểu của giá trị mặc định."""
     d = OPT_DEFAULTS[name]
+    if name in DYNAMIC_DEFAULTS:
+        v = get(name, None)
+        if v is None or v == "":
+            return DYNAMIC_DEFAULTS[name]()
     if isinstance(d, bool):
         return get_bool(name, d)
     if isinstance(d, int):

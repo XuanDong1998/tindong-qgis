@@ -17,10 +17,12 @@ _TM = ("tmerc", "utm", "etmerc")
 
 
 def _meters(crs) -> bool:
+    """Đơn vị của hệ tọa độ là mét. So theo mã đơn vị ("meters"), không theo tên hiển thị: tên hiển thị đổi theo
+    ngôn ngữ của QGIS ("mét", "mètres", "米"…)."""
     from qgis.core import QgsUnitTypes
 
     try:
-        return QgsUnitTypes.toString(crs.mapUnits()).lower().startswith("met")
+        return QgsUnitTypes.encodeUnit(crs.mapUnits()) == "meters"
     except Exception:  # im lặng có chủ ý: hệ tọa độ lạ không hỏi được đơn vị thì coi như không phải mét
         return False
 

@@ -53,6 +53,22 @@ class SnapTip(QObject):
         self.on = False
         self._codes: dict = {}
         self.last_text = ""
+        self.want_tip = True
+        self.want_glow = False
+        self.glow = None                 # ui/snap_glow.SnapGlow: tô sáng cạnh / đỉnh đang bắt
+
+    def configure(self, tip: bool, glow: bool) -> None:
+        """Bật / tắt riêng gợi ý chữ cạnh con trỏ và tô sáng chỗ bắt điểm (cùng một lần tính bắt điểm)."""
+        self.want_tip, self.want_glow = bool(tip), bool(glow)
+        if self.want_tip or self.want_glow:
+            self.start()
+        else:
+            self.stop()
+        if not self.want_tip and self.label is not None:
+            self.label.hide()
+        if not self.want_glow and self.glow is not None:
+            self.glow.clear()
+            self.glow = None
 
     def start(self):
         if self.on or self.canvas is None:
@@ -82,11 +98,17 @@ class SnapTip(QObject):
         if self.label is not None:
             self.label.deleteLater()
             self.label = None
+        if self.glow is not None:
+            self.glow.clear()
+            self.glow = None
         self.on = False
 
     def eventFilter(self, obj, e):  # noqa: N802
-        if e.type() == QEvent.Type.Leave and self.label is not None:
-            self.label.hide()
+        if e.type() == QEvent.Type.Leave:
+            if self.label is not None:
+                self.label.hide()
+            if self.glow is not None:
+                self.glow.hide()
         return False
 
     def _moved(self, pt):
@@ -113,19 +135,27 @@ class SnapTip(QObject):
         v = next((f[n] for n in chain if L.is_filled(f[n])), None)
         return f"lô {v}" if v is not None else ""
 
-    def text_at(self, pt) -> str:
+    def _match(self, pt):
+        """Kết quả bắt điểm tại pt khi đang vẽ / sửa và bắt điểm đang bật; None nếu không bắt được gì."""
         tool = self.canvas.mapTool()
         if tool is None or not (_is_edit_tool(tool) or getattr(tool, "td_snap", False)):
-            return ""
+            return None
         cfg = QgsProject.instance().snappingConfig()
         if not cfg.enabled():
-            return ""
+            return None
         utils = self.canvas.snappingUtils()
         if utils is None:
-            return ""
+            return None
         m = utils.snapToMap(pt)
-        if not m.isValid():
-            return ""
+        return m if m.isValid() else None
+
+    def text_at(self, pt) -> str:
+        m = self._match(pt)
+        return self._text_of(m) if m is not None else ""
+
+    def _text_of(self, m) -> str:
+        cfg = QgsProject.instance().snappingConfig()
+        utils = self.canvas.snappingUtils()
         txt = SN.match_text(m, self._code_of)
         # đỉnh trùng ở lớp khác đang được bắt
         others = []
@@ -148,10 +178,23 @@ class SnapTip(QObject):
         return txt
 
     def _update(self):
-        if self.label is None or self._pt is None:
+        if self._pt is None:
             return
         try:
-            txt = self.text_at(self._pt)
+            m = self._match(self._pt)
+        except Exception as _td_e:  # noqa: BLE001
+            _log_note("ui.snap_ui:SnapTip._update/match", _td_e)
+            m = None
+        if self.want_glow:
+            if self.glow is None:
+                from .snap_glow import SnapGlow
+
+                self.glow = SnapGlow(self.canvas)
+            self.glow.show_match(m)
+        if self.label is None or not self.want_tip:
+            return
+        try:
+            txt = self._text_of(m) if m is not None else ""
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.snap_ui:SnapTip._update", _td_e)
             txt = ""
@@ -263,8 +306,7 @@ class SnapManager(QObject):
 
     # ---- vòng đời
     def start(self):
-        if S.opt("snap_tip"):
-            self.tip.start()
+        self.tip.configure(S.opt("snap_tip"), S.opt("snap_glow"))
         p = QgsProject.instance()
         p.layersAdded.connect(self._added)
         self._added(list(p.mapLayers().values()))
@@ -371,10 +413,30 @@ class SnapManager(QObject):
 
     def toggle_tip(self, on: bool):
         S.set_opt("snap_tip", bool(on))
-        if on:
-            self.tip.start()
-        else:
-            self.tip.stop()
+        self.tip.configure(bool(on), S.opt("snap_glow"))
+
+    def toggle_glow(self, on: bool):
+        S.set_opt("snap_glow", bool(on))
+        self.tip.configure(S.opt("snap_tip"), bool(on))
+
+    def glow_color(self, value: str | None = None):
+        """value "auto" = màu tự động khác màu của lớp; None = hỏi màu."""
+        if value is None:
+            from qgis.PyQt.QtGui import QColor
+            from qgis.PyQt.QtWidgets import QColorDialog
+
+            cur = str(S.opt("snap_glow_color") or "auto")
+            from .. import i18n as I18N
+
+            c = QColorDialog.getColor(QColor("#FF00FF" if cur == "auto" else cur),
+                                      self.iface.mainWindow() if self.iface is not None else None,
+                                      I18N.tr("Màu tô sáng chỗ bắt điểm"))
+            if not c.isValid():
+                return
+            value = c.name()
+        S.set_opt("snap_glow_color", value)
+        if self.tip.glow is not None:
+            self.tip.glow.forget_colors()
 
     def open_diagnose(self, layer=None):
         d = DiagnoseDialog(self.iface, layer)
@@ -412,7 +474,7 @@ class SnapManager(QObject):
             a = _td_QAction("Chỉ bắt vào lớp đang chọn", m)
             a.triggered.connect(lambda _c=False: self.only_this())
         m.addAction(a)
-        tm = m.addMenu("Dung sai")
+        tm = m.addMenu("Dung sai bắt điểm")
         for px in (6, 12, 20):
             ta = tm.addAction(f"{px} điểm ảnh")
             ta.triggered.connect(lambda _c=False, px=px: self.tolerance(px))
@@ -420,6 +482,22 @@ class SnapManager(QObject):
         a.setCheckable(True)
         a.setChecked(bool(S.opt("snap_tip")))
         a.toggled.connect(self.toggle_tip)
+        a = m.addAction("Tô sáng chỗ bắt điểm (cạnh / đỉnh đang bắt)")
+        a.setCheckable(True)
+        a.setChecked(bool(S.opt("snap_glow")))
+        a.setToolTip("Bắt vào cạnh: đoạn cạnh sáng lên và viền cả đối tượng hiện cùng màu — biết đang bắt theo đường "
+                     "nào; bắt vào đỉnh: đỉnh nổi một vòng sáng")
+        a.toggled.connect(self.toggle_glow)
+        gm = m.addMenu("Màu tô sáng")
+        cur = str(S.opt("snap_glow_color") or "auto")
+        ga = gm.addAction("Tự động (khác màu của lớp đang bắt)")
+        ga.setCheckable(True)
+        ga.setChecked(cur == "auto")
+        ga.triggered.connect(lambda _c=False: self.glow_color("auto"))
+        ga = gm.addAction("Chọn màu…")
+        ga.setCheckable(True)
+        ga.setChecked(cur != "auto")
+        ga.triggered.connect(lambda _c=False: self.glow_color(None))
         a = m.addAction("Tự kiểm khi bắt đầu sửa lớp")
         a.setCheckable(True)
         a.setChecked(bool(S.opt("snap_check_edit")))

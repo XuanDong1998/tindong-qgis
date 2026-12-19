@@ -456,11 +456,11 @@ check("giá trị XA hiện bằng Unicode", SI._attr_text(feat["XA"], "XA" in i
       SI._attr_text(feat["XA"], "XA" in idn.tcvn))
 
 print("\n== ngôn ngữ")
-orig_titles = [m.title() for m in PL._group_menus]
+orig_titles = [QMenu.title(m) for m in PL._group_menus]
 for code, name in I18N.LANGS:
     PL.set_language(code)
     pump(0.2)
-    titles = [m.title() for m in PL._group_menus]
+    titles = [QMenu.title(m) for m in PL._group_menus]
     check(f"{code}: đổi ngôn ngữ không lỗi", not any(s == "excepthook" for s, _ in ERR), ERR[:1])
     if code != "vi" and I18N.catalog(code):
         check(f"{code}: tên nhóm menu đã dịch", titles != orig_titles, titles)
@@ -484,8 +484,8 @@ for code, name in I18N.LANGS:
         LEFT = None
 PL.set_language("vi")
 pump(0.2)
-check("trở lại tiếng Việt: tên nhóm menu như cũ", [m.title() for m in PL._group_menus] == orig_titles,
-      [m.title() for m in PL._group_menus])
+check("trở lại tiếng Việt: tên nhóm menu như cũ", [QMenu.title(m) for m in PL._group_menus] == orig_titles,
+      [QMenu.title(m) for m in PL._group_menus])
 
 print("\n== gỡ plugin")
 dlg.close()
