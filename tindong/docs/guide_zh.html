@@ -122,7 +122,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="chuyen-ma">
 <h2>文本编码（TCVN3、VNI……）与另存为</h2>
 <p><b>转换文本编码并另存为…</b> 检测每个文本字段的编码（TCVN3、VNI、VIQR、Windows-1258、组合式 Unicode、被误读的 UTF-8），并转换为所选形式（预组合 Unicode、TCVN3、VNI、无声调……），可选转换大小写。</p>
-<ul><li><b>就地修改</b>：一次撤销即可还原；由您保存图层。</li><li><b>另存为新文件</b>：GeoPackage、Shapefile、MapInfo TAB、GeoJSON、KML、CSV、Excel、DXF…… 原图层不受影响。字段名可为 Shapefile 缩短。</li><li>如只想把 TCVN3 <i>显示</i> 为 Unicode（数据不变），请使用属性表中的 <b>TCVN3 → Unicode</b> 复选框。</li></ul>
+<ul><li><b>就地修改</b>：一次撤销即可还原；由您保存图层。如果文件编码无法保存新字符，则不做任何修改，并建议使用“另存为新文件”。</li><li><b>另存为新文件</b>：GeoPackage、Shapefile、MapInfo TAB、GeoJSON、KML、CSV、Excel、DXF…… 原图层不受影响。字段名可为 Shapefile 缩短。</li><li>如只想把 TCVN3 <i>显示</i> 为 Unicode（数据不变），请使用属性表中的 <b>TCVN3 → Unicode</b> 复选框。</li></ul>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="bang">
@@ -184,7 +184,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="goi-y-dien">
 <h2>表单填写建议</h2>
-<p>在属性表单中，每个输入框旁的 ▾ 按钮会给出建议值：来自代码列表、相邻小班、上一次输入、其他已打开图层（林班、乡……），以及计算值（面积、坐标）。<b>填写确定项</b> 会填入有确定建议的空白框。可在“地图图层”菜单中开启或关闭。</p>
+<p>在属性表单中，每个输入框旁的 ▾ 按钮会给出建议值：来自代码列表、相邻小班、上一次输入、其他已打开图层（林班、乡……），以及计算值（面积、坐标）。<b>填写确定项</b> 会填入有确定建议的空白框。选择多个小班时，只填写每个小班中仍为空的单元格；<b>撤销</b> 会还原这些单元格。可在“地图图层”菜单中开启或关闭。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="thuc-dia">
@@ -200,7 +200,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="anh-thuc-dia">
 <h2>野外照片</h2>
-<ul><li><b>导入野外照片</b>：读取照片的 GPS 位置和拍摄时间（EXIF）；无 GPS 的照片可借助 GPX 轨迹定位（支持相机时钟偏差和时区）。照片会关联到其所在的小班。</li><li><b>野外照片面板</b>：查看所选点的照片，按拍摄时间 ◀ ▶ 翻看，写备注，打印照片。</li><li><b>导出为 KMZ</b>（Google Earth，含缩略图）和 <b>照片相册（HTML）</b>；移动文件夹后可用 <b>修复照片路径</b>。</li></ul>
+<ul><li><b>导入野外照片</b>：读取照片的 GPS 位置和拍摄时间（EXIF）；无 GPS 的照片可借助 GPX 轨迹定位（支持相机时钟偏差和时区）。照片会关联到其所在的小班。</li><li><b>野外照片面板</b>：查看所选点的照片，按拍摄时间 ◀ ▶ 翻看，写备注，打印照片。</li><li><b>导出为 KMZ</b>（Google Earth，含缩略图）和 <b>照片相册（HTML）</b>；移动文件夹后可用 <b>修复照片路径</b>。</li><li>照片位于网络中的其他计算机时，插件在连接该计算机之前会询问一次。</li></ul>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
 <section id="bat-diem">
@@ -216,7 +216,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="kiem-tra-lop">
 <h2>图层检查与统计</h2>
 <p><b>全面检查图层…</b> 检查几何（无效、空、尖刺、重复顶点、碎片、孔洞、重叠、缝隙）、属性（空字段或单一值字段、不在列表中的代码、造林年份、登记面积与计算面积）、文件和格式（Shapefile 限制、编码、坐标系、EUDR 规则）以及个人数据。每个问题都有级别、说明、缩放 / 选择按钮，并在可能时提供安全修复。健康分数概括图层状况；结果可以导出。</p>
-<p><b>详细统计 → Excel</b> 生成一个工作簿：概况、小班、按乡 – 村、按造林年份 – 树种、偏差。</p>
+<p><b>详细统计 → Excel</b> 生成一个工作簿：概况、小班、按乡 – 村、按造林年份 – 树种、偏差。成员代码（TV0001……）保存在您在本机账户的私有文件夹中，不含证件号码或姓名。</p>
 <p>本插件不包含行政边界，因此需要行政边界的检查会被跳过。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
@@ -236,7 +236,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>本软件为自由软件，采用 GNU 通用公共许可证第 2 版或更高版本。插件不会把您的数据发送到任何地方；地图链接（Google Maps / Google Earth / OpenStreetMap）只有在您单击时才会打开浏览器。</p>
 <p class="top"><a href="#top">↑ 返回顶部</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · 版本 1.0.3</footer>
+<footer>Forest and Parcel Toolkit · 版本 1.0.4</footer>
 </main>
 </body>
 </html>

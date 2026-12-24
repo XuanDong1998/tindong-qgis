@@ -20,6 +20,7 @@ from ..core import qa as Q
 from ..core import xlsxw as X
 from ..compat import ival
 from ..core.log import note as _log_note
+from ..core.safe import esc, tip
 from ..compat import T_DBL, T_LL, T_STR  # kiểu trường hợp QGIS 3 / 4
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QDockWidget as _td_QDockWidget, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QToolButton as _td_QToolButton, QgsTask as _td_QgsTask
 from ..i18n.qtx import tbar as _tdbar
@@ -260,6 +261,9 @@ class QADock(_td_QDockWidget):
         refs = [(n, g) for n, g in refs if n]
         streams = self._geoms_of(self.stream_id, lyr)[1] if self.stream_id else None
         self.layer_id = lyr.id()
+        # the old report may be of another layer: dropped now, so “Sửa an toàn” has nothing wrong to apply if this run fails
+        self.report = None
+        self.tree.clear()
         key = Q.collect(lyr, fids=[]).key
         self.task = QATask(lyr, fids, refs, streams, ignore_set(key))
         bind_progress(self.task, self.bar)
@@ -281,8 +285,8 @@ class QADock(_td_QDockWidget):
         self.task = None
         self.bar.setVisible(False)
         self.run_btn.setEnabled(True)
-        self.score.setText("Kiểm tra không xong: " + ((t.error.splitlines()[0] if t and t.error else "") or
-                                                       "đã dừng"))
+        self.score.setText(tip("Kiểm tra không xong: " + ((t.error.splitlines()[0] if t and t.error else "") or
+                                                           "đã dừng")))
 
     def _done(self):
         t = self.task
@@ -311,7 +315,7 @@ class QADock(_td_QDockWidget):
                  + kv("Thời gian", I18N.num(r.seconds, 1) + " s")
                  + (" · " + kv("Đã bỏ qua", I18N.num(r.ignored)) if r.ignored else "")]
         if r.skipped:
-            parts.append("<span style='color:#777'>" + kv("Chưa kiểm", "; ".join(f"{a}: {T(b)}" for a, b in r.skipped))
+            parts.append("<span style='color:#777'>" + kv("Chưa kiểm", "; ".join(f"{a}: {esc(T(b))}" for a, b in r.skipped))
                          + "</span>")
         self.score.setText("<br>".join(parts))
         self.tree.clear()
@@ -339,7 +343,7 @@ class QADock(_td_QDockWidget):
                     msg = T(i.msg)
                     li = QTreeWidgetItem([f"fid {i.fid}" if i.fid is not None else T("cả lớp"), msg])
                     li.setForeground(0, QBrush(QColor(SEV_COLOR[i.severity])))
-                    li.setToolTip(1, msg)
+                    li.setToolTip(1, tip(msg))          # holds attribute values and field names
                     li.setData(0, ROLE_ISSUE, i)
                     ci.addChild(li)
             gi.setExpanded(n > 0)
@@ -483,7 +487,7 @@ class QADock(_td_QDockWidget):
                 self.hub.snapshot(lyr, "Trước khi sửa lỗi (Forest and Parcel Toolkit)", kind="truoc_sua", quiet=True)
             except Exception as e:  # noqa: BLE001
                 if auto is None and _td_QMessageBox.question(
-                        self, TITLE, f"Không chụp lưu được ({e}). Vẫn sửa?") != QMessageBox.StandardButton.Yes:
+                        self, TITLE, tip(f"Không chụp lưu được ({e}). Vẫn sửa?")) != QMessageBox.StandardButton.Yes:
                     return None
         res = {"fixed": {}}
         geo_kinds = kinds - {"hide_field"}
@@ -514,6 +518,9 @@ class QADock(_td_QDockWidget):
         if self.iface is not None:
             _tdbar(self.iface.messageBar()).pushInfo("Forest and Parcel Toolkit", f"Đã sửa ({msg}). Lớp đang ở chế độ sửa: Lưu để ghi, Ctrl+Z để "
                                                          "bỏ cả đợt." if lyr.isEditable() else f"Đã sửa ({msg}).")
+            for n in res.get("area_unknown") or ():
+                _tdbar(self.iface.messageBar()).pushWarning(
+                    "Forest and Parcel Toolkit", f"Chưa ghi diện tích: không rõ trường {esc(n)} ghi bằng ha hay m².")
         return res
 
     def issue_layer(self):
@@ -561,7 +568,7 @@ class QADock(_td_QDockWidget):
                 return None
         write_excel(path, r)
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã xuất kết quả kiểm tra: {path}")
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã xuất kết quả kiểm tra: {esc(path)}")
         return path
 
 

@@ -2862,7 +2862,24 @@
 "DT mới (ha)": "新面积（ha）",
 "Phóng tới tọa độ (Enter)": "缩放到坐标（Enter）",
 "Kiểu tô đối tượng đang chọn": "选中样式",
-"Màu tô đối tượng đang chọn": "选中要素的填充颜色"
+"Màu tô đối tượng đang chọn": "选中要素的填充颜色",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "无法读取或保存记录成员编号的文件：本次导出的 TV… 编号可能与之前的不同。",
+"Ngày giờ": "日期时间",
+"Giờ": "时间",
+"Kiểu khác": "其他类型",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "所选文件就是此图层自身的文件 — 请换一个名称",
+"không còn trùng hình với lô nào giữ lại": "几何不再与任何保留的小班相同",
+"hình đã đổi sau lần kiểm tra — giữ lại": "检查后几何已变化 — 保留",
+"Mở ảnh từ máy đó…": "从该电脑打开照片…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "输出文件还会记录照片在这台电脑上的完整路径、相机名称和拍摄时间。",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "预览后图层数据已变化。请点击“预览”后重新写入。",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "文件超出 Excel 的限制，或解压后过大 — 插件不读取，以免 QGIS 卡住。",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "图层正在过滤 — 请清除图层过滤器后重试，否则隐藏的小班会丢失被修改字段的值",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "修复会把小班拆成多个部分，而图层只能保存一个 — 请手动修复",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "几何自相交，测得的面积不正确 — 请先修复几何，再写入面积",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — 已写入图层；点击“撤销”或按 Ctrl+Z 可还原",
+"chu vi": "周长",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "读取之后，Excel 文件的工作表或列已更改。请检查工作表、关键列和写入字段的列，然后再次点击“预览”。"
 },
 "lang": "zh",
 "mau": [
@@ -6793,6 +6810,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "已着色 {0}。原样式：右键单击图层 ▸ 样式 ▸ “{1}”。更改图层着色方式：设置 ▸ 地图图层。"
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"文件无法存储字段名“{0}”，因此未作任何更改，请使用“另存为新文件”。"
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"文件的 {0} 编码中没有字符“{1}”（字段 {2}），保存时 {3} 个单元格会丢失文字，因此未作任何更改，请使用“另存为新文件”。"
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"字段 {0} 只能容纳 {1} 字节，保存时 {2} 个单元格的文字会被截断，因此未作任何更改，请使用“另存为新文件”。"
+],
+[
+", {0} đối tượng không ghi được",
+"，{0} 个要素无法写入"
+],
+[
+", {0} ô không giữ đủ chữ",
+"，{0} 个单元格的文字未完整保留"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0}：已开启 TCVN3 → Unicode 显示，数据不变。"
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0}：{1} 个单元格还包含时间 — 改为日期将丢失时间部分"
+],
+[
+"không chép được giá trị của trường {0}",
+"无法复制字段 {0} 的值"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"数据大于 {0} MB"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"保存前无法备份文件：{0}。\n\n没有备份，仍然保存？"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"将删除字段 / 截断单元格 / 有单元格无法转换类型（将置空）。\n\n{0}\n\n是否应用？"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"此文件中已有其他表：这些表保持不变，副本为新表“{0}”。"
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} 行无法写入副本（原图层仍然完整）。"
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ 未保持原值的单元格：{0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"此格式没有对应的类型，已按文本写入：{0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"恢复将放弃以下图层未保存的修改：{0}。"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"恢复将放弃以下图层未保存的修改：{0}。\n\n继续吗？"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"无法将点添加到图层“{0}”（文件为只读或被锁定？）。"
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"未写入面积：不清楚字段 {0} 的单位是 ha 还是 m²。"
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0}（仅检查所选小班中的前 {1} 个）"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"照片位于网络中的另一台电脑上：{0}\n\n连接到该电脑以打开照片？仅当您清楚这是哪台电脑时才同意。"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"照片位于网络中的另一台电脑上：{0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"文件已存在：{0}\n\n将照片图层写入此文件？文件中的旧照片图层将被替换，其他图层保持不变。"
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"文件已存在：{0}\n\n替换此文件？文件中的旧数据将丢失。"
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"此文件夹中已有文件“{0}”。替换该文件？"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"副本未写满 {0} 行或无法重新读取 — 请检查磁盘可用空间"
 ]
 ]
 }

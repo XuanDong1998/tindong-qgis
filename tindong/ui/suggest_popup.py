@@ -9,6 +9,7 @@ from qgis.PyQt.QtCore import QEvent, QModelIndex, QObject, QRect, QSize, Qt, QTi
 from qgis.PyQt.QtGui import QColor, QFont, QFontMetrics, QIcon, QStandardItem, QStandardItemModel
 from qgis.PyQt.QtWidgets import QApplication, QCompleter, QStyle, QStyledItemDelegate, QStyleOptionViewItem
 
+from ..core import safe as K
 from ..core.log import note as _log_note
 
 R_SUB = int(Qt.ItemDataRole.UserRole) + 11
@@ -202,7 +203,7 @@ class SuggestPopup(QObject):
             it.setData(r.sub, R_SUB)
             it.setData([list(s) for s in (r.spans or [])], R_SPANS)
             it.setData(i, R_ROW)
-            it.setToolTip(r.title + ("\n" + r.sub if r.sub else ""))
+            it.setToolTip(K.tip(r.title + ("\n" + r.sub if r.sub else "")))      # title, sub: values of the layer
             it.setEditable(False)
             if not r.enabled:
                 it.setFlags(Qt.ItemFlag.NoItemFlags)

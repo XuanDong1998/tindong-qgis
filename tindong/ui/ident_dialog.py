@@ -10,6 +10,7 @@ from qgis.PyQt.QtWidgets import (QComboBox, QDialogButtonBox, QHBoxLayout, QHead
 
 from ..core import fingerprint as FP
 from ..core import layer_ident as LI
+from ..core import safe as K
 from . import fit
 from ..core.log import note as _log_note
 from .. import i18n as I18N
@@ -49,6 +50,7 @@ class IdentDialog(_td_QDialog):
         why = "; ".join(self.idn.why) if self.idn.why else ""
         self.why = _td_QLabel(("Lý do: " + why) if why else "")
         self.why.setWordWrap(True)
+        self.why.setTextFormat(Qt.TextFormat.PlainText)     # names fields, like the notes below
         self.why.setStyleSheet("color:#555;")
         v.addWidget(self.why)
         self.table = QTableWidget(0, 4)
@@ -81,6 +83,7 @@ class IdentDialog(_td_QDialog):
             notes.append("Hệ tọa độ: " + crs.get("note", ""))
         self.notes = _td_QLabel("\n".join(notes))
         self.notes.setWordWrap(True)
+        self.notes.setTextFormat(Qt.TextFormat.PlainText)
         v.addWidget(self.notes)
         bb = QDialogButtonBox()
         self.b_save = _td_QPushButton("Lưu cho lớp cùng cấu trúc")
@@ -158,7 +161,7 @@ class IdentDialog(_td_QDialog):
         else:
             how = ""
         it = I18N.uitem(QTableWidgetItem(how))
-        it.setToolTip(I18N.tr(how))
+        it.setToolTip(K.tip(I18N.tr(how)))
         self.table.setItem(i, 2, it)
         vals = LI.field_values(self.layer, f, f in self.idn.tcvn, 3) if f else []
         cell = QTableWidgetItem(" · ".join(vals))

@@ -15,12 +15,17 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QHBoxLayout, QHeaderView, QM
                                  QTableWidgetItem, QVBoxLayout)
 
 from ..core import field_rewrite as FR
+from ..core import safe as K
 from ..core.log import note as _log_note
 from ..i18n.qtx import QDialog as _td_QDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
 TITLE = "Bản sao lưu bảng MapInfo — Forest and Parcel Toolkit"
 HEAD = ["Thời điểm", "Loại bản sao lưu", "Số lô đọc được", "Thư mục"]
+
+
+def lose_text(names: list) -> str:
+    return "Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: " + ", ".join(f"“{n}”" for n in names) + "."
 
 
 class BackupDialog(_td_QDialog):
@@ -46,6 +51,7 @@ class BackupDialog(_td_QDialog):
         self.tbl.itemSelectionChanged.connect(self._sel)
         v.addWidget(self.tbl, 1)
         self.status = _td_QLabel()
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
         self.status.setWordWrap(True)
         v.addWidget(self.status)
         r = QHBoxLayout()
@@ -71,7 +77,7 @@ class BackupDialog(_td_QDialog):
         QCoreApplication.processEvents()
 
     def load(self):
-        name = self.layer.name()
+        name = K.esc(self.layer.name())
         if self.is_broken:
             self.head.setText(
                 f"<b style='color:#b71c1c'>Bảng “{name}” hiện không đọc được</b> (thường do một lần lưu thay đổi cấu "
@@ -97,7 +103,7 @@ class BackupDialog(_td_QDialog):
                      ("không đọc được" if n is not None and n < 0 else str(n)), os.path.basename(b["folder"])]
             for c, t in enumerate(cells):
                 it = QTableWidgetItem(t)
-                it.setToolTip(b["folder"])
+                it.setToolTip(K.tip(b["folder"]))
                 if n is not None and n < 0:
                     it.setForeground(QColor("#9e9e9e"))
                 self.tbl.setItem(r, c, it)
@@ -138,7 +144,13 @@ class BackupDialog(_td_QDialog):
                  + ("Bảng hỏng hiện tại được dời vào _td_saoluu/…_hong_<giờ> (không xóa)."
                     if self.is_broken else
                     "Bảng hiện tại được giữ lại trong _td_saoluu/…_truoc_khi_hoan_lai_<giờ>."))
-            if _td_QMessageBox.question(self, TITLE, q) != QMessageBox.StandardButton.Yes:
+            busy = FR.unsaved(self.layer, self.project) if self.is_broken else []
+            btn = QMessageBox.StandardButton
+            if busy:
+                q += "\n\n" + lose_text(busy)
+            if "<" in self.layer.name():
+                q = K.tip(q)                            # a tag in the name's line would turn the whole text into HTML
+            if _td_QMessageBox.question(self, TITLE, q, btn.Yes | btn.No, btn.No if busy else btn.NoButton) != btn.Yes:
                 return {"ok": False, "why": "bạn đã hủy"}
         self._say("Đang khôi phục — chép bản sao lưu, QGIS nhả tệp, thay từng tệp…")
         for btn in (self.b_restore, self.b_reload):
@@ -167,7 +179,7 @@ class BackupDialog(_td_QDialog):
         if self.iface is None:
             return
         try:
-            _tdbar(self.iface.messageBar()).pushMessage("Forest and Parcel Toolkit", text, level, 12)
+            _tdbar(self.iface.messageBar()).pushMessage("Forest and Parcel Toolkit", K.esc(text), level, 12)
         except Exception as e:  # noqa: BLE001
             _log_note("ui.field_backups:_push", e)
 

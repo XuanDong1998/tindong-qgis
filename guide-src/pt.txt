@@ -59,7 +59,7 @@ Escolha os campos que quer ver na caixa de informações para cada estrutura de 
 @chuyen-ma
 ## Codificação do texto (TCVN3, VNI…) e Salvar como
 **Converter a codificação do texto e Salvar como…** detecta a codificação de cada campo de texto (TCVN3, VNI, VIQR, Windows-1258, Unicode combinado, UTF-8 lido errado) e converte para a forma escolhida (Unicode pré-composto, TCVN3, VNI, sem acentos…), com mudança opcional de maiúsculas / minúsculas.
-- **Alterar no local**: um passo de desfazer; você salva a camada.
+- **Alterar no local**: um passo de desfazer; você salva a camada. Se a codificação do arquivo não comportar as novas letras, nada é alterado e o complemento sugere Salvar como arquivo novo.
 - **Salvar como arquivo novo**: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… A camada original não é alterada. Os nomes de campo podem ser encurtados para Shapefile.
 - Para apenas *exibir* TCVN3 como Unicode (dados inalterados), use a caixa **TCVN3 → Unicode** da tabela de atributos.
 
@@ -117,7 +117,7 @@ Escolha um talhão de origem e cole seus valores (campos escolhidos) em outros t
 
 @goi-y-dien
 ## Sugestões de preenchimento nos formulários
-Nos formulários de atributos, um botão ▾ ao lado de cada caixa sugere valores: da lista de códigos, do talhão vizinho, da última entrada, de outras camadas abertas (compartimento, comuna…), valores calculados (área, coordenadas). **Preencher as certas** preenche as caixas vazias que têm sugestão certa. Ligue ou desligue no menu Camadas do mapa.
+Nos formulários de atributos, um botão ▾ ao lado de cada caixa sugere valores: da lista de códigos, do talhão vizinho, da última entrada, de outras camadas abertas (compartimento, comuna…), valores calculados (área, coordenadas). **Preencher as certas** preenche as caixas vazias que têm sugestão certa. Com vários talhões selecionados, só as células vazias de cada talhão são preenchidas; **Desfazer** as deixa como estavam. Ligue ou desligue no menu Camadas do mapa.
 
 @thuc-dia
 ## Campo e coordenadas
@@ -138,6 +138,7 @@ Construa uma parcela a partir de uma lista de rumos e distâncias (colada do Exc
 - **Importar fotos de campo**: lê a posição GPS e a hora das fotos (EXIF); fotos sem GPS podem ser posicionadas com uma trilha GPX (diferença do relógio da câmera e fuso horário suportados). As fotos são vinculadas aos talhões em que caem.
 - **Painel de fotos de campo**: veja as fotos do ponto selecionado, ◀ ▶ por hora da captura, escreva notas, imprima uma foto.
 - **Exportar para KMZ** (Google Earth, com miniaturas) e **álbum de fotos (HTML)**; **Corrigir caminhos das fotos** após mover a pasta.
+- Fotos em outro computador da rede: o complemento pergunta uma vez antes de se conectar a esse computador.
 
 @bat-diem
 ## Aderência
@@ -154,7 +155,7 @@ Construa uma parcela a partir de uma lista de rumos e distâncias (colada do Exc
 @kiem-tra-lop
 ## Verificação de camadas e estatísticas
 **Verificação completa da camada…** confere a geometria (inválida, vazia, picos, vértices duplicados, lascas, buracos, sobreposições, lacunas), os atributos (campos vazios ou com um só valor, códigos fora da lista, ano de plantio, área registrada vs. calculada), o arquivo e o formato (limites do Shapefile, codificação, sistema de coordenadas, regras do EUDR) e os dados pessoais. Cada achado tem seu nível, uma explicação, botões de zoom / seleção e uma correção segura quando possível. Uma pontuação de saúde resume a camada; os resultados podem ser exportados.
-**Estatísticas detalhadas → Excel** grava uma pasta de trabalho: visão geral, talhões, por comuna – aldeia, por ano de plantio – espécie, desvios.
+**Estatísticas detalhadas → Excel** grava uma pasta de trabalho: visão geral, talhões, por comuna – aldeia, por ano de plantio – espécie, desvios. Os códigos de membro (TV0001…) ficam na pasta privada da sua conta neste computador, sem números de identidade nem nomes.
 Este complemento não inclui limites administrativos, por isso as verificações que dependem deles são ignoradas.
 
 @cai-dat

@@ -23,11 +23,13 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication, QComboBox, QDi
                                  QLineEdit, QListWidget, QListWidgetItem, QToolButton, QVBoxLayout)
 
 from .. import settings as S
+from ..core import safe as SAFE
 from ..core import vnenc as V
 from ..core import xlsxw as X
 from ..geom import POLYGON_GEOMETRY
 from .attr_unicode import FIELD_ROLE, NO_GEOMETRY, TYPE_ROLE, FIELD_COLUMN, _ival, _is_null, is_text_field, layer_key
 from .common import distance_area
+from .dlg490 import may_replace, xlsx_path
 from ..core.log import note as _log_note
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QMenu as _td_QMenu, QMessageBox as _td_QMessageBox, QProgressDialog as _td_QProgressDialog, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton, QToolButton as _td_QToolButton
 from ..i18n.qtx import tbar as _tdbar
@@ -548,6 +550,7 @@ class ExcelExportDialog(_td_QDialog):
 
         prow = QHBoxLayout()
         self.path = QLineEdit(default_path(layer))
+        self._agreed = ""
         b = _td_QToolButton()
         b.setText("…")
         b.clicked.connect(self._browse)
@@ -600,7 +603,16 @@ class ExcelExportDialog(_td_QDialog):
     def _browse(self):
         p, _f = _td_QFileDialog.getSaveFileName(self, "Lưu tệp Excel", self.path.text(), "Excel (*.xlsx)")
         if p:
+            self._agreed = p if os.path.exists(p) else ""      # the save dialog has just asked about this file
             self.path.setText(p if p.lower().endswith(".xlsx") else p + ".xlsx")
+
+    def accept(self):
+        p = self.path.text().strip()
+        if p and not p.lower().endswith(".xlsx"):               # as run_export() does
+            p += ".xlsx"
+        if p and p != self._agreed and not may_replace(self, p):
+            return
+        super().accept()
 
     def scope(self) -> str:
         return next(k for k, b in self.rb.items() if b.isChecked())
@@ -701,7 +713,7 @@ def _bar_msg(bar, text: str, level, path: str | None = None):
             bar = _tdbar(iface.messageBar()) if iface is not None else None
         if bar is None:
             return
-        w = bar.createMessage(TITLE, text)
+        w = bar.createMessage(TITLE, SAFE.esc(text))       # the message bar draws HTML; text holds a path
         if path:
             for label, target in (("Mở tệp", path), ("Mở thư mục", os.path.dirname(path))):
                 b = _td_QPushButton(label, w)
@@ -815,6 +827,7 @@ class ExcelButton:
     def quick(self, scope: str):
         o = S.excel_options()
         p, _f = _td_QFileDialog.getSaveFileName(self.dlg, "Lưu tệp Excel", default_path(self.layer), "Excel (*.xlsx)")
+        p = xlsx_path(self.dlg, p)
         if not p:
             return None
         if scope == "all":

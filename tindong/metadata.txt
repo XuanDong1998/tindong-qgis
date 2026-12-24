@@ -3,7 +3,7 @@ name=Forest and Parcel Toolkit
 qgisMinimumVersion=3.34
 qgisMaximumVersion=4.99
 supportsQt6=True
-version=1.0.3
+version=1.0.4
 author=Tin Dong
 email=xuandong08@gmail.com
 description=Toolkit for forest-lot and land-parcel maps: Excel-style attribute table filters and export, coordinate tables and COGO, labels and styling, field photos and layer checks, with VN-2000 and TCVN3 support, in 16 interface languages.
@@ -16,6 +16,20 @@ about=Forest and Parcel Toolkit adds everyday tools for forest-lot (stand) and l
     - Checks: full layer check (geometry, attributes, file format, personal data) and detailed statistics to Excel.
     Interface languages, switched instantly from the Forest and Parcel Toolkit menu: Vietnamese, English, Spanish, French, Portuguese, Chinese (Simplified), Dutch, German, Italian, Indonesian, Malay, Filipino and Thai; Khmer, Lao and Burmese cover the menus and main dialogs, with English for the rest. No keyboard shortcuts are set by default: assign your own in Settings > Keyboard Shortcuts.
     No account, key or internet connection is needed and the plugin sends no data anywhere. Excel files are read and written without extra Python packages. Optional: Tesseract OCR for reading coordinates from photos where Windows OCR is not available.
+changelog=1.0.4 - bug fixes, better protection of personal data (no new functions)
+    Personal data
+    - Detailed statistics: the file that remembers the member codes no longer holds ID numbers, names or birth years, and is kept in the private folder of your account on this computer. Files left by 1.0.0-1.0.3 are converted once and the old ones deleted; the codes stay the same. If you use several QGIS versions or profiles, update the plugin in all of them.
+    - Colors are no longer remembered by the values of personal-data fields; exported workbooks no longer hold the full path of the source file; keys and signatures in web addresses are masked in more cases.
+    Data safety
+    - Many lots selected: "Fill certain" fills only empty cells, and "Undo" puts back what was there.
+    - Layer check: "rewrite area" keeps the unit of the column (ha or m2); areas are no longer measured on lots that cross themselves; duplicate lots are checked again before they are deleted; trimming spaces keeps line breaks and leaves personal data alone.
+    - Text encoding: changing in place is refused when the file cannot hold the new letters (they used to become "?"); TCVN3 converted to Unicode in place now stays Unicode after saving; the "show TCVN3 as Unicode" button works.
+    - Field manager: date-time and large whole numbers are kept exactly when a field is renamed or a copy is exported; other tables of an existing GeoPackage are kept; a type change on a filtered layer, which would empty the hidden rows, is refused; an incomplete copy (disk full) is reported and does not replace the old file.
+    - Files are no longer overwritten without a question (Excel export, photo import); import from Excel asks for a new preview when the layer has changed and reads the workbook again when it was saved after loading.
+    Field photos and display
+    - The HTML photo album works again. "Open file" opens photos only, and photos on another computer in the network are opened after a question.
+    - Names and values from opened data are always shown as plain text, never as HTML; texts copied or exported for spreadsheets cannot turn into formulas.
+    1.0.3 - 16 interface languages, quick bar, information form when a lot is selected, style of selected features, snapping highlight.
 tracker=https://github.com/XuanDong1998/tindong-qgis/issues
 repository=https://github.com/XuanDong1998/tindong-qgis
 homepage=https://github.com/XuanDong1998/tindong-qgis

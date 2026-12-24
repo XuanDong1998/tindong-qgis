@@ -10,11 +10,12 @@ from __future__ import annotations
 import os
 
 from qgis.PyQt.QtCore import QRect, QRectF, QSize, Qt
-from qgis.PyQt.QtGui import QFont, QFontMetrics, QImage, QImageReader, QPageLayout, QPageSize, QPainter
+from qgis.PyQt.QtGui import QFont, QFontMetrics, QImage, QPageLayout, QPageSize, QPainter
 from qgis.PyQt.QtWidgets import QComboBox, QToolBar
 
 from .. import settings as S
 from ..compat import ival
+from ..core import photos as P
 from ..core.log import note as _log_note
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QLabel as _td_QLabel
 
@@ -44,9 +45,7 @@ def save_opts(o: dict) -> None:
 
 def load_image(path: str) -> QImage:
     """Ảnh đã xoay theo EXIF (như khung xem). QImage rỗng nếu không đọc được."""
-    r = QImageReader(path)
-    r.setAutoTransform(True)
-    return r.read()
+    return P.load_image(path)
 
 
 def _val(f, name: str):
@@ -214,10 +213,11 @@ def preview_dialog(parent, img_path: str, caption: str):
     return dlg, printer, state
 
 
-def print_feature(parent, f) -> bool:
-    """Nút “In ảnh…”: xem trước rồi in ảnh của đối tượng f (lớp ảnh thực địa)."""
+def print_feature(parent, f, allow=P.may_open) -> bool:
+    """Nút “In ảnh…”: xem trước rồi in ảnh của đối tượng f (lớp ảnh thực địa). allow(path): may the path be touched
+    (photos.may_open; by itself it refuses photos on other computers)."""
     path = str(_val(f, "duong_dan") or "")
-    if not path or not os.path.isfile(path):
+    if not path or not allow(path) or not os.path.isfile(path):
         return False
     dlg, _printer_, _state = preview_dialog(parent, path, caption_of(f))
     from . import fit

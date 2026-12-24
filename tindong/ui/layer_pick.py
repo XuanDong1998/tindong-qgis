@@ -27,6 +27,7 @@ from qgis.PyQt.QtWidgets import QApplication, QBoxLayout, QFrame, QHBoxLayout, Q
 
 from .. import settings as S
 from ..core import layer_pick as LP
+from ..core import safe as K
 from ..core.log import note as _log_note
 from ..i18n.qtx import QLabel as _td_QLabel, QMenu as _td_QMenu
 
@@ -324,6 +325,7 @@ class _ClickLabel(_td_QLabel):
 
     def __init__(self, on_left, on_right, parent=None, max_px: int = LABEL_MAX_PX):
         super().__init__(parent)
+        self.setTextFormat(Qt.TextFormat.PlainText)     # shows layer names and values: a tag in them must not be drawn
         self._left, self._right = on_left, on_right
         self.max_px = max_px
         self.setCursor(QCursor(Qt.CursorShape.PointingHandCursor))
@@ -603,11 +605,11 @@ class LayerPointer(QObject):
             self.l_sel.set_full(LP.selection_text(summ))
             if summ:
                 tip = "\n".join(f"{lyr.name()}: {n}" for lyr, n in summ[:20])
-                self.l_sel.setToolTip(_t("Các lớp đang có đối tượng được chọn (theo bảng Lớp):\n", "Layers with selected "
-                                         "features (Layers panel order):\n") + tip + _t("\nNhấp: sáng lớp trong bảng "
-                                                                                       "Lớp (nhấp tiếp: lớp sau).",
-                                                                                       "\nClick: highlight the layer "
-                                                                                       "(click again: next layer)."))
+                self.l_sel.setToolTip(K.tip(
+                    _t("Các lớp đang có đối tượng được chọn (theo bảng Lớp):\n", "Layers with selected features (Layers "
+                                                                                 "panel order):\n") + tip
+                    + _t("\nNhấp: sáng lớp trong bảng Lớp (nhấp tiếp: lớp sau).",
+                         "\nClick: highlight the layer (click again: next layer).")))
         self._sync_sep()
         return summ
 
@@ -643,7 +645,7 @@ class LayerPointer(QObject):
         if self.l_ptr is None:
             return
         self.l_ptr.set_full(LP.pointer_text(pr, prefix=prefix))
-        self.l_ptr.setToolTip(LP.pointer_tip(pr))
+        self.l_ptr.setToolTip(K.tip(LP.pointer_tip(pr)))
         self._sync_sep()
         if pr.hits and not LP.is_warm(pr.hits[0].layer):
             self._warm_layer = pr.hits[0].layer

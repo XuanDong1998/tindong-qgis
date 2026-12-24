@@ -2852,7 +2852,24 @@
 "Forest and Parcel Toolkit: xóa hàng trống": "Forest and Parcel Toolkit: elimina le righe vuote",
 "Forest and Parcel Toolkit: chuyển mã chữ": "Forest and Parcel Toolkit: converti la codifica del testo",
 "Tâm lô X, Y – theo hệ tọa độ của lớp": "Centroide del lotto X, Y – nel sistema di coordinate del layer",
-"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "lotto forestale: compartimento, sottocompartimento, lotto, superficie, specie, anno di impianto, proprietario"
+"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "lotto forestale: compartimento, sottocompartimento, lotto, superficie, specie, anno di impianto, proprietario",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "Impossibile leggere o salvare il file che memorizza i codici dei membri: i codici TV… di questa esportazione possono essere diversi dai precedenti.",
+"Ngày giờ": "Data e ora",
+"Giờ": "Ora",
+"Kiểu khác": "Altro tipo",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "il file scelto è quello di questo stesso layer — scegli un altro nome",
+"không còn trùng hình với lô nào giữ lại": "non ha più la stessa geometria di alcun lotto mantenuto",
+"hình đã đổi sau lần kiểm tra — giữ lại": "la geometria è cambiata dopo il controllo — mantenuta",
+"Mở ảnh từ máy đó…": "Apri la foto da quel computer…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "Il file in uscita contiene anche il percorso completo delle foto su questo computer, il nome della fotocamera e l'orario di scatto.",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "I dati del layer sono cambiati dopo l'anteprima. Fai clic su Anteprima, poi scrivi di nuovo.",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "Il file supera i limiti di Excel o diventa troppo grande quando viene estratto — il plugin non lo legge per evitare che QGIS si blocchi.",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "il layer è filtrato — togli il filtro del layer e riprova, altrimenti i lotti nascosti perderebbero i valori del campo modificato",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "la correzione divide il lotto in più parti e il layer ne accetta solo una — correggi a mano",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "la geometria si autointerseca e la superficie misurata è errata — correggi prima la geometria, poi scrivi la superficie",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — già scritto nel layer; fai clic su Annulla o premi Ctrl+Z per tornare indietro",
+"chu vi": "perimetro",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "I fogli o le colonne del file Excel sono cambiati dopo la lettura. Controlla il foglio, la colonna chiave e le colonne scritte nei campi, poi fai di nuovo clic su Anteprima."
 },
 "mau": [
 [
@@ -6634,6 +6651,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "Colorato {0}. Vecchio stile: clic destro sul layer ▸ Stili ▸ “{1}”. Per cambiare come vengono colorati i layer: Impostazioni ▸ Layer della mappa."
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Il file non può memorizzare il nome di campo “{0}”, quindi non è stato modificato nulla; usa “Salva come nuovo file”."
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"La codifica {0} del file non ha la lettera “{1}” (campo {2}); {3} celle perderebbero lettere al salvataggio, quindi non è stato modificato nulla; usa “Salva come nuovo file”."
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Il campo {0} può contenere solo {1} byte; {2} celle verrebbero troncate al salvataggio, quindi non è stato modificato nulla; usa “Salva come nuovo file”."
+],
+[
+", {0} đối tượng không ghi được",
+", {0} elementi non sono stati scritti"
+],
+[
+", {0} ô không giữ đủ chữ",
+", {0} celle hanno perso alcune lettere"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0}: visualizzazione TCVN3 → Unicode attivata, dati invariati."
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0}: {1} celle contengono anche l'ora — passando a data l'ora andrà persa"
+],
+[
+"không chép được giá trị của trường {0}",
+"impossibile copiare i valori del campo {0}"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"i dati superano {0} MB"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"Impossibile fare il backup del file prima del salvataggio: {0}.\n\nSalvare comunque senza backup?"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"Campi eliminati / celle troncate / celle che non possono cambiare tipo (diventeranno vuote).\n\n{0}\n\nApplicare?"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"Questo file contiene già altre tabelle: vengono mantenute e la copia è la nuova tabella “{0}”."
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} righe non sono state scritte nella copia (il layer originale le ha ancora tutte)."
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ Celle che non hanno mantenuto il valore: {0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"Questo formato non ha un tipo corrispondente, scritto come testo: {0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"Il ripristino scarterà le modifiche non salvate del layer: {0}."
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"Il ripristino scarterà le modifiche non salvate del layer: {0}.\n\nContinuare?"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"Impossibile aggiungere il punto al layer “{0}” (file di sola lettura o bloccato?)."
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"Superficie non scritta: non è chiaro se il campo {0} è in ha o in m²."
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0} (considerati solo i primi {1} lotti della selezione)"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"La foto si trova su un altro computer della rete: {0}\n\nConnettersi a quel computer per aprire la foto? Accetta solo se conosci bene quel computer."
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"La foto si trova su un altro computer della rete: {0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"Il file esiste già: {0}\n\nScrivere il layer delle foto in questo file? Il vecchio layer delle foto nel file viene sostituito, gli altri layer restano come sono."
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"Il file esiste già: {0}\n\nSostituire questo file? I vecchi dati nel file andranno persi."
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"Il file “{0}” esiste già in questa cartella. Sostituirlo?"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"la copia non contiene tutte le {0} righe o non può essere riletta — controlla lo spazio libero su disco"
 ]
 ]
 }

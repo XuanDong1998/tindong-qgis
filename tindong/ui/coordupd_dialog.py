@@ -11,13 +11,14 @@ import datetime as dt
 import os
 
 from qgis.core import Qgis, QgsField, QgsProject, QgsVectorLayer
-from qgis.PyQt.QtCore import QTimer
+from qgis.PyQt.QtCore import Qt, QTimer
 from qgis.PyQt.QtWidgets import QApplication, QComboBox, QDialog, QFormLayout, QHBoxLayout, QSpinBox, QWidget
 
 from .. import settings as S
 from ..compat import T_DBL, T_STR
 from ..core import cnbd_stt as C
 from ..core import coordupd as CU
+from ..core import safe as SAFE
 from ..core.log import note as _log_note
 from . import attr_write as AW
 from .cnbd_stt_dialog import (APP, CHUNK, LOG_SUB, _Base, _combo, _n, _safe, combo_value, fill_combo,
@@ -127,8 +128,9 @@ def write_log_cells(layer, kind: str, writes: dict, olds: dict, committed: bool)
         for fid, vals in writes.items():
             for name, new in vals.items():
                 old = olds.get(fid, {}).get(name)
-                w.writerow([fid, name, "" if C.is_blank(old) else old, "" if C.is_blank(new) else new,
-                            now.isoformat(timespec="seconds"), kind, layer.name(), "co" if committed else "chua"])
+                w.writerow([SAFE.cell(x) for x in (fid, name, "" if C.is_blank(old) else old, "" if C.is_blank(new) else new,
+                                                   now.isoformat(timespec="seconds"), kind, layer.name(),
+                                                   "co" if committed else "chua")])
     return path
 
 
@@ -156,7 +158,7 @@ def restore_cells(iface, layer_id: str, writes: dict, olds: dict, commit: bool, 
         if kept:
             msg += f"; giữ {kept} ô đã bị sửa tiếp sau đó"
         if res["errors"]:
-            _tdbar(iface.messageBar()).pushWarning(APP, msg + ". Lỗi: " + "; ".join(res["errors"][:3]))
+            _tdbar(iface.messageBar()).pushWarning(APP, msg + ". Lỗi: " + SAFE.esc("; ".join(res["errors"][:3])))
         else:
             _tdbar(iface.messageBar()).pushSuccess(APP, msg + ("." if res.get("committed") else " (chưa Lưu lớp)."))
     return res
@@ -192,6 +194,7 @@ class CoordDialog(_Base):
     def build(self):
         f = self.form
         self.src_lbl = _td_QLabel("")
+        self.src_lbl.setTextFormat(Qt.TextFormat.PlainText)      # the CRS description comes from the data file
         self.src_lbl.setWordWrap(True)
         self.src_lbl.setStyleSheet("color:#0d47a1;")
         f.addRow(self.src_lbl)
@@ -214,6 +217,7 @@ class CoordDialog(_Base):
         self.s_dvn.setRange(0, 4)
         self.s_dvn.setSuffix(" chữ số thập phân")
         self.axis_note = _td_QLabel("")
+        self.axis_note.setTextFormat(Qt.TextFormat.PlainText)    # names of fields
         self.axis_note.setWordWrap(True)
         self.axis_note.setStyleSheet("color:#e65100;")
         f1.addRow("", self.cb_vn)
@@ -553,7 +557,7 @@ class CoordDialog(_Base):
             txt += f" · <span style='color:#e65100'>{_n(s['no_geom'])} lô không tính được (không có hình)</span>"
         new = [t.name for t in getattr(self, "_targets", []) if not t.exists]
         if new:
-            txt += f" · tạo trường mới: {', '.join(new)}"
+            txt += f" · tạo trường mới: {SAFE.esc(', '.join(new))}"
         return txt
 
     # ---------------------------------------------------------------- ghi
@@ -624,7 +628,7 @@ class CoordDialog(_Base):
             self._stale("Đã dừng ghi", silent=True)
             return
         if res["errors"] and not res["written"]:
-            _td_QMessageBox.warning(self, self.TITLE, "Không ghi được: " + "; ".join(res["errors"][:5]))
+            _td_QMessageBox.warning(self, self.TITLE, SAFE.tip("Không ghi được: " + "; ".join(res["errors"][:5])))
             self._stale("Ghi lỗi", silent=True)
             return
         log = ""
@@ -643,11 +647,11 @@ class CoordDialog(_Base):
         if res["committed"]:
             msg += " và Lưu lớp"
         elif commit and res["errors"]:
-            msg += " — LƯU LỚP LỖI: " + "; ".join(res["errors"][:2]) + " (dùng “Sửa lỗi lưu lớp…” nếu cần)"
+            msg += " — LƯU LỚP LỖI: " + SAFE.esc("; ".join(res["errors"][:2])) + " (dùng “Sửa lỗi lưu lớp…” nếu cần)"
         else:
             msg += " (chưa Lưu lớp — xem rồi bấm Lưu; Ctrl+Z hoàn tác)"
         if log:
-            msg += f". Nhật ký: {os.path.basename(log)}"
+            msg += f". Nhật ký: {SAFE.esc(log)}"
         if self.iface is None:
             return
         bar = _tdbar(self.iface.messageBar())

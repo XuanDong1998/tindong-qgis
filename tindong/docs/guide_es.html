@@ -122,7 +122,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="chuyen-ma">
 <h2>Codificación del texto (TCVN3, VNI…) y Guardar como</h2>
 <p><b>Convertir la codificación del texto y Guardar como…</b> detecta la codificación de cada campo de texto (TCVN3, VNI, VIQR, Windows-1258, Unicode combinado, UTF-8 mal leído) y la convierte a la forma elegida (Unicode precompuesto, TCVN3, VNI, sin diacríticos…), con cambio opcional de mayúsculas / minúsculas.</p>
-<ul><li><b>Cambiar en el sitio</b>: un paso de deshacer; usted guarda la capa.</li><li><b>Guardar como archivo nuevo</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… La capa original no se toca. Los nombres de campo pueden acortarse para Shapefile.</li><li>Para solo <i>mostrar</i> TCVN3 como Unicode (datos sin cambios), use la casilla <b>TCVN3 → Unicode</b> de la tabla de atributos.</li></ul>
+<ul><li><b>Cambiar en el sitio</b>: un paso de deshacer; usted guarda la capa. Si la codificación del archivo no admite las letras nuevas, no se cambia nada y el complemento propone Guardar como archivo nuevo.</li><li><b>Guardar como archivo nuevo</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… La capa original no se toca. Los nombres de campo pueden acortarse para Shapefile.</li><li>Para solo <i>mostrar</i> TCVN3 como Unicode (datos sin cambios), use la casilla <b>TCVN3 → Unicode</b> de la tabla de atributos.</li></ul>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="bang">
@@ -184,7 +184,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="goi-y-dien">
 <h2>Sugerencias de relleno en formularios</h2>
-<p>En los formularios de atributos, un botón ▾ junto a cada casilla sugiere valores: de la lista de códigos, del rodal vecino, de la última entrada, de otras capas abiertas (compartimento, comuna…), valores calculados (superficie, coordenadas). <b>Rellenar las seguras</b> rellena las casillas vacías con sugerencia segura. Se activa o desactiva en el menú Capas del mapa.</p>
+<p>En los formularios de atributos, un botón ▾ junto a cada casilla sugiere valores: de la lista de códigos, del rodal vecino, de la última entrada, de otras capas abiertas (compartimento, comuna…), valores calculados (superficie, coordenadas). <b>Rellenar las seguras</b> rellena las casillas vacías con sugerencia segura. Con varios rodales seleccionados, solo se rellenan las celdas vacías de cada rodal; <b>Deshacer</b> las deja como estaban. Se activa o desactiva en el menú Capas del mapa.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="thuc-dia">
@@ -200,7 +200,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="anh-thuc-dia">
 <h2>Fotos de campo</h2>
-<ul><li><b>Importar fotos de campo</b>: lee la posición GPS y la hora de las fotos (EXIF); las fotos sin GPS pueden ubicarse con un track GPX (se admiten el desfase del reloj de la cámara y la zona horaria). Las fotos se vinculan a los rodales en los que caen.</li><li><b>Panel de fotos de campo</b>: vea las fotos del punto seleccionado, ◀ ▶ por hora de captura, escriba notas, imprima una foto.</li><li><b>Exportar a KMZ</b> (Google Earth, con miniaturas) y <b>álbum de fotos (HTML)</b>; <b>Corregir rutas de fotos</b> tras mover la carpeta.</li></ul>
+<ul><li><b>Importar fotos de campo</b>: lee la posición GPS y la hora de las fotos (EXIF); las fotos sin GPS pueden ubicarse con un track GPX (se admiten el desfase del reloj de la cámara y la zona horaria). Las fotos se vinculan a los rodales en los que caen.</li><li><b>Panel de fotos de campo</b>: vea las fotos del punto seleccionado, ◀ ▶ por hora de captura, escriba notas, imprima una foto.</li><li><b>Exportar a KMZ</b> (Google Earth, con miniaturas) y <b>álbum de fotos (HTML)</b>; <b>Corregir rutas de fotos</b> tras mover la carpeta.</li><li>Fotos en otro equipo de la red: el complemento pregunta una vez antes de conectarse a ese equipo.</li></ul>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
 <section id="bat-diem">
@@ -216,7 +216,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="kiem-tra-lop">
 <h2>Comprobación de capas y estadísticas</h2>
 <p><b>Comprobación completa de la capa…</b> revisa la geometría (no válida, vacía, picos, vértices duplicados, astillas, huecos, superposiciones, espacios), los atributos (campos vacíos o con un solo valor, códigos fuera de la lista, año de plantación, superficie registrada frente a calculada), el archivo y el formato (límites de Shapefile, codificación, sistema de coordenadas, reglas EUDR) y los datos personales. Cada hallazgo tiene su nivel, una explicación, botones de zoom / selección y una corrección segura cuando es posible. Una puntuación de salud resume la capa; los resultados pueden exportarse.</p>
-<p><b>Estadísticas detalladas → Excel</b> escribe un libro: resumen, rodales, por comuna – aldea, por año de plantación – especie, desviaciones.</p>
+<p><b>Estadísticas detalladas → Excel</b> escribe un libro: resumen, rodales, por comuna – aldea, por año de plantación – especie, desviaciones. Los códigos de miembro (TV0001…) se recuerdan en la carpeta privada de su cuenta en este equipo, sin números de identidad ni nombres.</p>
 <p>Este complemento no incluye límites administrativos, por lo que las comprobaciones que los necesitan se omiten.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
@@ -236,7 +236,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Software libre bajo la Licencia Pública General GNU v2 o posterior. El complemento no envía sus datos a ninguna parte; los enlaces de mapas (Google Maps / Google Earth / OpenStreetMap) solo abren su navegador cuando usted hace clic.</p>
 <p class="top"><a href="#top">↑ Volver arriba</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · Versión 1.0.3</footer>
+<footer>Forest and Parcel Toolkit · Versión 1.0.4</footer>
 </main>
 </body>
 </html>

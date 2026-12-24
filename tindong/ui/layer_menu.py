@@ -12,6 +12,7 @@ from qgis.core import QgsRasterLayer, QgsVectorLayer
 from qgis.PyQt.QtCore import QObject
 from qgis.PyQt.QtGui import QIcon
 
+from ..core import safe as K
 from ..core.log import note as _log_note
 from ..i18n.qtx import QMenu as _td_QMenu
 
@@ -212,7 +213,7 @@ class LayerMenu(QObject):
         a.setData(key)
         a.triggered.connect(lambda _c=False, f=slot: f())
         if tip:
-            a.setToolTip(tip)
+            a.setToolTip(K.tip(tip))        # may be a file path or a data source
             a.setStatusTip(tip)
         return a
 

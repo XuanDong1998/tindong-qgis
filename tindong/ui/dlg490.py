@@ -2,14 +2,16 @@
 chọn lớp, bảng xem trước, vòng lặp không làm QGIS đứng, ghi nhiều ô trong MỘT bước hoàn tác, xuất bảng ra Excel."""
 from __future__ import annotations
 
+import os
 import time
 
 from qgis.core import Qgis, QgsProject, QgsVectorLayer
 from qgis.PyQt.QtCore import QCoreApplication, Qt
-from qgis.PyQt.QtWidgets import QAbstractItemView, QComboBox, QHeaderView, QTableWidget, QTableWidgetItem
+from qgis.PyQt.QtWidgets import QAbstractItemView, QComboBox, QHeaderView, QMessageBox, QTableWidget, QTableWidgetItem
 
+from ..core import safe as SAFE
 from ..core.log import note as _log_note
-from ..i18n.qtx import QFileDialog as _td_QFileDialog, QProgressDialog as _td_QProgressDialog
+from ..i18n.qtx import QFileDialog as _td_QFileDialog, QMessageBox as _td_QMessageBox, QProgressDialog as _td_QProgressDialog
 from ..i18n.qtx import tbar as _tdbar
 
 APP = "Forest and Parcel Toolkit"
@@ -151,13 +153,30 @@ def fill_table(tbl: QTableWidget, rows: list, limit: int = 500, data: list | Non
         tbl.resizeColumnsToContents()
 
 
+def may_replace(parent, path: str) -> bool:
+    """True when path is free or the user agrees to replace the file there."""
+    if not os.path.exists(path):
+        return True
+    yes, no = QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.No
+    text = SAFE.tip(f"Đã có tệp “{os.path.basename(path)}” trong thư mục này. Thay tệp đó?")
+    return _td_QMessageBox.question(parent, APP, text, yes | no, no) == yes
+
+
+def xlsx_path(parent, path: str) -> str:
+    """Path from a save dialog with .xlsx added when it is missing — the dialog then asked about another name, so ask
+    here; "" when the user keeps the existing file."""
+    if not path or path.lower().endswith(".xlsx"):
+        return path
+    path += ".xlsx"
+    return path if may_replace(parent, path) else ""
+
+
 def save_xlsx(parent, default_name: str, headers: list, rows: list, title: str = "") -> str:
     """Hỏi nơi lưu rồi ghi bảng ra Excel (core/xlsxw). Trả đường dẫn, '' khi hủy."""
     path, _f = _td_QFileDialog.getSaveFileName(parent, "Lưu bảng ra Excel", default_name, "Excel (*.xlsx)")
+    path = xlsx_path(parent, path)
     if not path:
         return ""
-    if not path.lower().endswith(".xlsx"):
-        path += ".xlsx"
     from ..core import xlsxw as X
 
     X.write(path, [X.Sheet(title[:28] or "Bảng", [X.Col(h) for h in headers], rows)], title=title, app=APP)

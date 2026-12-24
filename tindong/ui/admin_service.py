@@ -31,6 +31,7 @@ from qgis.PyQt.QtGui import QColor
 from .. import settings
 from ..core import admin_index as AI
 from ..core.log import note as _log_note
+from ..core.safe import esc
 from ..i18n.qtx import QgsTask as _td_QgsTask
 from ..i18n.qtx import tbar as _tdbar
 
@@ -231,7 +232,7 @@ class AdminService(QObject):
             return
         try:
             bar = _tdbar(self.iface.messageBar())
-            (bar.pushWarning if warn else bar.pushInfo)(TITLE, text)
+            (bar.pushWarning if warn else bar.pushInfo)(TITLE, esc(text))
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.admin_service:AdminService._bar", _td_e)
 

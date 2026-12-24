@@ -2852,7 +2852,24 @@
 "Forest and Parcel Toolkit: xóa hàng trống": "Forest and Parcel Toolkit: burahin ang bakanteng hanay",
 "Forest and Parcel Toolkit: chuyển mã chữ": "Forest and Parcel Toolkit: i-convert ang encoding ng teksto",
 "Tâm lô X, Y – theo hệ tọa độ của lớp": "Centroid ng lote X, Y – sa coordinate system ng layer",
-"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "lote ng kagubatan: kompartimento, sub-kompartimento, lote, lawak, uri ng puno, taon ng pagtatanim, may-ari"
+"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "lote ng kagubatan: kompartimento, sub-kompartimento, lote, lawak, uri ng puno, taon ng pagtatanim, may-ari",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "Hindi mabasa o ma-save ang file na nagtatanda ng mga code ng miyembro: maaaring iba sa mga nauna ang mga code na TV… sa export na ito.",
+"Ngày giờ": "Petsa at oras",
+"Giờ": "Oras",
+"Kiểu khác": "Ibang uri",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "ang napiling file ay ang mismong file ng layer na ito — pumili ng ibang pangalan",
+"không còn trùng hình với lô nào giữ lại": "hindi na kapareho ng geometry ng alinmang loteng itinira",
+"hình đã đổi sau lần kiểm tra — giữ lại": "nagbago ang geometry mula nang suriin — pinanatili",
+"Mở ảnh từ máy đó…": "Buksan ang larawan mula sa computer na iyon…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "Isinusulat din sa output file ang buong path ng mga larawan sa computer na ito, ang pangalan ng camera at ang oras ng pagkuha.",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "Nagbago ang datos ng layer mula nang i-preview. I-click ang Preview, saka isulat muli.",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "Lampas sa limitasyon ng Excel ang file o masyado itong lumalaki kapag in-unpack — hindi ito binabasa ng plugin para hindi mag-freeze ang QGIS.",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "naka-filter ang layer — alisin ang filter ng layer at subukang muli, kung hindi ay mawawala sa mga nakatagong lote ang mga value ng binagong field",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "nahahati ng pag-aayos ang lote sa ilang bahagi at isa lang ang kayang itago ng layer — ayusin nang manu-mano",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "tumatawid sa sarili ang geometry kaya mali ang nasukat na lawak — ayusin muna ang geometry bago isulat ang lawak",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — naisulat na sa layer; i-click ang I-undo o pindutin ang Ctrl+Z para bawiin",
+"chu vi": "perimetro",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "Nagbago ang mga sheet o column ng Excel file mula nang basahin. Suriin ang sheet, ang key column at ang mga column na isinusulat sa field, saka i-click muli ang Preview."
 },
 "mau": [
 [
@@ -6634,6 +6651,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "Kinulayan ang {0}. Lumang istilo: right-click sa layer ▸ Styles ▸ “{1}”. Baguhin kung paano kinukulayan ang mga layer: Mga Setting ▸ Mga layer ng mapa."
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Hindi maisulat sa file ang pangalan ng field na “{0}”, kaya walang binago; gamitin ang “I-save bilang bagong file”."
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Walang titik na “{1}” ang encoding na {0} ng file (field na {2}); mawawalan ng titik ang {3} cell sa pag-save, kaya walang binago; gamitin ang “I-save bilang bagong file”."
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"{1} byte lang ang kasya sa field na {0}; mapuputol ang teksto ng {2} cell sa pag-save, kaya walang binago; gamitin ang “I-save bilang bagong file”."
+],
+[
+", {0} đối tượng không ghi được",
+", {0} feature ang hindi naisulat"
+],
+[
+", {0} ô không giữ đủ chữ",
+", {0} cell ang nawalan ng ilang titik"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0}: naka-on na ang display na TCVN3 → Unicode, hindi nagbabago ang datos."
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0}: may kasamang oras ang {1} cell — mawawala ang oras kapag ginawang petsa"
+],
+[
+"không chép được giá trị của trường {0}",
+"hindi makopya ang mga value ng field na {0}"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"mas malaki sa {0} MB ang datos"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"Hindi ma-backup ang file bago mag-save: {0}.\n\nI-save pa rin nang walang backup?"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"Buburahin ang mga field / puputulin ang mga cell / mga cell na hindi mababago ang uri (magiging bakante).\n\n{0}\n\nIlapat?"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"May iba nang talaan sa file na ito: hindi ginagalaw ang mga iyon, ang kopya ay ang bagong talaang “{0}”."
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} hanay ang hindi naisulat sa kopya (kumpleto pa rin ang orihinal na layer)."
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ Mga cell na hindi napanatili ang orihinal na value: {0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"Walang katumbas na uri sa format na ito, isinulat bilang teksto: {0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"Sa pagbabalik, itatapon ang mga hindi pa naka-save na pagbabago sa layer: {0}."
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"Sa pagbabalik, itatapon ang mga hindi pa naka-save na pagbabago sa layer: {0}.\n\nMagpatuloy?"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"Hindi maidagdag ang punto sa layer na “{0}” (read-only o naka-lock ba ang file?)."
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"Hindi naisulat ang lawak: hindi malinaw kung ha o m² ang gamit ng field na {0}."
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0} (ang unang {1} lote lang sa pinili ang sinuri)"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"Nasa ibang computer sa network ang larawan: {0}\n\nKumonekta sa computer na iyon para buksan ang larawan? Pumayag lang kung kilala mo ang computer na ito."
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"Nasa ibang computer sa network ang larawan: {0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"Mayroon nang ganitong file: {0}\n\nIsulat ang layer ng larawan sa file na ito? Papalitan ang lumang layer ng larawan sa file, mananatili gaya ng dati ang ibang mga layer."
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"Mayroon nang ganitong file: {0}\n\nPalitan ang file na ito? Mawawala ang lumang datos sa file."
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"Mayroon nang file na “{0}” sa folder na ito. Palitan ang file na iyon?"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"kulang sa {0} hanay ang kopya o hindi ito mabasang muli — suriin ang bakanteng espasyo sa disk"
 ]
 ]
 }

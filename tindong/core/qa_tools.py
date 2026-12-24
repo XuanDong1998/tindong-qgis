@@ -462,6 +462,26 @@ def _parse_date(v) -> dt.date | None:
     return None
 
 
+def number(v) -> float | None:
+    """Number in a cell (also a text like “1,35”); None when blank or not a number."""
+    if v is None or (isinstance(v, str) and not v.strip()) or str(v) == "NULL":
+        return None
+    try:
+        return float(str(v).replace(",", ".")) if not isinstance(v, (int, float)) else float(v)
+    except ValueError:
+        return None
+
+
+def extra_space(v) -> bool:
+    """Rule of E08: white space at either end, or two spaces in a row."""
+    return isinstance(v, str) and (v != v.strip() or "  " in v)
+
+
+def cut_space(v: str) -> str:
+    """Remove just what extra_space() finds; line breaks and tabs inside the text stay."""
+    return re.sub(" {2,}", " ", v).strip()
+
+
 def score(rep: Report) -> float:
     """Điểm sức khỏe 0–100."""
     if rep.n == 0:
@@ -474,13 +494,100 @@ def score(rep: Report) -> float:
 
 
 # ---------------------------------------------------------------- sửa an toàn
+def area_unit(name: str, pairs: list) -> str:
+    """Unit of an area column: "ha" | "m2" | "" (cannot be told). pairs: [(recorded number, area of the geometry in ha)].
+
+    The data decide: recorded / measured is about 1 for ha, about 10,000 for m². When they are not clear (both units
+    mixed) the name of the field decides, unless the data speak against it. A column without numbers: ha, as E05 says."""
+    low = str(name).lower()
+    k = FP.norm(name)
+    named = "m2" if "m²" in low or re.search(r"m2|sqm|metvuong|shapearea", k) else (
+        "ha" if re.search(r"ha\d*$|hect", k) else "")
+    ratios = [rec / ha for rec, ha in pairs if rec and rec > 0 and ha > 0]
+    if not ratios:
+        return named or "ha"
+    n = {"ha": sum(1 for r in ratios if 0.5 <= r <= 2), "m2": sum(1 for r in ratios if 5000 <= r <= 20000)}
+    for unit, other in (("ha", "m2"), ("m2", "ha")):
+        if n[unit] >= 0.5 * len(ratios) and n[other] <= 0.1 * n[unit]:
+            return unit
+    if not named or n[named] < n["ha" if named == "m2" else "m2"]:
+        return ""
+    base = 1 if named == "ha" else 10000             # e.g. Shape_Area in square degrees is no m² column
+    return named if 2 * sum(1 for r in ratios if base / 100 < r < base * 100) > len(ratios) else ""
+
+
+def _area_pairs(layer, i: int) -> list:
+    calc = AR.for_layer(layer)
+    req = QgsFeatureRequest().setSubsetOfAttributes([i])
+    return [(number(f.attribute(i)), calc.ha(f.geometry())) for f in layer.getFeatures(req) if f.hasGeometry()]
+
+
+def _same_shape(g, h) -> bool:
+    """The two lots still have the same geometry: same rule as D01 (qa.Checker.check_d)."""
+    if g.isEmpty() or h.isEmpty():
+        return False
+    if g.equals(h):
+        return True
+    g, h = (x if x.isGeosValid() else _polygonal(x.makeValid(), "polygon") for x in (g, h))
+    if g is None or h is None:
+        return False
+    lo, hi = sorted((g.area(), h.area()))
+    inter = g.intersection(h)
+    return lo > 0 and inter is not None and inter.area() >= 0.999 * hi and hi - lo < 1e-3 * lo
+
+
+def _delete_twins(layer, issues: list, out: dict) -> None:
+    """Delete duplicate lots (D01) after looking at the layer again: only when a lot with the same geometry is still there
+    and stays. Goes from the lowest fid up: the lot to keep (lower fid) is settled first, so never both are deleted."""
+    twins = defaultdict(set)
+    for i in issues:
+        if i.fix == "delete_dup" and i.fid is not None and i.fid2 is not None:
+            twins[i.fid].add(i.fid2)
+    for fid in sorted(twins):
+        f = layer.getFeature(fid)
+        if not f.isValid():
+            continue
+        kept = [layer.getFeature(o) for o in sorted(twins[fid])]        # a deleted lot: feature that is not valid
+        if not any(o.isValid() and _same_shape(f.geometry(), o.geometry()) for o in kept):
+            out["skipped"].append((fid, "không còn trùng hình với lô nào giữ lại"))
+        elif layer.deleteFeature(fid):
+            out["fixed"]["delete_dup"] += 1
+            out["deleted"].append(fid)
+
+
+def _cut_spaces(layer, issues: list, out: dict) -> None:
+    """Cut spaces only in the cells E08 reported (field and lots). Never in personal data: looked at again on the whole
+    layer, because a check of a few lots may not recognise an ID number column with an unusual name."""
+    flds = layer.fields()
+    todo = {}
+    for i in issues:
+        if i.fix == "trim" and flds.indexOf(i.field) >= 0:
+            todo.setdefault(i.field, set()).update(i.fids)
+    if not todo:
+        return
+    names = list(todo)
+    req = QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry)
+    req.setSubsetOfAttributes([flds.indexOf(n) for n in names]).setLimit(400)
+    rows = [[f[n] for n in names] for f in layer.getFeatures(req)]
+    for n in FP.personal_fields(names, {n: [r[k] for r in rows] for k, n in enumerate(names)}):
+        todo.pop(n)
+    for n, fids in todo.items():
+        i = flds.indexOf(n)
+        req = QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry).setSubsetOfAttributes([i])
+        for f in list(layer.getFeatures(req.setFilterFids(list(fids)))) if fids else ():
+            v = f.attribute(i)
+            if extra_space(v) and layer.changeAttributeValue(f.id(), i, cut_space(v)):
+                out["fixed"]["trim"] += 1
+
+
 def apply_fixes(layer, issues: list, kinds: set, decimals: int | None = None) -> dict:
     """Sửa các lỗi chọn (kinds ⊆ {'makevalid','dedup','despike','trim','area','delete_dup','delete_empty',
     'delete_nogeom'}) trong MỘT lệnh hoàn tác.
 
-    Trả {'fixed': {kind: số}, 'skipped': [(fid, lý do)], 'deleted': [fid]}. Lớp phải sửa được (provider cho phép).
-    xóa hàng trống / hàng không hình làm TRƯỚC, kiểm lại từng hàng ngay lúc xóa."""
-    out = {"fixed": Counter(), "skipped": [], "deleted": []}
+    Trả {'fixed': {kind: số}, 'skipped': [(fid, lý do)], 'deleted': [fid], 'area_unit': {trường: 'ha' | 'm2'},
+    'area_unknown': [trường diện tích không rõ đơn vị nên không ghi]}. Lớp phải sửa được (provider cho phép).
+    xóa hàng trống / hàng không hình / lô trùng làm TRƯỚC, kiểm lại từng hàng ngay lúc xóa."""
+    out = {"fixed": Counter(), "skipped": [], "deleted": [], "area_unit": {}, "area_unknown": []}
     if not issues:
         return out
     started = False
@@ -504,26 +611,30 @@ def apply_fixes(layer, issues: list, kinds: set, decimals: int | None = None) ->
             out["deleted"].extend(r["deleted"])
             for fid in fl:
                 by_fid.pop(fid, None)
+        if "delete_dup" in kinds:
+            _delete_twins(layer, issues, out)
         fields = layer.fields()
-        trim_fields = [f.name() for f in fields if ival(f.type()) == 10] if "trim" in kinds else []
-        if trim_fields:
-            for f in layer.getFeatures():
-                for n in trim_fields:
-                    v = f[n]
-                    if isinstance(v, str):
-                        nv = " ".join(v.split())
-                        if nv != v:
-                            layer.changeAttributeValue(f.id(), fields.indexOf(n), nv)
-                            out["fixed"]["trim"] += 1
-        area_issue_field = None
-        for fid, ks in by_fid.items():
-            f = layer.getFeature(fid)
-            if not f.isValid():
-                continue
+        if "trim" in kinds:
+            _cut_spaces(layer, issues, out)
+        moved = {}        # lot → fingerprint of the geometry we have just repaired
+        area_of = {i.fid: i for i in issues if i.fix == "area" and i.fid is not None} if "area" in kinds else {}
+        for n in {i.field or _area_field(layer) for i in area_of.values()}:
+            if n and fields.indexOf(n) >= 0:
+                unit = area_unit(n, _area_pairs(layer, fields.indexOf(n)))
+                if unit:
+                    out["area_unit"][n] = unit
+                else:
+                    out["area_unknown"].append(n)
+        one_part = None
+        for f in _in_blocks(layer, list(by_fid)):
+            fid = f.id()
+            ks = by_fid[fid]
             g = QgsGeometry(f.geometry())
             if g.isEmpty():
                 continue
             ng = g
+            if "makevalid" in ks and one_part is None:
+                one_part = _one_part_only(layer)
             if "makevalid" in ks:
                 mv = g.makeValid()
                 if mv.type() != g.type():
@@ -531,9 +642,14 @@ def apply_fixes(layer, issues: list, kinds: set, decimals: int | None = None) ->
                 a0 = g.area() if g.area() > 0 else None
                 if mv is None or mv.isEmpty() or not mv.isGeosValid():
                     out["skipped"].append((fid, "không sửa được hình"))
+                elif one_part and mv.isMultipart() and mv.constGet().numGeometries() > 1:
+                    # the layer has room for one part per lot: more would be lost without a word when it is saved
+                    out["skipped"].append((fid, "sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay"))
                 elif a0 and abs(mv.area() - a0) / a0 > 0.0001:
                     out["skipped"].append((fid, f"sửa làm diện tích đổi {abs(mv.area() - a0) / a0 * 100:.3f}% — sửa tay"))
                 else:
+                    if one_part and mv.isMultipart():
+                        mv.convertToSingleType()
                     ng = mv
                     out["fixed"]["makevalid"] += 1
             if "dedup" in ks:
@@ -553,24 +669,58 @@ def apply_fixes(layer, issues: list, kinds: set, decimals: int | None = None) ->
                 if g.isMultipart() and not ng.isMultipart():
                     ng.convertToMultiType()
                 layer.changeGeometry(fid, ng)
+                moved[fid] = gkey_of(ng)
             if "area" in ks:
-                area_issue_field = area_issue_field or _area_field(layer)
-                if area_issue_field:
+                n = area_of[fid].field or _area_field(layer)
+                unit = out["area_unit"].get(n)
+                if unit and area_of[fid].gkey not in ("", gkey_of(g)):
+                    out["skipped"].append((fid, "hình đã đổi sau lần kiểm tra — giữ lại"))
+                elif unit and not _measurable(ng):
+                    out["skipped"].append((fid, "hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích"))
+                elif unit:
                     a = _layer_area_ha(layer, ng)
-                    dec = decimals if decimals is not None else 4
-                    layer.changeAttributeValue(fid, fields.indexOf(area_issue_field), round(a, dec))
-                    out["fixed"]["area"] += 1
-            if "delete_dup" in ks:
-                layer.deleteFeature(fid)
-                out["fixed"]["delete_dup"] += 1
+                    if unit == "m2":
+                        a = round(a * 10000, decimals if decimals is not None else 1)
+                        a = int(round(a)) if _ftype(fields.at(fields.indexOf(n))) == "int" else a
+                    else:
+                        a = round(a, decimals if decimals is not None else 4)
+                    if layer.changeAttributeValue(fid, fields.indexOf(n), a):
+                        out["fixed"]["area"] += 1
         layer.endEditCommand()
     except Exception:
         layer.destroyEditCommand()
         if started:
             layer.rollBack()
         raise
+    for i in issues:
+        i.gkey = moved.get(i.fid, i.gkey)
     out["started_editing"] = started
     return out
+
+
+def _in_blocks(layer, fids: list, n: int = 1000):
+    """The lots fids, each block read before anything in it is written: one getFeature() per lot takes longer and longer as
+    the unsaved changes grow (minutes from about 50,000 lots)."""
+    for k in range(0, len(fids), n):
+        got = {f.id(): f for f in layer.getFeatures(QgsFeatureRequest().setFilterFids(fids[k:k + n]))}
+        yield from (got[i] for i in fids[k:k + n] if i in got)
+
+
+def _one_part_only(layer) -> bool:
+    """The layer has room for one part per lot. Not when a lot of several parts is there already: files that take both kinds
+    (GeoJSON, a GEOMETRY column) are reported as single."""
+    if QgsWkbTypes.isMultiType(layer.wkbType()):
+        return False
+    req = QgsFeatureRequest().setSubsetOfAttributes([])
+    return not any(f.geometry().isMultipart() for f in layer.getFeatures(req))
+
+
+def _measurable(g) -> bool:
+    """False: the lot crosses itself, so that the parts measured with opposite signs cancel out (down to 0 ha)."""
+    if g.isGeosValid():
+        return True
+    mv = _polygonal(g.makeValid(), "polygon")
+    return mv is not None and abs(mv.area() - g.area()) <= 1e-4 * mv.area()
 
 
 def _area_field(layer) -> str | None:

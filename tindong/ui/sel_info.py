@@ -21,6 +21,7 @@ Chỉ tính khi đổi chọn (≤ 3 lô chi tiết, mặc định); vẽ trên 
 from __future__ import annotations
 
 import math
+import re
 
 from qgis.core import (QgsCoordinateTransform, QgsDistanceArea, QgsFeatureRequest, QgsGeometry, QgsPointXY,
                        QgsProject, QgsUnitTypes, QgsVectorLayer)
@@ -31,8 +32,10 @@ from qgis.PyQt.QtGui import QColor, QFont, QFontMetricsF, QPainter, QPainterPath
 from .. import settings as S
 from ..core import area as AR
 from ..core import coords as CO
+from ..core import safe as SAFE
 from ..core.log import note as _log_note
 from ..i18n import tr as _tr
+from ..i18n import tr_label as _tr_label
 
 OPT_KEYS = ("si_vertices", "si_numbers", "si_edges", "si_area", "si_perimeter", "si_count", "si_attrs", "si_owner",
             "si_coords", "si_azimuth", "si_box", "si_extra")
@@ -491,7 +494,7 @@ def info_lines(layer, feature, fi: FeatInfo, opts: dict, idn=None) -> list:
         out.append(t)
     parts = []
     if fi.perimeter_m is not None and opts.get("si_perimeter", True):
-        parts.append(f"chu vi {fmt(fi.perimeter_m, 2)} m")
+        parts.append(f"{_tr_label('chu vi')} {fmt(fi.perimeter_m, 2)} m")     # no accent: tr() would not see it
     if fi.length_m is not None and opts.get("si_perimeter", True):
         parts.append(f"dài {fmt(fi.length_m, 2)} m")
     if opts.get("si_count", True):
@@ -736,12 +739,17 @@ def table_lines(sm: dict, opts: dict) -> dict:
             "rows": [[_tr(r[0])] + list(r[1:]) for r in rows], "foot": " · ".join(_tr(x) for x in foot)}
 
 
+def _tsv_row(vals) -> str:
+    """One line for pasting into a spreadsheet: values must not start a new cell, a new line or a formula."""
+    return "\t".join(SAFE.cell(" ".join(re.split(r"[\t\r\n]+", str(v)))) for v in vals)
+
+
 def table_tsv(sm: dict, opts: dict) -> str:
     t = table_lines(sm, opts)
-    out = [f"{t['title']} — lớp “{sm['layer']}”"] + t["lines"]
+    out = [_tsv_row([f"{t['title']} — lớp “{sm['layer']}”"])] + t["lines"]
     if t["head"]:
-        out.append("\t".join(t["head"][:3] + ["Tỷ lệ diện tích (%)" if sm.get("poly") else "Tỷ lệ chiều dài (%)"]))
-        out += ["\t".join(r) for r in t["rows"]]
+        out.append(_tsv_row(t["head"][:3] + ["Tỷ lệ diện tích (%)" if sm.get("poly") else "Tỷ lệ chiều dài (%)"]))
+        out += [_tsv_row(r) for r in t["rows"]]
     out.append(t["foot"])
     return "\n".join(out)
 

@@ -8,7 +8,8 @@ Attributes of Selected Features” sửa nhiều lô) và dạng biểu mẫu (F
 - Vẽ lô mới: tự điền ô chắc chắn (diện tích, xã / tỉnh, tiểu khu / khoảnh theo lớp ranh, số lô tiếp theo…) — bạn vẫn
   thấy và sửa trước khi bấm OK; nút ▾ của ô tự điền đổi thành ✓ xanh.
 - Sửa nhiều lô: gợi ý “cho từng lô” (diện tích của mỗi lô, xã theo vị trí mỗi lô, số tiếp theo cho lô chưa có số) ghi
-  thẳng vào lớp trong MỘT lệnh hoàn tác; ô trên biểu mẫu hiện “nhiều giá trị”.
+  thẳng vào lớp trong MỘT lệnh hoàn tác; ô trên biểu mẫu hiện “nhiều giá trị”. “Điền chắc chắn” writes only to lots
+  whose cell is blank; “Hoàn lại” puts back the old value of every cell, except cells changed since.
 Không đổi cấu hình biểu mẫu của lớp (không ghi vào project / QML). Giá trị ghi qua QgsAttributeForm.changeAttribute như
 khi gõ tay (ràng buộc, Hoàn tác, TCVN3… của QGIS và plugin vẫn chạy). Không đưa giá trị cá nhân lên thông báo.
 """
@@ -29,8 +30,10 @@ from ..core import fingerprint as FP
 from ..core import form_suggest as FS
 from ..core import vnsort as VS
 from ..core.log import note as _log_note
+from ..core.safe import esc as _esc, tip as _safe_tip
 from . import tcvn_forms as TF
 from ..i18n.qtx import QAction as _td_QAction, QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QToolButton as _td_QToolButton
+from ..i18n import tr as _tr
 from ..i18n.qtx import tbar as _tdbar
 
 TITLE = "Forest and Parcel Toolkit"
@@ -42,6 +45,7 @@ TOGGLE_TEXT = "Gợi ý"
 # sửa nhiều lô — quá số lô này thì không tự tính “Điền chắc chắn” (tra ranh xã, lớp vùng cho từng lô làm hộp
 # “Modify the Attributes of all Selected Features” sau Ctrl+A khựng nhiều giây); bấm nút mới tính.
 MULTI_AUTO = 150
+MULTI_MAX = 3000                 # many lots: suggestions are computed for this many at once
 SCAN_MS = 1500
 LOCAL = ("ogr", "memory", "spatialite", "postgres", "delimitedtext", "gpx", "mssql", "oracle", "virtual")
 MAX_SPATIAL = 300000
@@ -56,6 +60,22 @@ def _dead(o) -> bool:
         return o is None or sip.isdeleted(o)
     except RuntimeError:
         return True
+
+
+def _tip(text: str) -> str:
+    """Tooltip text that holds attribute values, layer or field names: a tag in them is shown, not run."""
+    return _safe_tip(_tr(text)) if "<" in text else text
+
+
+def _null(v) -> bool:
+    return v is None or (hasattr(v, "isNull") and bool(v.isNull()))
+
+
+def _same_val(a, b) -> bool:
+    """Same cell value; NULL, an empty text and 0 are three different values."""
+    if _null(a) or _null(b):
+        return _null(a) and _null(b)
+    return type(a) in (int, float) and type(b) in (int, float) and a == b or (type(a) is type(b) and a == b)
 
 
 def _local(layer) -> bool:
@@ -271,6 +291,8 @@ class FormHelper(QObject):
         self.buttons: dict = {}
         self.bar = None
         self.auto: dict = {}          # trường → (giá trị cũ, Sug) đã tự điền
+        self._auto_fid = None         # the lot self.auto belongs to
+        self._steps: list = []        # many lots: what each fill changed, for undo (see _write, set_values)
         self.status = None
         self.cert_btn = None
         self.undo_btn = None
@@ -287,9 +309,10 @@ class FormHelper(QObject):
                 getattr(form, sig).connect(slot)
             except (AttributeError, TypeError):
                 pass
-        for sig in ("editingStarted", "editingStopped"):
+        for sig, slot in (("editingStarted", self._edit_state), ("editingStopped", self._edit_state),
+                          ("afterCommitChanges", self._committed)):
             try:
-                getattr(self.layer, sig).connect(self._edit_state)
+                getattr(self.layer, sig).connect(slot)
             except (AttributeError, TypeError, RuntimeError):
                 pass
         try:                                    # sửa nhiều lô — hộp theo vùng chọn: đếm lại ô chắc chắn
@@ -318,7 +341,7 @@ class FormHelper(QObject):
             return
         self._removed = True
         for sig, slot in (("editingStarted", self._edit_state), ("editingStopped", self._edit_state),
-                          ("selectionChanged", self._sel_changed)):
+                          ("afterCommitChanges", self._committed), ("selectionChanged", self._sel_changed)):
             try:
                 getattr(self.layer, sig).disconnect(slot)
             except (AttributeError, TypeError, RuntimeError):
@@ -436,10 +459,18 @@ class FormHelper(QObject):
             return False
 
     def _mode_changed(self, *_a):
+        self.auto, self._steps = {}, []         # old values of one lot are no use for many lots, nor the other way
         QTimer.singleShot(0, self.rebuild)
 
     def _edit_state(self, *_a):
+        self._steps = []
         QTimer.singleShot(0, self.rebuild)
+
+    def _committed(self, *_a):
+        """Saved: no undo any more, as with Ctrl+Z (saving may renumber the fids: values would go to other lots)."""
+        self._steps = []
+        if self.multi():
+            self._offer_undo()
 
     def check(self):
         """Gọi mỗi lượt quét: QGIS có thể dựng lại biểu mẫu (đổi trường) → gắn lại nút / thanh."""
@@ -556,7 +587,7 @@ class FormHelper(QObject):
             b.setAutoRaise(True)
             b.setFixedWidth(20)
             b.setFocusPolicy(Qt.FocusPolicy.NoFocus)
-            b.setToolTip(f"Gợi ý cho {name}: bấm để chọn, không phải gõ")
+            b.setToolTip(_tip(f"Gợi ý cho {name}: bấm để chọn, không phải gõ"))
             m = _td_QMenu(b)
             m.setToolTipsVisible(True)
             m.aboutToShow.connect(partial(self._fill_menu, m, name))
@@ -597,8 +628,9 @@ class FormHelper(QObject):
                                                                       "độ không chép")
         self.last_btn.setVisible(not self.multi())
         self.undo_btn = self._tb(hl, "Hoàn lại", self.undo_auto, "Trả các ô vừa tự điền về như trước")
-        self.undo_btn.setVisible(False)
+        self.undo_btn.setVisible(bool(self._steps))
         self.status = _td_QLabel("")
+        self.status.setTextFormat(Qt.TextFormat.PlainText)      # may hold attribute values
         self.status.setStyleSheet("color: #33691e;")
         self.status.setTextInteractionFlags(Qt.TextInteractionFlag.NoTextInteraction)
         hl.addWidget(self.status, 1)
@@ -660,16 +692,17 @@ class FormHelper(QObject):
         self.cert_btn.setEnabled(bool(cert))
         if cert:
             lines = [f"{n} ← {s.label} ({s.note or FS.SOURCE_NAMES.get(s.source, s.source)})" for n, s in cert.items()]
-            self.cert_btn.setToolTip("Điền các ô đang trống:\n" + "\n".join(lines[:20]))
+            self.cert_btn.setToolTip(_tip("Điền các ô đang trống:\n" + "\n".join(lines[:20])))
 
     def say(self, text: str):
         if self.status is not None and not _dead(self.status):
             fm = self.status.fontMetrics()
-            self.status.setText(fm.elidedText(text, Qt.TextElideMode.ElideRight, max(120, self.status.width() or 300)))
-            self.status.setToolTip(text)
+            # in the user's language first: a text cut short is no longer found in the catalog
+            self.status.setText(fm.elidedText(_tr(text), Qt.TextElideMode.ElideRight, max(120, self.status.width() or 300)))
+            self.status.setToolTip(_tip(text))
         elif self.mgr.iface is not None:
             try:
-                _tdbar(self.mgr.iface.messageBar()).pushInfo(TITLE, text)
+                _tdbar(self.mgr.iface.messageBar()).pushInfo(TITLE, _esc(text))
             except Exception as _td_e:  # noqa: BLE001
                 _log_note("ui.form_assist:FormHelper.say", _td_e)
 
@@ -678,28 +711,21 @@ class FormHelper(QObject):
         lyr = self.layer
         names = lyr.fields().names()
         if self.multi():
-            sel = sorted(lyr.selectedFeatureIds())[:3000]
+            sel = sorted(lyr.selectedFeatureIds())[:MULTI_MAX]
             key = (tuple(sel), getattr(self.A, "gen", 0))
             cached = getattr(self, "_ctx_cache", None)
             if cached is not None and cached[0] == key:
                 return cached[1]
             # chỉ lấy lô CÒN trong lớp — vùng chọn có thể giữ mã đã xóa (lớp cùng tệp nạp hai lần…); ghi vào mã
             # không còn làm QGIS lưu lỗi “Feature … for attribute update not found” và bỏ dở việc lưu lô mới.
-            fids, geoms = [], {}
+            fids, geoms, rows = [], {}, {}
             if sel:
-                req = QgsFeatureRequest().setFilterFids(sel).setNoAttributes()
-                for f in lyr.getFeatures(req):
+                for f in lyr.getFeatures(QgsFeatureRequest().setFilterFids(sel)):
                     fids.append(f.id())
+                    rows[f.id()] = f.attributes()
                     if f.hasGeometry() and not f.geometry().isEmpty():
                         geoms[f.id()] = QgsGeometry(f.geometry())
-            u = None
-            if geoms:
-                try:
-                    u = QgsGeometry.unaryUnion(list(geoms.values())[:300])
-                except Exception as _td_e:  # noqa: BLE001
-                    _log_note("ui.form_assist:FormHelper.ctx", _td_e)
-                    u = None
-            ctx = FS.Ctx(u, None, {}, fids, geoms)
+            ctx = FS.Ctx(FS.union_of(geoms), None, {}, fids, geoms, rows)
             self._ctx_cache = (key, ctx)
             return ctx
         try:
@@ -726,12 +752,125 @@ class FormHelper(QObject):
 
     # ---- ghi giá trị
     def set_value(self, name, value, *_a) -> bool:
+        return self.set_values({name: value}) == 1
+
+    def set_values(self, vals: dict) -> int:
+        """Set form fields as if typed. Many lots: on OK QGIS writes the value to every selected lot, so the old value of
+        each lot is kept: undo works both before and after OK."""
+        multi = self.multi()
+        old = self._cells(vals) if multi else {}
+        step = {"cells": {}, "form": {}}
+        n = 0
+        for name, value in vals.items():
+            w = self.editor_for(name) if multi else None
+            before = (w.currentValue(),) if w is not None and w.hasChanged() else None     # typed, not applied yet
+            try:
+                self.form.changeAttribute(name, value)
+                n += 1
+            except Exception as e:  # noqa: BLE001
+                _log_note("ui.form_assist:set_value", e)
+                continue
+            if w is not None:
+                now = w.currentValue()
+                step["form"][name] = (before, now)
+                step["cells"].update({k: (o, now) for k, o in old.items() if k[0] == name})
+        if step["form"]:
+            self._steps.append(step)
+            self._offer_undo()
+        return n
+
+    # ---- many lots: read, write and restore cell by cell
+    def _cells(self, names, fids=None) -> dict:
+        """{(field, fid): value the layer holds now} of these lots (default: the selected ones)."""
+        lyr = self.layer
+        flds = lyr.fields()
+        idx = {n: i for n, i in ((n, flds.indexOf(n)) for n in names) if i >= 0}
+        fids = list(lyr.selectedFeatureIds() if fids is None else fids)
+        if not idx or not fids:
+            return {}
+        req = QgsFeatureRequest().setFilterFids(fids).setFlags(QgsFeatureRequest.Flag.NoGeometry)
+        req.setSubsetOfAttributes(list(idx.values()))
+        return {(n, f.id()): f.attribute(i) for f in lyr.getFeatures(req) for n, i in idx.items()}
+
+    def _change(self, command: str, vals: dict) -> dict | None:
+        """Write {(field, fid): value} as ONE undo command. Returns the cells written, None after an error."""
+        lyr = self.layer
+        done = {}
+        if not vals:
+            return done
+        idx = {n: lyr.fields().indexOf(n) for n, _f in vals}
+        lyr.beginEditCommand(command)
         try:
-            self.form.changeAttribute(name, value)
-            return True
+            for (n, fid), v in vals.items():
+                if lyr.changeAttributeValue(fid, idx[n], v):
+                    done[(n, fid)] = v
+            lyr.endEditCommand()
         except Exception as e:  # noqa: BLE001
-            _log_note("ui.form_assist:set_value", e)
-            return False
+            lyr.destroyEditCommand()
+            self.say(f"Không ghi được: {e}")
+            return None
+        return done
+
+    def _write(self, per: dict, only_blank: bool) -> dict | None:
+        """Write {field: {fid: value}} and remember the old values. only_blank: cells are read again now, those with a
+        value are kept. Lots no longer in the layer are skipped: writing to them makes the next save fail."""
+        old = self._cells(per, {fid for vs in per.values() for fid in vs})
+        vals = {(n, fid): v for n, vs in per.items() for fid, v in vs.items() if v is not None and (n, fid) in old
+                and not (only_blank and not self.A.is_blank(n, old[(n, fid)]))}
+        done = self._change(f"Forest and Parcel Toolkit: điền {', '.join(per)} cho từng lô", vals)
+        if done:
+            now = self._cells({n for n, _f in done}, {fid for _n, fid in done})      # as the layer keeps them
+            self._steps.append({"cells": {k: (old[k], now.get(k)) for k in done}, "form": {}})
+            self._show({n for n, _f in done})
+            self._offer_undo()
+        return done
+
+    def _show(self, names):
+        """Show the values of the layer in the form. For QGIS these fields are not edited, so OK does not write one
+        common value over all lots."""
+        by: dict = {}
+        for (n, _fid), v in self._cells(names).items():
+            by.setdefault(n, []).append(v)
+        for n, w in self._editor_widgets():
+            vs = by.get(n)
+            if not vs:
+                continue
+            try:
+                w.initialize(vs[0], any(not _same_val(v, vs[0]) for v in vs))
+            except Exception as e:  # noqa: BLE001
+                _log_note("ui.form_assist:_show", e)
+
+    def _offer_undo(self):
+        if self.undo_btn is not None and not _dead(self.undo_btn):
+            self.undo_btn.setVisible(bool(self._steps))
+
+    def _undo_steps(self) -> int:
+        """Take back every fill (newest first) as one undo command. A cell that no longer holds the filled value (changed
+        since, or Ctrl+Z) is left alone."""
+        steps, self._steps = self._steps, []
+        now = self._cells({k[0] for st in steps for k in st["cells"]}, {k[1] for st in steps for k in st["cells"]})
+        back = dict(now)
+        n = 0
+        for st in reversed(steps):
+            skip = set()
+            for name, (before, val) in st["form"].items():
+                w = self.editor_for(name)
+                if w is None or not w.hasChanged() or not _same_val(w.currentValue(), val):
+                    continue
+                skip.add(name)                  # not applied yet, no lot has it: only the form field goes back
+                n += 1
+                if before is None:
+                    self._show([name])
+                else:
+                    self.form.changeAttribute(name, before[0])
+            for k, (old, new) in st["cells"].items():
+                if k[0] not in skip and k in back and _same_val(back[k], new):
+                    back[k] = old
+        vals = {k: v for k, v in back.items() if not _same_val(v, now[k])}
+        names = {k[0] for k in vals}
+        done = self._change("Trả các ô vừa tự điền về như trước", vals)
+        self._show(names - {m for m, w in self._editor_widgets() if w.hasChanged()})     # typed values stay
+        return n + len(done or ())
 
     def _apply_action(self, name, sug, *_a):
         self.apply(name, sug)
@@ -749,34 +888,11 @@ class FormHelper(QObject):
 
     def apply_per(self, name, sug: FS.Sug):
         """Sửa nhiều lô: mỗi lô một giá trị, ghi thẳng vào lớp trong một lệnh hoàn tác."""
-        lyr = self.layer
-        i = lyr.fields().indexOf(name)
-        if i < 0 or not sug.per:
+        if self.layer.fields().indexOf(name) < 0 or not sug.per:
             return
-        from ..core import edit_guard as EG
-
-        alive = set(EG.existing_fids(lyr, list(sug.per)))     # không ghi vào lô không còn trong lớp
-        lyr.beginEditCommand(f"Forest and Parcel Toolkit: điền {name} cho từng lô")
-        try:
-            n = 0
-            for fid, v in sug.per.items():
-                if v is None or fid not in alive:
-                    continue
-                if lyr.changeAttributeValue(fid, i, v):
-                    n += 1
-            lyr.endEditCommand()
-        except Exception as e:  # noqa: BLE001
-            lyr.destroyEditCommand()
-            self.say(f"Không ghi được: {e}")
-            return
-        w = self.editor_for(name)
-        if w is not None:
-            try:
-                first = next(iter(sug.per.values()))
-                w.initialize(first, len(set(map(str, sug.per.values()))) > 1)
-            except Exception as e:  # noqa: BLE001
-                _log_note("ui.form_assist:apply_per", e)
-        self.say(f"Đã ghi {name} riêng cho {n} lô (Ctrl+Z trên lớp để bỏ)")
+        done = self._write({name: sug.per}, only_blank=False)
+        if done is not None:
+            self.say(f"Đã ghi {name} riêng cho {len(done)} lô (Ctrl+Z trên lớp để bỏ)")
 
     def _mark_auto(self, name):
         b = self.buttons.get(name)
@@ -785,8 +901,8 @@ class FormHelper(QObject):
         old, sug = self.auto[name]
         b.setText("✓")
         b.setStyleSheet(OK_STYLE)
-        b.setToolTip(f"Tự điền: {sug.label} ({sug.note or FS.SOURCE_NAMES.get(sug.source, sug.source)}). Bấm để "
-                     "chọn giá trị khác.")
+        b.setToolTip(_tip(f"Tự điền: {sug.label} ({sug.note or FS.SOURCE_NAMES.get(sug.source, sug.source)}). Bấm để "
+                          "chọn giá trị khác."))
 
     def _unmark(self, name):
         b = self.buttons.get(name)
@@ -794,7 +910,7 @@ class FormHelper(QObject):
             return
         b.setText("▾")
         b.setStyleSheet("")
-        b.setToolTip(f"Gợi ý cho {name}: bấm để chọn, không phải gõ")
+        b.setToolTip(_tip(f"Gợi ý cho {name}: bấm để chọn, không phải gõ"))
 
     # ---- các nút trên thanh
     def fill_certain(self, *_a, auto: bool = False):
@@ -811,25 +927,50 @@ class FormHelper(QObject):
         finally:
             if big:
                 QApplication.restoreOverrideCursor()
+        if self.multi():
+            return self._fill_blank(cert, n_sel)
+        fid = self.form.feature().id()
+        if fid != self._auto_fid:
+            for name in self.auto:
+                self._unmark(name)
+            self.auto, self._auto_fid = {}, fid
         done = []
         for name, sug in cert.items():
-            if sug.per:
-                self.apply_per(name, sug)
-                done.append(name)
-                continue
             if self.set_value(name, sug.value):
                 self.auto[name] = (ctx.values.get(name), sug)
                 self._mark_auto(name)
                 done.append(name)
         if done:
-            if self.multi():
-                QTimer.singleShot(0, self._update_bar)      # đếm lại ô chắc chắn sau khi đã điền
             if self.undo_btn is not None and not _dead(self.undo_btn):
                 self.undo_btn.setVisible(any(n in self.auto for n in done))
             self.say(("Đã tự điền " if auto else "Đã điền ") + f"{len(done)} ô chắc chắn: " + ", ".join(done) +
                      (" — xem lại trước khi bấm OK" if auto else ""))
         elif not auto:
             self.say("Không có ô trống nào có gợi ý chắc chắn")
+        return done
+
+    def _fill_blank(self, cert: dict, n_sel: int) -> list:
+        """Many lots: write to the blank cells of each lot, also when all get the same value (a common value set on the
+        form would go over the lots that have one as soon as OK is pressed)."""
+        ws, flds, conf = dict(self._editor_widgets()), self.layer.fields(), self.layer.editFormConfig()
+        skip = {n for n, w in ws.items() if w.hasChanged()}                  # typed, waiting for OK: kept
+        # a common value never went into a field that is hidden or read-only in the form, as it was set on the form
+        skip |= {n for n, s in cert.items() if s.value is not None and (n not in ws or conf.readOnly(flds.indexOf(n)))}
+        cells = self._write({n: s.per for n, s in cert.items() if n not in skip}, only_blank=True)
+        if cells is None:
+            return []
+        done = [n for n in cert if any(k[0] == n for k in cells)]
+        for name in done:
+            self.auto[name] = (None, cert[name])
+            self._mark_auto(name)
+        # these cells are in the layer already: Cancel in the form does not take them back
+        text = f"Đã điền {len(cells)} ô chắc chắn: " + ", ".join(done) + \
+            " — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ" if done else "Không có ô trống nào có gợi ý chắc chắn"
+        if n_sel > MULTI_MAX:
+            text += f" (chỉ xét {MULTI_MAX:,} lô đầu trong vùng chọn)".replace(",", ".")
+        self.say(text)
+        if done:
+            QTimer.singleShot(0, self._update_bar)      # count the blank cells again
         return done
 
     def auto_fill(self):
@@ -842,9 +983,12 @@ class FormHelper(QObject):
             _log_note("ui.form_assist:auto_fill", e)
 
     def undo_auto(self, *_a):
-        n = 0
+        multi = self.multi()
+        n = self._undo_steps() if multi and self.usable() else 0
+        # form view of the attribute table: another lot may be shown by now, it must not get this lot's old values
+        here = not multi and self.form.feature().id() == self._auto_fid
         for name, (old, _s) in list(self.auto.items()):
-            if self.set_value(name, old):
+            if here and self.set_value(name, old):
                 n += 1
             self._unmark(name)
         self.auto = {}
@@ -870,7 +1014,7 @@ class FormHelper(QObject):
 
     def copy_from(self, attrs: dict, groups: set, *_a):
         vals = self.A.copy_from(attrs, groups)
-        n = sum(1 for name, v in vals.items() if self.set_value(name, v))
+        n = self.set_values(vals)
         self.say(f"Đã chép {n} ô: " + ", ".join(FS.GROUP_NAMES[g].split(" (")[0] for g in groups if g in FS.GROUP_NAMES))
 
     def _saved(self, feature):
@@ -962,16 +1106,17 @@ class FormHelper(QObject):
             return
         for nb in nbs:
             sm = m.addMenu(nb.label)
+            sm.menuAction().setToolTip(_tip(nb.label))      # else Qt takes the raw text
             sm.setToolTipsVisible(True)
             allg = {g for g in groups if g in FS.GROUP_NAMES}
             a = sm.addAction("Chép tất cả (trừ mã lô, diện tích, tọa độ)", partial(self.copy_from, nb.attrs, allg))
-            a.setToolTip(", ".join(n for g in allg for n in groups.get(g, [])))
+            a.setToolTip(_tip(", ".join(n for g in allg for n in groups.get(g, []))))
             sm.addSeparator()
             for g, title in FS.GROUP_NAMES.items():
                 if not groups.get(g):
                     continue
                 a = sm.addAction(f"Chép {title[0].lower() + title[1:]}", partial(self.copy_from, nb.attrs, {g}))
-                a.setToolTip(", ".join(groups[g]))
+                a.setToolTip(_tip(", ".join(groups[g])))
 
     def _fill_gear(self, m: QMenu):
         m.clear()

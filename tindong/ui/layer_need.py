@@ -11,7 +11,9 @@ from qgis.core import Qgis, QgsProject, QgsVectorLayer
 from qgis.PyQt.QtCore import QTimer
 from qgis.PyQt.QtWidgets import QDialogButtonBox, QListWidget, QListWidgetItem, QVBoxLayout
 
+from ..core.layer_src import mask_secrets
 from ..core.log import note as _note
+from ..core.safe import tip as _tip
 from ..i18n.qtx import QDialog as _td_QDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
 
@@ -59,7 +61,7 @@ class _Pick(_td_QDialog):
         self.list = QListWidget()
         for lyr in layers:
             it = QListWidgetItem(lyr.name())
-            it.setToolTip(lyr.source()[:300])
+            it.setToolTip(_tip(mask_secrets(lyr.source())[:300]))
             it.setData(256, lyr.id())
             self.list.addItem(it)
         self.list.setCurrentRow(0)

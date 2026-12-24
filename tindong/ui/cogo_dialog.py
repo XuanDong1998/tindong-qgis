@@ -19,6 +19,7 @@ from qgis.PyQt.QtWidgets import (QApplication, QComboBox, QGridLayout, QHBoxLayo
 
 from .. import settings as S
 from ..core import cogo as CG
+from ..core import safe as K
 from ..core.log import note as _log_note
 from . import dlg490 as D
 from .pick_point_tool import PickPointTool, to_layer
@@ -163,6 +164,7 @@ class CogoDialog(_td_QDialog):
         r = QHBoxLayout()
         self.b_take = _td_QPushButton("Lấy lô đang chọn")
         self.lb_lot = _td_QLabel("Chưa lấy lô.")
+        self.lb_lot.setTextFormat(Qt.TextFormat.PlainText)      # holds the layer name
         r.addWidget(self.b_take)
         r.addWidget(self.lb_lot, 1)
         b.addLayout(r)
@@ -288,7 +290,7 @@ class CogoDialog(_td_QDialog):
         try:
             legs = CG.parse_legs(text)
         except CG.CogoError as e:
-            self.lb_res.setText(f"Chưa dán được: {e}.")
+            self.lb_res.setText(K.tip(f"Chưa dán được: {e}."))
             return False
         if not legs:
             self.lb_res.setText("Bảng tạm không có dòng “góc – cạnh” nào (mỗi dòng hai ô: góc, chiều dài).")
@@ -334,7 +336,7 @@ class CogoDialog(_td_QDialog):
                 pts = CG.adjust(pts)
             geom = build_geometry(lyr, pts, closed)
         except CG.CogoError as e:
-            self.lb_res.setText(f"Chưa tính được: {e}.")
+            self.lb_res.setText(K.tip(f"Chưa tính được: {e}."))
             return None
         txt = f"{len(legs)} cạnh, tổng chiều dài {num(sum(d for _a, d in legs), 2)} m."
         if c is not None:
@@ -367,12 +369,12 @@ class CogoDialog(_td_QDialog):
             lyr.endEditCommand()
         except Exception as e:  # noqa: BLE001
             lyr.destroyEditCommand()
-            self.lb_res.setText(f"Chưa thêm được: {e}")
+            self.lb_res.setText(K.tip(f"Chưa thêm được: {e}"))
             return False
         self._clear()
         msg = f"Đã thêm một đối tượng vào “{lyr.name()}” (Ctrl+Z để bỏ; chưa lưu). Thuộc tính điền sau trong bảng."
-        self.lb_res.setText(msg)
-        D.push(self.iface, msg, "ok")
+        self.lb_res.setText(K.tip(msg))
+        D.push(self.iface, K.esc(msg), "ok")
         lyr.triggerRepaint()
         self.result = None
         self.b_add.setEnabled(False)
@@ -434,7 +436,7 @@ class CogoDialog(_td_QDialog):
         try:
             ch = self.edited()
         except CG.CogoError as e:
-            self.lb_v.setText(f"Chưa áp dụng: {e}.")
+            self.lb_v.setText(K.tip(f"Chưa áp dụng: {e}."))
             return 0
         if not ch:
             self.lb_v.setText("Không có tọa độ nào khác hình hiện tại.")

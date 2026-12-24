@@ -18,6 +18,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, 
 from .. import settings as S
 from ..core import colfilter as C
 from ..core import localfilter as LF
+from ..core import safe as K
 from .fit import exec_modal as fit_exec
 from .attr_unicode import (NO_GEOMETRY, _guard, _ival, log)
 from ..compat import ival
@@ -412,6 +413,7 @@ class FilterPopup(QFrame):
         v.addWidget(self.b_rules)
         if self.cur is not None and self.cur.mode != "values":
             lab = _td_QLabel(f"Đang lọc: {self.cur.summary}")
+            lab.setTextFormat(Qt.TextFormat.PlainText)
             lab.setWordWrap(True)
             lab.setStyleSheet("color: #1f6fb2; padding: 2px 6px;")
             v.addWidget(lab)
@@ -435,6 +437,7 @@ class FilterPopup(QFrame):
         v.addWidget(self.tree, 1)
         self.note = _td_QLabel("")
         self.note.setWordWrap(True)
+        self.note.setTextFormat(Qt.TextFormat.PlainText)
         self.note.setStyleSheet("color: #666;")
         self.note.hide()
         v.addWidget(self.note)
@@ -580,7 +583,7 @@ class FilterPopup(QFrame):
                     li = self._leaf(t, g["disp"] if g["disp"] != "" else "''", [i], "" if g["blank"] else g["disp"],
                                     blank=g["blank"])
                     if len(g["disp"]) > 60:
-                        li.setToolTip(0, g["disp"])
+                        li.setToolTip(0, K.tip(g["disp"]))
         finally:
             t.setUpdatesEnabled(True)
             self._busy = False
@@ -965,7 +968,9 @@ class CustomFilterDialog(_td_QDialog):
         ops = C.NUM_OPS if kind == "number" else (C.DATE_OPS if kind == "date" else C.TEXT_OPS)
         self.ops = ops
         lay = QVBoxLayout(self)
-        lay.addWidget(_td_QLabel(f"Giữ các dòng có «{alias}»:"))
+        head = _td_QLabel(f"Giữ các dòng có «{alias}»:")
+        head.setTextFormat(Qt.TextFormat.PlainText)
+        lay.addWidget(head)
         g = QGridLayout()
         self.op1, self.v1 = self._op_combo(False), self._value_widget(choices, num_choices)
         self.op2, self.v2 = self._op_combo(True), self._value_widget(choices, num_choices)

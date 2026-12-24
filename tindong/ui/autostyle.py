@@ -15,8 +15,10 @@
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
+import re
 
 from qgis.core import (QgsFillSymbol, QgsLineSymbol, QgsMarkerSymbol, QgsProject, QgsRasterLayer,
                        QgsSimpleFillSymbolLayer, QgsSimpleLineSymbolLayer, QgsSimpleMarkerSymbolLayer,
@@ -29,6 +31,7 @@ from ..core import colors as C
 from ..core import layer_src as LS
 from ..core.fingerprint import layer_geom_kind
 from ..core.log import note as _log_note
+from ..core.safe import esc
 from ..i18n.qtx import tbar as _tdbar
 
 PROP = "tindong/autostyle"
@@ -45,6 +48,22 @@ def source_key(layer) -> str:
     if info.kind in ("file", "folder") and info.path:
         return os.path.normcase(os.path.normpath(info.path)) + ("|" + info.sublayer if info.sublayer else "")
     return ""
+
+
+def _mem_key(source: str) -> str:
+    """Khóa nhớ màu: băm của đường dẫn — tệp cài đặt không thành danh sách các tệp đã mở trên máy."""
+    return hashlib.sha256(source.encode("utf-8", "surrogatepass")).hexdigest()[:32]
+
+
+def tidy_memory() -> None:
+    """Mục nhớ màu của 1.0.3 trở về trước (khóa là đường dẫn) → khóa băm, giữ nguyên màu."""
+    mem = S.json_get(MEM, {})
+    if all(re.fullmatch(r"[0-9a-f]{32}", k) for k in mem):
+        return
+    new: dict = {}
+    for k, v in mem.items():       # mới nhất đứng đầu
+        new.setdefault(k if re.fullmatch(r"[0-9a-f]{32}", k) else _mem_key(k), v)
+    S.json_put(MEM, new)
 
 
 def _close(c: QColor, rgb, tol: int = 2) -> bool:
@@ -224,6 +243,9 @@ def apply(layer, color: str | None = None, dash: str | None = None, palette: str
         return None
     pal = palette or palette_for(project, exclude=layer)
     key = source_key(layer) if S.opt("as_remember") else ""
+    if key:
+        key = _mem_key(key)
+        tidy_memory()
     used, ud = (None, None)
     if color is None and key:
         mem = S.recall(MEM, key)
@@ -444,7 +466,7 @@ class AutoStyler(QObject):
                     _log_note("ui.autostyle:AutoStyler._style_later", _td_e)
                     st = None
                 if st:
-                    themed.append(f"“{lyr.name()}” {TM.describe(st)}")
+                    themed.append(esc(f"“{lyr.name()}” {TM.describe(st)}"))     # for the message bar: HTML
             if not st:
                 st = apply(lyr, project=self.project)
             if st:

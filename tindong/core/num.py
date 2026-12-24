@@ -169,7 +169,7 @@ def _num_clean(s: str) -> str:
 def detect_style(strings, min_frac: float = 0.9):
     """Cột chữ chứa số → cách viết 'comma' (1.234,5 — Việt Nam) | 'dot' (1,234.5); không phải → None.
 
-    Chuỗi số có số 0 đứng đầu (CCCD 051073009854, mã '0123') hoặc dài hơn 15 chữ số là MÃ, không phải số."""
+    Chuỗi số có số 0 đứng đầu (CCCD 001234567890, mã '0123') hoặc dài hơn 15 chữ số là MÃ, không phải số."""
     xs = [_num_clean(s) for s in strings if isinstance(s, str) and s.strip()]
     if not xs:
         return None

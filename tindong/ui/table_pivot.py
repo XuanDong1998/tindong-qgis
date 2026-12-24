@@ -6,7 +6,7 @@ import datetime as dt
 import os
 
 from qgis.core import QgsExpression, QgsProject, QgsVectorLayer, QgsWkbTypes
-from qgis.PyQt.QtCore import QUrl
+from qgis.PyQt.QtCore import Qt, QUrl
 from qgis.PyQt.QtGui import QDesktopServices
 from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QFormLayout, QHBoxLayout, QHeaderView, QLineEdit,
                                  QSpinBox, QTableWidget, QTableWidgetItem, QVBoxLayout)
@@ -18,7 +18,9 @@ from ..core import vnenc as V
 from ..core import xlsxw as X
 from . import attr_write as AW
 from .common import distance_area
+from .dlg490 import xlsx_path
 from ..core.log import note as _log_note
+from ..core.safe import tip
 from .. import i18n as I18N
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton
 
@@ -108,6 +110,7 @@ class PivotDialog(_td_QDialog):
         self.tbl.setMinimumHeight(260)
         lay.addWidget(self.tbl, 1)
         self.summary = _td_QLabel()
+        self.summary.setTextFormat(Qt.TextFormat.PlainText)      # names of layers and fields, paths
         self.summary.setWordWrap(True)
         lay.addWidget(self.summary)
         bb = QHBoxLayout()
@@ -177,7 +180,7 @@ class PivotDialog(_td_QDialog):
             return
         expr = self.expr.text().strip()
         if expr and QgsExpression(expr).hasParserError():
-            _td_QMessageBox.warning(self, TITLE, "Biểu thức lọc sai: " + QgsExpression(expr).parserErrorString())
+            _td_QMessageBox.warning(self, TITLE, tip("Biểu thức lọc sai: " + QgsExpression(expr).parserErrorString()))
             return
         af = self.area_cb.currentData() if self.area_fld.isChecked() else None
         fids = lyr.selectedFeatureIds() if self.sel_only.isChecked() else None
@@ -241,10 +244,9 @@ class PivotDialog(_td_QDialog):
         d = settings.get("pivot_dir", "") or os.path.expanduser("~")
         name = f"tong_hop_{lyr.name()}_{dt.date.today():%Y%m%d}.xlsx".replace(" ", "_")
         path, _f = _td_QFileDialog.getSaveFileName(self, "Xuất bảng tổng hợp", os.path.join(d, name), "Excel (*.xlsx)")
+        path = xlsx_path(self, path)
         if not path:
             return
-        if not path.lower().endswith(".xlsx"):
-            path += ".xlsx"
         settings.put("pivot_dir", os.path.dirname(path))
         keys = self.keys()
         cols = [X.Col(k, "s") for k in keys] + [X.Col("Số lô", "i"), X.Col("Diện tích (ha)", "f", self.dec.value()),

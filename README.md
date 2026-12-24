@@ -58,6 +58,12 @@ unloads it:
 QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python python3 tests/smoke_test.py
 ```
 
+Regression tests (one script per area, made-up data, an empty folder as `HOME`) are in `tests/regress/`:
+
+```
+for t in tests/regress/test_*.py; do HOME=$(mktemp -d) QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python python3 $t; done
+```
+
 Translations live in `tindong/i18n/<lang>.json` (`cau`: Vietnamese text → translation; `mau`: templates with
 `{0}`, `{1}` placeholders). Text not yet translated falls back to English.
 

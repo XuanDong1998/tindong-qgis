@@ -35,7 +35,7 @@ from dataclasses import dataclass, field
 
 from qgis.core import (QgsExpression, QgsExpressionContext, QgsExpressionContextUtils, QgsFeatureRequest, QgsProject,
                        QgsProviderRegistry, QgsVectorLayer)
-from qgis.PyQt.QtCore import QDate, QDateTime
+from qgis.PyQt.QtCore import QDate, QDateTime, QTime
 
 from . import edit_guard as EG
 from . import fieldops as FO
@@ -366,6 +366,7 @@ def compute_values(layer, job: Job, src: str) -> dict:
             out[s.name] = {}
         idx = {s.name: flds.indexOf(s.orig) for s in job.retype}
         idx.update({s.name: flds.indexOf(s.copy_of) for s in job.adds if s.copy_of})
+        as_is = {s.name for s in job.adds if s.copy_of and FO.like(layer, s) is not None}
         if any(i < 0 for i in idx.values()):
             raise RuntimeError("không thấy trường nguồn trong bảng")
         for f in rd.getFeatures(req):
@@ -376,7 +377,8 @@ def compute_values(layer, job: Job, src: str) -> dict:
                 ctx.setFeature(f)
             for s in job.adds:
                 if s.copy_of:
-                    v = FO.convert(f.attribute(idx[s.name]), s.kind, s.length, s.precision)[0]
+                    v = f.attribute(idx[s.name])
+                    v = v if s.name in as_is else FO.convert(v, s.kind, s.length, s.precision)[0]
                 elif s.name in exprs:
                     e = exprs[s.name]
                     r = e.evaluate(ctx)
@@ -400,7 +402,7 @@ def compute_values(layer, job: Job, src: str) -> dict:
 
 # ---------------------------------------------------------------- sửa bản chép bằng GDAL
 _OGR_KIND = {"text": "OFTString", "int": "OFTInteger", "int64": "OFTInteger64", "real": "OFTReal", "date": "OFTDate",
-             "bool": "OFTInteger"}
+             "bool": "OFTInteger", "datetime": "OFTDateTime", "time": "OFTTime"}
 
 
 def _field_defn(s, layer, name: str = ""):
@@ -409,10 +411,15 @@ def _field_defn(s, layer, name: str = ""):
     fd = ogr.FieldDefn(name or s.name, getattr(ogr, _OGR_KIND[s.kind]))
     if s.kind == "bool":
         fd.SetSubType(ogr.OFSTBoolean)
-    if s.kind in ("text", "real") and qf.length() > 0:
-        fd.SetWidth(int(qf.length()))
-    if s.kind == "real" and qf.precision() > 0:
-        fd.SetPrecision(int(qf.precision()))
+    width, prec = int(qf.length()), int(qf.precision())
+    if s.kind == "real" and prec > 0 and width > 0 and FO.like(layer, s) is not None:
+        width += 1                       # QGIS leaves out the decimal point: 12.34 does not fit in 4.2
+        if width > 20:                   # joined from another file type; MapInfo: 20 at most, else a floating point field
+            width = prec = 0
+    if s.kind in ("text", "real") and width > 0:
+        fd.SetWidth(width)
+    if s.kind == "real" and prec > 0:
+        fd.SetPrecision(prec)
     return fd
 
 
@@ -424,7 +431,11 @@ def _ogr_value(v, kind: str):
             return None
     except (AttributeError, TypeError):
         pass
+    if isinstance(v, QTime):
+        return v.toString("HH:mm:ss.zzz")
     if isinstance(v, QDateTime):
+        if kind == "datetime":
+            return v.toString("yyyy/MM/dd HH:mm:ss.zzz")
         v = v.date()
     if isinstance(v, QDate):
         return v.toString("yyyy/MM/dd") if v.isValid() else None
@@ -470,12 +481,15 @@ def _fill(lyr, name: str, values: dict, kind: str):
     try:
         for fid, v in values.items():
             v = _ogr_value(v, kind)
-            if v is None:
+            if v is None and kind != "time":             # a new time field starts as 00:00:00, the others start empty
                 continue
             f = lyr.GetFeature(fid)
             if f is None:
                 raise RuntimeError(f"bản chép không có lô fid {fid}")
-            f.SetField(i, v)
+            if v is None:
+                f.UnsetField(i)
+            else:
+                f.SetField(i, v)
             if lyr.SetFeature(f) != 0:
                 raise RuntimeError(f"không ghi được {name} cho lô fid {fid}")
     finally:
@@ -599,6 +613,9 @@ def _num(v):
 def same(a, b, kind: str = "", precision: int = 0) -> bool:
     """So giá trị cũ / mới theo cách MapInfo lưu: không có ô số rỗng (rỗng đọc lại thành 0), chữ không giữ khoảng trắng
     cuối khi so, số thực Decimal làm tròn theo số lẻ."""
+    if kind in ("datetime", "time"):                       # 13:14:15 = 13:14:15.000
+        da, db = (re.sub(r"\D", "", str(x or "")).ljust(17 if kind == "datetime" else 9, "0") for x in (a, b))
+        return da == db
     if isinstance(a, str) and isinstance(b, str):
         return a.rstrip() == b.rstrip()
     blank_a = a is None or (isinstance(a, str) and not a.strip())
@@ -608,6 +625,8 @@ def same(a, b, kind: str = "", precision: int = 0) -> bool:
     if kind == "date":
         da, db = re.sub(r"\D", "", str(a or ""))[:8], re.sub(r"\D", "", str(b or ""))[:8]
         return da == db or (not da.strip("0") and not db.strip("0"))
+    if isinstance(a, int) and isinstance(b, int):          # digit by digit: as floats, large integers look alike
+        return a == b
     fa, fb = _num(a), _num(b)
     if kind in ("int", "int64", "real", "bool") and (blank_a or blank_b):
         other = fb if blank_a else fa
@@ -780,6 +799,11 @@ def release(layers: list) -> None:
 def busy_twins(layers: list) -> list:
     """Tên các lớp (đọc cùng tệp) còn thay đổi chưa lưu — đổi nguồn lớp sẽ mất các thay đổi đó."""
     return [lyr.name() for lyr in layers if lyr.isEditable() and lyr.isModified()]
+
+
+def unsaved(layer, project=None) -> list:
+    """Names of the layers on this table, this one first, whose unsaved edits restore(force=True) throws away."""
+    return busy_twins([layer] + twins(layer, project))
 
 
 def swap_in(layers: list, src: str, new_main: str, tag: str, wait_s: float = WAIT_S, root: str = "",
@@ -1082,7 +1106,8 @@ def restore(layer, folder: str, project=None, tag: str = TAG_UNDO, wait_s: float
             retarget: bool = True, long_wait: float = LONG_WAIT_S, status=None, force: bool = False) -> dict:
     """Thay bảng của lớp bằng bản sao lưu trong `folder` (bản sao lưu giữ nguyên — dùng bản chép của nó). Tệp hiện tại
     dời vào _td_saoluu/<tên>_<tag>_<giờ>/ (không xóa). renames: các đổi tên đã làm (cũ → mới) để trả lại tên trong
-    kiểu, nhãn, biểu thức. force: bảng hỏng — bỏ các thay đổi chưa lưu được của lớp (lưu vào bảng hỏng không được).
+    kiểu, nhãn, biểu thức. force: bảng hỏng — bỏ các thay đổi chưa lưu được của lớp (lưu vào bảng hỏng không được);
+    người gọi hỏi trước (unsaved).
     {'ok', 'why', 'n', 'old'}"""
     out = {"ok": False, "why": "", "n": -1, "old": ""}
     src = src_path(layer)

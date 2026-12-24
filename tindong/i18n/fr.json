@@ -2861,7 +2861,24 @@
 "DT cũ (ha)": "Ancienne surface (ha)",
 "DT mới (ha)": "Nouvelle surface (ha)",
 "Kiểu tô đối tượng đang chọn": "Style de sélection",
-"Màu tô đối tượng đang chọn": "Couleur de remplissage de la sélection"
+"Màu tô đối tượng đang chọn": "Couleur de remplissage de la sélection",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "Impossible de lire ou d'enregistrer le fichier qui mémorise les codes des membres : les codes TV… de cet export peuvent différer des précédents.",
+"Ngày giờ": "Date et heure",
+"Giờ": "Heure",
+"Kiểu khác": "Autre type",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "le fichier choisi est celui de cette même couche — choisissez un autre nom",
+"không còn trùng hình với lô nào giữ lại": "n'a plus la même géométrie qu'un lot conservé",
+"hình đã đổi sau lần kiểm tra — giữ lại": "la géométrie a changé depuis la vérification — conservée",
+"Mở ảnh từ máy đó…": "Ouvrir la photo depuis l'autre ordinateur…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "Le fichier de sortie enregistre aussi le chemin complet des photos sur cet ordinateur, le nom de l'appareil photo et l'heure de prise de vue.",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "Les données de la couche ont changé depuis l'aperçu. Cliquez sur Aperçu, puis écrivez à nouveau.",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "Le fichier dépasse les limites d'Excel ou devient trop volumineux une fois décompressé — l'extension ne le lit pas pour que QGIS ne se fige pas.",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "la couche est filtrée — retirez le filtre de la couche et recommencez, sinon les lots masqués perdraient les valeurs du champ modifié",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "la correction divise le lot en plusieurs parties et la couche n'en accepte qu'une — corrigez à la main",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "la géométrie se croise elle-même et la surface mesurée est fausse — corrigez d'abord la géométrie, puis écrivez la surface",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — déjà écrit dans la couche ; cliquez sur Annuler ou appuyez sur Ctrl+Z pour revenir en arrière",
+"chu vi": "périmètre",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "Les feuilles ou les colonnes du fichier Excel ont changé depuis la lecture. Vérifiez la feuille, la colonne clé et les colonnes écrites dans les champs, puis cliquez de nouveau sur Aperçu."
 },
 "lang": "fr",
 "mau": [
@@ -6792,6 +6809,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "Coloré {0}. Ancien style : clic droit sur la couche ▸ Styles ▸ « {1} ». Changer la façon de colorer les couches : Paramètres ▸ Couches de la carte."
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Le fichier ne peut pas enregistrer le nom de champ « {0} », rien n'a donc été modifié ; utilisez « Enregistrer dans un nouveau fichier »."
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"L'encodage {0} du fichier n'a pas la lettre « {1} » (champ {2}) ; {3} cellules perdraient des lettres à l'enregistrement, rien n'a donc été modifié ; utilisez « Enregistrer dans un nouveau fichier »."
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Le champ {0} ne peut contenir que {1} octets ; {2} cellules seraient tronquées à l'enregistrement, rien n'a donc été modifié ; utilisez « Enregistrer dans un nouveau fichier »."
+],
+[
+", {0} đối tượng không ghi được",
+", {0} entités n'ont pas pu être écrites"
+],
+[
+", {0} ô không giữ đủ chữ",
+", {0} cellules ont perdu des lettres"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0} : affichage TCVN3 → Unicode activé, données inchangées."
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0} : {1} cellules contiennent aussi l'heure — le passage en date fera perdre l'heure"
+],
+[
+"không chép được giá trị của trường {0}",
+"impossible de copier les valeurs du champ {0}"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"les données dépassent {0} Mo"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"Impossible de sauvegarder le fichier avant l'enregistrement : {0}.\n\nEnregistrer quand même sans sauvegarde ?"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"Des champs sont supprimés / des cellules tronquées / des cellules ne peuvent pas changer de type (elles deviendront vides).\n\n{0}\n\nAppliquer ?"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"Ce fichier contient déjà d'autres tables : elles sont conservées, la copie est la nouvelle table « {0} »."
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} lignes n'ont pas pu être écrites dans la copie (la couche d'origine les a toujours toutes)."
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ Cellules n'ayant pas conservé leur valeur : {0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"Ce format n'a pas de type correspondant, écrit en texte : {0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"La restauration abandonnera les modifications non enregistrées de la couche : {0}."
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"La restauration abandonnera les modifications non enregistrées de la couche : {0}.\n\nContinuer ?"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"Impossible d'ajouter le point à la couche « {0} » (fichier en lecture seule ou verrouillé ?)."
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"Surface non écrite : on ne sait pas si le champ {0} est en ha ou en m²."
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0} (seuls les {1} premiers lots de la sélection sont pris en compte)"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"La photo se trouve sur un autre ordinateur du réseau : {0}\n\nSe connecter à cet autre ordinateur pour ouvrir la photo ? N'acceptez que si vous le connaissez bien."
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"La photo se trouve sur un autre ordinateur du réseau : {0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"Le fichier existe déjà : {0}\n\nÉcrire la couche de photos dans ce fichier ? L'ancienne couche de photos du fichier est remplacée, les autres couches restent telles quelles."
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"Le fichier existe déjà : {0}\n\nRemplacer ce fichier ? Les anciennes données du fichier seront perdues."
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"Le fichier « {0} » existe déjà dans ce dossier. Le remplacer ?"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"la copie ne contient pas les {0} lignes ou ne peut pas être relue — vérifiez l'espace disque libre"
 ]
 ]
 }

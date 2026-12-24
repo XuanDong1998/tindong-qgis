@@ -51,6 +51,7 @@ from .qa_tools import (  # noqa: F401 — 4.0.0: tách tệp, giữ tên cũ
     delete_rows,
     despike,
     dup_vertices,
+    extra_space,
     find_empty_rows,
     gkey_of,
     hide_fields,
@@ -58,6 +59,7 @@ from .qa_tools import (  # noqa: F401 — 4.0.0: tách tệp, giữ tên cũ
     layer_row_fields,
     LayerData,
     LOI,
+    number,
     Report,
     row_blank,
     row_fields,
@@ -150,6 +152,8 @@ class Issue:
     value: float | None = None
     fix: str = ""
     gkey: str = ""
+    field: str = ""           # E05, E08: the field reported, the only one the fix may write
+    fids: tuple = ()          # E08: the lots reported
 
     @property
     def group(self) -> str:
@@ -184,7 +188,7 @@ class Checker:
         self.empty_rows = set()   # fid hàng trống (không hình + mọi ô trống) — chỉ báo E12, không báo lỗi khác
 
     # ---- tiện ích
-    def add(self, code, fid=None, msg="", severity=None, wkt="", fid2=None, value=None, fix=None):
+    def add(self, code, fid=None, msg="", severity=None, wkt="", fid2=None, value=None, fix=None, field="", fids=()):
         if fid is not None and code != "E12" and fid in self.empty_rows:
             return      # hàng trống sẽ xóa: lỗi khác của nó chỉ làm rối danh sách
         sev = severity or CATALOG[code][2]
@@ -193,7 +197,8 @@ class Checker:
             self.n_ignored += 1
             return
         self.issues.append(Issue(code, sev, fid, msg, wkt, fid2, value,
-                                 fix if fix is not None else (SAFE_FIXES.get(code) or ASK_FIXES.get(code, "")), gk))
+                                 fix if fix is not None else (SAFE_FIXES.get(code) or ASK_FIXES.get(code, "")), gk,
+                                 field, tuple(fids)))
 
     def val(self, attrs, name):
         i = self.idx.get(name)
@@ -667,12 +672,7 @@ class Checker:
         return out
 
     def _num(self, v):
-        if self._empty(v):
-            return None
-        try:
-            return float(str(v).replace(",", ".")) if not isinstance(v, (int, float)) else float(v)
-        except ValueError:
-            return None
+        return number(v)
 
     def check_e(self):
         d = self.d
@@ -727,7 +727,8 @@ class Checker:
                     continue
                 rec = self._num(v)
                 if rec is None or rec == 0:
-                    self.add("E05", fid, f"Trường {af} trống hoặc bằng 0 (tính được {vn(calc, 4)} ha)", value=calc)
+                    self.add("E05", fid, f"Trường {af} trống hoặc bằng 0 (tính được {vn(calc, 4)} ha)", value=calc,
+                             field=af)
                     continue
                 # đơn vị: m² nếu số ghi gấp ~10.000 lần
                 if rec > 50 * calc and abs(rec / 10000 - calc) / calc < 0.5:
@@ -735,10 +736,10 @@ class Checker:
                 pct = abs(rec - calc) / calc * 100
                 if pct > p["area_err_pct"]:
                     self.add("E05", fid, f"Diện tích ghi {vn(rec, 4)} ha lệch {vn(pct, 1)}% so với tính {vn(calc, 4)} ha",
-                             value=pct)
+                             value=pct, field=af)
                 elif pct > p["area_pct"]:
                     self.add("E05", fid, f"Diện tích ghi {vn(rec, 4)} ha lệch {vn(pct, 1)}% so với tính {vn(calc, 4)} ha",
-                             severity=CB, value=pct)
+                             severity=CB, value=pct, field=af)
         # E06 năm / tháng trồng — không báo thiếu cho lô không phải rừng trồng (rừng tự nhiên, đất trống, mặt nước…)
         yf, mf = r.get("year"), r.get("month")
         if yf:
@@ -787,17 +788,18 @@ class Checker:
         for n in d.fields:
             if d.ftypes.get(n) != "text" or n in self.personal:
                 continue
-            bad = 0
+            bad = []
             forms = defaultdict(set)
             for fid, v in self._values(n):
                 if not isinstance(v, str) or not v:
                     continue
-                if v != v.strip() or "  " in v:
-                    bad += 1
+                if extra_space(v):
+                    bad.append(fid)
                 forms[" ".join(v.split()).lower()].add(" ".join(v.split()))
             mixed = sum(1 for s in forms.values() if len(s) > 1)
             if bad:
-                self.add("E08", None, f"Trường {n}: {bad} ô có khoảng trắng thừa", value=bad, fix="trim")
+                self.add("E08", None, f"Trường {n}: {len(bad)} ô có khoảng trắng thừa", value=len(bad), fix="trim",
+                         field=n, fids=bad)
             if mixed:
                 self.add("E08", None, f"Trường {n}: {mixed} giá trị viết hoa / thường không thống nhất", value=mixed,
                          fix="")

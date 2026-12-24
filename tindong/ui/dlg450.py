@@ -19,6 +19,7 @@ from qgis.PyQt.QtWidgets import (QAbstractButton, QBoxLayout, QDialogButtonBox, 
                                  QMessageBox, QShortcut, QSizePolicy, QToolButton, QVBoxLayout, QWidget)
 
 from .. import settings as S
+from ..core import safe as K
 from ..core.log import note as _note
 from ..i18n.qtx import QLabel as _td_QLabel, QToolButton as _td_QToolButton
 
@@ -351,6 +352,7 @@ class Explain(QWidget):
         self.btn.setToolTip("Mở / thu toàn văn hướng dẫn của mục này")
         self.short = _td_QLabel(_summary(label.text()))
         self.short.setWordWrap(True)
+        self.short.setTextFormat(Qt.TextFormat.PlainText)     # the summary has its entities decoded
         self.short.setStyleSheet("color:#555;")
         row.addWidget(self.btn, 0, Qt.AlignmentFlag.AlignTop)
         row.addWidget(self.short, 1)
@@ -510,7 +512,7 @@ def spin_tips(dlg) -> int:
         if sp.specialValueText():
             tip += f" ({_num(sp.minimum(), dec)} = “{sp.specialValueText()}”)"
         tip += f"; giá trị lúc mở hộp: {sp.text() or _num(sp.value(), dec)}."
-        sp.setToolTip(tip)
+        sp.setToolTip(K.tip(tip))
         n += 1
     return n
 

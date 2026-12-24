@@ -28,6 +28,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QApplication, QButtonGroup, 
 from .. import settings as S
 from ..compat import T_INT, T_STR, ival
 from ..core import cnbd_stt as C
+from ..core import safe as SAFE
 from ..core.log import note as _log_note
 from . import attr_write as AW
 from . import fit
@@ -157,8 +158,9 @@ def write_log(layer, kind: str, fname: str, items: list, committed: bool) -> str
         w = csv.writer(f)
         w.writerow(["fid", "truong", "gia_tri_cu", "gia_tri_moi", "thoi_diem", "chuc_nang", "lop", "da_luu_tep"])
         for fid, new, old in items:
-            w.writerow([fid, fname, "" if C.is_blank(old) else old, "" if C.is_blank(new) else new,
-                        now.isoformat(timespec="seconds"), kind, layer.name(), "co" if committed else "chua"])
+            w.writerow([SAFE.cell(x) for x in (fid, fname, "" if C.is_blank(old) else old, "" if C.is_blank(new) else new,
+                                               now.isoformat(timespec="seconds"), kind, layer.name(),
+                                               "co" if committed else "chua")])
     return path
 
 
@@ -172,11 +174,11 @@ def restore(iface, layer_id: str, fname: str, items: list, commit: bool, title: 
     res = write_values(lyr, fname, todo, f"Khôi phục — {title}", commit and not lyr.isModified())
     res["kept"] = len(items) - len(todo)
     if iface is not None:
-        msg = f"Đã trả giá trị cũ cho {res['written']} ô ở {fname}"
+        msg = f"Đã trả giá trị cũ cho {res['written']} ô ở {SAFE.esc(fname)}"
         if res["kept"]:
             msg += f"; giữ {res['kept']} ô đã bị sửa tiếp sau đó"
         if res["errors"]:
-            _tdbar(iface.messageBar()).pushWarning(APP, msg + ". Lỗi: " + "; ".join(res["errors"][:3]))
+            _tdbar(iface.messageBar()).pushWarning(APP, msg + ". Lỗi: " + SAFE.esc("; ".join(res["errors"][:3])))
         else:
             _tdbar(iface.messageBar()).pushSuccess(APP, msg + ("." if res.get("committed") else " (chưa Lưu lớp)."))
     return res
@@ -247,7 +249,7 @@ class PreviewModel(QAbstractTableModel):
         if role == Qt.ItemDataRole.ForegroundRole and r.tone in self.tones:
             return QBrush(QColor("#1a1a1a"))      # nền màu nhạt: chữ tối kể cả giao diện tối
         if role == Qt.ItemDataRole.ToolTipRole:
-            return r.note or None
+            return SAFE.tip(r.note) or None       # notes hold codes of the layer
         if role == Qt.ItemDataRole.TextAlignmentRole and c in self.right:
             return _int(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         return None
@@ -358,6 +360,7 @@ class _Base(_td_QDialog):
         self.stale_lbl.setStyleSheet("color:#b26a00;font-weight:600;")
         self.stale_lbl.setWordWrap(True)
         self.warn_lbl = _td_QLabel("")
+        self.warn_lbl.setTextFormat(Qt.TextFormat.RichText)
         self.warn_lbl.setStyleSheet("color:#b71c1c;")
         self.warn_lbl.setWordWrap(True)
         self.view = QTableView()
@@ -602,7 +605,7 @@ class _Base(_td_QDialog):
         o = self.options()
         err = self.check_options(o)
         if err:
-            self.stats.setText(f"<span style='color:#b71c1c'>{err}</span>")
+            self.stats.setText(f"<span style='color:#b71c1c'>{SAFE.esc(err)}</span>")
             self.tabs.setCurrentIndex(0)
             return None
         self.b_prev.setEnabled(False)
@@ -611,7 +614,7 @@ class _Base(_td_QDialog):
             plan, fp, headers, right, note_col = self.compute(o, self._progress)
         except Exception as e:  # noqa: BLE001 — báo lỗi trong hộp thay vì làm vỡ hộp
             _log_note("ui.cnbd_stt_dialog:preview", e)
-            self.stats.setText(f"<span style='color:#b71c1c'>Không tính được: {e}</span>")
+            self.stats.setText(f"<span style='color:#b71c1c'>Không tính được: {SAFE.esc(e)}</span>")
             return None
         finally:
             QApplication.restoreOverrideCursor()
@@ -623,7 +626,7 @@ class _Base(_td_QDialog):
         for c in range(self.model.columnCount()):
             if self.view.columnWidth(c) > 320:
                 self.view.setColumnWidth(c, 320)
-        self.warn_lbl.setText("<br>".join(plan.warnings))
+        self.warn_lbl.setText("<br>".join(SAFE.esc(w) for w in plan.warnings))
         self.warn_lbl.setVisible(bool(plan.warnings))
         self.stale_lbl.setVisible(False)
         self.stats.setText(self.stats_text(plan, o))
@@ -708,7 +711,7 @@ class _Base(_td_QDialog):
         fname = self.target(self._opts)
         items, nf, err = self._convert(fname, plan)
         if err:
-            _td_QMessageBox.warning(self, self.TITLE, err)
+            _td_QMessageBox.warning(self, self.TITLE, SAFE.tip(err))
             return
         commit = self.chk_commit.isChecked() and self.chk_commit.isEnabled()
         others = []
@@ -722,13 +725,13 @@ class _Base(_td_QDialog):
             commit = False
             if self.iface is not None:
                 _tdbar(self.iface.messageBar()).pushWarning(
-                    APP, f"Lớp {others[0].name()} đọc cùng tệp đang có thay đổi chưa lưu: plugin không tự Lưu để tránh "
+                    APP, f"Lớp {SAFE.esc(others[0].name())} đọc cùng tệp đang có thay đổi chưa lưu: plugin không tự Lưu để tránh "
                          "lỗi lưu “feature not found”. Kết quả nằm trong phiên sửa — bạn xem rồi Lưu.")
         self._writing = True
         self._cancel = False
         for w in (self.b_prev, self.b_ok, self.c_layer, self.tabs):
             w.setEnabled(False)
-        self.stats.setText(f"Đang ghi {_n(len(items))} ô vào {fname}… (Hủy để dừng và trả giá trị cũ)")
+        self.stats.setText(SAFE.tip(f"Đang ghi {_n(len(items))} ô vào {fname}… (Hủy để dừng và trả giá trị cũ)"))
         try:
             res = write_values(lyr, fname, items, self.TITLE, commit, nf, self._progress, lambda: self._cancel)
         finally:
@@ -742,7 +745,7 @@ class _Base(_td_QDialog):
             self._stale("Đã dừng ghi", silent=True)
             return
         if res["errors"] and not res["written"]:
-            _td_QMessageBox.warning(self, self.TITLE, "Không ghi được: " + "; ".join(res["errors"][:5]))
+            _td_QMessageBox.warning(self, self.TITLE, SAFE.tip("Không ghi được: " + "; ".join(res["errors"][:5])))
             self._stale("Ghi lỗi", silent=True)
             return
         log = ""
@@ -757,15 +760,15 @@ class _Base(_td_QDialog):
         super().accept()
 
     def _report(self, res, fname, items, log, commit):
-        msg = f"{self.TITLE}: đã ghi {_n(res['written'])} ô vào {fname}"
+        msg = f"{self.TITLE}: đã ghi {_n(res['written'])} ô vào {SAFE.esc(fname)}"
         if res["committed"]:
             msg += " và Lưu lớp"
         elif commit and res["errors"]:
-            msg += " — LƯU LỚP LỖI: " + "; ".join(res["errors"][:2]) + " (dùng “Sửa lỗi lưu lớp…” nếu cần)"
+            msg += " — LƯU LỚP LỖI: " + SAFE.esc("; ".join(res["errors"][:2])) + " (dùng “Sửa lỗi lưu lớp…” nếu cần)"
         else:
             msg += " (chưa Lưu lớp — xem rồi bấm Lưu; Ctrl+Z hoàn tác)"
         if log:
-            msg += f". Nhật ký: {os.path.basename(log)}"
+            msg += f". Nhật ký: {SAFE.esc(log)}"
         if self.iface is None:
             return
         bar = _tdbar(self.iface.messageBar())
@@ -837,6 +840,7 @@ class CnbdDialog(_Base):
         self.c_src = _combo([])
         self.c_dst = _combo([], editable=True)
         self.dst_note = _td_QLabel("")
+        self.dst_note.setTextFormat(Qt.TextFormat.PlainText)     # name of a field
         self.dst_note.setStyleSheet("color:#555;")
         self.c_order = QComboBox()
         for k, t in C.ORDERS_CNBD.items():
@@ -971,8 +975,9 @@ class CnbdDialog(_Base):
         s = plan.stats
         scope = f"{_n(s['in_scope'])} lô đang chọn / " if o["sel"] else ""
         return (f"{scope}{_n(s['total'])} đối tượng · {_n(s['codes'])} mã · <b>{_n(s['dup_groups'])}</b> mã trùng · "
-                f"<b>{_n(s['suffixed'])}</b> lô thêm hậu tố · sẽ đổi <b>{_n(s['will_change'])}</b> ô ở {o['dst']} · bỏ qua "
-                f"(nguồn trống): {_n(s['blank'])}" + (f" · tránh {_n(s['avoided'])} mã đã có" if s["avoided"] else "")
+                f"<b>{_n(s['suffixed'])}</b> lô thêm hậu tố · sẽ đổi <b>{_n(s['will_change'])}</b> ô ở "
+                f"{SAFE.esc(o['dst'])} · bỏ qua (nguồn trống): {_n(s['blank'])}"
+                + (f" · tránh {_n(s['avoided'])} mã đã có" if s["avoided"] else "")
                 + (f" · <span style='color:#e65100'>cần xem: {_n(s['flagged'])}</span>" if s["flagged"] else ""))
 
 
@@ -1030,6 +1035,7 @@ class SttDialog(_Base):
         w2, self.r2_asc, self.r2_desc = _dir_row()
         self.c_dst = _combo([], editable=True)
         self.dst_note = _td_QLabel("")
+        self.dst_note.setTextFormat(Qt.TextFormat.PlainText)     # name of a field
         self.dst_note.setStyleSheet("color:#555;")
         self.s_start = QSpinBox()
         self.s_start.setRange(-999_999_999, 999_999_999)
@@ -1155,9 +1161,9 @@ class SttDialog(_Base):
         last = plan.rows[-1].new if plan.rows else "—"
         txt = (f"{scope}{_n(s['total'])} đối tượng · đánh số {_n(s['numbered'])} lô ({first} → {last}"
                + (f", {_n(s['groups'])} nhóm" if o["grp"] else "") + f") · sẽ đổi <b>{_n(s['will_change'])}</b> ô · giữ "
-               f"nguyên {_n(s['unchanged'])} · {o['k1']} trống: {_n(s['blank_k1'])}")
+               f"nguyên {_n(s['unchanged'])} · {SAFE.esc(o['k1'])} trống: {_n(s['blank_k1'])}")
         if o["k2"]:
-            txt += f" · {o['k2']} trống: {_n(s['blank_k2'])}"
+            txt += f" · {SAFE.esc(o['k2'])} trống: {_n(s['blank_k2'])}"
         if s["dup_pairs"]:
             txt += f" · <span style='color:#e65100'>trùng cả hai trường: {_n(s['dup_pairs'])} (xếp theo FID)</span>"
         return txt

@@ -28,6 +28,7 @@ import re
 import string
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
+from itertools import islice
 
 from .log import note as _log_note
 
@@ -44,6 +45,7 @@ ORDERS = {"z": "Hàng trên xuống, mỗi hàng trái → phải (như đọc c
           "snake": "Hàng trên xuống, đổi chiều mỗi hàng (rắn bò)",
           "columns": "Cột trái → phải, mỗi cột trên → xuống"}
 FARS = {"flag": "Chỉ báo để xem lại", "renumber": "Nhóm đầu (theo thứ tự đọc) giữ mã, nhóm sau lấy số mới"}
+MAX_GAPS = 1_000_000    # free numbers listed in one plan: a code such as 1234567890 leaves more than a billion of them
 LETTERS = "".join(c for c in string.ascii_uppercase if c not in "IO")  # bỏ I, O (dễ nhầm với 1, 0)
 
 _NUM_LET = re.compile(r"^\s*(\d+)\s*([A-Za-z]{0,2})\s*$")
@@ -127,7 +129,8 @@ class GroupInfo:
     group: tuple
     n: int = 0
     max_num: int = 0
-    gaps: list = field(default_factory=list)
+    gaps: list = field(default_factory=list)       # số còn trống (cả phương án liệt kê tối đa MAX_GAPS số)
+    n_gaps: int = 0                                # đủ số lượng, kể cả phần không liệt kê
     blanks: int = 0
     split_sets: int = 0
     far_sets: int = 0
@@ -221,13 +224,18 @@ def fmt(num: int, style: dict, suffix: str = "", sep: str = "") -> str:
     return s
 
 
+def _free(top: int, used: set, n: int) -> list:
+    """n số còn trống đầu tiên trong 1…top."""
+    return list(islice((k for k in range(1, top + 1) if k not in used), n))
+
+
 def next_numbers(codes: list, n: int = 1, fill_gaps: bool = False, reserved: set | None = None) -> list:
     """n số tiếp theo cho lô mới trong một nhóm: số còn trống trước (fill_gaps) rồi số sau số lớn nhất."""
     used = {c.num for c in codes if c.num is not None} | set(reserved or ())
     top = max(used) if used else 0
     out = []
     if fill_gaps:
-        out = [k for k in range(1, top + 1) if k not in used][:n]
+        out = _free(top, used, n)
     k = top
     while len(out) < n:
         k += 1
@@ -285,9 +293,10 @@ def plan(lots: list, mode: str = "keep_next", split: str = "largest_letter", far
     by_group = defaultdict(list)
     for t in lots:
         by_group[t.group].append(t)
-    rows, infos = [], {}
+    rows, infos, room = [], {}, MAX_GAPS
     for g in sorted(by_group, key=lambda k: tuple(_sort_key(x) for x in k)):
-        r, info = _plan_group(by_group[g], g, mode, split, far, order, tol, adj, style)
+        r, info = _plan_group(by_group[g], g, mode, split, far, order, tol, adj, style, room)
+        room -= len(info.gaps)
         rows.extend(r)
         infos[g] = info
     return Plan(rows, infos, warnings, mode)
@@ -298,7 +307,7 @@ def _sort_key(v):
     return (0, c.num, c.raw) if c.num is not None else (1, 0, str(v or ""))
 
 
-def _plan_group(lots, g, mode, split, far, order, tol, adj, style) -> tuple[list, GroupInfo]:
+def _plan_group(lots, g, mode, split, far, order, tol, adj, style, room=MAX_GAPS) -> tuple[list, GroupInfo]:
     seq = reading_order(lots, order, tol)
     pos = {t.fid: i for i, t in enumerate(seq)}
     st = dict(style or style_of([t.code for t in lots]))
@@ -306,7 +315,8 @@ def _plan_group(lots, g, mode, split, far, order, tol, adj, style) -> tuple[list
     codes = [t.code for t in lots if not t.code.blank]
     info.max_num = max((c.num for c in codes if c.num is not None), default=0)
     used_nums = {c.num for c in codes if c.num is not None}
-    info.gaps = [k for k in range(1, info.max_num + 1) if k not in used_nums]
+    info.gaps = _free(info.max_num, used_nums, room)
+    info.n_gaps = info.max_num - sum(1 for k in used_nums if k > 0)
     info.blanks = sum(1 for t in lots if t.code.blank)
     info.non_numeric = sum(1 for c in codes if c.num is None)
     # thứ tự số so với thứ tự đọc (chỉ để báo)

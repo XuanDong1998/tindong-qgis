@@ -102,6 +102,7 @@ class FindAllDock(_td_QDockWidget):
         v.addWidget(self.tbl, 1)
         self.status = _td_QLabel("Gõ để tìm. Nhấp một dòng: phóng tới; nhấp đúp: chọn đối tượng.")
         self.status.setWordWrap(True)
+        self.status.setTextFormat(Qt.TextFormat.PlainText)     # names the layers
         v.addWidget(self.status)
         r = QHBoxLayout()
         self.b_sel = _td_QPushButton("Chọn mọi kết quả của lớp")

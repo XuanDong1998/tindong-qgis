@@ -16,6 +16,7 @@ from qgis.PyQt.QtWidgets import (QAbstractItemView, QComboBox, QDoubleSpinBox, Q
 
 from .. import settings as S
 from ..core import lotnum as LN
+from ..core import safe as SAFE
 from ..core.log import note as _log_note
 from . import fit
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QFileDialog as _td_QFileDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QPushButton as _td_QPushButton, QRadioButton as _td_QRadioButton
@@ -144,10 +145,12 @@ class LotNumDialog(_td_QDialog):
         self.b_csv.clicked.connect(lambda _c=False: self.save_csv())
         self.cb_map.toggled.connect(lambda *_a: self._map_preview())
         b_close.clicked.connect(self.accept)
-        self.finished.connect(lambda *_a: self.drop_preview())
+        self.finished.connect(lambda *_a: (self.drop_preview(), self._follow(False)))
         for w in [self.c_code, self.c_mode, self.c_split, self.c_order, self.c_far] + self.c_g:
             w.currentIndexChanged.connect(lambda *_a: self._stale())
         self.s_tol.valueChanged.connect(lambda *_a: self._stale())
+        self.r_sel.toggled.connect(lambda *_a: self._stale())
+        self._follow(True)
         self.resize(1000, 700)
 
     # ---------------------------------------------------------------- tùy chọn
@@ -167,6 +170,32 @@ class LotNumDialog(_td_QDialog):
 
     def _stale(self):
         self.b_apply.setEnabled(False)
+
+    def _follow(self, on: bool):
+        """The plan covers the lots, codes and selection of the moment of the preview: a change makes it stale."""
+        for name, slot in (("selectionChanged", self._sel_changed), ("attributeValueChanged", self._value_changed),
+                           ("featureAdded", self._lots_changed), ("featureDeleted", self._lots_changed),
+                           ("geometryChanged", self._lots_changed), ("committedFeaturesAdded", self._lots_changed),
+                           ("afterRollBack", self._lots_changed)):
+            try:
+                sig = getattr(self.layer, name)
+                (sig.connect if on else sig.disconnect)(slot)
+            except (TypeError, RuntimeError) as e:       # the layer was removed
+                _log_note("ui.lotnum_dialog:_follow", e)
+
+    def _sel_changed(self, *_a):
+        if self.r_sel.isChecked():
+            self._stale()
+
+    def _value_changed(self, _fid, idx, _value):
+        if not self.b_apply.isEnabled():
+            return
+        o = self.opts()
+        if self.layer.fields().at(idx).name() in [o["code"]] + o["groups"]:
+            self._stale()
+
+    def _lots_changed(self, *_a):
+        self._stale()
 
     # ---------------------------------------------------------------- xem trước
     def preview(self) -> LN.Plan | None:
@@ -209,7 +238,7 @@ class LotNumDialog(_td_QDialog):
         blanks = sum(gi.blanks for gi in p.groups.values())
         splits = sum(gi.split_sets for gi in p.groups.values())
         far = sum(gi.far_sets for gi in p.groups.values())
-        gaps = sum(len(gi.gaps) for gi in p.groups.values())
+        gaps = sum(gi.n_gaps for gi in p.groups.values())
         txt = (f"{len(p.rows)} lô, {ng} khoảnh · đổi mã: <b>{len(p.changes())}</b> · cần xem: <b>{len(p.flagged())}</b>"
                f" · lô chưa có số: {blanks} · bộ lô tách: {splits} · trùng mã không liền nhau: {far}"
                f" · số trống giữa dãy: {gaps} · chỗ số không theo thứ tự đọc: {inv}")
@@ -223,6 +252,10 @@ class LotNumDialog(_td_QDialog):
             return
         fid = items[0].data(Qt.ItemDataRole.UserRole)
         try:
+            if self.r_sel.isChecked():           # the selection is the scope of the plan: show the lot, keep it
+                self.iface.mapCanvas().zoomToFeatureIds(self.layer, [int(fid)])
+                self.iface.mapCanvas().flashFeatureIds(self.layer, [int(fid)])
+                return
             self.layer.selectByIds([int(fid)])
             self.iface.mapCanvas().zoomToSelected(self.layer)
         except Exception as e:  # noqa: BLE001
@@ -290,7 +323,7 @@ class LotNumDialog(_td_QDialog):
         try:
             out = LN.apply_plan(self.layer, p, o["code"], o["old"] or None, comp)
         except Exception as e:  # noqa: BLE001
-            self.sum.setText(f"Không ghi được: {e}")
+            self.sum.setText(SAFE.tip(f"Không ghi được: {e}"))
             return {"error": str(e)}
         msg = (f"Đã ghi {out['written']} mã lô" + (f", {out['old_written']} mã cũ" if out["old_written"] else "")
                + (f", {out['composite']} mã ghép" if out["composite"] else "")
@@ -315,8 +348,8 @@ class LotNumDialog(_td_QDialog):
             w = csv.writer(f)
             w.writerow(["fid", "nhom", "ma_cu", "ma_moi", "ly_do", "thu_tu", "can_xem"])
             for r in self.plan.rows:
-                w.writerow([r.fid, "/".join(str(x) for x in r.group), r.old, r.new, WHY_VI.get(r.why, r.why), r.order,
-                            "x" if r.flag else ""])
+                w.writerow([SAFE.cell(x) for x in (r.fid, "/".join(str(x) for x in r.group), r.old, r.new,
+                                                   WHY_VI.get(r.why, r.why), r.order, "x" if r.flag else "")])
         return path
 
 

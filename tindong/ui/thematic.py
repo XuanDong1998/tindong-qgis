@@ -49,6 +49,15 @@ def options() -> dict:
             "style": TH.style_key(S.opt("tm_style"))}
 
 
+def memory() -> dict:
+    """Màu đã nhớ theo giá trị; giá trị cá nhân bản cũ đã lưu thì xóa khỏi cài đặt luôn."""
+    mem = S.json_get(MEM, {})
+    ok = TH.clean_memory(mem)
+    if len(ok) < len(mem):
+        S.json_put(MEM, ok)
+    return ok
+
+
 def _is_null(v) -> bool:
     if v is None:
         return True
@@ -184,6 +193,7 @@ def stats_for(layer, fname: str, idn=None, with_size: bool = False, limit: int =
     fld = flds.at(i)
     geom = layer_geom_kind(layer)
     st = TH.Stats(fname, _role_of(idn).get(fname, ""), fld.isNumeric(), decoder(layer, fname, idn), geom)
+    st.personal = fname in (getattr(idn, "personal", None) or {})
     n_all = int(layer.featureCount()) if ids is None else len(ids)
     size = with_size and geom in ("polygon", "line") and (n_all <= SIZE_LIMIT or ids is not None)
     req = QgsFeatureRequest().setSubsetOfAttributes([i])
@@ -211,7 +221,7 @@ def plan_for(layer, fname: str | None = None, opts: dict | None = None, idn=None
             return None
         fname = c.field
     st = stats_for(layer, fname, idn, with_size)
-    mem = S.json_get(MEM, {}) if o.get("remember", True) else None
+    mem = memory() if o.get("remember", True) else None
     bo = {k: o[k] for k in ("mode", "max_cats", "n_classes", "method", "palette", "rot", "semantic", "remember")
           if k in o}
     return TH.build(st, bo, mem)
@@ -417,7 +427,7 @@ def apply(layer, plan: TH.Plan, opts: dict | None = None, project=None) -> dict:
         st["line_color"] = one
     layer.setCustomProperty(AS.PROP, json.dumps(st, ensure_ascii=False))
     if o.get("remember", True) and plan.memory_updates:
-        mem = S.json_get(MEM, {})
+        mem = memory()
         for k in plan.memory_updates:
             mem.pop(k, None)
         mem = {**plan.memory_updates, **mem}

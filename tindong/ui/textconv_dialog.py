@@ -56,13 +56,6 @@ class WriteTask(_td_QgsTask):
         self.results: list = []
         self.error = ""
 
-    def _tcvn_display(self):
-        a = _tcvn_display_action(getattr(self, "plugin", None))
-        if a is not None:
-            a.trigger()
-            return True
-        return False
-
     def run(self):
         try:
             n = len(self.jobs)
@@ -177,6 +170,7 @@ class TextConvDialog(_td_QDialog):
         self.bar.setVisible(False)
         v.addWidget(self.bar)
         self.msg = _td_QLabel("")
+        self.msg.setTextFormat(Qt.TextFormat.PlainText)      # holds layer and field names from the data
         self.msg.setWordWrap(True)
         v.addWidget(self.msg)
         btn = QHBoxLayout()
@@ -322,12 +316,39 @@ class TextConvDialog(_td_QDialog):
                 out.append(lyr)
         return out
 
+    def _detect_again(self, lyr):
+        """The text of the layer may have changed since the plan was made (converted, undone, edited): find the encodings
+        again, or Unicode would be read as TCVN3 a second time. Your choices for each field stay."""
+        old = self.plans.pop(lyr.id(), [])
+        new = self.plans_for(lyr)
+        by_name = {p.name: p for p in old}
+        for k, p in enumerate(new):
+            o = by_name.get(p.name) or (old[k] if len(old) == len(new) else None)       # by place: renamed field
+            if o is not None:
+                p.src, p.dst = o.src, o.dst
+
+    def _tcvn_display(self) -> bool:
+        """Turn on the “TCVN3 → Unicode” display of the ticked layers and open its options in Settings."""
+        mgr = getattr(self.plugin, "attr_unicode", None)
+        lyrs = self.checked_layers() if mgr is not None and mgr.running else []
+        for lyr in lyrs:
+            mgr.state(lyr).set_on(True)
+        if lyrs:
+            self.msg.setText(", ".join(x.name() for x in lyrs) + ": đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.")
+        a = _tcvn_display_action(self.plugin)
+        if a is not None:
+            a.trigger()
+        return bool(lyrs)
+
     # ---- chạy
     def run(self, wait: bool = False):
         lyrs = self.checked_layers()
         if not lyrs:
             self.msg.setText("Chọn ít nhất một lớp.")
             return None
+        for lyr in lyrs:
+            self._detect_again(lyr)
+        self._show_layer()
         S.set_opt("tc_dst", self.dst_all.currentData())
         S.set_opt("tc_fmt", self.fmt.currentData())
         S.set_opt("tc_mode", "inplace" if self.r_inplace.isChecked() else "file")
@@ -341,9 +362,14 @@ class TextConvDialog(_td_QDialog):
                     out.append(f"{lyr.name()}: {e}")
                     continue
                 self._refresh_tcvn(lyr)
+                for p in self.plans_for(lyr):
+                    if p.active:
+                        p.src = "auto"          # the field no longer holds the encoding you chose to read it with
+                self._detect_again(lyr)
                 tot = sum(counts.values())
                 out.append(f"{lyr.name()}: đổi {tot} ô" + (" (" + ", ".join(f"{k} {v}" for k, v in counts.items() if v)
                                                            + ")" if tot else "") + " — nhớ Lưu lớp")
+            self._show_layer()
             self.msg.setText("; ".join(out))
             return out
         fmt = self.fmt.currentData()
@@ -351,13 +377,16 @@ class TextConvDialog(_td_QDialog):
         os.makedirs(folder, exist_ok=True)
         dst = self.crs_cb.currentData()
         jobs = []
+        # files in the folder + paths of this run, ignoring case: Windows and the MapInfo driver do not tell “Lo” from “LO”
+        taken = {os.path.join(folder, n).casefold() for n in os.listdir(folder)}
         for lyr in lyrs:
             base = os.path.join(folder, _safe(lyr.name()) + "_doi_ma")
             path = TC.out_path_for(base, fmt)
             k = 2
-            while os.path.exists(path) and k < 100000:      # có chặn trên — không bao giờ lặp mãi
+            while (path.casefold() in taken or os.path.exists(path)) and k < 100000:  # có chặn trên — không bao giờ lặp mãi
                 path = TC.out_path_for(f"{base}_{k}", fmt)
                 k += 1
+            taken.add(path.casefold())
             jobs.append({"source": QgsVectorLayerFeatureSource(lyr), "fields": lyr.fields(), "crs": lyr.crs(),
                          "wkb": lyr.wkbType(), "plans": self.plans_for(lyr), "path": path, "fmt": fmt,
                          "dst_crs": QgsCoordinateReferenceSystem(dst) if dst else None,
@@ -377,9 +406,11 @@ class TextConvDialog(_td_QDialog):
 
     def _refresh_tcvn(self, lyr):
         try:
-            st = self.plugin.attr_unicode.states.get(lyr.id()) if self.plugin is not None else None
-            if st is not None:
-                st.redetect()
+            mgr = getattr(self.plugin, "attr_unicode", None)
+            if mgr is not None and mgr.running:
+                # made here if needed: it also holds columns ticked in an earlier session. The ticks of converted columns
+                # are set aside until the conversion is saved (undo brings them back)
+                mgr.state(lyr).redetect()
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.textconv_dialog:TextConvDialog._refresh_tcvn", _td_e)
 
@@ -402,7 +433,9 @@ class TextConvDialog(_td_QDialog):
             tot = sum(st["counts"].values())
             lines.append(f"{st['layer']} → {os.path.basename(st['path'])}: {st['features']} đối tượng, đổi {tot} ô, "
                          f"bảng mã {st['encoding']}" + (f", đổi tên {len(st['renamed'])} trường" if st["renamed"]
-                                                        else ""))
+                                                        else "")
+                         + (f", {st['refused']} đối tượng không ghi được" if st["refused"] else "")
+                         + (f", {st['lost']} ô không giữ đủ chữ" if st["lost"] else ""))
         self.msg.setText("Đã ghi: " + "; ".join(lines))
         return t.results
 

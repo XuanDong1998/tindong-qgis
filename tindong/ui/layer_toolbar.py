@@ -15,6 +15,7 @@ from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QDockWidget, QToolBar, QToolButton
 
 from .. import settings as S
+from ..core import safe as K
 from .guard import guard
 from ..core.log import note as _log_note
 from ..i18n.qtx import QMenu as _td_QMenu, QToolButton as _td_QToolButton
@@ -147,7 +148,7 @@ class LayerToolbar(QObject):
         a = menu.addAction(text)
         a.triggered.connect(lambda _c=False, f=guard(self.iface, text.rstrip("…"), fn): f())
         if tip:
-            a.setToolTip(tip)
+            a.setToolTip(K.tip(tip))        # may hold field names; the status bar draws plain text
             a.setStatusTip(tip)
         return a
 

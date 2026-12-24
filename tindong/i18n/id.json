@@ -2852,7 +2852,24 @@
 "Forest and Parcel Toolkit: xóa hàng trống": "Forest and Parcel Toolkit: hapus baris kosong",
 "Forest and Parcel Toolkit: chuyển mã chữ": "Forest and Parcel Toolkit: ubah encoding teks",
 "Tâm lô X, Y – theo hệ tọa độ của lớp": "Titik pusat petak X, Y – dalam sistem koordinat layer",
-"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "petak hutan: blok, sub-blok, petak, luas, jenis pohon, tahun tanam, pemilik"
+"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "petak hutan: blok, sub-blok, petak, luas, jenis pohon, tahun tanam, pemilik",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "Berkas yang mengingat kode anggota tidak dapat dibaca atau disimpan: kode TV… dalam ekspor ini mungkin berbeda dari ekspor sebelumnya.",
+"Ngày giờ": "Tanggal dan waktu",
+"Giờ": "Waktu",
+"Kiểu khác": "Jenis lain",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "berkas yang dipilih adalah berkas layer ini sendiri — pilih nama lain",
+"không còn trùng hình với lô nào giữ lại": "geometrinya tidak lagi sama dengan petak mana pun yang dipertahankan",
+"hình đã đổi sau lần kiểm tra — giữ lại": "geometri berubah sejak pemeriksaan — dipertahankan",
+"Mở ảnh từ máy đó…": "Buka foto dari komputer itu…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "Berkas keluaran juga menyimpan jalur lengkap foto di komputer ini, nama kamera, dan waktu pengambilan.",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "Data layer telah berubah sejak pratinjau. Klik Pratinjau, lalu tulis lagi.",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "Berkas melebihi batas Excel atau menjadi terlalu besar saat dibongkar — plugin tidak membacanya agar QGIS tidak macet.",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "layer sedang difilter — hapus filter layer lalu coba lagi, jika tidak petak yang tersembunyi akan kehilangan nilai kolom yang diubah",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "perbaikan memecah petak menjadi beberapa bagian, sedangkan layer hanya dapat menyimpan satu — perbaiki secara manual",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "geometri memotong dirinya sendiri sehingga luas terukur salah — perbaiki geometri dulu, baru tulis luas",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — sudah ditulis ke layer; klik Urungkan atau tekan Ctrl+Z untuk membatalkan",
+"chu vi": "keliling",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "Lembar atau kolom file Excel telah berubah sejak dibaca. Periksa lembar, kolom kunci dan kolom yang ditulis, lalu klik Pratinjau lagi."
 },
 "mau": [
 [
@@ -6634,6 +6651,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "{0} diwarnai. Gaya lama: klik kanan layer ▸ Styles ▸ “{1}”. Ubah cara layer diwarnai: Pengaturan ▸ Layer peta."
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Berkas tidak dapat menyimpan nama kolom “{0}”, jadi belum ada yang diubah; gunakan “Simpan sebagai berkas baru”."
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Encoding {0} berkas ini tidak memiliki huruf “{1}” (kolom {2}), {3} sel akan kehilangan huruf saat disimpan, jadi belum ada yang diubah; gunakan “Simpan sebagai berkas baru”."
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Kolom {0} hanya memuat {1} byte, teks di {2} sel akan dipotong saat disimpan, jadi belum ada yang diubah; gunakan “Simpan sebagai berkas baru”."
+],
+[
+", {0} đối tượng không ghi được",
+", {0} objek tidak dapat ditulis"
+],
+[
+", {0} ô không giữ đủ chữ",
+", {0} sel kehilangan sebagian huruf"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0}: tampilan TCVN3 → Unicode diaktifkan, data tidak berubah."
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0}: {1} sel juga memuat waktu — mengubah ke tanggal akan menghilangkan bagian waktunya"
+],
+[
+"không chép được giá trị của trường {0}",
+"tidak dapat menyalin nilai kolom {0}"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"data lebih besar dari {0} MB"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"Tidak dapat mencadangkan berkas sebelum menyimpan: {0}.\n\nTetap simpan tanpa cadangan?"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"Kolom dihapus / sel dipotong / sel yang tidak dapat diubah tipenya (akan kosong).\n\n{0}\n\nTerapkan?"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"Berkas ini sudah berisi tabel lain: tabel-tabel itu dibiarkan apa adanya, salinannya adalah tabel baru “{0}”."
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} baris tidak dapat ditulis ke salinan (layer asli masih lengkap)."
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ Sel yang nilainya tidak tetap seperti semula: {0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"Format ini tidak memiliki tipe yang sesuai, ditulis sebagai teks: {0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"Memulihkan akan membuang perubahan yang belum disimpan pada layer: {0}."
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"Memulihkan akan membuang perubahan yang belum disimpan pada layer: {0}.\n\nLanjutkan?"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"Tidak dapat menambahkan titik ke layer “{0}” (berkas hanya-baca atau sedang terkunci?)."
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"Luas belum ditulis: tidak jelas apakah kolom {0} memakai ha atau m²."
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0} (hanya {1} petak pertama dalam pilihan yang diperiksa)"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"Foto berada di komputer lain dalam jaringan: {0}\n\nSambungkan ke komputer itu untuk membuka foto? Setujui hanya jika Anda benar-benar mengenal komputer ini."
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"Foto berada di komputer lain dalam jaringan: {0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"Berkas sudah ada: {0}\n\nTulis layer foto ke berkas ini? Layer foto lama di berkas akan diganti, layer lain tetap seperti semula."
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"Berkas sudah ada: {0}\n\nGanti berkas ini? Data lama di berkas akan hilang."
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"Sudah ada berkas “{0}” di folder ini. Ganti berkas itu?"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"salinan tidak memuat semua {0} baris atau tidak dapat dibaca kembali — periksa ruang kosong disk"
 ]
 ]
 }

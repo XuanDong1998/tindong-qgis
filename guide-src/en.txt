@@ -59,7 +59,7 @@ Choose the fields you want to see in the information box for each layer structur
 @chuyen-ma
 ## Text encoding (TCVN3, VNI…) and Save as
 **Convert text encoding & Save as…** detects the encoding of each text field (TCVN3, VNI, VIQR, Windows-1258, combining Unicode, misread UTF-8) and converts it to the form you choose (precomposed Unicode, TCVN3, VNI, no diacritics…), with optional upper / lower case.
-- **Change in place**: one undo step; save the layer yourself.
+- **Change in place**: one undo step; save the layer yourself. If the file's encoding cannot hold the new letters, nothing is changed and the plugin suggests Save as a new file.
 - **Save as a new file**: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… The original layer is untouched. Field names can be shortened for Shapefile.
 - To only *display* TCVN3 as Unicode (data unchanged), use the **TCVN3 → Unicode** box of the attribute table.
 
@@ -117,7 +117,7 @@ Take a source lot and paste its values (chosen fields) into other lots by clicki
 
 @goi-y-dien
 ## Form fill suggestions
-In attribute forms, a ▾ button next to each box suggests values: from the code list, the neighboring lot, the last entry, other open layers (compartment, commune…), computed values (area, coordinates). **Fill certain** fills the empty boxes that have a sure suggestion. Turn it on or off in the Map layers menu.
+In attribute forms, a ▾ button next to each box suggests values: from the code list, the neighboring lot, the last entry, other open layers (compartment, commune…), computed values (area, coordinates). **Fill certain** fills the empty boxes that have a sure suggestion. With many lots selected, only the cells that are empty in each lot are filled; **Undo** puts them back as they were. Turn it on or off in the Map layers menu.
 
 @thuc-dia
 ## Field work and coordinates
@@ -138,6 +138,7 @@ Build a parcel from a list of bearings and distances (paste from Excel), with th
 - **Import field photos**: reads the GPS position and time in the photos (EXIF); photos without GPS can be placed using a GPX track (camera clock offset and time zone supported). Photos are linked to the lots they fall in.
 - **Field photo panel**: view the photos of the selected point, ◀ ▶ by capture time, write notes, print a photo.
 - **Export to KMZ** (Google Earth, with thumbnails) and **photo album (HTML)**; **Fix photo paths** after moving the folder.
+- Photos on another computer in the network: the plugin asks once before connecting to that computer.
 
 @bat-diem
 ## Snapping
@@ -154,7 +155,7 @@ Build a parcel from a list of bearings and distances (paste from Excel), with th
 @kiem-tra-lop
 ## Layer check and statistics
 **Full layer check…** checks the geometry (invalid, empty, spikes, duplicate vertices, slivers, holes, overlaps, gaps), attributes (empty or single-value fields, codes outside the list, planting year, area recorded vs computed), file and format (Shapefile limits, encoding, coordinate system, EUDR rules) and personal data. Each finding has its level, an explanation, zoom / select buttons and a safe fix when possible. A health score summarizes the layer; results can be exported.
-**Detailed statistics → Excel** writes a workbook: overview, lots, by commune – village, by planting year – species, deviations.
+**Detailed statistics → Excel** writes a workbook: overview, lots, by commune – village, by planting year – species, deviations. Member codes (TV0001…) are remembered in the private folder of your account on this computer, without ID numbers or names.
 Administrative boundaries are not included in this plugin, so checks that need them are skipped.
 
 @cai-dat

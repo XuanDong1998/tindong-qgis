@@ -25,7 +25,8 @@ from dataclasses import dataclass, field
 
 from . import colors as C
 from . import num as NUM
-from .fingerprint import ROLE_NAMES, norm
+from . import safe as SAFE
+from .fingerprint import ROLE_NAMES, norm, personal_fields
 
 MAX_CATS = 12
 AUTO_MIN = 0.3            # điểm tối thiểu để tự tô theo trường (thấp hơn: chỉ tô viền)
@@ -74,6 +75,8 @@ ROLE_W = {"landuse": 1.0, "species": 0.95, "road_class": 0.95, "water_class": 0.
 # không bao giờ tự tô theo các vai trò này (cá nhân, định danh, số thứ tự, tọa độ, ngày)
 NEVER_ROLES = {"owner", "idno", "birth", "owner_code", "member", "lo", "lot_name", "seq", "parcel", "sheet", "old_lot",
                "x", "y", "lon", "lat", "date", "name", "place", "plot"}
+# the values say who somebody is or lead to them (owner and member codes, map sheet + parcel): colours are not remembered
+PERSONAL_ROLES = {"owner", "idno", "birth", "owner_code", "member", "sheet", "parcel", "name"}
 CONT_ROLES = {"area", "area_doc", "volume", "d13", "hvn", "elev"}
 ORDINAL_ROLES = {"year", "fsc_year", "age_class", "age", "canopy", "month"}
 FAMILY_ROLES = {"landuse", "status", "purpose"}
@@ -176,6 +179,7 @@ class Stats:
         self.numeric = bool(numeric)
         self.decode = decode
         self.geom = geom
+        self.personal = False        # trường cá nhân nhận theo giá trị mẫu (layer_ident)
         self.n = 0
         self.nulls = 0
         self.null_size = 0.0
@@ -354,6 +358,21 @@ def mem_key(st: Stats, key: str) -> str:
     return f"{st.role or 'f:' + norm(st.field)}|{plain(key)}"
 
 
+def is_personal(st: Stats) -> bool:
+    return st.personal or st.role in PERSONAL_ROLES or bool(personal_fields([st.field]))
+
+
+def clean_memory(mem: dict) -> dict:
+    """Màu đã nhớ, bỏ giá trị của trường cá nhân (1.0.3 trở về trước có lưu): theo vai trò, tên trường, dạng giá trị."""
+    vals: dict = {}
+    for k in mem:
+        head, _bar, v = k.partition("|")
+        vals.setdefault(head, []).append(int(v) if re.fullmatch(r"[1-9]\d{0,14}", v) else v)
+    bad = {h for h, vs in vals.items() if h in PERSONAL_ROLES or (
+        h.startswith("f:") and personal_fields([h[2:]], {h[2:]: vs if len(vs) > 2 else vs * 3}))}    # mẫu cần ≥ 3 giá trị
+    return {k: c for k, c in mem.items() if k.partition("|")[0] not in bad}
+
+
 def assign_qual(keys: list, mem: dict | None = None, mem_of=None, rot: int = 0, avoid: tuple = (OTHER,),
                 soft: set | None = None) -> dict:
     """{khóa: màu} theo thứ tự keys (nhóm đông lô trước). Giữ màu đã nhớ khi nó không gần (ΔE < 12) màu đã gán; còn
@@ -413,6 +432,8 @@ def _other_label(n_other_vals: int, nulls: int) -> str:
 def build(st: Stats, opts: dict | None = None, memory: dict | None = None) -> Plan:
     """Kế hoạch tô (nhóm, màu, nhãn) cho một trường đã thống kê."""
     o = {**DEFAULTS, **(opts or {})}
+    if is_personal(st):     # tên người, số giấy tờ… không được thành khóa nhớ màu
+        o["remember"] = False
     vk = st.vkind
     mode = o["mode"]
     if mode == "auto":
@@ -764,12 +785,17 @@ def table_rows(p: Plan) -> list:
     return rows
 
 
+def _tsv_row(vals) -> str:
+    """One line for pasting into a spreadsheet: values must not start a new cell, a new line or a formula."""
+    return "\t".join(SAFE.cell(" ".join(re.split(r"[\t\r\n]+", str(v)))) for v in vals)
+
+
 def table_tsv(p: Plan, layer_name: str = "") -> str:
     unit = "Diện tích (ha)" if p.geom == "polygon" else "Chiều dài (km)"
-    head = [f"Tô màu theo {p.title}" + (f" — lớp “{layer_name}”" if layer_name else ""),
-            "\t".join(["Nhóm", "Số lô" if p.geom == "polygon" else "Số đối tượng"] + ([unit] if p.has_size else []) +
-                      [f"Tỷ lệ {pct_word(p)} (%)"])]
+    head = [_tsv_row([f"Tô màu theo {p.title}" + (f" — lớp “{layer_name}”" if layer_name else "")]),
+            _tsv_row(["Nhóm", "Số lô" if p.geom == "polygon" else "Số đối tượng"] + ([unit] if p.has_size else []) +
+                     [f"Tỷ lệ {pct_word(p)} (%)"])]
     for _col, lab, cnt, size, pct in table_rows(p):
         row = [lab, str(cnt)] + ([fmt_vn(size or 0.0, 4, trim=False)] if p.has_size else []) + [fmt_vn(pct, 1, trim=False)]
-        head.append("\t".join(row))
+        head.append(_tsv_row(row))
     return "\n".join(head)

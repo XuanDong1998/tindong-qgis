@@ -10,11 +10,15 @@
 """
 from __future__ import annotations
 
+import contextlib
 import datetime as dt
 import hashlib
+import hmac
 import json
 import os
 import re
+import secrets
+import time
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
@@ -212,32 +216,219 @@ def file_hash(path: str) -> str:
 
 
 # ---------------------------------------------------------------- sổ mã thành viên (nhớ lâu dài)
-class Registry:
-    """Mã thành viên plugin cấp (TV0001…) theo khóa chủ, danh sách ẩn danh, nhật ký — tệp JSON cạnh lưu trữ."""
+# The file holds no ID number, name or birth year: an owner key is kept as HMAC-SHA-256 under a random key that is made
+# once per computer account and stored in another folder. A plain hash would not do — a 12-digit number is found by trying all.
+OLD_NAME = re.compile(r"[a-z0-9]{1,40}_[0-9a-f]{6}\.json")   # files of 1.0.0–1.0.3, the owner keys still readable
+CUT_OFF_S = 60                                                # a .tmp file older than this: its save was cut off
 
-    def __init__(self, path: str):
+
+def _free_name(path: str) -> str:
+    """Name beside path for a damaged file, never one that is taken."""
+    p, n = path + ".hong", 1
+    while os.path.lexists(p):
+        n += 1
+        p = f"{path}.hong{n}"
+    return p
+
+
+def _kept(path: str, data: bytes) -> bool:
+    """A copy with this content is already beside path (an old file that this account may not delete comes back each time)."""
+    n, p = 1, path + ".hong"
+    while os.path.isfile(p):
+        with open(p, "rb") as f:
+            if f.read() == data:
+                return True
+        n += 1
+        p = f"{path}.hong{n}"
+    return False
+
+
+def _drop(path: str) -> None:
+    try:
+        os.remove(path)
+    except OSError as e:
+        _log_note("core.sonhom:_drop", e)
+
+
+def _write_private(path: str, data: bytes) -> None:
+    """Write a file only its owner may read, read it back, then put it in place (OSError: the old one is still there)."""
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    tmp = path + ".tmp"
+    try:
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_BINARY", 0), 0o600)
+        with os.fdopen(fd, "wb") as f:
+            os.chmod(tmp, 0o600)                 # a .tmp left behind may have had other rights
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        with open(tmp, "rb") as f:
+            if f.read() != data:
+                raise OSError("read back differs")
+        os.replace(tmp, path)
+    except OSError:
+        if os.path.exists(tmp):
+            _drop(tmp)
+        raise
+
+
+def _read_codes(path: str) -> dict:
+    """Content of a code file. ValueError: damaged; FileNotFoundError; other OSError: cannot be opened now."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            v = json.load(f)
+    except NotADirectoryError as e:
+        raise FileNotFoundError(path) from e
+    if not (isinstance(v, dict) and isinstance(v.get("codes"), dict) and isinstance(v.get("next", 1), int) and
+            all(isinstance(c, str) for c in v["codes"].values()) and isinstance(v.get("anon", []), list) and
+            isinstance(v.get("log", []), list)):
+        raise ValueError("not a member-code file")
+    return v
+
+
+@contextlib.contextmanager
+def code_lock(path: str, wait_ms: int = 0):
+    """One QGIS window at a time reads and writes the codes. Gives False when another one is still busy after wait_ms (or
+    the folder cannot be written): then nothing may be saved."""
+    from qgis.PyQt.QtCore import QLockFile
+
+    held, lk = False, QLockFile(path)
+    lk.setStaleLockTime(600000)                  # a crashed QGIS is noticed by its process number, without waiting
+    try:
+        os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+        held = bool(lk.tryLock(int(wait_ms)))
+    except OSError as e:
+        _log_note("core.sonhom:code_lock", e)
+    try:
+        yield held
+    finally:
+        if held:
+            lk.unlock()
+
+
+def profile_key(path: str, create: bool = True) -> bytes:
+    """The random key of this computer account, made at the first use (create: only while holding code_lock). b"": it cannot
+    be read or kept now — nothing may be saved."""
+    try:
+        with open(path, "rb") as f:
+            t = f.read(200).strip()
+    except FileNotFoundError:
+        t = None
+    except OSError as e:
+        _log_note("core.sonhom:profile_key", e)
+        return b""
+    if t and re.fullmatch(rb"[0-9a-f]{64}", t):
+        return bytes.fromhex(t.decode("ascii"))
+    if not create:
+        return b""
+    try:
+        if t is not None:
+            os.replace(path, _free_name(path))   # damaged: kept beside it
+        _write_private(path, secrets.token_hex(32).encode("ascii"))
+    except OSError as e:
+        _log_note("core.sonhom:profile_key", e)
+        return b""
+    return profile_key(path, False)
+
+
+class Registry:
+    """Mã thành viên plugin cấp (TV0001…) theo khóa chủ (chỉ giữ dạng băm có khóa), danh sách ẩn danh, nhật ký — tệp JSON
+    trong thư mục riêng của tài khoản máy (settings.user_dir).
+
+    khoa: profile_key(); old: files of 1.0.0–1.0.3 with the same name, newest first — their codes are taken over and the
+    files deleted by save(); keep: write nothing. A file that cannot be opened is left alone (nothing is saved), a damaged
+    one, or one made with another key, is put aside under another name; may_differ then says so to the user."""
+
+    def __init__(self, path: str, khoa: bytes = b"", old=(), keep: bool = False):
         self.path = path
+        self.khoa = khoa or secrets.token_bytes(32)
         self.d = {"codes": {}, "next": 1, "anon": [], "log": []}
+        self.keep = keep or not khoa
+        self.aside = False       # the file at path is not usable: move it away before writing
+        self.lost = False        # codes given earlier are not at hand
+        self.unsaved = False     # a code was given and is not in the file
+        self.taken: list = []    # old files whose codes are in self.d
+        self.damaged: list = []  # old files that are not readable JSON
+        self._known = False      # codes of a file were read
+        self._load(bool(khoa))
+        for p in old:
+            self._load_old(p)
+
+    def _load(self, has_key: bool) -> None:
         try:
-            with open(path, encoding="utf-8") as f:
-                v = json.load(f)
-            if isinstance(v, dict):
-                self.d.update(v)
-        except (OSError, ValueError):
-            pass
+            v = _read_codes(self.path)
+        except FileNotFoundError:
+            self.lost = os.path.exists(self.path + ".hong")   # put aside, and nothing could be written since
+            return
+        except OSError as e:
+            _log_note("core.sonhom:Registry", e)
+            self.keep = self.lost = True
+            return
+        except ValueError as e:
+            _log_note("core.sonhom:Registry", e)
+            self.aside = self.lost = True
+            return
+        if v.pop("khoa", None) != self._hide("khoa")[:16]:
+            self.aside, self.lost = has_key, True
+            return
+        self.lost = bool(v.pop("bao", False))                 # lost at start-up, the user has not been told yet
+        self.d.update(v)
+        self._known = True
+
+    def _load_old(self, path: str) -> None:
+        try:
+            v = _read_codes(path)
+            if not all(k.startswith(("id:", "nm:")) for k in v["codes"]):
+                raise ValueError("not a member-code file of 1.0.0–1.0.3")
+        except FileNotFoundError:
+            return
+        except OSError as e:
+            _log_note("core.sonhom:Registry/old", e)
+            if not self._known:                               # its codes count: wait until it can be read
+                self.keep = self.lost = True
+            return
+        except ValueError as e:
+            _log_note("core.sonhom:Registry/old", e)
+            self.damaged.append(path)
+            self.lost = self.lost or not self._known
+            return
+        codes, same = self.d["codes"], set()
+        used = set(codes.values())
+        for k, c in v["codes"].items():
+            h = self._hide(k)
+            if h not in codes and c not in used:              # a code is never given to two people
+                codes[h] = c
+                used.add(c)
+            if codes.get(h) == c:
+                same.add(c)
+        self.d["next"] = max(self.d["next"], v.get("next", 1))
+        self.d["anon"] = sorted(set(self.d["anon"]) | (same & {x for x in v.get("anon", []) if isinstance(x, str)}))
+        self.d["log"] += [x for x in v.get("log", []) if isinstance(x, list) and x not in self.d["log"]]
+        self.d["log"] = sorted(self.d["log"], key=lambda x: str(x[:1]), reverse=True)[:500]
+        self._known = True
+        self.taken.append(path)
+
+    def _hide(self, key: str) -> str:
+        return hmac.new(self.khoa, key.encode("utf-8"), hashlib.sha256).hexdigest()
+
+    @property
+    def may_differ(self) -> bool:
+        """The codes of this run may differ from those of earlier workbooks, or from the next ones."""
+        return bool(self.d["codes"]) and (self.lost or self.unsaved)
 
     def code_for(self, key: str) -> str:
         if not key:
             return ""
-        c = self.d["codes"].get(key)
+        h = self._hide(key)
+        c = self.d["codes"].get(h)
         if not c:
             used = set(self.d["codes"].values())
             n = int(self.d.get("next", 1))
             while f"TV{n:04d}" in used:
                 n += 1
             c = f"TV{n:04d}"
-            self.d["codes"][key] = c
+            self.d["codes"][h] = c
             self.d["next"] = n + 1
+            self.unsaved = True
         return c
 
     def log(self, what: str, detail: str = "") -> None:
@@ -249,12 +440,77 @@ class Registry:
         (a.add if on else a.discard)(ma_tv)
         self.d["anon"] = sorted(a)
 
-    def save(self) -> None:
-        os.makedirs(os.path.dirname(self.path) or ".", exist_ok=True)
-        tmp = self.path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(self.d, f, ensure_ascii=False, indent=1)
-        os.replace(tmp, self.path)
+    def save(self, told: bool = True) -> bool:
+        """Write the file, read it back, only then delete the old ones. False: not written, everything is as it was.
+        told=False: no workbook says yet that codes were lost (start-up, an export that may still fail) — the next one has to."""
+        if self.keep:
+            return False
+        try:
+            if self.aside:
+                os.replace(self.path, _free_name(self.path))
+                self.aside = False
+            for p in list(self.damaged):
+                with open(p, "rb") as f:
+                    data = f.read()
+                if not _kept(self.path, data):
+                    _write_private(_free_name(self.path), data)
+                self.damaged.remove(p)
+                _drop(p)
+            v = {"khoa": self._hide("khoa")[:16], **self.d}
+            if self.lost and not told:
+                v["bao"] = True
+            _write_private(self.path, json.dumps(v, ensure_ascii=False, indent=1).encode("utf-8"))
+            if _read_codes(self.path)["codes"] != self.d["codes"]:
+                raise ValueError("read back differs")
+        except (OSError, ValueError) as e:
+            _log_note("core.sonhom:Registry.save", e)
+            return False
+        self.unsaved = False
+        for p in self.taken:
+            _drop(p)
+        self.taken = []
+        return True
+
+
+def old_code_files(dirs: list) -> tuple:
+    """({file name: [paths, newest first]}, [.tmp files of saves that were cut off]) of 1.0.0–1.0.3 in these folders."""
+    found, cut = {}, []
+    for d in dirs:
+        if not os.path.isdir(d):
+            continue
+        try:
+            for e in os.scandir(d):
+                if not e.is_file():
+                    continue
+                t = e.stat().st_mtime
+                if OLD_NAME.fullmatch(e.name):
+                    found.setdefault(e.name, []).append((t, e.path))
+                elif e.name.endswith(".tmp") and OLD_NAME.fullmatch(e.name[:-4]) and time.time() - t > CUT_OFF_S:
+                    cut.append(e.path)
+        except OSError as e:
+            _log_note("core.sonhom:old_code_files", e)
+    return {n: [p for _t, p in sorted(v, reverse=True)] for n, v in found.items()}, cut
+
+
+def move_old_codes(dirs: list, new_dir: str, khoa: bytes) -> bool:
+    """Files of 1.0.0–1.0.3 → new_dir, without readable owner keys (while holding code_lock). Only these files are deleted,
+    and their folder when it is empty. True: none is left."""
+    found, cut = old_code_files(dirs)
+    for name, paths in found.items():
+        r = Registry(os.path.join(new_dir, name), khoa, paths)
+        if r.taken or r.damaged:
+            r.save(told=False)
+    for p in cut:                                # an export whose save was cut off gave no workbook: nothing to keep
+        if not os.path.exists(p[:-4]):
+            _drop(p)
+    for d in dirs:
+        try:
+            if os.path.isdir(d) and not os.listdir(d):
+                os.rmdir(d)
+        except OSError as e:
+            _log_note("core.sonhom:move_old_codes", e)
+    found, cut = old_code_files(dirs)
+    return not found and not cut
 
 
 # ---------------------------------------------------------------- dựng sổ
@@ -526,6 +782,12 @@ def stats(book: Book, today: dt.date | None = None) -> dict:
 
 
 # ---------------------------------------------------------------- ghi sổ Excel
+def _source_label(key: str) -> str:
+    """File name (and table) of the source — a workbook is sent to others, the path on this computer is not for them."""
+    p, bar, sub = key.partition("|")
+    return re.split(r"[\\/]", p)[-1] + bar + sub
+
+
 def write_book(path: str, book: Book, st: dict, changes: list | None = None, registry: Registry | None = None,
                full_ids: bool = False, version: str = "") -> dict:
     """Ghi sổ 9 trang. Ghi vào tệp tạm rồi thay tệp cũ (tệp đang mở trong Excel → PermissionError, tệp cũ còn nguyên)."""
@@ -621,7 +883,7 @@ def write_book(path: str, book: Book, st: dict, changes: list | None = None, reg
                    [[c, SEV_NAME[s], who, msg, DISC[c][2]] for c, s, who, msg in book.disc])
     logs = (registry.d.get("log", []) if registry is not None else [])
     s_nk = X.Sheet("Nhật ký", [X.Col("Lúc"), X.Col("Việc"), X.Col("Chi tiết", width=70)], [list(x) for x in logs])
-    meta = [("phien_ban_plugin", version), ("lop", book.layer_name), ("khoa_lop", book.layer_key),
+    meta = [("phien_ban_plugin", version), ("lop", book.layer_name), ("khoa_lop", _source_label(book.layer_key)),
             ("dau_van_tay_lop", book.fp_layer), ("danh_sach", os.path.basename(book.source_list or "")),
             ("dau_van_tay_danh_sach", book.fp_list), ("dung_luc", book.built), ("den", book.light()),
             ("anh_xa_cot", json.dumps({k: v for k, v in book.mapping.items()}, ensure_ascii=False))]

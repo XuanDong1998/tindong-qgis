@@ -7,11 +7,13 @@ chiều tăng / giảm, cách so (tự nhiên, số, chữ)."""
 from __future__ import annotations
 
 from qgis.core import QgsDistanceArea, QgsField, QgsProject
+from qgis.PyQt.QtCore import Qt
 from qgis.PyQt.QtWidgets import QComboBox, QHBoxLayout, QLineEdit, QSpinBox, QWidget
 
 from .. import settings as S
 from ..compat import T_INT, T_STR
 from ..core import cnbd_stt as C
+from ..core import safe as K
 from ..core import seqnum as Q
 from ..core.log import note as _log_note
 from . import attr_write as AW
@@ -57,6 +59,7 @@ class SeqDialog(_Base):
         self.dst_note = _td_QLabel("")
         self.dst_note.setStyleSheet("color:#555;")
         self.dst_note.setWordWrap(True)
+        self.dst_note.setTextFormat(Qt.TextFormat.PlainText)
         self.c_preset = QComboBox()
         self.c_preset.setToolTip("Điền nhanh các dòng tiêu chí; sửa tiếp được")
         self.c_preset.activated.connect(lambda i: self._apply_preset(i))
@@ -156,6 +159,7 @@ class SeqDialog(_Base):
         th.addWidget(self.e_suf, 1)
         self.fmt_note = _td_QLabel("")
         self.fmt_note.setStyleSheet("color:#555;")
+        self.fmt_note.setTextFormat(Qt.TextFormat.PlainText)
         f.addRow("Dạng chữ (trường chữ)", tw)
         f.addRow("", self.fmt_note)
         o = S.json_get("seq470_opts", {})
@@ -466,13 +470,13 @@ class SeqDialog(_Base):
         txt = f"{scope}{_n(s['total'])} đối tượng · "
         if o["method"] == "all":
             first, last = s["first"], s["last"]
-            txt += f"đánh số {_n(s['numbered'])} lô ({first} → {last}"
+            txt += f"đánh số {_n(s['numbered'])} lô ({K.esc(str(first))} → {K.esc(str(last))}"
         else:
             txt += f"giữ {_n(s['kept'])} lô đã có số · lô chưa có số nhận số mới: {_n(s['numbered'])} ("
             news = [r.new for r in plan.rows if r.write]
-            txt += f"{news[0]} → {news[-1]}" if news else "không có"
+            txt += f"{K.esc(news[0])} → {K.esc(news[-1])}" if news else "không có"
         txt += (f", {_n(s['groups'])} nhóm" if o["groups"] else "") + f") · sẽ đổi <b>{_n(s['will_change'])}</b> ô"
-        blanks = [f"{Q.label_of(c.key).split(' (')[0]} trống: {_n(b)}" for c, b in zip(o["crits"], s["blank_by"]) if b]
+        blanks = [f"{K.esc(Q.label_of(c.key).split(' (')[0])} trống: {_n(b)}" for c, b in zip(o["crits"], s["blank_by"]) if b]
         if blanks:
             txt += " · " + " · ".join(blanks)
         if s["flagged"]:

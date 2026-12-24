@@ -4,36 +4,59 @@ from __future__ import annotations
 
 import datetime as dt
 import os
+import sys
 
 from qgis.core import (QgsApplication, QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsFeature,
                        QgsFeatureRequest, QgsField, QgsGeometry, QgsMarkerSymbol, QgsPointXY, QgsProject, QgsProperty,
                        QgsSingleSymbolRenderer, QgsSpatialIndex, QgsSymbolLayer, QgsTask, QgsVectorFileWriter,
                        QgsVectorLayer, QgsVectorLayerFeatureSource, QgsWkbTypes)
-from qgis.PyQt.QtCore import QUrl, Qt
-from qgis.PyQt.QtGui import QDesktopServices, QImageReader, QPixmap
-from qgis.PyQt.QtWidgets import (QComboBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLineEdit, QPlainTextEdit,
+from qgis.PyQt.QtCore import QProcess, QUrl, Qt
+from qgis.PyQt.QtGui import QDesktopServices, QPixmap
+from qgis.PyQt.QtWidgets import (QComboBox, QDoubleSpinBox, QFormLayout, QHBoxLayout, QLineEdit, QMessageBox, QPlainTextEdit,
                                  QProgressBar, QSpinBox, QVBoxLayout, QWidget)
 
 from .common import bind_progress
 from .. import settings as S
 from ..core import coords as C
+from ..core import layer_src as LS
 from ..core import photos as P
+from ..core import safe as K
 from . import fit
 from ..core.log import note as _log_note
 from ..compat import T_DBL, T_STR  # kiểu trường hợp QGIS 3 / 4
-from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QDockWidget as _td_QDockWidget, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QPushButton as _td_QPushButton, QgsTask as _td_QgsTask
+from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QDockWidget as _td_QDockWidget, QFileDialog as _td_QFileDialog, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QgsTask as _td_QgsTask
 from ..i18n.qtx import tbar as _tdbar
 
 TITLE = "Ảnh thực địa — Forest and Parcel Toolkit"
 OUT_FORMATS = {"gpkg": ("GPKG", ".gpkg", "GeoPackage"), "shp": ("ESRI Shapefile", ".shp", "Shapefile"),
                "geojson": ("GeoJSON", ".geojson", "GeoJSON"), "csv": ("CSV", ".csv", "CSV"),
                "kml": ("KML", ".kml", "KML"), "tab": ("MapInfo File", ".tab", "MapInfo TAB")}
+SIDES = {"shp": (".dbf", ".shx", ".prj", ".cpg"), "tab": (".dat", ".map", ".id")}      # files written along with it
+NO_PHOTO = "Không mở được ảnh (đã dời thư mục? dùng “Tìm lại thư mục ảnh”)."
 WGS = QgsCoordinateReferenceSystem("EPSG:4326")
 
 
 def is_photo_layer(lyr) -> bool:
     return isinstance(lyr, QgsVectorLayer) and (bool(lyr.customProperty(P.PROP)) or
                                                 {"ten_anh", "duong_dan"} <= set(lyr.fields().names()))
+
+
+def known_files(lyr):
+    """Files the user has opened: photos on the computer of one of them are read without a question."""
+    yield QgsProject.instance().fileName()
+    if lyr is not None:
+        try:
+            yield LS.layer_source(lyr).path
+        except RuntimeError as e:       # the layer was removed from the project, the photo is still in the panel
+            _log_note("ui.photos_ui:known_files", e)
+
+
+def ask_host(parent, host: str) -> bool:
+    """A photo path from the layer points to another computer; connecting signs the user in there, so the user decides."""
+    yes, no = QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.No
+    return _td_QMessageBox.question(parent, TITLE, K.tip(
+        f"Ảnh nằm trên máy khác trong mạng: {host}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này."),
+        yes | no, no) == yes
 
 
 def style_layer(lyr):
@@ -54,7 +77,8 @@ def style_layer(lyr):
         _log_note("ui.photos_ui:style_layer", _td_e)
     lyr.setRenderer(QgsSingleSymbolRenderer(sym))
     lyr.setMapTipTemplate('<img src="file:///[% replace("duong_dan", \'\\\\\', \'/\') %]" width="360"/><br/>'
-                          '<b>[% "ten_anh" %]</b><br/>[% "thoi_gian" %] · [% coalesce(\'lô \' || "lo", \'\') %]')
+                          '<b>[% replace("ten_anh", \'<\', \'&lt;\') %]</b><br/>[% "thoi_gian" %] · '
+                          '[% replace(coalesce(\'lô \' || "lo", \'\'), \'<\', \'&lt;\') %]')
     lyr.setCustomProperty(P.PROP, "1")
     lyr.triggerRepaint()
 
@@ -164,6 +188,8 @@ def save_layer(mem: QgsVectorLayer, path: str, fmt: str) -> QgsVectorLayer | Non
     o.driverName = drv
     o.fileEncoding = "UTF-8"
     o.layerName = "anh_thuc_dia"
+    if fmt == "gpkg" and os.path.exists(path):      # it may hold other tables: write this layer, keep the rest
+        o.actionOnExistingFile = QgsVectorFileWriter.ActionOnExistingFile.CreateOrOverwriteLayer
     res = QgsVectorFileWriter.writeAsVectorFormatV3(mem, path, QgsProject.instance().transformContext(), o)
     if res[0] != QgsVectorFileWriter.WriterError.NoError:
         raise IOError(res[1])
@@ -179,6 +205,9 @@ class ImportDialog(_td_QDialog):
         self.keep = keep if keep is not None else []
         self.task = None
         self.result_layer = None
+        self._auto = self._auto_shown = ""      # default result file; the same with a free number added
+        self._picked = ""                       # file chosen in the save dialog, which has asked about replacing it
+        self._target = ("", "gpkg", False)      # file, format, may be replaced — settled when the import starts
         self.setWindowTitle("Nhập ảnh thực địa — Forest and Parcel Toolkit")
         v = QVBoxLayout(self)
         intro = _td_QLabel("Ảnh có GPS thành lớp điểm có mũi tên hướng chụp, tự gắn lô và xã. Ảnh gốc giữ nguyên chỗ cũ, "
@@ -243,11 +272,15 @@ class ImportDialog(_td_QDialog):
         f.addRow("Cách vết GPX tối đa", self.gap)
         f.addRow("Lưu thành", self.fmt)
         f.addRow("Tệp kết quả", r3)
+        keeps = _td_QLabel("Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.")
+        keeps.setWordWrap(True)
+        f.addRow("", keeps)
         v.addLayout(f)
         self.bar = QProgressBar()
         self.bar.setVisible(False)
         v.addWidget(self.bar)
         self.msg = _td_QLabel("")
+        self.msg.setTextFormat(Qt.TextFormat.PlainText)     # shows file names of the photos
         self.msg.setWordWrap(True)
         v.addWidget(self.msg)
         row = QHBoxLayout()
@@ -280,19 +313,44 @@ class ImportDialog(_td_QDialog):
         ext = OUT_FORMATS[self.fmt.currentData()][1]
         p, _f = _td_QFileDialog.getSaveFileName(self, self.windowTitle(), self.out.text(), f"*{ext}")
         if p:
-            self.out.setText(p if p.lower().endswith(ext) else p + ext)
+            self._picked = p if p.lower().endswith(ext) else ""
+            self.out.setText(self._picked or p + ext)
 
     def _default_out(self):
         d = self.folder.text().strip()
         if d:
             ext = OUT_FORMATS[self.fmt.currentData()][1]
-            self.out.setText(os.path.join(d, f"anh_thuc_dia_{dt.date.today():%Y%m%d}{ext}"))
+            self._auto = self._auto_shown = os.path.join(d, f"anh_thuc_dia_{dt.date.today():%Y%m%d}{ext}")
+            self.out.setText(self._auto)
+
+    def _settle_out(self) -> bool:
+        """Fix the result file before reading the photos; False: the user keeps the file that is already there."""
+        out, fmt = self.out.text().strip(), self.fmt.currentData()
+        ext, sides = OUT_FORMATS[fmt][1], SIDES.get(fmt, ())
+        picked, self._picked = self._picked, ""
+        if out and out == self._auto_shown and out != picked:
+            out = self._auto_shown = P.free_path(self._auto, sides)     # the name holds only the date
+            self.out.setText(out)
+        elif out and not out.lower().endswith(ext):
+            out += ext                                                  # as the writer does
+        replace = bool(out) and P.taken(out, sides)
+        if replace and out != picked:
+            yes, no = QMessageBox.StandardButton.Yes, QMessageBox.StandardButton.No
+            q = (f"Tệp đã có: {out}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên."
+                 if fmt == "gpkg" else f"Tệp đã có: {out}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.")
+            if _td_QMessageBox.question(self, TITLE, K.tip(q), yes | no, no) != yes:
+                return False
+        self._target = (out, fmt, replace)
+        return True
 
     def start(self, wait: bool = False):
         folder = self.folder.text().strip()
         if not folder or not os.path.isdir(folder):
             self.msg.setText("Chọn thư mục ảnh.")
             return None
+        if not self._settle_out():
+            return None
+        P.agree(folder)
         S.set_opt("ph_dir", folder)
         S.set_opt("ph_tz", self.tz.value())
         lot = QgsProject.instance().mapLayer(self.lot.currentData()) if self.lot.currentData() else None
@@ -327,11 +385,13 @@ class ImportDialog(_td_QDialog):
             return None
         pdir = os.path.dirname(QgsProject.instance().fileName() or "")
         mem = build_layer(with_pos, pdir)
-        out = self.out.text().strip()
+        out, fmt, replace = self._target
+        if not replace:         # nothing was there when the import started
+            out = P.free_path(out, SIDES.get(fmt, ()))
         lyr = None
         try:
             os.makedirs(os.path.dirname(out) or ".", exist_ok=True)
-            lyr = save_layer(mem, out, self.fmt.currentData())
+            lyr = save_layer(mem, out, fmt)
         except Exception as e:  # noqa: BLE001
             self.msg.setText(f"Không ghi được tệp ({e}); dùng lớp tạm.")
         lyr = lyr or mem
@@ -373,6 +433,10 @@ class PhotoDock(_td_QDockWidget):
         self.img.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.img.setMinimumHeight(240)
         v.addWidget(self.img, 1)
+        self.b_net = _td_QPushButton("Mở ảnh từ máy đó…")      # only for a photo on another computer
+        self.b_net.clicked.connect(lambda _c=False: self.show_net())
+        self.b_net.setVisible(False)
+        v.addWidget(self.b_net)
         self.info = _td_QLabel("")
         self.info.setWordWrap(True)
         v.addWidget(self.info)
@@ -434,9 +498,9 @@ class PhotoDock(_td_QDockWidget):
             allowed = self._selected_lot_codes()
         feats = []
         for f in self.layer.getFeatures(QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry)):
-            if allowed is not None and str(f["lo"]) not in allowed:
+            if allowed is not None and str(_get(f, "lo")) not in allowed:
                 continue
-            feats.append((str(f["thoi_gian"] or ""), f.id()))
+            feats.append((str(_get(f, "thoi_gian") or ""), f.id()))
         self.order = [fid for _t, fid in sorted(feats)]
         self.cur_i = -1
 
@@ -474,21 +538,34 @@ class PhotoDock(_td_QDockWidget):
         self.cur = f
         if fid in self.order:
             self.cur_i = self.order.index(fid)
-        path = str(f["duong_dan"] or "")
-        r = QImageReader(path)
-        r.setAutoTransform(True)
-        img = r.read()
+        self._show_image(str(_get(f, "duong_dan") or ""))
+        lo, xa, huong = _get(f, "lo"), _get(f, "xa"), _num(_get(f, "huong"))
+        self.info.setText(f"<b>{K.esc(_get(f, 'ten_anh'))}</b> · {K.esc(_get(f, 'thoi_gian') or 'không rõ giờ')}"
+                          + (f" · lô {K.esc(lo)}" if lo else "") + (f" · {K.esc(xa)}" if xa else "")
+                          + (f" · hướng {huong:.0f}°" if huong is not None else ""))
+        self.note.setPlainText(str(_get(f, "ghi_chu") or ""))
+
+    def _show_image(self, path: str):
+        ok = P.may_open(path, known_files(self.layer))
+        self.b_net.setVisible(not ok)
+        if not ok:              # do not even look whether it exists
+            self.img.setText(K.tip(f"Ảnh nằm trên máy khác trong mạng: {K.remote_host(path)[:60]}"))
+            return
+        img = P.load_image(path)
         if img.isNull():
-            self.img.setText("Không mở được ảnh (đã dời thư mục? dùng “Tìm lại thư mục ảnh”).")
+            self.img.setText(NO_PHOTO)
         else:
             self.img.setPixmap(QPixmap.fromImage(img).scaled(max(200, self.img.width()), max(200, self.img.height()),
                                                              Qt.AspectRatioMode.KeepAspectRatio,
                                                              Qt.TransformationMode.SmoothTransformation))
-        lo = f["lo"]
-        self.info.setText(f"<b>{f['ten_anh']}</b> · {f['thoi_gian'] or 'không rõ giờ'}"
-                          + (f" · lô {lo}" if lo else "") + (f" · {f['xa']}" if f["xa"] else "")
-                          + (f" · hướng {float(f['huong']):.0f}°" if f["huong"] is not None else ""))
-        self.note.setPlainText(str(f["ghi_chu"] or ""))
+
+    def _allow(self, path: str) -> bool:
+        return P.may_open(path, known_files(self.layer), lambda host: ask_host(self, host))
+
+    def show_net(self):
+        f = getattr(self, "cur", None)
+        if f is not None and self._allow(str(_get(f, "duong_dan") or "")):
+            self._show_image(str(_get(f, "duong_dan") or ""))
 
     def zoom(self):
         f = getattr(self, "cur", None)
@@ -504,13 +581,29 @@ class PhotoDock(_td_QDockWidget):
 
     def open_file(self):
         f = getattr(self, "cur", None)
-        if f is not None:
-            QDesktopServices.openUrl(QUrl.fromLocalFile(str(f["duong_dan"])))
+        path = str(_get(f, "duong_dan") or "") if f is not None else ""
+        if f is None or not self._allow(path):
+            return
+        # the path comes from the layer's data, and the system starts whatever it is given: photos only
+        if not os.path.isfile(path):
+            self.info.setText(NO_PHOTO)
+        elif K.ext_of(path) not in P.EXTS:
+            self.info.setText("Không mở được ảnh.")
+        else:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(path))
 
     def open_folder(self):
         f = getattr(self, "cur", None)
-        if f is not None:
-            QDesktopServices.openUrl(QUrl.fromLocalFile(os.path.dirname(str(f["duong_dan"]))))
+        path = str(_get(f, "duong_dan") or "") if f is not None else ""
+        if f is None or not self._allow(path):
+            return
+        folder = os.path.dirname(path)
+        if not os.path.isdir(folder):
+            self.info.setText(NO_PHOTO)
+        elif sys.platform == "darwin" and K.ext_of(folder):      # X.app is a folder too, and opening it starts it
+            QProcess.startDetached(*LS.open_folder_command(folder, select=False))
+        else:
+            QDesktopServices.openUrl(QUrl.fromLocalFile(folder))
 
     def print_photo(self):
         """in ảnh đang xem (xem trước rồi in) — ui/photo_print.py."""
@@ -520,7 +613,9 @@ class PhotoDock(_td_QDockWidget):
             return False
         from .photo_print import print_feature
 
-        ok = print_feature(self, f)
+        if not self._allow(str(_get(f, "duong_dan") or "")):
+            return False
+        ok = print_feature(self, f, self._allow)
         if not ok:
             self.info.setText("Không mở được tệp ảnh để in (đã dời thư mục? dùng “Tìm lại thư mục ảnh”).")
         return ok
@@ -552,6 +647,21 @@ def _v(x):
     return x
 
 
+def _get(f, name: str):
+    """Value of a field; None when the cell is empty or the layer has no such field: any layer with ten_anh and duong_dan
+    counts as a photo layer."""
+    i = f.fieldNameIndex(name)
+    return _v(f.attribute(i)) if i >= 0 else None
+
+
+def _num(x):
+    """Number of a cell or None; a CSV file has only text, an empty one when the photo has no direction."""
+    try:
+        return float(_v(x))
+    except (TypeError, ValueError):
+        return None
+
+
 def items_of(lyr) -> list:
     out = []
     ct = QgsCoordinateTransform(lyr.crs(), WGS, QgsProject.instance())
@@ -560,10 +670,27 @@ def items_of(lyr) -> list:
         if g is None or g.isEmpty():
             continue
         p = ct.transform(g.asPoint())
-        out.append({"ten": _v(f["ten_anh"]), "lat": p.y(), "lon": p.x(), "duong_dan": _v(f["duong_dan"]),
-                    "thoi_gian": _v(f["thoi_gian"]), "lo": _v(f["lo"]), "xa": _v(f["xa"]), "ghi_chu": _v(f["ghi_chu"]),
-                    "huong": _v(f["huong"])})
+        out.append({"ten": _get(f, "ten_anh"), "lat": p.y(), "lon": p.x(), "duong_dan": _get(f, "duong_dan"),
+                    "thoi_gian": _get(f, "thoi_gian"), "lo": _get(f, "lo"), "xa": _get(f, "xa"), "ghi_chu": _get(f, "ghi_chu"),
+                    "huong": _num(_get(f, "huong"))})
     return out
+
+
+def export_items(parent, lyr) -> list:
+    """items_of(lyr) with one question for each other computer that holds photos; the photos of a computer the user does
+    not want to connect to are left out (their points and texts stay)."""
+    answers: dict = {}
+
+    def ask(host):
+        if host.lower() not in answers:
+            answers[host.lower()] = ask_host(parent, host)
+        return answers[host.lower()]
+
+    items, known = items_of(lyr), list(known_files(lyr))
+    for it in items:
+        if not P.may_open(it["duong_dan"], known, ask):
+            it["duong_dan"] = None
+    return items
 
 
 def relink_layer(lyr, new_root: str) -> int:
@@ -571,6 +698,7 @@ def relink_layer(lyr, new_root: str) -> int:
     if idx < 0:
         return 0
     paths = {f.id(): str(f["duong_dan"] or "") for f in lyr.getFeatures()}
+    P.agree(new_root)
     mp = P.relink(list(paths.values()), new_root)
     if not mp:
         return 0
@@ -592,9 +720,9 @@ def export_kmz(iface, lyr, path: str | None = None) -> str | None:
                                                os.path.join(os.path.expanduser("~"), "anh_thuc_dia.kmz"), "KMZ (*.kmz)")
         if not path:
             return None
-    n = P.write_kmz(path, items_of(lyr), lyr.name())
+    n = P.write_kmz(path, export_items(iface.mainWindow() if iface else None, lyr), lyr.name())
     if iface is not None:
-        _tdbar(iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã xuất KMZ {n} ảnh: {path}")
+        _tdbar(iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã xuất KMZ {n} ảnh: {K.esc(path)}")
     return path
 
 
@@ -603,10 +731,10 @@ def export_album(iface, lyr, folder: str | None = None) -> str | None:
         folder = _td_QFileDialog.getExistingDirectory(iface.mainWindow() if iface else None, "Thư mục album — Forest and Parcel Toolkit")
         if not folder:
             return None
-        folder = os.path.join(folder, f"album_anh_{dt.date.today():%Y%m%d}")
-    out = P.write_album(folder, items_of(lyr), lyr.name())
+        folder = P.free_path(os.path.join(folder, f"album_anh_{dt.date.today():%Y%m%d}"))
+    out = P.write_album(folder, export_items(iface.mainWindow() if iface else None, lyr), lyr.name())
     if iface is not None:
-        _tdbar(iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã lập album: {out}")
+        _tdbar(iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Đã lập album: {K.esc(out)}")
     return out
 
 

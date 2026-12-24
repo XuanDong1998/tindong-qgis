@@ -22,6 +22,7 @@ from qgis.PyQt.QtWidgets import (QActionGroup, QComboBox, QFrame, QHBoxLayout, Q
 
 from .. import i18n as I18N
 from .. import settings as S
+from ..core import safe as K
 from ..core import suggest as SG
 from ..core.log import note as _log_note
 from ..i18n.qtx import QAction as _td_QAction, QLabel as _td_QLabel, QMenu as _td_QMenu
@@ -1044,7 +1045,7 @@ class QuickBar(QWidget):
             self._remember_goto()
         except Exception as e:  # noqa: BLE001
             _log_note("ui.quickbar:goto", e)
-            self._say(I18N.tr("Chưa tới được tọa độ") + f": {e}", "warn")
+            self._say(I18N.tr("Chưa tới được tọa độ") + f": {K.esc(e)}", "warn")
             return None
         if self.g_pop is not None:
             self.g_pop.hide()
@@ -1095,37 +1096,25 @@ class QuickBar(QWidget):
         self.pins += [m, m2]
 
     def _jump_layer(self):
-        from qgis.core import QgsField
+        from .coord_tools import jump_layer
 
-        from ..compat import T_DBL, T_STR
+        return jump_layer(I18N.tr(JUMP_LAYER))
 
-        for ly in QgsProject.instance().mapLayers().values():
-            if ly.customProperty("tindong/coord") == "jump":
-                return ly
-        lyr = QgsVectorLayer("Point?crs=EPSG:4326", I18N.tr(JUMP_LAYER), "memory")
-        lyr.dataProvider().addAttributes([QgsField("chuoi", T_STR), QgsField("vi_do", T_DBL),
-                                          QgsField("kinh_do", T_DBL)])
-        lyr.updateFields()
-        lyr.setCustomProperty("tindong/coord", "jump")
-        QgsProject.instance().addMapLayer(lyr)
-        return lyr
-
-    def _add_point(self, lat: float, lon: float, text: str = "") -> None:
-        from qgis.core import QgsFeature, QgsGeometry
+    def _add_point(self, lat: float, lon: float, text: str = "") -> bool:
+        from .coord_tools import add_jump_point, jump_failed_text
 
         lyr = self._jump_layer()
-        f = QgsFeature(lyr.fields())
-        f.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(lon, lat)))
-        f.setAttributes([text, lat, lon])
-        lyr.dataProvider().addFeature(f)
-        lyr.triggerRepaint()
+        ok = add_jump_point(lyr, lat, lon, text)
+        if not ok:
+            self._say(jump_failed_text(lyr), "warn")
+        return ok
 
     def add_last_point(self) -> None:
         if self.last_point is None:
             return
         lat, lon, text = self.last_point
-        self._add_point(lat, lon, text)
-        self._say("Đã thêm điểm vào lớp “Điểm nhảy tới”.")
+        if self._add_point(lat, lon, text):
+            self._say("Đã thêm điểm vào lớp “Điểm nhảy tới”.")
 
     def clear_pins(self) -> None:
         for m in self.pins:
@@ -1373,7 +1362,7 @@ class QuickBar(QWidget):
         first = self.f_pop.first(("coord", "hit"))
         self.f_pop.hide()
         if first is None:
-            self._say(I18N.tr("Không thấy ở các lớp đang tìm") + f": “{q}”", "info")
+            self._say(I18N.tr("Không thấy ở các lớp đang tìm") + f": “{K.esc(q)}”", "info")
             return
         self._find_pick(first)
 
@@ -1409,7 +1398,7 @@ class QuickBar(QWidget):
             _log_note("ui.quickbar:_open_find_dock", e)
 
     # ------------------------------------------------------------------------------------------ chung
-    def _say(self, text: str, level: str = "info") -> None:
+    def _say(self, text: str, level: str = "info") -> None:       # drawn as HTML: callers escape what comes from data
         try:
             bar = _tdbar(self.iface.messageBar())
             (bar.pushWarning if level == "warn" else bar.pushInfo)(APP, I18N.tr(text))

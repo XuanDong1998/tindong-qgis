@@ -31,6 +31,7 @@ from .log import note as _log_note
 
 DOI, LAN, KHONG = "doi", "lan", "khong"      # đổi sang TCVN3 · lẫn hai bảng mã · có ký tự TCVN3 không có
 REG_MAX = 4000
+CONVERT_TEXT = "Forest and Parcel Toolkit: chuyển mã chữ"    # name of the undo command of “Chuyển mã chữ”, in place
 _REG: dict = {}      # khóa (id lớp; "" = chung) → các chuỗi TCVN3 plugin vừa ghi
 
 
@@ -64,6 +65,42 @@ def forget(key=None) -> None:
         _REG.clear()
     else:
         _REG.pop(str(key), None)
+
+
+# layer id → [(undo position, columns the guard leaves alone, columns now TCVN3, {(fid, text written)}, columns moved off TCVN3)]
+_CONV: dict = {}
+
+
+def note_converted(key, pos: int, off: set, to_tcvn: set, texts: set, moved: set) -> None:
+    """“Chuyển mã chữ” changed whole columns in place, not saved yet: until the save the stored data still looks as it did
+    before. pos: index of the undo stack just after the command."""
+    rows = [r for r in _CONV.get(str(key), []) if r[0] < pos]       # commands from pos on were undone and replaced
+    _CONV[str(key)] = rows + [(pos, frozenset(off), frozenset(to_tcvn), frozenset(texts), frozenset(moved))]
+
+
+def converted(key, in_effect) -> tuple[set, set]:
+    """(columns the before-save guard leaves alone, {(fid, text the conversion wrote)}); in_effect(pos) → False when the
+    command at that undo position has been undone."""
+    off, texts = set(), set()
+    for pos, gone, to_tcvn, wrote, _moved in _CONV.get(str(key), []):
+        if in_effect(pos):
+            off = (off | gone) - to_tcvn
+            texts |= wrote
+    return off, texts
+
+
+def moved_columns(key, in_effect) -> tuple[set, set]:
+    """(columns that no longer hold TCVN3, columns that hold it now), for the display: also in a file that cannot store
+    Unicode."""
+    off, to = set(), set()
+    for pos, _gone, to_tcvn, _wrote, moved in _CONV.get(str(key), []):
+        if in_effect(pos):
+            off, to = (off | moved) - to_tcvn, (to | to_tcvn) - moved
+    return off, to
+
+
+def forget_converted(key) -> None:
+    _CONV.pop(str(key), None)
 
 
 def latin1_vn(s: str) -> bool:

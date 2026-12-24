@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 
 from qgis.core import QgsProject, QgsVectorLayer
-from qgis.PyQt.QtCore import QObject, QTimer
+from qgis.PyQt.QtCore import QObject, Qt, QTimer
 from qgis.PyQt.QtWidgets import (QComboBox, QDialogButtonBox, QDoubleSpinBox, QFormLayout, QGridLayout, QHBoxLayout,
                                  QListWidget, QMessageBox, QPlainTextEdit, QSpinBox, QVBoxLayout)
 
@@ -14,6 +14,7 @@ from ..core import area as AR
 from ..core import fingerprint as FP
 from ..core import label_tpl as LT
 from ..core import labels as L
+from ..core import safe as K
 from . import fit
 from ..core.log import note as _log_note
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QGroupBox as _td_QGroupBox, QInputDialog as _td_QInputDialog, QLabel as _td_QLabel, QMenu as _td_QMenu, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton, QToolButton as _td_QToolButton
@@ -260,7 +261,7 @@ class TemplateManager(_td_QDialog):
         for t in templates():
             it = QListWidgetItem(t["name"])
             it.setData(Qt.ItemDataRole.UserRole, t["id"])
-            it.setToolTip(tpl_text(t))
+            it.setToolTip(K.tip(tpl_text(t)))
             self.lst.addItem(it)
             if t["id"] == select:
                 self.lst.setCurrentItem(it)
@@ -298,7 +299,7 @@ class TemplateManager(_td_QDialog):
             return
         if confirm:
             cur = LT.find(templates(), tid) or {}
-            if _td_QMessageBox.question(self, self.windowTitle(), f"Xóa mẫu nhãn “{cur.get('name', '')}”?") != \
+            if _td_QMessageBox.question(self, self.windowTitle(), K.tip(f"Xóa mẫu nhãn “{cur.get('name', '')}”?")) != \
                     QMessageBox.StandardButton.Yes:
                 return
         save_templates(LT.remove(templates(), tid))
@@ -368,9 +369,9 @@ class LabelsDialog(_td_QDialog):
         v = QVBoxLayout(self)
         why = "; ".join(self.prof["why"]) or "theo tên trường"
         med = (" Lô trung vị " + f"{self.median:.2f}".replace(".", ",") + " ha." if self.median else "")
-        self.info = _td_QLabel(f"Lớp “{layer.name()}”: nhận là <b>{self.prof['type_name']}</b> "
-                           f"(độ tin cậy {round(self.prof['confidence'] * 100)}% — {why}).{med} "
-                           + (f"Trường chữ TCVN3 tự đổi sang Unicode: {', '.join(sorted(self.tcvn))}." if self.tcvn
+        self.info = _td_QLabel(f"Lớp “{K.esc(layer.name())}”: nhận là <b>{self.prof['type_name']}</b> "
+                           f"(độ tin cậy {round(self.prof['confidence'] * 100)}% — {K.esc(why)}).{med} "
+                           + (f"Trường chữ TCVN3 tự đổi sang Unicode: {K.esc(', '.join(sorted(self.tcvn)))}." if self.tcvn
                               else ""))
         self.info.setWordWrap(True)
         v.addWidget(self.info)
@@ -474,6 +475,7 @@ class LabelsDialog(_td_QDialog):
         v.addWidget(self.remember)
         self.msg = _td_QLabel("")
         self.msg.setWordWrap(True)
+        self.msg.setTextFormat(Qt.TextFormat.PlainText)     # template names, field names, expression errors
         self.msg.setStyleSheet("color:#a00;")
         v.addWidget(self.msg)
         row = QHBoxLayout()
@@ -595,7 +597,7 @@ class LabelsDialog(_td_QDialog):
         self.tpl_cb.addItem("(chọn mẫu đã lưu…)" if items else "(chưa có mẫu — chọn xong bấm Lưu thành mẫu…)", "")
         for t in items:
             self.tpl_cb.addItem(t["name"], t["id"])
-            self.tpl_cb.setItemData(self.tpl_cb.count() - 1, tpl_text(t), 3)   # 3 = Qt.ToolTipRole
+            self.tpl_cb.setItemData(self.tpl_cb.count() - 1, K.tip(tpl_text(t)), 3)   # 3 = Qt.ToolTipRole
         self.tpl_cb.setCurrentIndex(max(0, self.tpl_cb.findData(select)))
         self.tpl_cb.blockSignals(False)
 
@@ -645,14 +647,14 @@ class LabelsDialog(_td_QDialog):
         try:
             c = self.cfg()
         except ValueError as e:
-            _td_QMessageBox.warning(self, TITLE, str(e))
+            _td_QMessageBox.warning(self, TITLE, K.tip(e))
             return None
         txt = self.expr.toPlainText().strip()
         c["built_full"] = c["full"]
         if txt and txt != c["full"]:
             err = L.check_expression(self.layer, txt)
             if err:
-                _td_QMessageBox.warning(self, TITLE, "Biểu thức lỗi: " + err)
+                _td_QMessageBox.warning(self, TITLE, K.tip("Biểu thức lỗi: " + err))
                 return None
             c["full"] = txt
         if name is None:
@@ -706,14 +708,14 @@ class LabelsDialog(_td_QDialog):
         try:
             c = self.cfg()
         except ValueError as e:
-            _td_QMessageBox.warning(self, TITLE, str(e))
+            _td_QMessageBox.warning(self, TITLE, K.tip(e))
             return False
         txt = self.expr.toPlainText().strip()
         c["built_full"] = c["full"]
         if txt and txt != c["full"]:
             err = L.check_expression(self.layer, txt)
             if err:
-                _td_QMessageBox.warning(self, TITLE, "Biểu thức lỗi: " + err)
+                _td_QMessageBox.warning(self, TITLE, K.tip("Biểu thức lỗi: " + err))
                 return False
             c["full"] = txt
         if self.tpl_cb.currentData():
@@ -817,7 +819,7 @@ class _ElideLabel(_td_QLabel):
 
         self._full = text
         self.setTextFormat(_Qt.TextFormat.PlainText)
-        self.setToolTip(tip or text)
+        self.setToolTip(K.tip(tip or text))
         self.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Preferred)
         self.setText(text)
 
@@ -982,7 +984,9 @@ def run_safely(iface, fn, what: str = "Gắn nhãn"):
     except Exception as e:  # noqa: BLE001
         _log(f"{what} lỗi: {e}\n{traceback.format_exc()}", warn=True)
         try:
-            _tdbar(iface.messageBar()).pushWarning("Forest and Parcel Toolkit", f"{what} chưa làm được: {e} — chi tiết ở Nhật ký ▸ Forest and Parcel Toolkit.")
+            _tdbar(iface.messageBar()).pushWarning(
+                "Forest and Parcel Toolkit",
+                f"{what} chưa làm được: {K.esc(e)} — chi tiết ở Nhật ký ▸ Forest and Parcel Toolkit.")
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.labels_dialog:run_safely", _td_e)
         return None

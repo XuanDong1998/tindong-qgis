@@ -28,6 +28,7 @@ from qgis.PyQt.QtWidgets import QApplication, QToolButton, QWidget
 from .. import settings as S
 from ..core import colfilter as C
 from ..core import localfilter as LF
+from ..core import safe as K
 from .attr_unicode import (FIELD_COLUMN, FIELD_ROLE, TITLE, TYPE_ROLE, _guard, _ival, expr_ok, log, table_dialogs,
                            table_parts)
 from ..core.log import note as _log_note
@@ -188,7 +189,7 @@ class HeaderButtons(QObject):
             tip = f"Lọc / sắp xếp cột «{alias}» (kiểu Excel)"
             if cf is not None:
                 tip += f"\nĐang lọc: {cf.summary}"
-            b.setToolTip(tip)
+            b.setToolTip(K.tip(tip))
 
     def button_size(self) -> int:
         try:
@@ -765,7 +766,7 @@ class TableFilter(QObject):
         if bar is None and self.mgr.iface is not None:
             bar = _tdbar(self.mgr.iface.messageBar())
         if bar is not None:
-            bar.pushMessage(TITLE, msg, Qgis.MessageLevel.Warning if level is None else level, secs)
+            bar.pushMessage(TITLE, K.esc(msg), Qgis.MessageLevel.Warning if level is None else level, secs)
         log(msg, Qgis.MessageLevel.Info)
 
     @_guard

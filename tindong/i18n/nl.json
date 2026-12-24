@@ -2852,7 +2852,24 @@
 "Forest and Parcel Toolkit: xóa hàng trống": "Forest and Parcel Toolkit: lege rijen verwijderen",
 "Forest and Parcel Toolkit: chuyển mã chữ": "Forest and Parcel Toolkit: tekstcodering omzetten",
 "Tâm lô X, Y – theo hệ tọa độ của lớp": "Kavelcentroïde X, Y – in het coördinatenstelsel van de laag",
-"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "boskavel: compartiment, subcompartiment, kavel, oppervlakte, boomsoort, plantjaar, eigenaar"
+"lô rừng: tiểu khu, khoảnh, lô, diện tích, loài cây, năm trồng, chủ": "boskavel: compartiment, subcompartiment, kavel, oppervlakte, boomsoort, plantjaar, eigenaar",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "Kon het bestand dat de ledencodes onthoudt niet lezen of opslaan: de codes TV… in deze export kunnen afwijken van de vorige.",
+"Ngày giờ": "Datum en tijd",
+"Giờ": "Tijd",
+"Kiểu khác": "Ander type",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "het gekozen bestand is het bestand van deze laag zelf — kies een andere naam",
+"không còn trùng hình với lô nào giữ lại": "heeft niet meer dezelfde geometrie als een behouden kavel",
+"hình đã đổi sau lần kiểm tra — giữ lại": "de geometrie is sinds de controle gewijzigd — behouden",
+"Mở ảnh từ máy đó…": "De foto vanaf die computer openen…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "Het uitvoerbestand bevat ook het volledige pad van de foto's op deze computer, de naam van de camera en de opnametijd.",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "De gegevens van de laag zijn sinds het voorbeeld gewijzigd. Klik op Voorbeeld en schrijf dan opnieuw.",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "Het bestand overschrijdt de limieten van Excel of wordt bij het uitpakken te groot — de plug-in leest het niet, zodat QGIS niet bevriest.",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "de laag is gefilterd — verwijder het filter van de laag en probeer het opnieuw, anders verliezen de verborgen kavels de waarden van het gewijzigde veld",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "de reparatie splitst de kavel in meerdere delen en de laag kan er maar één bevatten — handmatig herstellen",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "de geometrie kruist zichzelf, dus de gemeten oppervlakte klopt niet — herstel eerst de geometrie en schrijf dan de oppervlakte",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — al naar de laag geschreven; klik op Ongedaan maken of druk op Ctrl+Z om terug te gaan",
+"chu vi": "omtrek",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "De bladen of kolommen van het Excel-bestand zijn gewijzigd sinds het is gelezen. Controleer het blad, de sleutelkolom en de kolommen die naar velden worden geschreven en klik opnieuw op Voorbeeld."
 },
 "mau": [
 [
@@ -6634,6 +6651,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "{0} gekleurd. Oude stijl: rechtsklik op de laag ▸ Stijlen ▸ “{1}”. Wijzigen hoe lagen worden gekleurd: Instellingen ▸ Kaartlagen."
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Het bestand kan de veldnaam “{0}” niet opslaan, dus er is niets gewijzigd; gebruik “Opslaan als nieuw bestand”."
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"De codering {0} van het bestand heeft geen letter “{1}” (veld {2}); {3} cellen zouden bij het opslaan letters verliezen, dus er is niets gewijzigd; gebruik “Opslaan als nieuw bestand”."
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Veld {0} kan maar {1} bytes bevatten; {2} cellen zouden bij het opslaan worden ingekort, dus er is niets gewijzigd; gebruik “Opslaan als nieuw bestand”."
+],
+[
+", {0} đối tượng không ghi được",
+", {0} objecten konden niet worden geschreven"
+],
+[
+", {0} ô không giữ đủ chữ",
+", {0} cellen hebben enkele letters verloren"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0}: weergave TCVN3 → Unicode aangezet, gegevens ongewijzigd."
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0}: {1} cellen bevatten ook een tijd — bij het wijzigen naar datum gaat de tijd verloren"
+],
+[
+"không chép được giá trị của trường {0}",
+"kan de waarden van veld {0} niet kopiëren"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"de gegevens zijn groter dan {0} MB"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"Kon vóór het opslaan geen back-up van het bestand maken: {0}.\n\nToch opslaan zonder back-up?"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"Velden worden verwijderd / cellen afgekapt / cellen die niet van type kunnen veranderen (worden leeg).\n\n{0}\n\nToepassen?"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"Dit bestand bevat al andere tabellen: die blijven behouden en de kopie is de nieuwe tabel “{0}”."
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} rijen konden niet naar de kopie worden geschreven (de oorspronkelijke laag heeft ze nog allemaal)."
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ Cellen die hun waarde niet hebben behouden: {0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"Dit formaat heeft geen overeenkomstig type, geschreven als tekst: {0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"Door te herstellen verlies je de niet-opgeslagen wijzigingen van de laag: {0}."
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"Door te herstellen verlies je de niet-opgeslagen wijzigingen van de laag: {0}.\n\nDoorgaan?"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"Kon het punt niet toevoegen aan laag “{0}” (is het bestand alleen-lezen of vergrendeld?)."
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"Oppervlakte niet geschreven: het is onduidelijk of veld {0} in ha of in m² is."
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0} (alleen de eerste {1} kavels van de selectie zijn bekeken)"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"De foto staat op een andere computer in het netwerk: {0}\n\nVerbinding maken met die computer om de foto te openen? Ga alleen akkoord als je die computer goed kent."
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"De foto staat op een andere computer in het netwerk: {0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"Het bestand bestaat al: {0}\n\nDe fotolaag naar dit bestand schrijven? De oude fotolaag in het bestand wordt vervangen, de andere lagen blijven zoals ze zijn."
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"Het bestand bestaat al: {0}\n\nDit bestand vervangen? De oude gegevens in het bestand gaan verloren."
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"Het bestand “{0}” bestaat al in deze map. Dat bestand vervangen?"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"de kopie bevat niet alle {0} rijen of kan niet worden teruggelezen — controleer de vrije schijfruimte"
 ]
 ]
 }

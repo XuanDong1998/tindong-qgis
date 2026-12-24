@@ -23,6 +23,7 @@ from qgis.PyQt.QtCore import QObject
 
 from ..core import tcvn_input as TI
 from ..core.log import note as _log_note
+from ..core.safe import esc
 from .attr_unicode import NO_GEOMETRY, TITLE, _guard, codec_for, is_text_field, log, sample_detection
 from ..i18n.qtx import tbar as _tdbar
 
@@ -96,8 +97,8 @@ class InputGuard(QObject):
     def _hook(self, lyr):
         lid = lyr.id()
         pairs = [(lyr.beforeCommitChanges, partial(self._before, lid)),
-                 (lyr.afterCommitChanges, partial(self._after, lid)),
-                 (lyr.afterRollBack, partial(self._after, lid)),
+                 (lyr.afterCommitChanges, partial(self._ended, lid)),
+                 (lyr.afterRollBack, partial(self._ended, lid)),
                  (lyr.updatedFields, partial(self._after, lid))]
         ok = []
         for sig, slot in pairs:
@@ -130,6 +131,18 @@ class InputGuard(QObject):
         self._forget(lid)
         TI.forget(lid)
 
+    @_guard
+    def _ended(self, lid, *_a):
+        """Đã lưu / bỏ sửa: cột vừa chuyển mã được nhận lại từ dữ liệu đã lưu."""
+        self._after(lid)
+        TI.forget_converted(lid)
+
+    @staticmethod
+    def _converted(lyr) -> tuple[set, set]:
+        """Phần “Chuyển mã chữ” vừa đổi tại chỗ (chưa lưu, chưa hoàn tác): xem core/tcvn_input.converted."""
+        st = lyr.undoStack()
+        return TI.converted(lyr.id(), lambda p: 0 < p <= st.index() and st.command(p - 1).text() == TI.CONVERT_TEXT)
+
     # ---------- cột TCVN3 ----------
     def _detection(self, lyr) -> dict:
         prov = lyr.dataProvider()
@@ -154,13 +167,16 @@ class InputGuard(QObject):
         out = {}
         try:
             st = self.mgr.state(lyr)
-            include, exclude = set(st.include), set(st.exclude)
+            # a column converted to TCVN3 and not saved yet still looks like Unicode in the stored data
+            include, exclude = set(st.include) | st.conv[2], st.unticked()
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.tcvn_input:targets/state", _td_e)
             include, exclude = set(), set()
+        off = self._converted(lyr)[0]      # cột vừa chuyển khỏi TCVN3: dữ liệu đã lưu còn là TCVN3 nhưng cột thì không
+        exclude |= off
         det = self._detection(lyr)
-        any_tcvn = any(d.is_tcvn3 for d in det.values())
-        any_uni = any(d.n_uni > d.n_tcvn for d in det.values())
+        any_tcvn = any(d.is_tcvn3 for n, d in det.items() if n not in off)
+        any_uni = bool(off) or any(d.n_uni > d.n_tcvn for d in det.values())
         if not any_tcvn and not include:
             return out
         fields = lyr.fields()
@@ -238,7 +254,8 @@ class InputGuard(QObject):
         if not cand:
             return res
         tg = self.targets(lyr)
-        cand = [c for c in cand if c[1] in tg]
+        wrote = self._converted(lyr)[1]    # chữ TCVN3 lệnh chuyển mã vừa ghi (“cỏ” ghi là “cá”): không phải chữ gõ
+        cand = [c for c in cand if c[1] in tg and (c[0], c[2]) not in wrote]
         if not cand:
             return res
         olds = self._committed(lyr, cand)
@@ -310,7 +327,7 @@ class InputGuard(QObject):
             msg = f"Đã ghi {n_doi} ô chữ Unicode thành TCVN3 cho khớp lớp «{name}» ({cols(res['doi'])})."
             log(msg, Qgis.MessageLevel.Info)
             if bar is not None and not n_bad:
-                bar.pushMessage(TITLE, msg, Qgis.MessageLevel.Info, 6)
+                bar.pushMessage(TITLE, esc(msg), Qgis.MessageLevel.Info, 6)     # the bar draws HTML
         if n_bad:
             parts = []
             if res["khong"]:
@@ -321,4 +338,4 @@ class InputGuard(QObject):
                    + "; ".join(parts) + ". Bạn xem lại các ô này (bật TCVN3 → Unicode rồi sửa).")
             log(msg)
             if bar is not None:
-                bar.pushMessage(TITLE, msg, Qgis.MessageLevel.Warning, 10)
+                bar.pushMessage(TITLE, esc(msg), Qgis.MessageLevel.Warning, 10)

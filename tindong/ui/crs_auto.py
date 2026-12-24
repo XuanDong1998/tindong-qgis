@@ -19,6 +19,7 @@ from qgis.PyQt.QtWidgets import QMessageBox
 from .. import settings as S
 from ..core import crs_vn as CV
 from ..core import layer_ident as LI
+from ..core import safe as K
 from ..core.log import note as _log_note
 from ..i18n.qtx import QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
@@ -250,7 +251,8 @@ class CrsAuto(QObject):
     def notify(self, infos: list):
         if self.iface is None:
             return
-        msg, risky = summary(infos)
+        # the message bar draws its text as HTML; names and CRS descriptions come from the opened file
+        msg, risky = summary([dict(i, **{k: K.esc(i[k]) for k in ("name", "desc", "note")}) for i in infos])
         bar = _tdbar(self.iface.messageBar())
         w = bar.createMessage(APP, msg)
         ids = [i["id"] for i in infos]
@@ -262,7 +264,7 @@ class CrsAuto(QObject):
             why.append("kinh tuyến trục chọn theo vị trí bị sai tỉnh")
         b.setToolTip("Trả hệ tọa độ gốc của tệp cho " + ("lớp này" if len(ids) == 1 else f"{len(ids)} lớp này")
                      + " (không tự đổi lại nữa)" + (" — dùng khi " + " hoặc ".join(why) if why else ""))
-        w.setToolTip("\n".join(f"{i['name']}: {i['old']} → {i['new']} {i['desc']} — {i['note']}" for i in infos))
+        w.setToolTip(K.tip("\n".join(f"{i['name']}: {i['old']} → {i['new']} {i['desc']} — {i['note']}" for i in infos)))
 
         def back(_c=False, b=b):
             b.setEnabled(False)
@@ -306,8 +308,8 @@ class CrsAuto(QObject):
                 lines.append(f"… và {len(todo) - 20} lớp khác")
             parent = self.iface.mainWindow() if self.iface is not None else None
             r = _td_QMessageBox.question(parent, "Dùng hệ VN-2000 có sẵn của QGIS — Forest and Parcel Toolkit",
-                                     f"Đổi hệ tọa độ (chỉ trong QGIS, không ghi vào tệp) cho {len(todo)} lớp:\n\n"
-                                     + "\n".join(lines) + "\n\nĐổi xong vẫn Hoàn lại được.",
+                                     K.tip(f"Đổi hệ tọa độ (chỉ trong QGIS, không ghi vào tệp) cho {len(todo)} lớp:\n\n"
+                                           + "\n".join(lines) + "\n\nĐổi xong vẫn Hoàn lại được."),
                                      QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             if r != QMessageBox.StandardButton.Yes:
                 return []
@@ -330,8 +332,8 @@ class CrsAuto(QObject):
         fx = candidate(lyr, auto=False)
         if fx is None:
             if self.iface is not None:
-                _tdbar(self.iface.messageBar()).pushInfo(APP, f"“{lyr.name() if lyr else ''}”: hệ tọa độ đã có mã của QGIS "
-                                                      "hoặc không nhận ra là VN-2000 — không đổi.")
+                _tdbar(self.iface.messageBar()).pushInfo(APP, f"“{K.esc(lyr.name()) if lyr else ''}”: hệ tọa độ đã có mã của "
+                                                      "QGIS hoặc không nhận ra là VN-2000 — không đổi.")
             return None
         info = apply_fix(lyr, fx)
         self.last = [info]

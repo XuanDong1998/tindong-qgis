@@ -2,13 +2,14 @@
 lô nào, trùng đỉnh lớp khác), tự kiểm khi bắt đầu sửa lớp, hộp “Vì sao không bắt được điểm?”."""
 from __future__ import annotations
 
-from qgis.core import QgsProject, QgsVectorLayer
+from qgis.core import Qgis, QgsProject, QgsVectorLayer
 from qgis.gui import QgsMapTool
-from qgis.PyQt.QtCore import QEvent, QObject, QTimer
+from qgis.PyQt.QtCore import QEvent, QObject, Qt, QTimer
 from qgis.PyQt.QtGui import QIcon
 from qgis.PyQt.QtWidgets import QAction, QActionGroup, QApplication, QHBoxLayout, QMenu, QVBoxLayout, QWidget
 
 from .. import settings as S
+from ..core import safe as K
 from ..core import snapping as SN
 from . import fit
 from ..compat import ival
@@ -74,12 +75,11 @@ class SnapTip(QObject):
         if self.on or self.canvas is None:
             return
         self.label = _td_QLabel(self.canvas.viewport())
+        self.label.setTextFormat(Qt.TextFormat.PlainText)     # shows layer names and lot codes
         self.label.setStyleSheet("background:rgba(255,255,255,230);border:1px solid #2e7d32;border-radius:3px;"
                                  "padding:1px 4px;color:#1b5e20;font-size:11px;")
         self.label.hide()
         try:
-            from qgis.PyQt.QtCore import Qt
-
             self.label.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.snap_ui:SnapTip.start", _td_e)
@@ -264,6 +264,7 @@ class DiagnoseDialog(_td_QDialog):
             h.setContentsMargins(0, 0, 0, 0)
             lab = _td_QLabel(f"{icon.get(f.level, '•')} {f.text}")
             lab.setWordWrap(True)
+            lab.setTextFormat(Qt.TextFormat.PlainText)
             if f.level == "loi":
                 lab.setStyleSheet("color:#b71c1c;")
             h.addWidget(lab, 1)
@@ -277,7 +278,7 @@ class DiagnoseDialog(_td_QDialog):
     def _fix(self, key):
         msg = SN.apply_fix(key, self._layer(), dpi=_dpi())
         if self.iface is not None and msg:
-            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", msg)
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", K.esc(msg))
         self.run()
 
 
@@ -362,7 +363,7 @@ class SnapManager(QObject):
             from qgis.gui import QgsMessageBarItem
 
             mb = _tdbar(self.iface.messageBar())
-            w = QgsMessageBarItem("Forest and Parcel Toolkit — Bắt điểm", fs[0].text)
+            w = QgsMessageBarItem("Forest and Parcel Toolkit — Bắt điểm", K.esc(fs[0].text))
             key = "lo_sat_lo" if ival(lyr.geometryType()) == 2 else "bat_dinh"
             b1 = _td_QPushButton(f"Đặt mẫu “{SN.PRESETS[key][0]}”")
             b1.clicked.connect(lambda _c=False, k=key, ly=lyr: (self.preset(k, ly), mb.popWidget(w)))
@@ -370,7 +371,7 @@ class SnapManager(QObject):
             b2.clicked.connect(lambda _c=False, ly=lyr: self.open_diagnose(ly))
             w.layout().addWidget(b1)
             w.layout().addWidget(b2)
-            mb.pushWidget(w, 1, 20)
+            mb.pushWidget(w, Qgis.MessageLevel.Warning, 20)
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.snap_ui:SnapManager.check_layer", _td_e)
         return fs
@@ -394,7 +395,8 @@ class SnapManager(QObject):
                 _tdbar(self.iface.messageBar()).pushInfo("Forest and Parcel Toolkit", "Đã tắt bắt điểm (vẽ tự do theo ảnh). Phím S để bật lại.")
             else:
                 _tdbar(self.iface.messageBar()).pushSuccess(
-                    "Forest and Parcel Toolkit", f"Bắt điểm “{SN.PRESETS[key][0]}”: lớp {', '.join(r['layers']) or '(chưa chọn lớp)'}; "
+                    "Forest and Parcel Toolkit", f"Bắt điểm “{SN.PRESETS[key][0]}”: "
+                                f"lớp {K.esc(', '.join(r['layers'])) or '(chưa chọn lớp)'}; "
                                 f"dung sai {r['tolerance']} điểm ảnh; " + ("đỉnh + cạnh" if r["segment"] else "chỉ đỉnh")
                     + ("; sửa topo bật" if r["topo"] else "; sửa topo tắt"))
         return r
@@ -405,7 +407,7 @@ class SnapManager(QObject):
             return None
         SN.only_layer(lyr, dpi=_dpi())
         if self.iface is not None:
-            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Chỉ bắt điểm vào “{lyr.name()}”.")
+            _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", f"Chỉ bắt điểm vào “{K.esc(lyr.name())}”.")
         return lyr
 
     def tolerance(self, px: int):

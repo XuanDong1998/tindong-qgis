@@ -57,6 +57,7 @@ from .form_suggest_sugs import (  # noqa: F401 — 4.0.0: tách tệp, giữ tê
     PERSON_KINDS,
     Sug,
     SuggestMixin,
+    union_of,
 )
 
 SOURCE_NAMES = {"calc": "tính từ hình", "admin": "ranh xã 2025", "overlay": "lớp khác", "next": "số tiếp theo",

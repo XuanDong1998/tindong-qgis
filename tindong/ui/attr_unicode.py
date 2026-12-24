@@ -33,6 +33,8 @@ from qgis.PyQt.QtWidgets import (QAbstractItemDelegate, QApplication, QDockWidge
                                  QToolTip, QWidget)
 
 from .. import settings as S
+from ..core import safe as K
+from ..core import tcvn_input as TI
 from ..core import vnenc as V
 from ..compat import global_pos
 from ..core.log import note as _log_note
@@ -309,6 +311,9 @@ def expr_ok() -> bool:
     return bool(exprfuncs._REGISTERED) and QgsExpression.isFunctionName("tcvn3_unicode")
 
 
+NOT_CONVERTED = ((), frozenset(), frozenset())        # LayerState.conv: no conversion that waits for a save
+
+
 class LayerState(QObject):
     """Trạng thái “TCVN3 → Unicode” của MỘT lớp: bật/tắt, cột chọn thêm / bỏ, cột tự nhận.
 
@@ -327,9 +332,15 @@ class LayerState(QObject):
         self.include, self.exclude = set(st["include"]), set(st["exclude"])
         self.detected = None  # {tên cột: Detection}
         self.dead = False
-        layer.updatedFields.connect(self._fields_changed)
-        layer.willBeDeleted.connect(self._deleted)
-        layer.styleChanged.connect(self._restyled)
+        self.conv, self.hand = self._conversions(), set()
+        for sig, slot in self._signals():
+            sig.connect(slot)
+
+    def _signals(self) -> list:
+        lyr = self.layer
+        return [(lyr.updatedFields, self._fields_changed), (lyr.willBeDeleted, self._deleted),
+                (lyr.styleChanged, self._restyled), (lyr.undoStack().indexChanged, self._undone),
+                (lyr.afterRollBack, self._rolled_back), (lyr.afterCommitChanges, self._saved)]
 
     def alive(self) -> bool:
         try:
@@ -341,8 +352,7 @@ class LayerState(QObject):
         self.dead = True
         try:
             if not sip.isdeleted(self.layer):
-                for sig, slot in ((self.layer.updatedFields, self._fields_changed),
-                                  (self.layer.willBeDeleted, self._deleted), (self.layer.styleChanged, self._restyled)):
+                for sig, slot in self._signals():
                     try:
                         sig.disconnect(slot)
                     except (TypeError, RuntimeError):
@@ -358,6 +368,56 @@ class LayerState(QObject):
     def _fields_changed(self):
         self.detected = None
         self.changed.emit()
+
+    # ---------- “Chuyển mã chữ” done in place, not saved yet: undo, redo and rollback change the encoding of its columns
+    def _conversions(self) -> tuple:
+        """(undo positions of the conversions in effect, the columns they took off TCVN3, the columns now in TCVN3)."""
+        us, pos = self.layer.undoStack(), []
+
+        def in_effect(p):
+            if 0 < p <= us.index() and us.command(p - 1).text() == TI.CONVERT_TEXT:
+                pos.append(p)
+                return True
+            return False
+        off, to = TI.moved_columns(self.layer.id(), in_effect)
+        return tuple(pos), frozenset(off), frozenset(to)
+
+    def _set_conv(self, conv: tuple):
+        if conv != self.conv:
+            self.conv, self.hand = conv, set()
+
+    # A tick says “this column is TCVN3”, an unticked box “it is not”: after a conversion that is no longer true, unless it
+    # was set after it (hand). Until the save both are only set aside — undo brings them back.
+    def ticked(self) -> set:
+        return self.include - (self.conv[1] - self.hand)
+
+    def unticked(self) -> set:
+        return self.exclude - (self.conv[2] - self.hand)
+
+    @_guard
+    def _undone(self, *_a):
+        if self.layer.undoStack().count() == 0:
+            return      # emptied by a save or rollback: their own signals follow
+        conv = self._conversions()
+        if conv != self.conv:
+            self._set_conv(conv)
+            self.detected = None
+            self.changed.emit()
+
+    @_guard
+    def _rolled_back(self, *_a):
+        self._set_conv(NOT_CONVERTED)
+        self.detected = None
+        self.changed.emit()
+
+    @_guard
+    def _saved(self, *_a):
+        """What the user had set for the converted columns is out of date for good."""
+        yes, no = self.ticked(), self.unticked()
+        self._set_conv(NOT_CONVERTED)
+        if (yes, no) != (self.include, self.exclude):
+            self.include, self.exclude = yes, no
+            self.save()
 
     @_guard
     def _restyled(self):
@@ -379,6 +439,7 @@ class LayerState(QObject):
         self.changed.emit()
 
     def set_field(self, name: str, on: bool, auto: bool):
+        self.hand.add(name)
         if on:
             self.exclude.discard(name)
             if not auto:
@@ -393,10 +454,9 @@ class LayerState(QObject):
         self.changed.emit()
 
     def redetect(self):
-        self.include.clear()
-        self.exclude.clear()
+        """Read the data again; the columns ticked or unticked by hand stay as they are."""
+        self._set_conv(self._conversions())
         self.detected = None
-        self.save()
         self.changed.emit()
 
     def detection(self) -> dict:
@@ -407,6 +467,7 @@ class LayerState(QObject):
     def target_fields(self) -> set:
         """Chỉ số các trường đổi sang Unicode (tự nhận TCVN3 hoặc người dùng chọn)."""
         det = self.detection()
+        include, exclude = self.ticked(), self.unticked()
         out = set()
         fields = self.layer.fields()
         for i in range(fields.count()):
@@ -414,9 +475,9 @@ class LayerState(QObject):
             if not is_text_field(f):
                 continue
             n = f.name()
-            if n in self.exclude:
+            if n in exclude:
                 continue
-            if n in self.include or (n in det and det[n].is_tcvn3):
+            if n in include or (n in det and det[n].is_tcvn3):
                 out.add(i)
         return out
 
@@ -452,7 +513,7 @@ class _Delegate(QgsAttributeTableDelegate):
             if event is not None and event.type() == QEvent.Type.ToolTip and index.isValid():
                 tip = index.data(Qt.ItemDataRole.ToolTipRole)
                 if isinstance(tip, str) and tip:
-                    QToolTip.showText(global_pos(event), self.patch.show_text(tip), view)
+                    QToolTip.showText(global_pos(event), K.tip(self.patch.show_text(tip)), view)
                     return True
         except Exception as _td_e:  # noqa: BLE001
             _log_note("ui.attr_unicode:_Delegate.helpEvent", _td_e)
@@ -593,11 +654,11 @@ class _Patch(QObject):
 
     @property
     def include(self) -> set:
-        return self.st.include
+        return self.st.ticked()
 
     @property
     def exclude(self) -> set:
-        return self.st.exclude
+        return self.st.unticked()
 
     def is_on(self) -> bool:
         return not self._dead() and self.st.on
@@ -714,9 +775,9 @@ class _Patch(QObject):
             self.delegates[c] = (d, fi)
         names = self.converted_fields()
         if self.st.on:
-            self.cb.setToolTip("Đang hiện chữ Unicode ở " + (", ".join(names) if names else "0 cột") +
-                               ".\nDữ liệu gốc không đổi. Bỏ tích để trở lại như cũ (cả biểu mẫu, nhãn của lớp)."
-                               "\nNút ▾: chọn cột, tùy chọn.")
+            self.cb.setToolTip(K.tip("Đang hiện chữ Unicode ở " + (", ".join(names) if names else "0 cột") +
+                                     ".\nDữ liệu gốc không đổi. Bỏ tích để trở lại như cũ (cả biểu mẫu, nhãn của lớp)."
+                                     "\nNút ▾: chọn cột, tùy chọn."))
         if self.flist is not None:
             self.flist.set(self.st.on and self.mgr.opts["forms"] and expr_ok())
         self.view.viewport().update()
@@ -847,7 +908,7 @@ class _Patch(QObject):
     # ---------- thông báo, menu, sao chép ----------
     def tip(self, msg: str):
         try:
-            QToolTip.showText(self.cb.mapToGlobal(self.cb.rect().bottomLeft()), msg, self.cb)
+            QToolTip.showText(self.cb.mapToGlobal(self.cb.rect().bottomLeft()), K.tip(msg), self.cb)
         except RuntimeError:
             pass
 
@@ -857,7 +918,7 @@ class _Patch(QObject):
         if bar is None and self.mgr.iface is not None:
             bar = _tdbar(self.mgr.iface.messageBar())
         if bar is not None:
-            bar.pushMessage(TITLE, msg, Qgis.MessageLevel.Warning, 8)
+            bar.pushMessage(TITLE, K.esc(msg), Qgis.MessageLevel.Warning, 8)     # the message bar draws HTML
         self.tip(msg)
 
     @_guard
@@ -896,7 +957,11 @@ class _Patch(QObject):
             fields = self.layer.fields()
             cols = [(i, fields.at(i).displayName()) for i in range(fields.count())]
         targets = {fi for _, fi in self.delegates.values()}
-        lines = ["\t".join(t for _, t in cols)]
+
+        def cell(s):        # no new cell or line, nothing a spreadsheet would run as a formula
+            return K.cell(s.replace("\t", " ").replace("\r", " ").replace("\n", " "))
+
+        lines = ["\t".join(cell(t) for _, t in cols)]
         req = QgsFeatureRequest()
         req.setFilterFids(ids)
         req.setFlags(NO_GEOMETRY)
@@ -908,7 +973,7 @@ class _Patch(QObject):
                 s = "" if _is_null(v) else str(v)
                 if fi in targets:
                     s = self.show_text(s)
-                row.append(s.replace("\t", " ").replace("\r", " ").replace("\n", " "))
+                row.append(cell(s))
             lines.append("\t".join(row))
             n += 1
         QApplication.clipboard().setText("\n".join(lines))

@@ -117,6 +117,7 @@ class ThematicDialog(_td_QDialog):
         hh.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
         v.addWidget(self.table, 1)
         self.note = _td_QLabel("")
+        self.note.setTextFormat(Qt.TextFormat.PlainText)     # holds the field name
         self.note.setWordWrap(True)
         self.note.setStyleSheet("color:#555;")
         v.addWidget(self.note)
@@ -237,7 +238,7 @@ class ThematicDialog(_td_QDialog):
             return None
         o = self.opts()
         st = self.stats(fname)
-        mem = S.json_get(TM.MEM, {}) if o["remember"] else None
+        mem = TM.memory() if o["remember"] else None
         bo = {k: o[k] for k in ("mode", "max_cats", "n_classes", "method", "palette", "rot", "semantic", "remember")}
         self.plan = TH.build(st, bo, mem)
         if not self.plan.classes:
@@ -327,7 +328,8 @@ def open_dialog(iface, layer, keep: list, field_name: str | None = None):
         return None
     if layer.fields().count() == 0:
         if iface is not None:
-            _tdbar(iface.messageBar()).pushWarning("Forest and Parcel Toolkit", f"Lớp “{layer.name()}” không có trường nào để tô theo.")
+            _tdbar(iface.messageBar()).pushWarning(
+                "Forest and Parcel Toolkit", f"Lớp “{html.escape(layer.name())}” không có trường nào để tô theo.")
         return None
     d = ThematicDialog(iface, layer, field_name=field_name)
     keep.append(d)

@@ -2861,7 +2861,24 @@
 "DT cũ (ha)": "Área anterior (ha)",
 "DT mới (ha)": "Área nova (ha)",
 "Kiểu tô đối tượng đang chọn": "Estilo de seleção",
-"Màu tô đối tượng đang chọn": "Cor de preenchimento da seleção"
+"Màu tô đối tượng đang chọn": "Cor de preenchimento da seleção",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "Não foi possível ler ou salvar o arquivo que guarda os códigos dos membros: os códigos TV… desta exportação podem diferir dos anteriores.",
+"Ngày giờ": "Data e hora",
+"Giờ": "Hora",
+"Kiểu khác": "Outro tipo",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "o arquivo escolhido é o desta própria camada — escolha outro nome",
+"không còn trùng hình với lô nào giữ lại": "não tem mais a mesma geometria de nenhum talhão mantido",
+"hình đã đổi sau lần kiểm tra — giữ lại": "a geometria mudou desde a verificação — mantida",
+"Mở ảnh từ máy đó…": "Abrir a foto do outro computador…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "O arquivo de saída também grava o caminho completo das fotos neste computador, o nome da câmera e a hora da captura.",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "Os dados da camada mudaram desde a pré-visualização. Clique em Pré-visualizar e grave de novo.",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "O arquivo excede os limites do Excel ou fica grande demais ao ser descompactado — o complemento não o lê para que o QGIS não trave.",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "a camada está filtrada — remova o filtro da camada e tente de novo, senão os talhões ocultos perderiam os valores do campo alterado",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "a correção divide o talhão em várias partes e a camada só aceita uma — corrija à mão",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "a geometria cruza a si mesma e a área medida está errada — corrija primeiro a geometria e depois grave a área",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — já gravado na camada; clique em Desfazer ou pressione Ctrl+Z para reverter",
+"chu vi": "perímetro",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "As planilhas ou colunas do arquivo Excel mudaram desde a leitura. Confira a planilha, a coluna-chave e as colunas gravadas nos campos e clique em Pré-visualizar novamente."
 },
 "lang": "pt",
 "mau": [
@@ -6792,6 +6809,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "Colorido {0}. Estilo anterior: clique direito na camada ▸ Estilos ▸ “{1}”. Mudar como as camadas são coloridas: Configurações ▸ Camadas do mapa."
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"O arquivo não consegue gravar o nome de campo “{0}”, por isso nada foi alterado; use “Salvar como arquivo novo”."
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"A codificação {0} do arquivo não tem a letra “{1}” (campo {2}); {3} células perderiam letras ao salvar, por isso nada foi alterado; use “Salvar como arquivo novo”."
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"O campo {0} só comporta {1} bytes; {2} células seriam truncadas ao salvar, por isso nada foi alterado; use “Salvar como arquivo novo”."
+],
+[
+", {0} đối tượng không ghi được",
+", {0} feições não puderam ser gravadas"
+],
+[
+", {0} ô không giữ đủ chữ",
+", {0} células perderam algumas letras"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0}: exibição TCVN3 → Unicode ativada, dados inalterados."
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0}: {1} células também têm a hora — ao mudar para data, a hora será perdida"
+],
+[
+"không chép được giá trị của trường {0}",
+"não é possível copiar os valores do campo {0}"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"os dados têm mais de {0} MB"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"Não foi possível fazer backup do arquivo antes de salvar: {0}.\n\nSalvar mesmo assim, sem backup?"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"Campos são excluídos / células truncadas / células que não podem mudar de tipo (ficarão vazias).\n\n{0}\n\nAplicar?"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"Este arquivo já contém outras tabelas: elas são mantidas e a cópia é a nova tabela “{0}”."
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} linhas não puderam ser gravadas na cópia (a camada original ainda tem todas)."
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ Células que não mantiveram o valor: {0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"Este formato não tem um tipo correspondente, gravado como texto: {0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"A restauração descartará as alterações não salvas da camada: {0}."
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"A restauração descartará as alterações não salvas da camada: {0}.\n\nContinuar?"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"Não foi possível adicionar o ponto à camada “{0}” (arquivo somente leitura ou bloqueado?)."
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"Área não gravada: não está claro se o campo {0} está em ha ou em m²."
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0} (considerados só os primeiros {1} talhões da seleção)"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"A foto está em outro computador da rede: {0}\n\nConectar a esse outro computador para abrir a foto? Aceite só se você o conhecer bem."
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"A foto está em outro computador da rede: {0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"O arquivo já existe: {0}\n\nGravar a camada de fotos neste arquivo? A camada de fotos anterior do arquivo é substituída; as outras camadas ficam como estão."
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"O arquivo já existe: {0}\n\nSubstituir este arquivo? Os dados anteriores do arquivo serão perdidos."
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"O arquivo “{0}” já existe nesta pasta. Substituí-lo?"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"a cópia não contém todas as {0} linhas ou não pode ser relida — verifique o espaço livre em disco"
 ]
 ]
 }

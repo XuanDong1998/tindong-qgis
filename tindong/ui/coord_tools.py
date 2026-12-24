@@ -7,7 +7,7 @@ import os
 import re
 import tempfile
 
-from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsFeature, QgsField, QgsFillSymbol,
+from qgis.core import (QgsCoordinateReferenceSystem, QgsCoordinateTransform, QgsCsException, QgsFeature, QgsField, QgsFillSymbol,
                        QgsGeometry, QgsMarkerSymbol, QgsPalLayerSettings, QgsPointXY, QgsProject, QgsRectangle,
                        QgsSingleSymbolRenderer, QgsVectorLayer, QgsVectorLayerSimpleLabeling, QgsWkbTypes)
 from qgis.gui import QgsMapTool, QgsVertexMarker
@@ -29,6 +29,7 @@ from .. import settings as S
 from ..core import area as AR
 from ..core import coords as C
 from ..core import coordtable as CT
+from ..core import safe as K
 from . import fit
 from ..core.log import note as _log_note
 from ..compat import T_BOOL, T_DBL, T_INT, T_STR  # kiểu trường hợp QGIS 3 / 4
@@ -179,6 +180,7 @@ class CoordDock(_td_QDockWidget):
         v.addWidget(self.vn_cb)
         self.info = _td_QLabel("Bấm “Bắt tọa độ” rồi bấm vào bản đồ.")
         self.info.setWordWrap(True)
+        self.info.setTextFormat(Qt.TextFormat.PlainText)     # shows the lot code and layer name
         v.addWidget(self.info)
         self.table = QTableWidget(len(FMT_ORDER), 3)
         self.table.setHorizontalHeaderLabels(["Hệ", "Giá trị", ""])
@@ -400,6 +402,51 @@ def export_excel(path: str, points: list, ktt_of: dict | None = None, ktt: float
 
 
 # ---------------------------------------------------------------- Nhảy tới tọa độ
+JUMP_FIELDS = ("chuoi", "vi_do", "kinh_do")
+
+
+def _jump_cols(lyr) -> list:
+    """Column numbers of the plugin's own fields in the data of the layer; [] when one is missing."""
+    flds = lyr.dataProvider().fields()       # not lyr.fields(): virtual and joined fields are not in the data
+    cols = [flds.lookupField(n) for n in JUMP_FIELDS]
+    return cols if min(cols) >= 0 else []
+
+
+def jump_layer(name: str) -> QgsVectorLayer:
+    """The layer the jump points go to: the one in the project (the user may have saved it to a file) as long as it
+    still has the plugin's own fields, otherwise a new memory layer."""
+    for ly in QgsProject.instance().mapLayers().values():
+        if ly.customProperty("tindong/coord") == "jump" and isinstance(ly, QgsVectorLayer) and ly.isValid() \
+                and ly.geometryType() == QgsWkbTypes.GeometryType.PointGeometry and _jump_cols(ly):
+            return ly
+    lyr = QgsVectorLayer("Point?crs=EPSG:4326", name, "memory")
+    lyr.dataProvider().addAttributes([QgsField("chuoi", T_STR), QgsField("vi_do", T_DBL), QgsField("kinh_do", T_DBL)])
+    lyr.updateFields()
+    lyr.setCustomProperty("tindong/coord", "jump")
+    QgsProject.instance().addMapLayer(lyr)
+    return lyr
+
+
+def add_jump_point(lyr, lat: float, lon: float, text: str) -> bool:
+    """Writes by field name: a saved copy has other columns first (fid), it may also have another coordinate system."""
+    try:
+        f = QgsFeature(lyr.dataProvider().fields())
+        for i, v in zip(_jump_cols(lyr), (text, lat, lon)):
+            f.setAttribute(i, v)
+        f.setGeometry(QgsGeometry.fromPointXY(from_wgs(lat, lon, lyr.crs())))
+        ok, _out = lyr.dataProvider().addFeatures([f])
+    except QgsCsException as e:
+        _log_note("ui.coord_tools:add_jump_point", e)
+        return False
+    if ok:
+        lyr.triggerRepaint()
+    return bool(ok)
+
+
+def jump_failed_text(lyr) -> str:
+    return f"Chưa thêm được điểm vào lớp “{K.esc(lyr.name())}” (tệp chỉ đọc hoặc đang bị khóa?)."
+
+
 class JumpDialog(_td_QDialog):
     def __init__(self, iface, dock=None, parent=None):
         super().__init__(parent or (iface.mainWindow() if iface is not None else None))
@@ -482,23 +529,9 @@ class JumpDialog(_td_QDialog):
         if self.dock is not None:
             self.dock.show_point(g.lat, g.lon, mark_at=p)
         if add:
-            lyr = None
-            for ly in QgsProject.instance().mapLayers().values():
-                if ly.customProperty("tindong/coord") == "jump":
-                    lyr = ly
-                    break
-            if lyr is None:
-                lyr = QgsVectorLayer("Point?crs=EPSG:4326", "Điểm nhảy tới", "memory")
-                lyr.dataProvider().addAttributes([QgsField("chuoi", T_STR), QgsField("vi_do", T_DBL),
-                                                  QgsField("kinh_do", T_DBL)])
-                lyr.updateFields()
-                lyr.setCustomProperty("tindong/coord", "jump")
-                QgsProject.instance().addMapLayer(lyr)
-            f = QgsFeature(lyr.fields())
-            f.setGeometry(QgsGeometry.fromPointXY(QgsPointXY(g.lon, g.lat)))
-            f.setAttributes([self.ed.text(), g.lat, g.lon])
-            lyr.dataProvider().addFeature(f)
-            lyr.triggerRepaint()
+            lyr = jump_layer("Điểm nhảy tới")
+            if not add_jump_point(lyr, g.lat, g.lon, self.ed.text()):
+                _tdbar(self.iface.messageBar()).pushWarning("Forest and Parcel Toolkit", jump_failed_text(lyr))
         return g
 
 
@@ -789,6 +822,7 @@ class OcrDialog(_td_QDialog):
         v.addWidget(self.view, 1)
         self.status = _td_QLabel("")
         self.status.setWordWrap(True)
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
         v.addWidget(self.status)
         self.preview = QTableWidget(0, 0)
         self.preview.setMaximumHeight(200)

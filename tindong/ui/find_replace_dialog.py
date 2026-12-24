@@ -15,6 +15,7 @@ from qgis.PyQt.QtWidgets import QGridLayout, QHBoxLayout, QLineEdit, QListWidget
 
 from .. import settings as S
 from ..core import find_replace as FR
+from ..core import safe as K
 from ..core import vnconv as VC
 from ..core.log import note as _log_note
 from . import attr_write as AW
@@ -175,6 +176,7 @@ class FindReplaceDialog(_td_QDialog):
         v.addWidget(self.tbl, 1)
         self.status = _td_QLabel("")
         self.status.setWordWrap(True)
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
         v.addWidget(self.status)
         b = QHBoxLayout()
         self.b_prev = _td_QPushButton("Xem trước")
@@ -293,7 +295,7 @@ class FindReplaceDialog(_td_QDialog):
         S.json_put("findrep490_fields", dict(list(d.items())[-40:]))
         msg = f"Đã đổi {n:,} ô của “{lyr.name()}” (một bước hoàn tác — Ctrl+Z để bỏ; chưa lưu).".replace(",", ".")
         self.status.setText(msg)
-        D.push(self.iface, msg, "ok")
+        D.push(self.iface, K.esc(msg), "ok")     # the message bar draws HTML
         self.changes = []
         self.b_apply.setEnabled(False)
         return n

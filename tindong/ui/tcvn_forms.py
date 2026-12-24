@@ -28,6 +28,7 @@ from qgis.PyQt.QtCore import QEvent, QObject, Qt, QTimer
 from qgis.PyQt.QtWidgets import (QApplication, QBoxLayout, QCheckBox, QDialogButtonBox, QGridLayout,
                                  QHBoxLayout, QLineEdit, QMenuBar, QToolTip, QWidget)
 
+from ..core import safe as K
 from ..core import vnenc as V
 from .attr_unicode import CHECKBOX_TEXT, TITLE, _guard, log
 from ..core.log import note as _log_note
@@ -364,7 +365,7 @@ class _Proxy(QObject):
         px.setFrame(le.hasFrame())
         px.setEnabled(le.isEnabled())
         px.setStyleSheet(ERR_STYLE if self._error else le.styleSheet())
-        px.setToolTip(self._error or le.toolTip())
+        px.setToolTip(K.tip(self._error) if self._error else le.toolTip())
         px.setPlaceholderText(le.placeholderText())
 
     def use_proxy(self) -> bool:
@@ -403,7 +404,7 @@ class _Proxy(QObject):
         self._mirror()
         if why and not _dead(self.px):
             try:
-                QToolTip.showText(self.px.mapToGlobal(self.px.rect().bottomLeft()), why, self.px)
+                QToolTip.showText(self.px.mapToGlobal(self.px.rect().bottomLeft()), K.tip(why), self.px)
             except RuntimeError:
                 pass
 
@@ -705,7 +706,7 @@ class FormPatch(QObject):
         if w is None:
             return
         try:
-            QToolTip.showText(w.mapToGlobal(w.rect().bottomLeft()), msg, w)
+            QToolTip.showText(w.mapToGlobal(w.rect().bottomLeft()), K.tip(msg), w)
         except RuntimeError:
             pass
 
@@ -722,7 +723,7 @@ class FormPatch(QObject):
         if bar is None and self.mgr.iface is not None:
             bar = _tdbar(self.mgr.iface.messageBar())
         if bar is not None:
-            bar.pushMessage(TITLE, msg, Qgis.MessageLevel.Warning, 8)
+            bar.pushMessage(TITLE, K.esc(msg), Qgis.MessageLevel.Warning, 8)     # the message bar draws HTML
         self.tip(msg)
 
 

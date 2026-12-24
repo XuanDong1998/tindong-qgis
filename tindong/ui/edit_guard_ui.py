@@ -18,6 +18,7 @@ from qgis.PyQt.QtWidgets import QMessageBox
 
 from .. import settings as S
 from ..core import edit_guard as EG
+from ..core import safe as K
 from ..core.log import note as _log_note
 from ..i18n.qtx import QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
@@ -162,7 +163,7 @@ class EditGuard(QObject):
             return
         try:
             bar = _tdbar(self.iface.messageBar())
-            w = bar.createMessage(TITLE, text)
+            w = bar.createMessage(TITLE, K.esc(text))         # the message bar shows HTML; names come from the data
             for label, fn in buttons:
                 b = _td_QPushButton(label)
                 b.clicked.connect(fn)
@@ -252,7 +253,11 @@ class EditGuard(QObject):
             eb = lyr.editBuffer()
             if eb is None or not (eb.addedAttributes() or eb.deletedAttributeIds() or eb.renamedAttributes()):
                 return
-            self._tab_backup[lid] = FO.backup_files(lyr)
+            self._tab_backup[lid] = ""                # no copy possible: the table is still checked after saving
+            try:
+                self._tab_backup[lid] = FO.backup_files(lyr)
+            except OSError as e:
+                _log_note("ui.edit_guard_ui:_tab_guard/backup", e)
             FR.release([d for d in FR.twins(lyr) if not d.isEditable()])     # lớp cùng tệp nhả kết nối đọc
         except Exception as e:  # noqa: BLE001
             _log_note("ui.edit_guard_ui:_tab_guard", e)
@@ -297,6 +302,15 @@ class EditGuard(QObject):
         lyr = self._layer(lid)
         if lyr is None:
             return {"ok": False, "why": "không thấy lớp"}
+        busy = FR.unsaved(lyr)
+        if busy and ASK:
+            from .field_backups import lose_text
+
+            btn = QMessageBox.StandardButton
+            q = K.tip(lose_text(busy) + "\n\nTiếp tục?")
+            if _td_QMessageBox.question(self.iface.mainWindow() if self.iface is not None else None, TITLE, q,
+                                        btn.Yes | btn.No, btn.No) != btn.Yes:
+                return {"ok": False, "why": "bạn chọn không"}
         res = FR.restore(lyr, folder, tag=FR.TAG_BROKEN, force=True)
         self.last_result = res
         if res["ok"]:
@@ -360,6 +374,7 @@ class EditGuard(QObject):
                  f"{EG.fid_text(st['fids'])}) sẽ bị bỏ.\n\n"
                  f"Giữ lại: {st['added']} lô mới (sao lưu ra tệp GeoPackage riêng trước) và mọi thay đổi hợp lệ, rồi "
                  "lưu lớp.\nLịch sử hoàn tác của phiên sửa cũ không còn.\n\nTiếp tục?")
+            q = K.tip(q)
             if _td_QMessageBox.question(parent, TITLE, q) != QMessageBox.StandardButton.Yes:
                 return {"ok": False, "why": "bạn chọn không"}
         res = EG.salvage(lyr, backup=True)

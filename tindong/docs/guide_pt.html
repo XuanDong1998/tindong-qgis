@@ -122,7 +122,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="chuyen-ma">
 <h2>Codificação do texto (TCVN3, VNI…) e Salvar como</h2>
 <p><b>Converter a codificação do texto e Salvar como…</b> detecta a codificação de cada campo de texto (TCVN3, VNI, VIQR, Windows-1258, Unicode combinado, UTF-8 lido errado) e converte para a forma escolhida (Unicode pré-composto, TCVN3, VNI, sem acentos…), com mudança opcional de maiúsculas / minúsculas.</p>
-<ul><li><b>Alterar no local</b>: um passo de desfazer; você salva a camada.</li><li><b>Salvar como arquivo novo</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… A camada original não é alterada. Os nomes de campo podem ser encurtados para Shapefile.</li><li>Para apenas <i>exibir</i> TCVN3 como Unicode (dados inalterados), use a caixa <b>TCVN3 → Unicode</b> da tabela de atributos.</li></ul>
+<ul><li><b>Alterar no local</b>: um passo de desfazer; você salva a camada. Se a codificação do arquivo não comportar as novas letras, nada é alterado e o complemento sugere Salvar como arquivo novo.</li><li><b>Salvar como arquivo novo</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… A camada original não é alterada. Os nomes de campo podem ser encurtados para Shapefile.</li><li>Para apenas <i>exibir</i> TCVN3 como Unicode (dados inalterados), use a caixa <b>TCVN3 → Unicode</b> da tabela de atributos.</li></ul>
 <p class="top"><a href="#top">↑ Voltar ao topo</a></p>
 </section>
 <section id="bang">
@@ -184,7 +184,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="goi-y-dien">
 <h2>Sugestões de preenchimento nos formulários</h2>
-<p>Nos formulários de atributos, um botão ▾ ao lado de cada caixa sugere valores: da lista de códigos, do talhão vizinho, da última entrada, de outras camadas abertas (compartimento, comuna…), valores calculados (área, coordenadas). <b>Preencher as certas</b> preenche as caixas vazias que têm sugestão certa. Ligue ou desligue no menu Camadas do mapa.</p>
+<p>Nos formulários de atributos, um botão ▾ ao lado de cada caixa sugere valores: da lista de códigos, do talhão vizinho, da última entrada, de outras camadas abertas (compartimento, comuna…), valores calculados (área, coordenadas). <b>Preencher as certas</b> preenche as caixas vazias que têm sugestão certa. Com vários talhões selecionados, só as células vazias de cada talhão são preenchidas; <b>Desfazer</b> as deixa como estavam. Ligue ou desligue no menu Camadas do mapa.</p>
 <p class="top"><a href="#top">↑ Voltar ao topo</a></p>
 </section>
 <section id="thuc-dia">
@@ -200,7 +200,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="anh-thuc-dia">
 <h2>Fotos de campo</h2>
-<ul><li><b>Importar fotos de campo</b>: lê a posição GPS e a hora das fotos (EXIF); fotos sem GPS podem ser posicionadas com uma trilha GPX (diferença do relógio da câmera e fuso horário suportados). As fotos são vinculadas aos talhões em que caem.</li><li><b>Painel de fotos de campo</b>: veja as fotos do ponto selecionado, ◀ ▶ por hora da captura, escreva notas, imprima uma foto.</li><li><b>Exportar para KMZ</b> (Google Earth, com miniaturas) e <b>álbum de fotos (HTML)</b>; <b>Corrigir caminhos das fotos</b> após mover a pasta.</li></ul>
+<ul><li><b>Importar fotos de campo</b>: lê a posição GPS e a hora das fotos (EXIF); fotos sem GPS podem ser posicionadas com uma trilha GPX (diferença do relógio da câmera e fuso horário suportados). As fotos são vinculadas aos talhões em que caem.</li><li><b>Painel de fotos de campo</b>: veja as fotos do ponto selecionado, ◀ ▶ por hora da captura, escreva notas, imprima uma foto.</li><li><b>Exportar para KMZ</b> (Google Earth, com miniaturas) e <b>álbum de fotos (HTML)</b>; <b>Corrigir caminhos das fotos</b> após mover a pasta.</li><li>Fotos em outro computador da rede: o complemento pergunta uma vez antes de se conectar a esse computador.</li></ul>
 <p class="top"><a href="#top">↑ Voltar ao topo</a></p>
 </section>
 <section id="bat-diem">
@@ -216,7 +216,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="kiem-tra-lop">
 <h2>Verificação de camadas e estatísticas</h2>
 <p><b>Verificação completa da camada…</b> confere a geometria (inválida, vazia, picos, vértices duplicados, lascas, buracos, sobreposições, lacunas), os atributos (campos vazios ou com um só valor, códigos fora da lista, ano de plantio, área registrada vs. calculada), o arquivo e o formato (limites do Shapefile, codificação, sistema de coordenadas, regras do EUDR) e os dados pessoais. Cada achado tem seu nível, uma explicação, botões de zoom / seleção e uma correção segura quando possível. Uma pontuação de saúde resume a camada; os resultados podem ser exportados.</p>
-<p><b>Estatísticas detalhadas → Excel</b> grava uma pasta de trabalho: visão geral, talhões, por comuna – aldeia, por ano de plantio – espécie, desvios.</p>
+<p><b>Estatísticas detalhadas → Excel</b> grava uma pasta de trabalho: visão geral, talhões, por comuna – aldeia, por ano de plantio – espécie, desvios. Os códigos de membro (TV0001…) ficam na pasta privada da sua conta neste computador, sem números de identidade nem nomes.</p>
 <p>Este complemento não inclui limites administrativos, por isso as verificações que dependem deles são ignoradas.</p>
 <p class="top"><a href="#top">↑ Voltar ao topo</a></p>
 </section>
@@ -236,7 +236,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Software livre sob a Licença Pública Geral GNU v2 ou posterior. O complemento não envia seus dados para lugar nenhum; os links de mapa (Google Maps / Google Earth / OpenStreetMap) só abrem o navegador quando você clica.</p>
 <p class="top"><a href="#top">↑ Voltar ao topo</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · Versão 1.0.3</footer>
+<footer>Forest and Parcel Toolkit · Versão 1.0.4</footer>
 </main>
 </body>
 </html>

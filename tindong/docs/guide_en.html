@@ -122,7 +122,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="chuyen-ma">
 <h2>Text encoding (TCVN3, VNI…) and Save as</h2>
 <p><b>Convert text encoding &amp; Save as…</b> detects the encoding of each text field (TCVN3, VNI, VIQR, Windows-1258, combining Unicode, misread UTF-8) and converts it to the form you choose (precomposed Unicode, TCVN3, VNI, no diacritics…), with optional upper / lower case.</p>
-<ul><li><b>Change in place</b>: one undo step; save the layer yourself.</li><li><b>Save as a new file</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… The original layer is untouched. Field names can be shortened for Shapefile.</li><li>To only <i>display</i> TCVN3 as Unicode (data unchanged), use the <b>TCVN3 → Unicode</b> box of the attribute table.</li></ul>
+<ul><li><b>Change in place</b>: one undo step; save the layer yourself. If the file's encoding cannot hold the new letters, nothing is changed and the plugin suggests Save as a new file.</li><li><b>Save as a new file</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… The original layer is untouched. Field names can be shortened for Shapefile.</li><li>To only <i>display</i> TCVN3 as Unicode (data unchanged), use the <b>TCVN3 → Unicode</b> box of the attribute table.</li></ul>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
 <section id="bang">
@@ -184,7 +184,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="goi-y-dien">
 <h2>Form fill suggestions</h2>
-<p>In attribute forms, a ▾ button next to each box suggests values: from the code list, the neighboring lot, the last entry, other open layers (compartment, commune…), computed values (area, coordinates). <b>Fill certain</b> fills the empty boxes that have a sure suggestion. Turn it on or off in the Map layers menu.</p>
+<p>In attribute forms, a ▾ button next to each box suggests values: from the code list, the neighboring lot, the last entry, other open layers (compartment, commune…), computed values (area, coordinates). <b>Fill certain</b> fills the empty boxes that have a sure suggestion. With many lots selected, only the cells that are empty in each lot are filled; <b>Undo</b> puts them back as they were. Turn it on or off in the Map layers menu.</p>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
 <section id="thuc-dia">
@@ -200,7 +200,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="anh-thuc-dia">
 <h2>Field photos</h2>
-<ul><li><b>Import field photos</b>: reads the GPS position and time in the photos (EXIF); photos without GPS can be placed using a GPX track (camera clock offset and time zone supported). Photos are linked to the lots they fall in.</li><li><b>Field photo panel</b>: view the photos of the selected point, ◀ ▶ by capture time, write notes, print a photo.</li><li><b>Export to KMZ</b> (Google Earth, with thumbnails) and <b>photo album (HTML)</b>; <b>Fix photo paths</b> after moving the folder.</li></ul>
+<ul><li><b>Import field photos</b>: reads the GPS position and time in the photos (EXIF); photos without GPS can be placed using a GPX track (camera clock offset and time zone supported). Photos are linked to the lots they fall in.</li><li><b>Field photo panel</b>: view the photos of the selected point, ◀ ▶ by capture time, write notes, print a photo.</li><li><b>Export to KMZ</b> (Google Earth, with thumbnails) and <b>photo album (HTML)</b>; <b>Fix photo paths</b> after moving the folder.</li><li>Photos on another computer in the network: the plugin asks once before connecting to that computer.</li></ul>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
 <section id="bat-diem">
@@ -216,7 +216,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="kiem-tra-lop">
 <h2>Layer check and statistics</h2>
 <p><b>Full layer check…</b> checks the geometry (invalid, empty, spikes, duplicate vertices, slivers, holes, overlaps, gaps), attributes (empty or single-value fields, codes outside the list, planting year, area recorded vs computed), file and format (Shapefile limits, encoding, coordinate system, EUDR rules) and personal data. Each finding has its level, an explanation, zoom / select buttons and a safe fix when possible. A health score summarizes the layer; results can be exported.</p>
-<p><b>Detailed statistics → Excel</b> writes a workbook: overview, lots, by commune – village, by planting year – species, deviations.</p>
+<p><b>Detailed statistics → Excel</b> writes a workbook: overview, lots, by commune – village, by planting year – species, deviations. Member codes (TV0001…) are remembered in the private folder of your account on this computer, without ID numbers or names.</p>
 <p>Administrative boundaries are not included in this plugin, so checks that need them are skipped.</p>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
@@ -236,7 +236,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Free software under the GNU General Public License v2 or later. The plugin does not send your data anywhere; map links (Google Maps / Google Earth / OpenStreetMap) only open your browser when you click them.</p>
 <p class="top"><a href="#top">↑ Back to top</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · Version 1.0.3</footer>
+<footer>Forest and Parcel Toolkit · Version 1.0.4</footer>
 </main>
 </body>
 </html>

@@ -109,6 +109,7 @@ class AttrBrushDock(_td_QDockWidget):
         l1 = QVBoxLayout(g1)
         self.lb_src = _td_QLabel("Lô nguồn: chưa chọn")
         self.lb_src.setWordWrap(True)
+        self.lb_src.setTextFormat(Qt.TextFormat.PlainText)     # field names and values of the lot
         l1.addWidget(self.lb_src)
         r = QHBoxLayout()
         self.b_src_sel = _td_QPushButton("Lấy lô đang chọn làm nguồn")
@@ -154,6 +155,7 @@ class AttrBrushDock(_td_QDockWidget):
         # --- xem trước
         self.status = _td_QLabel("")
         self.status.setWordWrap(True)
+        self.status.setTextFormat(Qt.TextFormat.PlainText)
         v.addWidget(self.status)
         self.tbl = D.make_table(HEAD, self)
         self.tbl.setMaximumHeight(170)

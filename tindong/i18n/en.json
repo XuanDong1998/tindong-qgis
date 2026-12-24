@@ -2862,7 +2862,24 @@
 "DT cũ (ha)": "Old area (ha)",
 "DT mới (ha)": "New area (ha)",
 "Kiểu tô đối tượng đang chọn": "Selection style",
-"Màu tô đối tượng đang chọn": "Selection fill colour"
+"Màu tô đối tượng đang chọn": "Selection fill colour",
+"Không đọc hoặc không lưu được tệp nhớ mã thành viên: mã TV… ở lần xuất này có thể khác các lần trước.": "The file that remembers the member codes could not be read or saved: the TV… codes in this export may differ from earlier ones.",
+"Ngày giờ": "Date and time",
+"Giờ": "Time",
+"Kiểu khác": "Other type",
+"tệp đã chọn là tệp của chính lớp này — chọn tên khác": "the chosen file is this layer's own file — choose another name",
+"không còn trùng hình với lô nào giữ lại": "no longer has the same geometry as a lot that stays",
+"hình đã đổi sau lần kiểm tra — giữ lại": "geometry changed since the check — kept",
+"Mở ảnh từ máy đó…": "Open the photo from that computer…",
+"Tệp kết quả ghi cả đường dẫn đầy đủ của ảnh trên máy này, tên máy ảnh và giờ chụp.": "The result file also stores each photo's full path on this computer, the camera name and the time taken.",
+"Dữ liệu của lớp đã đổi từ lúc xem trước. Bấm Xem trước rồi ghi lại.": "The layer's data has changed since the preview. Click Preview, then write again.",
+"Tệp vượt giới hạn của Excel hoặc nở ra quá lớn khi giải nén — plugin không đọc để QGIS khỏi treo.": "The file exceeds Excel's limits or unpacks to an excessive size — the plugin does not read it, so that QGIS does not freeze.",
+"lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được đổi": "the layer is filtered — clear the layer's filter and try again, otherwise the hidden lots would lose the values of the changed field",
+"sửa hình thì lô tách thành nhiều mảnh mà lớp chỉ giữ được một — sửa tay": "the repair splits the lot into several parts and the layer can hold only one — fix by hand",
+"hình tự cắt, diện tích đo không đúng — sửa hình trước rồi mới ghi diện tích": "the shape crosses itself, so its measured area is wrong — fix the geometry first, then write the area",
+" — đã ghi vào lớp, bấm Hoàn lại hoặc Ctrl+Z để bỏ": " — already written to the layer; click Undo or press Ctrl+Z to take it back",
+"chu vi": "perimeter",
+"Tệp Excel đã đổi trang hoặc cột từ lúc đọc. Xem lại trang, cột khóa và cột ghi vào trường rồi bấm Xem trước lần nữa.": "The sheets or columns of the Excel file have changed since it was read. Check the sheet, the key column and the columns written to fields, then click Preview again."
 },
 "lang": "en",
 "mau": [
@@ -6793,6 +6810,110 @@
 [
 "Đã tô màu {0}. Kiểu cũ: chuột phải lớp ▸ Styles ▸ “{1}”. Đổi cách tô: Cài đặt ▸ Lớp bản đồ.",
 "Colored {0}. Old style: right-click the layer ▸ Styles ▸ “{1}”. Change how layers are colored: Settings ▸ Map layers."
+],
+[
+"Tệp không ghi được tên trường “{0}” nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"The file cannot store the field name “{0}”, so nothing was changed; please use “Save as a new file”."
+],
+[
+"Bảng mã {0} của tệp không có chữ “{1}” (trường {2}), {3} ô sẽ mất chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"The file’s encoding {0} has no letter “{1}” (field {2}); {3} cells would lose letters when saved, so nothing was changed; please use “Save as a new file”."
+],
+[
+"Trường {0} chỉ chứa được {1} byte, {2} ô sẽ bị cắt bớt chữ khi lưu nên chưa đổi gì, hãy dùng “Lưu thành tệp mới”.",
+"Field {0} holds only {1} bytes; {2} cells would be cut short when saved, so nothing was changed; please use “Save as a new file”."
+],
+[
+", {0} đối tượng không ghi được",
+", {0} features could not be written"
+],
+[
+", {0} ô không giữ đủ chữ",
+", {0} cells lost some letters"
+],
+[
+"{0}: đã bật hiển thị TCVN3 → Unicode, dữ liệu không đổi.",
+"{0}: TCVN3 → Unicode display is on, the data is unchanged."
+],
+[
+"{0}: {1} ô có cả giờ — đổi sang ngày sẽ mất phần giờ",
+"{0}: {1} cells also hold a time — changing to a date loses the time"
+],
+[
+"không chép được giá trị của trường {0}",
+"cannot copy the values of field {0}"
+],
+[
+"dữ liệu lớn hơn {0} MB",
+"the data is larger than {0} MB"
+],
+[
+"Không sao lưu được tệp trước khi lưu: {0}.\n\nVẫn lưu mà không có bản sao lưu?",
+"The file could not be backed up before saving: {0}.\n\nSave anyway without a backup?"
+],
+[
+"Có xóa trường / ô bị cắt bớt / ô không chuyển được kiểu (sẽ thành trống).\n\n{0}\n\nÁp dụng?",
+"Fields are deleted / cells truncated / cells that cannot change type (will become empty).\n\n{0}\n\nApply?"
+],
+[
+"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{0}”.",
+"This file already holds other tables: they are kept, and the copy is the new table “{0}”."
+],
+[
+"⚠ {0} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).",
+"⚠ {0} rows could not be written to the copy (the original layer still has all of them)."
+],
+[
+"⚠ Ô không giữ nguyên giá trị: {0}",
+"⚠ Cells whose value was not kept as it was: {0}"
+],
+[
+"Định dạng này không có kiểu tương ứng, đã ghi thành chữ: {0}",
+"This format has no matching type, written as text: {0}"
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.",
+"Restoring discards the unsaved changes of layer: {0}."
+],
+[
+"Khôi phục sẽ bỏ các thay đổi chưa lưu của lớp: {0}.\n\nTiếp tục?",
+"Restoring discards the unsaved changes of layer: {0}.\n\nContinue?"
+],
+[
+"Chưa thêm được điểm vào lớp “{0}” (tệp chỉ đọc hoặc đang bị khóa?).",
+"Could not add the point to layer “{0}” (is the file read-only or locked?)."
+],
+[
+"Chưa ghi diện tích: không rõ trường {0} ghi bằng ha hay m².",
+"Area not written: it is unclear whether field {0} is in ha or m²."
+],
+[
+"{0} (chỉ xét {1} lô đầu trong vùng chọn)",
+"{0} (only the first {1} selected lots were considered)"
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}\n\nKết nối tới máy đó để mở ảnh? Chỉ đồng ý khi biết rõ máy này.",
+"This photo is on another computer in the network: {0}\n\nConnect to that computer to open it? Agree only if you know this computer."
+],
+[
+"Ảnh nằm trên máy khác trong mạng: {0}",
+"The photo is on another computer in the network: {0}"
+],
+[
+"Tệp đã có: {0}\n\nGhi lớp ảnh vào tệp này? Lớp ảnh cũ trong tệp bị thay, các lớp khác giữ nguyên.",
+"The file already exists: {0}\n\nWrite the photo layer into it? A photo layer already in the file is replaced, its other layers stay as they are."
+],
+[
+"Tệp đã có: {0}\n\nThay tệp này? Dữ liệu cũ trong tệp sẽ mất.",
+"The file already exists: {0}\n\nReplace it? The data in it will be lost."
+],
+[
+"Đã có tệp “{0}” trong thư mục này. Thay tệp đó?",
+"The file “{0}” already exists in this folder. Replace it?"
+],
+[
+"bản sao ghi chưa đủ {0} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa",
+"the copy does not hold all {0} rows or cannot be read back — check the free disk space"
 ]
 ]
 }

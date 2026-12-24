@@ -12,6 +12,7 @@ from qgis.PyQt.QtWidgets import (QApplication, QComboBox, QDoubleSpinBox, QGridL
                                  QSpinBox, QVBoxLayout)
 
 from ..core import pack as PK
+from ..core import safe as K
 from ..core.log import note as _log_note
 from . import fit
 from ..i18n.qtx import QCheckBox as _td_QCheckBox, QDialog as _td_QDialog, QGroupBox as _td_QGroupBox, QLabel as _td_QLabel, QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
@@ -80,6 +81,7 @@ class PackDialog(_td_QDialog):
         g2l = QGridLayout(g2)
         self.cb_fid = _td_QCheckBox("Sửa cột “fid” trùng / trống: đánh lại 1..N theo thứ tự hàng")
         self.lb_fid = _td_QLabel("")
+        self.lb_fid.setTextFormat(Qt.TextFormat.PlainText)
         g2l.addWidget(self.cb_fid, 0, 0, 1, 3)
         g2l.addWidget(self.lb_fid, 1, 0, 1, 3)
         self.cb_seq = _td_QCheckBox("Điền số thứ tự vào trường")
@@ -111,6 +113,7 @@ class PackDialog(_td_QDialog):
         v.addWidget(g3)
         self.status = _td_QLabel("")
         self.status.setWordWrap(True)
+        self.status.setTextFormat(Qt.TextFormat.PlainText)     # names the layer
         v.addWidget(self.status)
         bb = QHBoxLayout()
         bb.addStretch(1)
@@ -210,7 +213,7 @@ class PackDialog(_td_QDialog):
         else:
             self.cb_pack.setEnabled(False)
             self.cb_pack.setChecked(False)
-            self.lb_pack.setText(f"Không ghi lại tệp: {why}.")
+            self.lb_pack.setText(K.tip(f"Không ghi lại tệp: {why}."))
         self.status.setText(f"Lớp có {_n(sc.get('n', 0))} hàng. Lô chấm vụn và phần vụn chỉ xét lớp vùng."
                             if sc else self.status.text())
 
@@ -267,7 +270,7 @@ class PackDialog(_td_QDialog):
                 "File ▸ Close Table, hoặc đóng cửa sổ Browser / Map của bảng), rồi bấm Thử lại.")
         if not ASK:
             return bool(RETRY_HOOK is not None and RETRY_HOOK(text))
-        box = _td_QMessageBox(QMessageBox.Icon.Warning, TITLE, text, QMessageBox.StandardButton.NoButton, self)
+        box = _td_QMessageBox(QMessageBox.Icon.Warning, TITLE, K.tip(text), QMessageBox.StandardButton.NoButton, self)
         retry = box.addButton("Thử lại", QMessageBox.ButtonRole.AcceptRole)
         box.addButton("Để sau", QMessageBox.ButtonRole.RejectRole)
         box.exec()
@@ -294,8 +297,8 @@ class PackDialog(_td_QDialog):
             return
         lyr = self.layer
         if lyr.isEditable() and lyr.isModified():
-            _td_QMessageBox.warning(self, TITLE, f"Lớp “{lyr.name()}” đang có thay đổi chưa lưu. Lưu (Save Layer Edits) hoặc "
-                                             "bỏ thay đổi trước, rồi bấm Dọn lại.")
+            _td_QMessageBox.warning(self, TITLE, K.tip(f"Lớp “{lyr.name()}” đang có thay đổi chưa lưu. Lưu (Save Layer Edits) "
+                                                   "hoặc bỏ thay đổi trước, rồi bấm Dọn lại."))
             return
         if o["pack"] and (self.sc or {}).get("pack") in ("tab", "shp"):
             # bảng đang mở ở MapInfo / chương trình khác thì chưa xóa gì — xóa xong mà không đóng gói được thì
@@ -308,8 +311,10 @@ class PackDialog(_td_QDialog):
                     self.status.setText(f"Chưa dọn: {PK.holders_text(held)} đang mở bảng này. Đóng bảng ở đó rồi bấm Dọn.")
                     return
         if ASK:
-            r = _td_QMessageBox.question(self, TITLE, f"Dọn lớp “{lyr.name()}”:\n• " + "\n• ".join(plan) +
-                                     "\n\nHàng sắp xóa được sao lưu trước. Thực hiện?",
+            text = f"Dọn lớp “{lyr.name()}”:\n• " + "\n• ".join(plan) + "\n\nHàng sắp xóa được sao lưu trước. Thực hiện?"
+            if "<" in lyr.name() or "&lt;" in lyr.name():     # Qt looks for a tag in the first line; the plan has a plain “<”
+                text = K.tip(text)
+            r = _td_QMessageBox.question(self, TITLE, text,
                                      QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             if r != QMessageBox.StandardButton.Yes:
                 return
@@ -363,7 +368,7 @@ class PackDialog(_td_QDialog):
         except Exception as e:  # noqa: BLE001
             _log_note("ui.pack_dialog:run", e)
             QApplication.restoreOverrideCursor()
-            _td_QMessageBox.warning(self, TITLE, f"Không dọn xong: {e}")
+            _td_QMessageBox.warning(self, TITLE, K.tip(f"Không dọn xong: {e}"))
             self._rescan()
             return
         QApplication.restoreOverrideCursor()
@@ -375,9 +380,9 @@ class PackDialog(_td_QDialog):
         if self.iface is not None:
             try:
                 if warn:
-                    _tdbar(self.iface.messageBar()).pushWarning("Forest and Parcel Toolkit", text[:400])
+                    _tdbar(self.iface.messageBar()).pushWarning("Forest and Parcel Toolkit", K.esc(text[:400]))
                 else:
-                    _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", text[:400])
+                    _tdbar(self.iface.messageBar()).pushSuccess("Forest and Parcel Toolkit", K.esc(text[:400]))
                 lyr.triggerRepaint()
             except Exception as e:  # noqa: BLE001
                 _log_note("ui.pack_dialog:run", e)

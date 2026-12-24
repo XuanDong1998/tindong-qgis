@@ -122,7 +122,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="chuyen-ma">
 <h2>Chuyển mã chữ (TCVN3, VNI…) và Lưu thành</h2>
 <p><b>Chuyển mã chữ &amp; Lưu thành…</b> tự nhận bảng mã của từng trường chữ (TCVN3, VNI, VIQR, Windows-1258, Unicode tổ hợp, UTF-8 đọc nhầm) và đổi sang dạng bạn chọn (Unicode dựng sẵn, TCVN3, VNI, không dấu…), kèm đổi hoa / thường.</p>
-<ul><li><b>Sửa tại chỗ</b>: một bước hoàn tác; bạn tự Lưu lớp.</li><li><b>Lưu thành tệp mới</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… Lớp gốc giữ nguyên. Tên trường có thể rút gọn cho Shapefile.</li><li>Chỉ muốn <i>hiển thị</i> TCVN3 thành Unicode (dữ liệu không đổi): dùng ô <b>TCVN3 → Unicode</b> của bảng thuộc tính.</li></ul>
+<ul><li><b>Sửa tại chỗ</b>: một bước hoàn tác; bạn tự Lưu lớp. Nếu bảng mã của tệp không chứa được chữ mới, plugin không sửa gì và nhắc bạn dùng Lưu thành tệp mới.</li><li><b>Lưu thành tệp mới</b>: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… Lớp gốc giữ nguyên. Tên trường có thể rút gọn cho Shapefile.</li><li>Chỉ muốn <i>hiển thị</i> TCVN3 thành Unicode (dữ liệu không đổi): dùng ô <b>TCVN3 → Unicode</b> của bảng thuộc tính.</li></ul>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="bang">
@@ -184,7 +184,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="goi-y-dien">
 <h2>Gợi ý điền thuộc tính</h2>
-<p>Trên biểu mẫu thuộc tính, nút ▾ cạnh mỗi ô gợi ý giá trị: từ danh mục mã, lô bên cạnh, lần nhập trước, các lớp khác đang mở (tiểu khu, xã…), giá trị tính được (diện tích, tọa độ). <b>Điền chắc chắn</b> điền các ô trống có gợi ý chắc chắn. Bật / tắt trong menu Lớp bản đồ.</p>
+<p>Trên biểu mẫu thuộc tính, nút ▾ cạnh mỗi ô gợi ý giá trị: từ danh mục mã, lô bên cạnh, lần nhập trước, các lớp khác đang mở (tiểu khu, xã…), giá trị tính được (diện tích, tọa độ). <b>Điền chắc chắn</b> điền các ô trống có gợi ý chắc chắn. Khi sửa nhiều lô cùng lúc, chỉ ô còn trống ở từng lô được điền; <b>Hoàn lại</b> trả các ô đó về như trước. Bật / tắt trong menu Lớp bản đồ.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="thuc-dia">
@@ -200,7 +200,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 </section>
 <section id="anh-thuc-dia">
 <h2>Ảnh thực địa</h2>
-<ul><li><b>Nhập ảnh thực địa</b>: đọc vị trí GPS và thời gian trong ảnh (EXIF); ảnh không có GPS có thể đặt theo vết GPX (hỗ trợ lệch đồng hồ máy ảnh và múi giờ). Ảnh được gắn với lô chứa nó.</li><li><b>Khung ảnh thực địa</b>: xem ảnh của điểm đang chọn, ◀ ▶ theo thời gian chụp, ghi chú, in ảnh.</li><li><b>Xuất KMZ</b> (Google Earth, có ảnh thu nhỏ) và <b>album ảnh (HTML)</b>; <b>Sửa đường dẫn ảnh</b> sau khi chuyển thư mục.</li></ul>
+<ul><li><b>Nhập ảnh thực địa</b>: đọc vị trí GPS và thời gian trong ảnh (EXIF); ảnh không có GPS có thể đặt theo vết GPX (hỗ trợ lệch đồng hồ máy ảnh và múi giờ). Ảnh được gắn với lô chứa nó.</li><li><b>Khung ảnh thực địa</b>: xem ảnh của điểm đang chọn, ◀ ▶ theo thời gian chụp, ghi chú, in ảnh.</li><li><b>Xuất KMZ</b> (Google Earth, có ảnh thu nhỏ) và <b>album ảnh (HTML)</b>; <b>Sửa đường dẫn ảnh</b> sau khi chuyển thư mục.</li><li>Ảnh nằm trên máy khác trong mạng: plugin hỏi một lần trước khi kết nối tới máy đó.</li></ul>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
 <section id="bat-diem">
@@ -216,7 +216,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <section id="kiem-tra-lop">
 <h2>Kiểm tra lớp và thống kê</h2>
 <p><b>Kiểm tra toàn diện lớp…</b> kiểm hình học (hình lỗi, rỗng, gai nhọn, đỉnh trùng, mảnh vụn, lỗ thủng, chồng lấn, khe hở), thuộc tính (trường trống hoặc một giá trị, mã ngoài danh mục, năm trồng, diện tích hồ sơ so với tính), tệp và định dạng (giới hạn Shapefile, bảng mã, hệ tọa độ, quy định EUDR) và dữ liệu cá nhân. Mỗi lỗi có mức, giải thích, nút phóng tới / chọn và cách sửa an toàn khi có thể. Điểm sức khỏe tóm tắt lớp; xuất được kết quả.</p>
-<p><b>Thống kê chi tiết → Excel</b> ghi sổ: tổng quan, lô, theo xã – thôn, theo năm trồng – loài, sai lệch.</p>
+<p><b>Thống kê chi tiết → Excel</b> ghi sổ: tổng quan, lô, theo xã – thôn, theo năm trồng – loài, sai lệch. Mã thành viên (TV0001…) được nhớ trong thư mục riêng của tài khoản máy tính này, không ghi số giấy tờ hay họ tên.</p>
 <p>Plugin không kèm ranh giới hành chính nên các mục cần ranh giới sẽ bỏ qua.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
@@ -236,7 +236,7 @@ footer{margin:36px 0 28px;padding-top:12px;border-top:1px solid var(--line);colo
 <p>Phần mềm tự do theo Giấy phép Công cộng GNU (GPL) phiên bản 2 trở lên. Plugin không gửi dữ liệu của bạn đi đâu; các liên kết bản đồ (Google Maps / Google Earth / OpenStreetMap) chỉ mở trình duyệt khi bạn bấm.</p>
 <p class="top"><a href="#top">↑ Về đầu trang</a></p>
 </section>
-<footer>Forest and Parcel Toolkit · Phiên bản 1.0.3</footer>
+<footer>Forest and Parcel Toolkit · Phiên bản 1.0.4</footer>
 </main>
 </body>
 </html>

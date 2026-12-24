@@ -648,5 +648,45 @@ def data_root(sub: str) -> str:
     return os.path.join(os.path.dirname(kho_default_root()), "TinDong_" + sub)
 
 
+def user_dir() -> str:
+    """Folder of the plugin in the private data of this computer account, not in a QGIS profile: the codes in it have to be
+    the same in every profile and in QGIS 3 beside QGIS 4, and to be there after a profile was reset."""
+    import os
+
+    from qgis.PyQt.QtCore import QStandardPaths
+
+    base = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.GenericDataLocation)
+    return os.path.join(base or os.path.expanduser("~"), "TinDong")      # Windows: C:\Users\<name>\AppData\Local\TinDong
+
+
+def code_dir() -> str:
+    """Member codes of the detailed statistics (core.sonhom.Registry)."""
+    import os
+
+    return os.path.join(user_dir(), "ma_thanh_vien")
+
+
+def code_key_file() -> str:
+    """The random key of the member codes: not in the folder of the codes — a copy of that folder alone tells nothing."""
+    import os
+
+    return os.path.join(user_dir(), "ma_tv.khoa")
+
+
+def old_code_dirs(platform: str | None = None, drives: list | None = None, home: str | None = None) -> list:
+    """Where 1.0.0–1.0.3 may have put the member codes: TinDong_ThongKe in the home folder or on a fixed data drive (the
+    one with the most free space on that day, so every one of them counts)."""
+    import os
+    import sys
+
+    roots = [home or os.path.expanduser("~")]
+    if (platform or sys.platform).startswith("win"):
+        sysd = (os.environ.get("SystemDrive") or "C:").upper()
+        if drives is None:
+            drives = [d for d in (f"{c}:\\" for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZ") if _fixed_drive(d)]
+        roots += [d for d in drives if not d.upper().startswith(sysd)]
+    return [os.path.join(r, "TinDong_ThongKe", "ma_thanh_vien") for r in roots]
+
+
 def archive_root() -> str:
     return opt("ar_root") or data_root("LuuTru")

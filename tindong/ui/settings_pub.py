@@ -920,6 +920,7 @@ class QuickBarPage(QWidget):
         self.utm.setToolTip("Múi UTM khi gõ hai số Đông, Bắc: auto = theo giữa bản đồ; hoặc ví dụ 48N, 49N, 31N, 55S")
         self.crs_btn = _td_QPushButton("Chọn hệ tọa độ…")
         self.crs_lab = _td_QLabel(str(S.opt("qb_goto_crs") or "") or "—")
+        self.crs_lab.setTextFormat(Qt.TextFormat.PlainText)     # name or WKT of a coordinate system
         self.crs_btn.clicked.connect(lambda _c=False: self._pick_crs())
         crs_row = QHBoxLayout()
         crs_row.addWidget(self.crs_lab, 1)
@@ -1084,6 +1085,7 @@ class SettingsDialog(QDialog):
         self.find.setClearButtonEnabled(True)
         self.find.textChanged.connect(self._search)
         self.msg = _td_QLabel("")
+        self.msg.setTextFormat(Qt.TextFormat.PlainText)
         self.msg.setWordWrap(True)
         self.def_b = _td_QPushButton("Mặc định trang này")
         self.def_b.setToolTip("Đưa mọi ô của trang đang xem về giá trị mặc định (chưa lưu cho tới khi bấm Lưu)")

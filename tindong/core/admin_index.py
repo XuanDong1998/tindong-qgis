@@ -533,8 +533,11 @@ def _build(folder: str, cache_dir: str, progress=None, cancel=None, origin: str 
         meta = ds.CreateLayer("chi_muc", None, ogr.wkbNone)
         meta.CreateField(ogr.FieldDefn("khoa", ogr.OFTString))
         meta.CreateField(ogr.FieldDefn("gia_tri", ogr.OFTString))
-        for k, v in (("phien_ban", str(INDEX_VERSION)), ("dau_van_tay", sig), ("thu_muc", os.path.abspath(folder)),
-                     ("nguon", json.dumps({str(k): s.to_json() for k, s in chosen.items()}, ensure_ascii=False))):
+        # names only: make_bundle() gives this file to other computers (the full paths are in the local pointer file)
+        srcs = {str(k): {**s.to_json(), "path": os.path.basename(s.path)} for k, s in chosen.items()}
+        for k, v in (("phien_ban", str(INDEX_VERSION)), ("dau_van_tay", sig),
+                     ("thu_muc", os.path.basename(os.path.abspath(folder))),
+                     ("nguon", json.dumps(srcs, ensure_ascii=False))):
             o = ogr.Feature(meta.GetLayerDefn())
             o.SetField("khoa", k)
             o.SetField("gia_tri", v)

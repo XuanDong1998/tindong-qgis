@@ -5,6 +5,7 @@ from __future__ import annotations
 import traceback
 
 from qgis.core import Qgis, QgsMessageLog
+from ..core import safe as K
 from ..core.log import note as _log_note
 from ..i18n.qtx import QMessageBox as _td_QMessageBox, QPushButton as _td_QPushButton
 from ..i18n.qtx import tbar as _tdbar
@@ -23,13 +24,13 @@ def report(iface, label: str, exc: BaseException) -> str:
         from qgis.gui import QgsMessageBarItem
 
         mb = _tdbar(iface.messageBar())
-        w = QgsMessageBarItem("Forest and Parcel Toolkit", f"“{label}” gặp lỗi: {exc}")
+        w = QgsMessageBarItem("Forest and Parcel Toolkit", f"“{K.esc(label)}” gặp lỗi: {K.esc(exc)}")     # drawn as HTML
         b = _td_QPushButton("Chi tiết")
 
         def show():
             box = _td_QMessageBox(iface.mainWindow())
             box.setWindowTitle(f"Lỗi — {label}")
-            box.setText(f"“{label}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Forest and Parcel Toolkit”.")
+            box.setText(K.tip(f"“{label}” gặp lỗi. Đã ghi đầy đủ vào Nhật ký ▸ thẻ “Forest and Parcel Toolkit”."))
             box.setDetailedText(tb)
             box.exec()
 

@@ -174,6 +174,7 @@ class TinDongPlugin:
         self.apply_language()
         self._shortcuts(True)
         self._later(5000, self._first_run)
+        self._later(20000, self._tidy_private)
 
     def _shortcuts(self, on: bool) -> None:
         """Đưa mọi lệnh của plugin vào hộp Phím tắt của QGIS (Cài đặt ▸ Phím tắt) để bạn tự gán phím nếu cần.
@@ -421,6 +422,21 @@ class TinDongPlugin:
             tbar(self.iface.messageBar()).pushMessage(TITLE, msg, Qgis.MessageLevel.Info, 12)
         except Exception as e:  # noqa: BLE001
             _log_note("plugin:first_run", e)
+
+    def _tidy_private(self):
+        """What 1.0.3 and earlier left on this computer is rewritten without personal data: member codes (readable ID
+        numbers), colours remembered by owner name, paths of opened files. Next to nothing to do once it is done."""
+        def run(name, fn):
+            try:
+                fn()
+            except Exception as e:  # noqa: BLE001
+                _log_note(f"plugin:tidy_private/{name}", e)
+
+        from .ui import autostyle, stats_export, thematic
+
+        run("codes", lambda: stats_export.move_old_codes(start=True))
+        run("colours", thematic.memory)
+        run("paths", autostyle.tidy_memory)
 
     # ------------------------------------------------------------------------------------------------- unload
     def unload(self):

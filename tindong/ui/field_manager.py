@@ -26,6 +26,7 @@ from .. import settings as S
 from ..core import field_rewrite as FR
 from ..core import fieldops as FO
 from ..core import layer_ident as LI
+from ..core import safe as K
 from ..core.log import note as _log_note
 from . import fit
 from .. import i18n as I18N
@@ -78,7 +79,7 @@ class FieldManagerDialog(_td_QDialog):
                " Sửa trong bảng → <i>Xem trước</i> → <i>Áp dụng</i> (một lần Ctrl+Z hoàn tác cả loạt).")
         if self.fr_why:
             how += f" <b style='color:#b71c1c'>Chưa sửa cấu trúc được: {self.fr_why}.</b>"
-        info = _td_QLabel(f"<b>{layer.name()}</b> — {fmtname}, {layer.featureCount()} hàng. Nguồn cho phép: "
+        info = _td_QLabel(f"<b>{K.esc(layer.name())}</b> — {fmtname}, {layer.featureCount()} hàng. Nguồn cho phép: "
                       f"{can_t or 'không sửa cấu trúc'}." + how)
         info.setWordWrap(True)
         v.addWidget(info)
@@ -201,17 +202,19 @@ class FieldManagerDialog(_td_QDialog):
                 it.setToolTip(I18N.tr("Khóa của tệp — không đổi"))
             if base is None:
                 it.setForeground(QColor("#1b5e20"))
-                it.setToolTip("Trường mới" + (f" — chép từ {s.copy_of}" if s.copy_of else
-                                              f" — điền bằng {s.fill_expr}" if s.fill_expr else ""))
+                it.setToolTip(K.tip("Trường mới" + (f" — chép từ {s.copy_of}" if s.copy_of else
+                                                    f" — điền bằng {s.fill_expr}" if s.fill_expr else "")))
             elif s.name != base.name:
                 it.setForeground(QColor("#0d47a1"))
-                it.setToolTip(f"Tên cũ: {base.name}")
+                it.setToolTip(K.tip(f"Tên cũ: {base.name}"))
             self.tbl.setItem(r, C_NAME, it)
             self.tbl.setItem(r, C_ALIAS, QTableWidgetItem(s.alias))
             cb = QComboBox()
-            for k in KIND_ORDER:
+            idx = self.layer.fields().indexOf(s.orig or s.copy_of)
+            own = FO.kind_of(self.layer.fields().at(idx)) if idx >= 0 else s.kind
+            for k in KIND_ORDER + ([] if own in KIND_ORDER else [own]):     # date-time, time…: only the field's own
                 cb.addItem(FO.KINDS.get(k, k), k)
-            cb.setCurrentIndex(max(0, KIND_ORDER.index(s.kind) if s.kind in KIND_ORDER else 0))
+            cb.setCurrentIndex(max(0, cb.findData(s.kind)))
             cb.setEnabled(not locked)
             cb.currentIndexChanged.connect(lambda _i, rr=r, w=cb: self._kind(rr, w.currentData()))
             self.tbl.setCellWidget(r, C_KIND, cb)
@@ -278,6 +281,11 @@ class FieldManagerDialog(_td_QDialog):
         if kind == s.kind:
             return
         s.kind = kind
+        base = self.rows[r]["base"]
+        if base is not None and kind == base.kind:             # back to the field's own type: nothing to convert
+            s.length, s.precision = base.length, base.precision
+            self.fill()
+            return
         if kind == "text" and s.length <= 0:
             s.length = 254 if self.fmt in ("shp", "tab") else 0
         if kind != "text" and kind != "real":
@@ -347,7 +355,11 @@ class FieldManagerDialog(_td_QDialog):
         s0 = self.rows[r]["spec"]
         taken = {row["spec"].name for row in self.rows}
         nm = FO.safe_name(s0.name + "_2", limit=10 if self.fmt == "shp" else 60, taken=taken)
-        return self.add_field(nm, s0.kind, s0.orig, ask=False)
+        s = self.add_field(nm, s0.kind, s0.orig, ask=False)
+        s.length, s.precision = s0.length, s0.precision        # a duplicate is not rounded or cut
+        self.fill()
+        self.tbl.selectRow(len(self.rows) - 1)
+        return s
 
     def move_row(self, d: int):
         r = self.current()
@@ -412,9 +424,21 @@ class FieldManagerDialog(_td_QDialog):
         errors = list(p.errors)
         if self.fr_why and not p.empty() and (p.deletes or p.retypes or p.renames or p.adds or p.swaps):
             errors.append(self.fr_why)
+        why = FO.filter_why(self.layer, p)
+        if why:
+            errors.append(why)
         self._show_plan(p.lines(), p.warnings, errors)
         p.errors = errors
         return p
+
+    def _save_unsaved_ok(self, why: str) -> bool:
+        """The backup promised before saving cannot be made: save anyway? Default No."""
+        btn = QMessageBox.StandardButton
+        q = f"Không sao lưu được tệp trước khi lưu: {why}.\n\nVẫn lưu mà không có bản sao lưu?"
+        return _td_QMessageBox.question(self, TITLE, K.tip(q), btn.Yes | btn.No, btn.No) == btn.Yes
+
+    def _commit(self, lyr, confirm: bool) -> dict:
+        return FO.commit(lyr, backup=True, ask=self._save_unsaved_ok if confirm and self.iface is not None else None)
 
     def _status(self, text: str):
         self.prev.setPlainText(text)
@@ -451,6 +475,7 @@ class FieldManagerDialog(_td_QDialog):
             if schema:
                 txt += ("\n\nTrong đó có thay đổi CẤU TRÚC làm bằng QGIS (thêm / xóa / đổi tên trường). Với bảng MapInfo, "
                         "lưu kiểu đó có thể làm hỏng bảng trên Windows — chỉ nên Bỏ rồi làm lại bằng hộp này.")
+            box.setTextFormat(Qt.TextFormat.PlainText)
             box.setText(txt)
             b_save = None if schema else box.addButton("Lưu các thay đổi đó rồi tiếp tục",
                                                         QMessageBox.ButtonRole.AcceptRole)
@@ -461,7 +486,7 @@ class FieldManagerDialog(_td_QDialog):
             how = "save" if (b_save is not None and c is b_save) else ("drop" if c is b_drop else "cancel")
         if how == "save" and not schema:
             for lyr in busy:
-                c = FO.commit(lyr, backup=True)
+                c = self._commit(lyr, confirm)
                 if not c["ok"]:
                     self.prev.setPlainText(f"Chưa lưu được “{lyr.name()}” — chưa sửa cấu trúc. Lỗi: "
                                            + "; ".join(c["errors"][:4]))
@@ -485,9 +510,11 @@ class FieldManagerDialog(_td_QDialog):
         data_ops = p.deletes or p.retypes or p.renames or p.adds or p.swaps
         if data_ops and not self._pending_ok(confirm):
             return {"ok": False, "errors": ["lớp còn thay đổi chưa lưu"], "pending": True}
-        risky = p.deletes or any(c.failed for c in p.conversions.values())
+        cut = any(c.truncated for c in p.conversions.values())
+        risky = p.deletes or cut or any(c.failed for c in p.conversions.values())
         if confirm and risky and self.iface is not None:
-            if _td_QMessageBox.question(self, TITLE, "Có xóa trường / ô không chuyển được kiểu (sẽ thành trống).\n\n"
+            if _td_QMessageBox.question(self, TITLE, "Có xóa trường / " + ("ô bị cắt bớt / " if cut else "")
+                                    + "ô không chuyển được kiểu (sẽ thành trống).\n\n"
                                     + "\n".join(p.lines()[:12]) + "\n\nÁp dụng?") != QMessageBox.StandardButton.Yes:
                 return {"ok": False, "errors": ["bạn đã hủy"]}
         res = FO.apply(self.layer, self.specs(), True, self.personal)
@@ -504,10 +531,11 @@ class FieldManagerDialog(_td_QDialog):
             except Exception as _td_e:  # noqa: BLE001
                 _log_note("ui.field_manager:apply:count", _td_e)
                 n_before = -1
-            c = FO.commit(self.layer, backup=True)
+            c = self._commit(self.layer, confirm)
             res["commit"] = c
             if c["ok"]:
-                msg.append("Đã lưu vào tệp." + (f" Bản sao lưu: {c['backup']}" if c["backup"] else ""))
+                msg.append("Đã lưu vào tệp." + (f" Bản sao lưu: {c['backup']}" if c["backup"] else
+                                                " (không có bản sao lưu)" if c["no_backup"] else ""))
                 try:
                     n_after = int(self.layer.dataProvider().featureCount())
                 except Exception as _td_e:  # noqa: BLE001
@@ -632,11 +660,23 @@ class FieldManagerDialog(_td_QDialog):
         except Exception as e:  # noqa: BLE001
             self.prev.setPlainText(f"Không xuất được: {e}")
             return {"ok": False}
-        self.prev.setPlainText(f"Đã xuất {out.get('n', 0)} hàng vào {path}.")
+        msg = [f"Đã xuất {out['n']} hàng vào {out['path']}."]
+        if out["added"]:
+            msg.append(f"Tệp này đã có sẵn bảng khác: giữ nguyên các bảng đó, bản sao là bảng mới “{out['table']}”.")
+        if out["refused"]:
+            msg.append(f"⚠ {out['refused']} hàng không ghi được vào bản sao (lớp gốc vẫn còn đủ).")
+        cv = out["conv"]
+        lost = [t for k, t in (("rounded", f"{cv['rounded']} làm tròn"), ("truncated", f"{cv['truncated']} cắt bớt"),
+                               ("failed", f"{cv['failed']} không chuyển được → trống")) if cv[k]]
+        if lost:
+            msg.append("⚠ Ô không giữ nguyên giá trị: " + ", ".join(lost))
+        if out["as_text"]:
+            msg.append("Định dạng này không có kiểu tương ứng, đã ghi thành chữ: " + ", ".join(out["as_text"]))
+        self.prev.setPlainText("\n".join(msg))
         if self.iface is not None:
             from qgis.core import QgsVectorLayer
 
-            lyr = QgsVectorLayer(path, os.path.splitext(os.path.basename(path))[0], "ogr")
+            lyr = QgsVectorLayer(out["uri"], out["table"], "ogr")
             if lyr.isValid():
                 QgsProject.instance().addMapLayer(lyr)
         out["ok"] = True

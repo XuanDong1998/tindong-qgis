@@ -16,6 +16,8 @@ import subprocess  # nosec B404 - only runs local OCR tools (PowerShell / Tesser
 import tempfile
 from dataclasses import dataclass, field
 
+from .layer_src import windows_dir
+
 ENGINES = {"auto": "Tự chọn", "windows": "Windows OCR (có sẵn trong Windows)", "tesseract": "Tesseract (nếu đã cài)",
            "builtin": "Bộ đọc số tích hợp"}
 
@@ -105,10 +107,30 @@ def _no_window() -> dict:
     return {}
 
 
+def _in_path(name: str) -> str | None:
+    """Full path of a program in the folders of PATH, never in the current folder: shutil.which looks there first on
+    Windows, and a program sent along with a project would be started."""
+    try:
+        here = os.path.normcase(os.path.realpath(os.getcwd()))
+    except OSError:
+        here = ""
+    for d in os.environ.get("PATH", "").split(os.pathsep):
+        d = d.strip().strip('"')
+        p = os.path.join(d, name + (".exe" if os.name == "nt" else ""))
+        if os.path.isabs(d) and os.path.isfile(p) and os.access(p, os.X_OK) and \
+                os.path.normcase(os.path.realpath(d)) != here:
+            return p
+    return None
+
+
+def powershell_path(env=None, exists=os.path.exists) -> str | None:
+    """The PowerShell that comes with Windows (env, exists: for tests)."""
+    p = windows_dir(env) + r"\System32\WindowsPowerShell\v1.0\powershell.exe"
+    return p if exists(p) else _in_path("powershell")
+
+
 def windows_available() -> bool:
-    return os.name == "nt" and bool(shutil.which("powershell") or os.path.exists(
-        os.path.join(os.environ.get("SystemRoot", r"C:\Windows"), "System32", "WindowsPowerShell", "v1.0",
-                     "powershell.exe")))
+    return os.name == "nt" and bool(powershell_path())
 
 
 def _as_list(v):
@@ -138,13 +160,13 @@ def parse_windows_json(text: str) -> OcrResult:
 
 
 def run_windows(image_path: str, lang: str = "", timeout: int = 90) -> OcrResult:
-    if not windows_available():
+    exe = powershell_path() if windows_available() else None
+    if not exe:
         return OcrResult("windows", error="chỉ có trên Windows 10/11")
     d = tempfile.mkdtemp(prefix="td_ocr_")
     ps = os.path.join(d, "td_ocr.ps1")
     with open(ps, "w", encoding="utf-8-sig") as f:
         f.write(PS_SCRIPT)
-    exe = shutil.which("powershell") or "powershell"
     try:
         p = subprocess.run([exe, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", ps,  # nosec B603 - argument list, no shell; executable is a local OCR tool, not user text
                             "-ImagePath", os.path.abspath(image_path), "-Lang", lang], capture_output=True,
@@ -163,12 +185,12 @@ def run_windows(image_path: str, lang: str = "", timeout: int = 90) -> OcrResult
 
 
 def tesseract_path() -> str | None:
-    p = shutil.which("tesseract")
+    p = _in_path("tesseract")
     if p:
         return p
     for base in (os.environ.get("ProgramFiles", r"C:\Program Files"), os.environ.get("ProgramFiles(x86)", ""),
                  os.path.join(os.environ.get("LOCALAPPDATA", ""), "Programs")):
-        cand = os.path.join(base, "Tesseract-OCR", "tesseract.exe") if base else ""
+        cand = os.path.join(base, "Tesseract-OCR", "tesseract.exe") if os.path.isabs(base) else ""
         if cand and os.path.exists(cand):
             return cand
     return None

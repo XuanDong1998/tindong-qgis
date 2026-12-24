@@ -809,6 +809,14 @@ def keep(obj) -> None:
     obj.setProperty(P + "keep", True)
 
 
+def _tip_from_text(a) -> bool:
+    """The action shows the tooltip Qt makes from its text, which follows the text by itself. Stored as a tooltip of its own,
+    a menu would show it, and draw a tag in a layer or field name as HTML."""
+    from qgis.PyQt.QtWidgets import QAction
+
+    return QAction.toolTip(a) == QAction(QAction.text(a), None).toolTip()
+
+
 def apply_action(a, lang: str | None = None) -> None:
     lang = lang or ui_lang()
     if a is None or a.isSeparator() or a.property(P + "keep"):
@@ -816,7 +824,8 @@ def apply_action(a, lang: str | None = None) -> None:
     if lang == "vi" and a.property(P + "text") is None:
         return
     _swap(a, "text", a.text, a.setText, lang)
-    _swap(a, "tip", a.toolTip, a.setToolTip, lang)
+    if not _tip_from_text(a):
+        _swap(a, "tip", a.toolTip, a.setToolTip, lang)
     _swap(a, "status", a.statusTip, a.setStatusTip, lang)
     m = a.menu()
     if m is not None:

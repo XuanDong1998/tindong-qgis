@@ -12,6 +12,7 @@ from dataclasses import dataclass, field
 
 from . import safexml as ET
 from .log import note as _log_note
+from .safe import remote_host
 
 EXTS = (".jpg", ".jpeg", ".jpe", ".heic", ".heif", ".tif", ".tiff", ".png", ".webp")
 FIELDS = [("ten_anh", "s"), ("duong_dan", "s"), ("duong_dan_tg", "s"), ("thu_muc", "s"), ("thoi_gian", "s"),
@@ -19,6 +20,53 @@ FIELDS = [("ten_anh", "s"), ("duong_dan", "s"), ("duong_dan_tg", "s"), ("thu_muc
           ("x_vn2000", "f"), ("y_vn2000", "f"), ("ktt", "f"), ("lo", "s"), ("lop_lo", "s"), ("xa", "s"), ("tinh", "s"),
           ("nguon_toa_do", "s"), ("ghi_chu", "s")]
 PROP = "tindong/photos"
+# What a photo file may be. GDAL and Qt go by the content, not by the name: a file called .jpg can also be a VRT, a web map
+# description or an SVG, which make them load other files, also from other computers.
+DRIVERS = ("JPEG", "PNG", "GTiff", "HEIF", "WEBP", "BMP")
+PICTURES = {"jpeg", "jpg", "jpe", "jfif", "png", "tif", "tiff", "webp", "heic", "heif", "avif", "bmp", "gif", "jp2", "jxl"}
+_AGREED: set = set()        # computers the user agreed to open photos from, until QGIS closes
+
+
+def _file_host(path) -> str:
+    """Computer that shares an opened file; "" for a web address: having read a web page is no reason to sign in to the
+    shared folders of the same computer."""
+    return remote_host(path).lower() if re.match(r"(?i)\s*(?:[\\/]{2}|file:)", str(path or "")) else ""
+
+
+def agree(path) -> None:
+    """The user chose this folder: its computer needs no question in this session."""
+    if _file_host(path):
+        _AGREED.add(_file_host(path))
+
+
+def may_open(path, known=(), ask=None) -> bool:
+    """May this photo path be touched at all? Looking at a path on another computer (even “does it exist”) makes Windows
+    sign in there, and the path comes from the layer's data. Yes for a path on this computer, on the computer of one of the
+    `known` files (the layer's own file, the project) and on a computer agreed to before; else ask(computer) decides, and
+    without `ask` it is no."""
+    host = remote_host(path)
+    low = host.lower()
+    if not host or low in _AGREED or any(_file_host(k) == low for k in known):
+        return True
+    if ask is None or not ask(host):
+        return False
+    _AGREED.add(low)
+    return True
+
+
+def free_path(path: str, sides: tuple = ()) -> str:
+    """path, or path_2, path_3… when the file (or one of its side files, by extension) is already there."""
+    base, ext = os.path.splitext(path)
+    cand, n = base, 1
+    while taken(cand + ext, sides):
+        n += 1
+        cand = f"{base}_{n}"
+    return cand + ext
+
+
+def taken(path: str, sides: tuple = ()) -> bool:
+    base, ext = os.path.splitext(path)
+    return any(os.path.exists(base + e) for e in (ext, *sides))
 
 
 @dataclass
@@ -134,7 +182,8 @@ def read_photo(path: str) -> Photo:
     GN.use_exceptions()
     p = Photo(path, os.path.basename(path), os.path.dirname(path))
     try:
-        ds = gdal.Open(path)
+        ds = gdal.OpenEx(path, gdal.OF_RASTER,
+                         allowed_drivers=[n for n in DRIVERS if gdal.GetDriverByName(n) is not None] or ["JPEG"])
     except Exception as e:  # noqa: BLE001
         p.reason = f"không mở được ({e})"[:120]
         return p
@@ -281,13 +330,19 @@ def match_track(photos: list, track: list, tz_hours: float = 7.0, offset_s: floa
 
 
 # ---------------------------------------------------------------- KMZ, album
+def load_image(path: str, orientation_fix: bool = True):
+    """QImage of a photo, turned by its EXIF orientation; empty when it cannot be read or is not a picture format."""
+    from qgis.PyQt.QtGui import QImage, QImageReader
+
+    r = QImageReader(str(path))
+    r.setAutoTransform(orientation_fix)
+    return r.read() if bytes(r.format()).decode("ascii", "replace").lower() in PICTURES else QImage()
+
+
 def _thumb_bytes(path: str, max_px: int, orientation_fix: bool = True) -> bytes | None:
     from qgis.PyQt.QtCore import QBuffer, QByteArray, QIODevice, Qt
-    from qgis.PyQt.QtGui import QImageReader
 
-    r = QImageReader(path)
-    r.setAutoTransform(orientation_fix)
-    img = r.read()
+    img = load_image(path, orientation_fix)
     if img.isNull():
         return None
     if max(img.width(), img.height()) > max_px:
@@ -336,7 +391,7 @@ def write_kmz(path: str, items: list, title: str = "Ảnh thực địa", max_px
 
 def write_album(folder: str, items: list, title: str = "Ảnh thực địa", max_px: int = 1280, cancel=None) -> str:
     """Album HTML theo lô: thư mục folder/index.html + folder/anh/*.jpg (ảnh thu nhỏ). Trả đường dẫn index.html."""
-    os.makedirs(os.path.join(folder, "bạn"), exist_ok=True)
+    os.makedirs(os.path.join(folder, "anh"), exist_ok=True)
     groups: dict = {}
     for it in items:
         groups.setdefault(it.get("lo") or "Chưa gắn lô", []).append(it)

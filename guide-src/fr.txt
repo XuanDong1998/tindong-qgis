@@ -59,7 +59,7 @@ Choisissez les champs à voir dans l'encadré d'informations pour chaque structu
 @chuyen-ma
 ## Encodage du texte (TCVN3, VNI…) et Enregistrer sous
 **Convertir l'encodage du texte et Enregistrer sous…** détecte l'encodage de chaque champ texte (TCVN3, VNI, VIQR, Windows-1258, Unicode combiné, UTF-8 mal lu) et le convertit dans la forme choisie (Unicode précomposé, TCVN3, VNI, sans accents…), avec changement de casse facultatif.
-- **Modifier sur place** : une seule étape d'annulation ; vous enregistrez la couche vous-même.
+- **Modifier sur place** : une seule étape d'annulation ; vous enregistrez la couche vous-même. Si l'encodage du fichier ne contient pas les nouvelles lettres, rien n'est modifié et l'extension propose Enregistrer dans un nouveau fichier.
 - **Enregistrer dans un nouveau fichier** : GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… La couche d'origine n'est pas touchée. Les noms de champs peuvent être raccourcis pour Shapefile.
 - Pour seulement *afficher* le TCVN3 en Unicode (données inchangées), utilisez la case **TCVN3 → Unicode** de la table attributaire.
 
@@ -117,7 +117,7 @@ Prenez un lot source et collez ses valeurs (champs choisis) dans d'autres lots e
 
 @goi-y-dien
 ## Suggestions de remplissage des formulaires
-Dans les formulaires d'attributs, un bouton ▾ à côté de chaque case propose des valeurs : liste de codes, lot voisin, dernière saisie, autres couches ouvertes (compartiment, commune…), valeurs calculées (surface, coordonnées). **Remplir les sûres** remplit les cases vides qui ont une suggestion sûre. À activer ou désactiver dans le menu Couches de la carte.
+Dans les formulaires d'attributs, un bouton ▾ à côté de chaque case propose des valeurs : liste de codes, lot voisin, dernière saisie, autres couches ouvertes (compartiment, commune…), valeurs calculées (surface, coordonnées). **Remplir les sûres** remplit les cases vides qui ont une suggestion sûre. Avec plusieurs lots sélectionnés, seules les cellules vides de chaque lot sont remplies ; **Annuler** les remet comme avant. À activer ou désactiver dans le menu Couches de la carte.
 
 @thuc-dia
 ## Terrain et coordonnées
@@ -138,6 +138,7 @@ Construisez une parcelle à partir d'une liste d'angles et de distances (collée
 - **Importer des photos de terrain** : lit la position GPS et l'heure des photos (EXIF) ; les photos sans GPS peuvent être placées à l'aide d'une trace GPX (décalage de l'horloge de l'appareil et fuseau horaire pris en charge). Les photos sont liées aux lots dans lesquels elles tombent.
 - **Panneau des photos de terrain** : voir les photos du point sélectionné, ◀ ▶ par heure de prise de vue, écrire des notes, imprimer une photo.
 - **Exporter en KMZ** (Google Earth, avec vignettes) et **album photo (HTML)** ; **Corriger les chemins des photos** après déplacement du dossier.
+- Photos sur un autre ordinateur du réseau : l'extension demande une fois avant de se connecter à cet ordinateur.
 
 @bat-diem
 ## Accrochage
@@ -154,7 +155,7 @@ Construisez une parcelle à partir d'une liste d'angles et de distances (collée
 @kiem-tra-lop
 ## Vérification des couches et statistiques
 **Vérification complète de la couche…** contrôle la géométrie (invalide, vide, pointes, sommets en double, éclats, trous, chevauchements, vides), les attributs (champs vides ou à valeur unique, codes hors liste, année de plantation, surface enregistrée ou calculée), le fichier et le format (limites du Shapefile, encodage, système de coordonnées, règles EUDR) et les données personnelles. Chaque constat a son niveau, une explication, des boutons zoom / sélection et une correction sûre quand c'est possible. Un score de santé résume la couche ; les résultats peuvent être exportés.
-**Statistiques détaillées → Excel** écrit un classeur : vue d'ensemble, lots, par commune – village, par année de plantation – essence, écarts.
+**Statistiques détaillées → Excel** écrit un classeur : vue d'ensemble, lots, par commune – village, par année de plantation – essence, écarts. Les codes de membre (TV0001…) sont conservés dans le dossier privé de votre compte sur cet ordinateur, sans numéro d'identité ni nom.
 Cette extension n'inclut pas de limites administratives ; les contrôles qui en ont besoin sont donc ignorés.
 
 @cai-dat

@@ -14,6 +14,7 @@ from qgis.PyQt.QtWidgets import QApplication
 from .. import settings as S
 from ..compat import ival
 from ..core import layer_src as LS
+from ..core import safe as K
 from ..core.log import note as _log_note
 from ..i18n.qtx import QFileDialog, QMenu, QMessageBox, tbar
 from .guard import guard
@@ -62,7 +63,7 @@ class Hub(QObject):
         self.launched: list = []
 
     @property
-    def bar(self):
+    def bar(self):       # draws its text as HTML: names, values, paths and error texts go through K.esc
         return tbar(self.iface.messageBar()) if self.iface is not None else None
 
     # ------------------------------------------------------------------------------------------------- actions
@@ -624,7 +625,7 @@ class Hub(QObject):
             target = path if path and os.path.exists(path) else LS.nearest_existing(path or folder)
             if not target:
                 continue
-            prog, args = LS.open_folder_command(target, select=os.path.isfile(target))
+            prog, args = LS.open_folder_command(target, select=not os.path.isdir(target))
             self.launch(prog, args)
             self.launched.append((prog, args))
             out.append(target)
@@ -655,7 +656,7 @@ class Hub(QObject):
             from ..core.colors import DASH_NAMES, name_of
 
             self.bar.pushInfo(TITLE, "Đã tô: " + "; ".join(
-                f"{lyr.name()} — {name_of(st['color'])}, {DASH_NAMES[st['dash']]}" for lyr, st in res[:6]))
+                f"{K.esc(lyr.name())} — {name_of(st['color'])}, {DASH_NAMES[st['dash']]}" for lyr, st in res[:6]))
         return res
 
     def restore_style(self, layer):
@@ -691,11 +692,11 @@ class Hub(QObject):
         for lyr in self._layers_sel(layers):
             st = TM.apply_auto(lyr)
             if st:
-                msg.append(f"“{lyr.name()}” {TM.describe(st)}")
+                msg.append(f"“{K.esc(lyr.name())}” {K.esc(TM.describe(st))}")
             else:
                 st = AS.apply(lyr)
                 if st:
-                    msg.append(f"“{lyr.name()}”: không thấy trường đáng tô theo nhóm → tô viền")
+                    msg.append(f"“{K.esc(lyr.name())}”: không thấy trường đáng tô theo nhóm → tô viền")
             if st:
                 out.append((lyr, st))
         if msg and self.iface is not None:
@@ -712,9 +713,9 @@ class Hub(QObject):
         st, _plan = TM.apply_field(lyr, fname, min_score=0.0)
         if self.iface is not None:
             if st:
-                self.bar.pushInfo(TITLE, f"Đã tô “{lyr.name()}” {TM.describe(st)}.")
+                self.bar.pushInfo(TITLE, f"Đã tô “{K.esc(lyr.name())}” {K.esc(TM.describe(st))}.")
             else:
-                self.bar.pushWarning(TITLE, f"Trường “{fname}” không có giá trị để tô.")
+                self.bar.pushWarning(TITLE, f"Trường “{K.esc(fname)}” không có giá trị để tô.")
         return st
 
     def thematic_style(self, layer, style: str):
@@ -729,9 +730,9 @@ class Hub(QObject):
         st = TM.set_style(lyr, style) if TM.is_thematic(lyr) else TM.apply_field(lyr, None, {"style": style})[0]
         if self.iface is not None:
             if st:
-                self.bar.pushInfo(TITLE, f"Đã tô “{lyr.name()}” {TM.describe(st)}.")
+                self.bar.pushInfo(TITLE, f"Đã tô “{K.esc(lyr.name())}” {K.esc(TM.describe(st))}.")
             else:
-                self.bar.pushWarning(TITLE, f"“{lyr.name()}”: không thấy trường đáng tô theo nhóm — chọn trường trong "
+                self.bar.pushWarning(TITLE, f"“{K.esc(lyr.name())}”: không thấy trường đáng tô theo nhóm — chọn trường trong "
                                             "Tô màu theo trường….")
         return st
 
@@ -869,7 +870,7 @@ class Hub(QObject):
             except Exception as _td_e:  # noqa: BLE001
                 _log_note("ui.hub:labels_quick", _td_e)
             _log(f"Nhãn nhanh “{lyr.name()}” lỗi: {e}", warn=True)
-            self.bar.pushWarning(TITLE, f"Chưa gắn được nhãn: {e}")
+            self.bar.pushWarning(TITLE, f"Chưa gắn được nhãn: {K.esc(e)}")
             return None
         try:
             feedback(self.iface, self._label_bars, [(lyr, cfg, msg, snap)], open_cb=lambda ly: self.open_labels(ly))
@@ -893,7 +894,7 @@ class Hub(QObject):
                 _log_note("ui.hub:labels_template", _td_e)
             _log(f"Mẫu nhãn “{lyr.name()}” lỗi: {e}", warn=True)
             if self.iface is not None:
-                self.bar.pushWarning(TITLE, f"Chưa gắn được nhãn theo mẫu: {e}")
+                self.bar.pushWarning(TITLE, f"Chưa gắn được nhãn theo mẫu: {K.esc(e)}")
             return None
         if cfg is None:
             if self.iface is not None:
@@ -914,7 +915,7 @@ class Hub(QObject):
         cfg = layer_cfg(lyr) if lyr.labelsEnabled() else None
         if cfg is None:
             if self.iface is not None:
-                self.bar.pushInfo(TITLE, f"Lớp “{lyr.name()}” chưa có nhãn do plugin gắn. Gắn bằng Nhãn nhanh / Nhãn "
+                self.bar.pushInfo(TITLE, f"Lớp “{K.esc(lyr.name())}” chưa có nhãn do plugin gắn. Gắn bằng Nhãn nhanh / Nhãn "
                                          "thông minh… (chỉnh trường, cỡ, màu chữ) rồi lưu thành mẫu.")
             return None
         if name is None:
@@ -927,7 +928,7 @@ class Hub(QObject):
                 return None
         tpl = tpl_save_cfg(cfg, str(name))
         if self.iface is not None:
-            self.bar.pushSuccess(TITLE, f"Đã lưu mẫu nhãn “{tpl['name']}”. Lần sau: nút Nhãn ▸ Mẫu nhãn của bạn.")
+            self.bar.pushSuccess(TITLE, f"Đã lưu mẫu nhãn “{K.esc(tpl['name'])}”. Lần sau: nút Nhãn ▸ Mẫu nhãn của bạn.")
         return tpl
 
     def labels_manage_tpl(self):
@@ -971,10 +972,10 @@ class Hub(QObject):
             p = export_stats(self.iface, lyr, path, self.version)
         except Exception as e:  # noqa: BLE001
             if self.iface is not None:
-                QMessageBox.warning(self.iface.mainWindow(), TITLE, f"Không lập được thống kê: {e}")
+                QMessageBox.warning(self.iface.mainWindow(), TITLE, K.tip(f"Không lập được thống kê: {e}"))
             return None
         if p and self.iface is not None:
-            self.bar.pushSuccess(TITLE, f"Đã xuất thống kê chi tiết: {p}")
+            self.bar.pushSuccess(TITLE, f"Đã xuất thống kê chi tiết: {K.esc(p)}")
         return p
 
     # ------------------------------------------------------------------------------------------------- coordinates
@@ -1055,7 +1056,7 @@ class Hub(QObject):
 
         n = restore([layer.id()], self.iface) if layer is not None else 0
         if self.iface is not None and n:
-            self.bar.pushInfo(TITLE, f"“{layer.name()}”: đã trả hệ tọa độ gốc của tệp (không tự đổi lại nữa).")
+            self.bar.pushInfo(TITLE, f"“{K.esc(layer.name())}”: đã trả hệ tọa độ gốc của tệp (không tự đổi lại nữa).")
         return n
 
     def start_470(self):

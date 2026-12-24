@@ -13,27 +13,34 @@ Cách làm an toàn:
 from __future__ import annotations
 
 import datetime as dt
+import json
+import ntpath
 import os
+import posixpath
 import re
 import shutil
+import sqlite3
+import sys
 import time
 import unicodedata
 from dataclasses import dataclass, field, replace
+from decimal import Decimal
 
-from qgis.core import (QgsDefaultValue, QgsEditorWidgetSetup, QgsExpression, QgsExpressionContext,
+from qgis.core import (Qgis, QgsDefaultValue, QgsEditorWidgetSetup, QgsExpression, QgsExpressionContext,
                        QgsExpressionContextUtils, QgsFeature, QgsFeatureRequest, QgsField, QgsFieldConstraints,
                        QgsFields, QgsProject, QgsVectorDataProvider, QgsVectorFileWriter)
-from qgis.PyQt.QtCore import QDate, QDateTime
+from qgis.PyQt.QtCore import QByteArray, QDate, QDateTime, Qt, QTime
 
 from . import area as AR
 from . import codes as CD
 from . import fingerprint as FP
 from . import vnenc as V
 from .log import note as _log_note
-from ..compat import T_BOOL, T_DATE, T_DBL, T_INT, T_LL, T_STR  # kiểu trường hợp QGIS 3 / 4
+from ..compat import T_BOOL, T_DATE, T_DBL, T_INT, T_LL, T_MAP, T_STR  # kiểu trường hợp QGIS 3 / 4
 
 KINDS = {"text": "Chữ", "int": "Số nguyên", "int64": "Số nguyên lớn", "real": "Số thực", "date": "Ngày",
-         "bool": "Đúng / Sai"}
+         "bool": "Đúng / Sai", "datetime": "Ngày giờ", "time": "Giờ", "other": "Kiểu khác"}
+# the last three are only kept (renamed, copied, exported as they are) or changed to one of the kinds in _QT
 _QT = {"text": T_STR, "int": T_INT, "int64": T_LL, "real": T_DBL,
        "date": T_DATE, "bool": T_BOOL}
 _TN = {"text": "String", "int": "Integer", "int64": "Integer64", "real": "Real", "date": "Date", "bool": "Boolean"}
@@ -126,12 +133,18 @@ def _size(s: Spec) -> str:
 
 
 # ---------------------------------------------------------------- đọc trường
+def _vt(f) -> int:
+    try:
+        return int(f.type())
+    except TypeError:
+        return int(getattr(f.type(), "value", 0))
+
+
 def kind_of(f) -> str:
     t = f.typeName().lower()
-    try:
-        vt = int(f.type())
-    except TypeError:
-        vt = int(getattr(f.type(), "value", 0))
+    vt = _vt(f)
+    if vt in (8, 9, 11, 12) or (vt == 10 and t == "json"):      # JSON, lists, binary
+        return "other"
     if vt in (2, 3) or t in ("integer", "int", "int4", "smallint", "int2", "mediumint", "integer32"):
         return "int"
     if vt in (4, 5) or t in ("integer64", "int8", "bigint", "long"):
@@ -143,9 +156,9 @@ def kind_of(f) -> str:
         return "date"
     if vt == 1 or t in ("boolean", "bool"):
         return "bool"
-    if vt == 16 or "datetime" in t or "timestamp" in t:
-        return "text" if False else "date"
-    return "text"
+    if vt in (15, 16):
+        return "time" if vt == 15 else "datetime"
+    return "text" if vt in (0, 10) else "other"
 
 
 def specs_of(layer) -> list:
@@ -284,12 +297,18 @@ _NUM = re.compile(r"^[+-]?\d+([.,]\d+)?$")
 
 def parse_number(v):
     """'1,23' → 1.23; '1.234,5' → 1234.5; '1,234.5' → 1234.5; '12' → 12.0; None nếu không phải số."""
+    x = _number(v)
+    return None if x is None else float(x)
+
+
+def _number(v):
+    """parse_number with every digit kept (a float holds 15–17 digits): int, float, or Decimal for a text."""
     if v is None:
         return None
-    if isinstance(v, bool):
-        return float(v)
-    if isinstance(v, (int, float)):
-        return float(v)
+    if isinstance(v, int):
+        return int(v)
+    if isinstance(v, float):
+        return v
     s = str(v).strip().replace(" ", "").replace(" ", "")
     if not s or s.upper() == "NULL":
         return None
@@ -305,9 +324,10 @@ def parse_number(v):
         else:
             s = s.replace(",", ".")
     try:
-        return float(s)
-    except ValueError:
+        x = Decimal(s)
+    except ArithmeticError:
         return None
+    return x if x.is_finite() else None
 
 
 def parse_date(v):
@@ -333,6 +353,16 @@ def parse_date(v):
     return None
 
 
+def _has_time(v) -> bool:
+    """A time of day that a date cannot hold (midnight does not count)."""
+    if isinstance(v, QDateTime):
+        return v.time().msecsSinceStartOfDay() > 0
+    if isinstance(v, dt.datetime):
+        return v.time() != dt.time()
+    m = re.match(r"\d{4}[/.\-]\d{1,2}[/.\-]\d{1,2}(.*)$", v.strip(), re.S) if isinstance(v, str) else None
+    return bool(m and re.search("[1-9]", m.group(1)))
+
+
 def convert(v, kind: str, length: int = 0, precision: int = 0) -> tuple:
     """(giá trị mới, trạng thái) — trạng thái '' | 'rounded' | 'truncated' | 'failed' | 'blank'."""
     if v is None:
@@ -345,22 +375,22 @@ def convert(v, kind: str, length: int = 0, precision: int = 0) -> tuple:
     if isinstance(v, str) and not v.strip():
         return None, "blank"
     if kind in ("int", "int64"):
-        x = parse_number(v)
-        if x is None:
+        x, top = _number(v), 2 ** (31 if kind == "int" else 63)
+        if x is None or not -top <= x < top - 0.5:     # also NaN, and a number the field cannot hold
             return None, "failed"
         r = int(round(x))
         return r, ("rounded" if abs(x - r) > 1e-9 else "")
     if kind == "real":
-        x = parse_number(v)
-        if x is None:
+        n = _number(v)
+        if n is None:
             return None, "failed"
-        if precision and precision > 0:
-            y = round(x, precision)
-            return y, ("rounded" if abs(y - x) > 1e-12 else "")
-        return x, ""
+        x = float(n)
+        y = round(x, precision) if precision and precision > 0 else x
+        whole = not isinstance(n, float) and Decimal(n) == Decimal(n).to_integral_value()
+        return y, ("rounded" if abs(y - x) > 1e-12 or (whole and x != n) else "")
     if kind == "date":
         q = parse_date(v)
-        return (q, "") if q is not None else (None, "failed")
+        return (q, "truncated" if _has_time(v) else "") if q is not None else (None, "failed")
     if kind == "bool":
         s = str(v).strip().lower()
         if s in ("1", "true", "t", "yes", "y", "có", "co", "đúng", "dung", "x"):
@@ -373,13 +403,40 @@ def convert(v, kind: str, length: int = 0, precision: int = 0) -> tuple:
         s = "1" if v else "0"
     elif isinstance(v, float):
         s = str(int(v)) if v.is_integer() else repr(v)
-    elif isinstance(v, (QDate, QDateTime)):
+    elif isinstance(v, QDate):
         s = v.toString("dd/MM/yyyy")
+    elif isinstance(v, QDateTime):
+        s = v.toString("dd/MM/yyyy HH:mm:ss" + (".zzz" if v.time().msec() else ""))
+    elif isinstance(v, QTime):
+        s = v.toString("HH:mm:ss" + (".zzz" if v.msec() else ""))
+    elif isinstance(v, (dict, list)):
+        s = json.dumps(v, ensure_ascii=False, default=str)
+    elif isinstance(v, (QByteArray, bytes, bytearray)):
+        return None, "failed"
     else:
         s = str(v)
     if length and length > 0 and len(s) > length:
         return s[:length], "truncated"
     return s, ""
+
+
+def _width_loss(x, length: int, precision: int) -> str:
+    """What a Shapefile column of this size loses of a number ('' | 'rounded' | 'failed'): one that is too long for it is
+    cut like a text, 1234567.89 becomes 123456."""
+    t = f"{x:.{max(0, precision)}f}"
+    w = length + (1 if precision > 0 else 0)
+    if length <= 0 or len(t) <= w:
+        return ""
+    if len(t.split(".")[0]) > w:
+        return "failed"
+    return "rounded" if abs(float(t[:w]) - float(t)) > 1e-9 * max(1.0, abs(x)) else ""
+
+
+def convert_for(fmt: str, v, kind: str, length: int = 0, precision: int = 0) -> tuple:
+    """convert() for a column of a file of this format."""
+    nv, st = convert(v, kind, length, precision)
+    lost = _width_loss(nv, length, precision) if fmt == "shp" and kind == "real" and nv is not None else ""
+    return (None, lost) if lost == "failed" else (nv, lost or st)
 
 
 def preview_conversion(layer, name: str, kind: str, length: int = 0, precision: int = 0,
@@ -389,9 +446,10 @@ def preview_conversion(layer, name: str, kind: str, length: int = 0, precision: 
     if i < 0:
         return c
     req = QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry).setSubsetOfAttributes([i]).setLimit(limit)
+    fmt = fmt_of(layer)
     for f in layer.getFeatures(req):
         v = f.attribute(i)
-        nv, st = convert(v, kind, length, precision)
+        nv, st = convert_for(fmt, v, kind, length, precision)
         if st == "blank":
             continue
         c.total += 1
@@ -464,7 +522,8 @@ def plan(layer, specs: list, personal: set | None = None) -> Plan:
     # tên trực tiếp sẽ hỏng giữa chừng (đã xóa trường mà chưa thêm). Các trường này đi đường “thêm tạm → chép → xóa”.
     gone = {n.lower() for n in p.deletes} | {sp.orig.lower() for sp in p.retypes}
     try:
-        nocase = layer.dataProvider().name() in ("ogr", "spatialite", "delimitedtext")
+        # GeoJSON renames in place, and cannot add a field for times, lists of texts or JSON
+        nocase = layer.dataProvider().name() in ("ogr", "spatialite", "delimitedtext") and fmt != "geojson"
     except Exception as _td_e:  # noqa: BLE001
         _log_note("core.fieldops:plan", _td_e)
         nocase = True
@@ -498,6 +557,8 @@ def plan(layer, specs: list, personal: set | None = None) -> Plan:
         c = p.conversions.get(s.orig)
         if c and c.failed:
             p.warnings.append(f"{s.orig}: {c.failed} ô không chuyển được sang {KINDS[s.kind].lower()} sẽ thành trống")
+        if c and c.truncated and s.kind == "date":
+            p.warnings.append(f"{s.orig}: {c.truncated} ô có cả giờ — đổi sang ngày sẽ mất phần giờ")
     for n in p.deletes:
         i = layer.fields().indexOf(n)
         if i >= 0:
@@ -509,23 +570,57 @@ def plan(layer, specs: list, personal: set | None = None) -> Plan:
     return p
 
 
-def _blank(v) -> bool:
-    if v is None:
-        return True
+def filter_why(layer, p: Plan) -> str:
+    """A type change, or a rename through a temporary field, copies the values of the rows the layer shows and then deletes
+    the old column of the whole file: rows hidden by the layer's filter would lose theirs. '' when nothing can be lost."""
+    if (p.retypes or p.swaps) and (layer.subsetString() or "").strip():
+        return ("lớp đang lọc — bỏ bộ lọc của lớp rồi làm lại, nếu không các lô đang ẩn sẽ mất giá trị của trường được "
+                "đổi")
+    return ""
+
+
+def _null(v) -> bool:
     try:
-        if v.isNull():
-            return True
+        return v is None or bool(v.isNull())
     except (AttributeError, TypeError):
-        pass
-    return isinstance(v, str) and not v.strip()
+        return False
+
+
+def _blank(v) -> bool:
+    return _null(v) or (isinstance(v, str) and not v.strip())
 
 
 _DEF_LEN = {"text": 254, "int": 10, "int64": 18, "real": 20, "date": 10, "bool": 1}
 
 
+def like(layer, s: Spec):
+    """The layer's field that s renames or copies, when no other type or size is asked for: its exact type is then kept and
+    its values are copied unchanged. None: values go through convert()."""
+    i = layer.fields().indexOf(s.orig or s.copy_of or "")
+    if i < 0:
+        return None
+    f = layer.fields().at(i)
+    if s.kind != kind_of(f) or (s.kind in ("text", "real") and s.length != max(0, f.length())) or \
+            (s.kind == "real" and s.precision != max(0, f.precision())):
+        return None
+    return f
+
+
+def _twin(name: str, src) -> QgsField:
+    """A new field of exactly the type of src."""
+    if _vt(src) == 10 and kind_of(src) == "other":      # JSON that newer QGIS shows as a text type is created as a map
+        return QgsField(name, T_MAP, "JSON", 0, 0, src.comment(), T_STR)
+    return QgsField(name, src.type(), src.typeName(), src.length(), src.precision(), src.comment(), src.subType())
+
+
 def make_field(s: Spec, fmt: str = "", layer=None) -> QgsField:
     """Trường QGIS. Shapefile / MapInfo cần độ dài > 0 (QGIS từ chối trường độ dài 0): dùng mặc định theo kiểu.
     Có lớp: kẹp độ dài / số lẻ trong giới hạn kiểu của nguồn (ví dụ số nguyên Shapefile tối đa 11 chữ số)."""
+    src = like(layer, s) if layer is not None else None
+    if src is not None:
+        f = _twin(s.name, src)
+        if s.kind not in _QT or layer.dataProvider().supportedType(f):
+            return f
     n, pr = int(s.length or 0), int(s.precision or 0)
     if s.kind in ("int", "int64", "date", "bool") and fmt not in ("shp", "tab"):
         n, pr = 0, 0
@@ -562,7 +657,10 @@ def apply(layer, specs: list, retarget: bool = True, personal: set | None = None
     p = plan(layer, specs, personal)
     out = {"ok": False, "lines": p.lines(), "errors": list(p.errors), "warnings": list(p.warnings), "started": False,
            "plan": p}
-    if p.errors:
+    why = filter_why(layer, p)
+    if why:
+        out["errors"].append(why)
+    if out["errors"]:
         return out
     if p.empty():
         out["ok"] = True
@@ -606,6 +704,14 @@ def apply(layer, specs: list, retarget: bool = True, personal: set | None = None
 def _apply_data(layer, p: Plan):
     flds = layer.fields
     fmt = fmt_of(layer)
+    copies = []                         # duplicates first: they hold the values as they were before a type change
+    for s in p.adds:
+        if s.copy_of:
+            t = replace(s, name=_tmp_name(layer))
+            if not layer.addAttribute(make_field(t, fmt, layer)):
+                raise RuntimeError(f"không thêm được trường {s.name}")
+            _fill(layer, t)
+            copies.append((s, t.name))
     for n in p.deletes:
         i = flds().indexOf(n)
         if i < 0 or not layer.deleteAttribute(i):
@@ -619,9 +725,7 @@ def _apply_data(layer, p: Plan):
         req = QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry).setSubsetOfAttributes([oi])
         for f in layer.getFeatures(req):
             v = f.attribute(oi)
-            nv = v if same_kind else convert(v, s.kind, s.length, s.precision)[0]
-            if nv is not None and not _blank(nv):
-                layer.changeAttributeValue(f.id(), ti, nv)
+            _put(layer, f.id(), ti, v if same_kind else convert_for(fmt, v, s.kind, s.length, s.precision)[0], s.orig)
         moves.append((s, tmp))
     for s, _tmp in moves:
         if not layer.deleteAttribute(flds().indexOf(s.orig)):
@@ -632,27 +736,44 @@ def _apply_data(layer, p: Plan):
     for a, b in p.renames.items():     # không còn trùng tên gốc: đổi thẳng (QGIS gộp đổi tên khi Lưu)
         if not layer.renameAttribute(flds().indexOf(a), b):
             raise RuntimeError(f"không đổi được tên {a} → {b}")
+    for s, tmp in copies:
+        if not layer.renameAttribute(flds().indexOf(tmp), s.name):
+            raise RuntimeError(f"không đặt tên {s.name}")
     ren = dict(p.renames)
     ren.update({x.orig: x.name for x in p.swaps + p.retypes})
     for s in p.adds:
+        if s.copy_of:
+            continue
         if not layer.addAttribute(make_field(s, fmt, layer)):
             raise RuntimeError(f"không thêm được trường {s.name}")
-        if s.copy_of or s.fill_expr:
-            _fill(layer, replace(s, copy_of=ren.get(s.copy_of, s.copy_of),
-                                 fill_expr=_rename_in_expr(s.fill_expr, ren) if s.fill_expr else ""))
+        if s.fill_expr:
+            _fill(layer, replace(s, fill_expr=_rename_in_expr(s.fill_expr, ren)))
+
+
+def _put(layer, fid, i: int, v, name: str):
+    """Copy a value of field `name` into field i; an error (the whole change is then undone) rather than a lost value."""
+    if _null(v):
+        return
+    if isinstance(v, QDateTime) and v.timeSpec() == Qt.TimeSpec.LocalTime and Qgis.QGIS_VERSION_INT >= 33500 and \
+            layer.dataProvider().name() == "ogr":
+        v = v.toOffsetFromUtc(v.offsetFromUtc())       # newer QGIS saves a local time in UTC: 13:14 would become 06:14
+    # QGIS 3 saves a binary value that starts with a zero byte as an empty one
+    lost = isinstance(v, QByteArray) and Qgis.QGIS_VERSION_INT < 40000 and v.startsWith(b"\0")
+    if lost or not layer.changeAttributeValue(fid, i, v):
+        raise RuntimeError(f"không chép được giá trị của trường {name}")
 
 
 def _fill(layer, s: Spec):
-    ni = layer.fields().indexOf(s.name)
+    ni, fmt = layer.fields().indexOf(s.name), fmt_of(layer)
     if s.copy_of:
         ci = layer.fields().indexOf(s.copy_of)
         if ci < 0:
             raise RuntimeError(f"không có trường {s.copy_of} để chép")
+        same = like(layer, s) is not None
         req = QgsFeatureRequest().setFlags(QgsFeatureRequest.Flag.NoGeometry).setSubsetOfAttributes([ci])
         for f in layer.getFeatures(req):
-            nv, _st = convert(f.attribute(ci), s.kind, s.length, s.precision)
-            if nv is not None:
-                layer.changeAttributeValue(f.id(), ni, nv)
+            v = f.attribute(ci)
+            _put(layer, f.id(), ni, v if same else convert_for(fmt, v, s.kind, s.length, s.precision)[0], s.copy_of)
         return
     e = QgsExpression(s.fill_expr)
     ctx = QgsExpressionContext(QgsExpressionContextUtils.globalProjectLayerScopes(layer))
@@ -662,7 +783,7 @@ def _fill(layer, s: Spec):
         v = e.evaluate(ctx)
         if e.hasEvalError():
             continue
-        nv, _st = convert(v, s.kind, s.length, s.precision)
+        nv, _st = convert_for(fmt, v, s.kind, s.length, s.precision)
         if nv is not None:
             layer.changeAttributeValue(f.id(), ni, nv)
 
@@ -843,55 +964,264 @@ def widget_text(layer, i: int) -> str:
 
 
 # ---------------------------------------------------------------- xuất bản sao theo thứ tự mới
+def same_path(a: str, b: str, platform: str = sys.platform) -> bool:
+    """Two spellings of one path, by the rules of that system (Windows and macOS do not tell letter case apart)."""
+    m = ntpath if platform.startswith("win") else posixpath
+    a, b = m.normcase(m.normpath(a)), m.normcase(m.normpath(b))
+    return a == b or (platform == "darwin" and a.lower() == b.lower())
+
+
+def _own_file(layer, path: str) -> bool:
+    """Writing `path` would write over a file the layer itself reads (any table of it, also through a link)."""
+    from . import field_rewrite as FR
+
+    src = FR.src_path(layer)
+    base, ext = os.path.splitext(src)
+    own = [src] if src else []
+    if ext.lower() == ".tab" and not any(os.path.isfile(base + e) for e in (".dat", ".DAT")):
+        own += [f for f in (base + ".dbf", base + ".DBF") if os.path.isfile(f)]      # MapInfo table kept in a .dbf
+    targets = [path]
+    if path.lower().endswith(".shp"):
+        targets += [path[:-4] + e for e in (".dbf", ".DBF")]
+    for a in own:
+        for b in targets:
+            if same_path(os.path.realpath(a), os.path.realpath(b)) or (os.path.exists(b) and os.path.samefile(a, b)):
+                return True
+    return False
+
+
+def file_tables(path: str) -> list:
+    """What people keep in a GeoPackage: map layers, rasters, plain tables, saved projects. [] : not a database."""
+    con = sqlite3.connect(path)
+    try:
+        names = [n for (n,) in con.execute("SELECT name FROM sqlite_master WHERE type IN ('table', 'view')")]
+    except sqlite3.OperationalError:             # locked, no permission: unknown content is not replaced
+        raise
+    except sqlite3.DatabaseError as e:
+        _log_note("core.fieldops:file_tables", e)
+        return []
+    finally:
+        con.close()
+    return [n for n in names if not n.lower().startswith(("gpkg_", "sqlite_", "rtree_")) and
+            n.lower() not in ("layer_styles", "ogr_empty_table")]
+
+
+def _drop_table(path: str, table: str):
+    """Remove the unfinished new table from a file that holds other tables."""
+    from . import field_rewrite as FR
+
+    ds = None
+    try:
+        ds = FR._open(path, update=True)
+        for i in range(ds.GetLayerCount()):
+            if ds.GetLayer(i).GetName() == table:
+                ds.DeleteLayer(i)
+                break
+    except Exception as e:  # noqa: BLE001
+        _log_note("core.fieldops:_drop_table", e)
+    finally:
+        ds = None
+
+
+def _replace(a: str, b: str):
+    """os.replace that waits a moment for an antivirus or sync program looking at the file (Windows)."""
+    for wait in (0.2, 0.4, 0.8):
+        try:
+            return os.replace(a, b)
+        except PermissionError:
+            time.sleep(wait)
+    return os.replace(a, b)
+
+
+def _work_folder(folder: str) -> str:
+    """New folder beside the file to write: short name (path length limit), normal rights (files moved out keep them)."""
+    k = 1
+    while os.path.exists(os.path.join(folder, f".td_{k}")):
+        k += 1
+    d = os.path.join(folder, f".td_{k}")
+    os.mkdir(d)
+    return d
+
+
+def _move_in(tmp: str, path: str):
+    """Put the finished files of folder `tmp` in place of the old ones of `path`; on an error the old ones come back."""
+    base, ext = os.path.splitext(path)
+    old = [path + e for e in ("", "-wal", "-shm")] if ext.lower() == ".gpkg" else \
+        [base + e for x in _SIDECARS[".shp"] + (".idm", ".ind") if x != ".qmd" for e in (x, x.upper())]
+    new = os.listdir(tmp)
+    keep = os.path.join(tmp, "cu")
+    os.mkdir(keep)
+    away, placed = [], []
+    try:
+        for f in old:
+            if os.path.isfile(f):
+                _replace(f, os.path.join(keep, os.path.basename(f)))
+                away.append(f)
+        for n in new:
+            f = os.path.join(os.path.dirname(path), n)
+            _replace(os.path.join(tmp, n), f)
+            placed.append(f)
+    except OSError:
+        for f in placed:
+            os.remove(f)
+        for f in away:
+            _replace(os.path.join(keep, os.path.basename(f)), f)
+        raise
+
+
+def _out_field(s: Spec, src, shp: bool) -> tuple:
+    """(field to create, how its values go in: 'same' unchanged | 'conv' by the spec's kind | 'text' the file type has no
+    such field). src: the layer's field when no other type is asked for (see like)."""
+    vt = _vt(src) if src is not None else 0
+    if s.kind not in _QT and (shp and s.kind == "other" or vt not in (8, 9, 10, 11, 12, 15, 16)):
+        return QgsField(s.name, T_STR, "String", 254 if shp else 0), "text"
+    if s.kind == "int64" and shp and not 0 < s.length <= 18:                   # wider fields are read back as real
+        return make_field(replace(s, length=0), "shp"), ("same" if src is not None else "conv")
+    if s.kind == "real" and shp and s.length <= 0 < s.precision:       # a column 1 wide is created otherwise: 1.35 → 1
+        return QgsField(s.name, T_DBL, "Real", 20, s.precision), ("same" if src is not None else "conv")
+    if src is None:
+        return make_field(s), "conv"
+    f = _twin(s.name, src)
+    if vt in (3, 5):
+        f.setType(T_LL)                          # the file writer has no unsigned numbers
+    return f, "same"
+
+
 def export_copy(layer, specs: list, path: str, driver: str = "GPKG", layer_name: str = "") -> dict:
-    """Ghi bản sao theo đúng thứ tự / tên / kiểu trong specs (bỏ trường xóa). Trả {'path', 'n', 'conv'}."""
+    """Ghi bản sao theo đúng thứ tự / tên / kiểu trong specs (bỏ trường xóa). Không ghi lên tệp của chính lớp; GeoPackage có
+    sẵn bảng khác thì thêm bảng mới, giữ các bảng đó. Trả {'path', 'uri', 'n': hàng đã ghi, 'refused': hàng không ghi được,
+    'conv', 'table', 'added': thêm vào tệp có sẵn, 'as_text': trường phải ghi thành chữ}."""
+    shp = driver == "ESRI Shapefile"
+    ext = ".shp" if shp else ".gpkg"
+    asked = path.lower().endswith(ext)           # else QGIS adds the extension: nobody agreed to replace that file
+    path += "" if asked else ext
+    if _own_file(layer, path):
+        raise RuntimeError("tệp đã chọn là tệp của chính lớp này — chọn tên khác")
+    table = layer_name or os.path.splitext(os.path.basename(path))[0]
+    have = file_tables(path) if not shp and os.path.exists(path) else []
+    low = {n.lower() for n in have}
+    add = bool(low - {table.lower()}) or (not asked and os.path.exists(path))
+    if add:
+        base, k = table, 2
+        while table.lower() in low:
+            table, k = f"{base}_{k}", k + 1
     try:
         pk = {layer.fields().at(i).name() for i in layer.primaryKeyAttributes()}
     except Exception as _td_e:  # noqa: BLE001
         _log_note("core.fieldops:export_copy", _td_e)
         pk = set()
     keep = [s for s in specs if not s.delete and not (s.orig in pk and s.orig.lower() == "fid")]
-    flds = QgsFields()
+    flds, how = QgsFields(), []
     for s in keep:
-        flds.append(make_field(s))
+        f, h = _out_field(s, like(layer, s), shp)
+        flds.append(f)
+        how.append(h)
     o = QgsVectorFileWriter.SaveVectorOptions()
     o.driverName = driver
     o.fileEncoding = "UTF-8"
-    if layer_name:
-        o.layerName = layer_name
-    w = QgsVectorFileWriter.create(path, flds, layer.wkbType(), layer.crs(), QgsProject.instance().transformContext(),
-                                   o)
+    o.layerName = table
+    if add:
+        o.actionOnExistingFile = QgsVectorFileWriter.ActionOnExistingFile.CreateOrOverwriteLayer
+    out = {"path": path, "table": table, "added": add, "n": 0, "refused": 0,
+           "conv": {"failed": 0, "rounded": 0, "truncated": 0},
+           "as_text": [s.name for s, h in zip(keep, how) if h == "text" or s.kind == "time" or (shp and s.kind == "datetime")]}
+    # the file is made in a folder beside its place and moved in when complete, so an error leaves nothing half-written
+    tmp = "" if add else _work_folder(os.path.dirname(os.path.abspath(path)))
+    try:
+        made = path if add else os.path.join(tmp, os.path.basename(path))
+        _write_copy(layer, keep, flds, how, made, o, out, shp)
+        if tmp:
+            _move_in(tmp, path)
+    except Exception:
+        if add:
+            _drop_table(path, table)
+        raise
+    finally:
+        if tmp:
+            shutil.rmtree(tmp, ignore_errors=True)
+    if not os.path.exists(path):                 # Shapefile of a table without geometry: only the .dbf
+        out["path"] = path[:-4] + ".dbf"
+    out["uri"] = out["path"] + (f"|layername={table}" if add else "")
+    return out
+
+
+def _write_copy(layer, keep: list, flds, how: list, path: str, o, out: dict, shp: bool):
+    from . import field_rewrite as FR
+
+    w = QgsVectorFileWriter.create(path, flds, layer.wkbType(), layer.crs(), QgsProject.instance().transformContext(), o)
     if w.hasError() != QgsVectorFileWriter.WriterError.NoError:
-        raise RuntimeError(w.errorMessage())
+        why = w.errorMessage()
+        del w
+        raise RuntimeError(why)
     src_idx = [layer.fields().indexOf(s.orig) if s.orig else layer.fields().indexOf(s.copy_of) if s.copy_of else -1
                for s in keep]
     exprs = {k: QgsExpression(s.fill_expr) for k, s in enumerate(keep) if s.new and s.fill_expr}
     ctx = QgsExpressionContext(QgsExpressionContextUtils.globalProjectLayerScopes(layer))
     for e in exprs.values():
         e.prepare(ctx)
-    n = 0
-    conv = {"failed": 0, "rounded": 0, "truncated": 0}
-    for f in layer.getFeatures():
-        nf = QgsFeature(flds)
-        nf.setGeometry(f.geometry())
-        ctx.setFeature(f)
-        vals = []
-        for k, s in enumerate(keep):
-            if k in exprs:
-                v = exprs[k].evaluate(ctx)
-            elif src_idx[k] >= 0:
-                v = f.attribute(src_idx[k])
+    why = ""
+    try:
+        for f in layer.getFeatures():
+            nf = QgsFeature(flds)
+            nf.setGeometry(f.geometry())
+            ctx.setFeature(f)
+            vals = []
+            for k, s in enumerate(keep):
+                if k in exprs:
+                    v = exprs[k].evaluate(ctx)
+                elif src_idx[k] >= 0:
+                    v = f.attribute(src_idx[k])
+                else:
+                    v = None
+                if how[k] == "same":
+                    nv, st = v, ""
+                else:
+                    nv, st = convert(v, "text" if how[k] == "text" else s.kind, flds.at(k).length() if how[k] == "text" else
+                                     s.length, s.precision)
+                if shp and s.kind == "real" and not _null(nv):
+                    lost = _width_loss(nv, flds.at(k).length(), flds.at(k).precision())
+                    nv, st = (None if lost == "failed" else nv), (lost or st)
+                if shp and not st and not _null(nv):
+                    if isinstance(nv, str) and len(nv.encode("utf-8")) > 254:
+                        st = "truncated"                       # a Shapefile column is widened as needed, up to 254 bytes
+                    elif s.kind == "int64" and len(str(nv)) > 18:
+                        st = "rounded"                         # written in full, but read back as a real number
+                if st in out["conv"] and (st == "failed" or k not in exprs):
+                    out["conv"][st] += 1
+                vals.append(nv)
+            nf.setAttributes(vals)
+            if w.addFeature(nf):
+                out["n"] += 1
             else:
-                v = None
-            nv, st = convert(v, s.kind, s.length, s.precision)
-            if st in conv:
-                conv[st] += 1
-            vals.append(nv)
-        nf.setAttributes(vals)
-        w.addFeature(nf)
-        n += 1
-    del w
-    return {"path": path, "n": n, "conv": conv}
+                out["refused"] += 1
+                why = why or w.errorMessage()
+    finally:
+        del w
+    if why:
+        _log_note("core.fieldops:export_copy", RuntimeError(why))
+    if out["refused"] and not out["n"]:
+        raise RuntimeError(why)
+    real = path if os.path.exists(path) else os.path.splitext(path)[0] + ".dbf"
+    ds = FR._open(real)
+    lyr = None if ds is None else ds.GetLayer(0) if shp else ds.GetLayerByName(o.layerName)
+    if shp:                                      # its writer reports no error on a full disk: read the rows back
+        cut = lyr is None or lyr.GetLayerDefn().GetFieldCount() < flds.count() or _cut_off(real)
+        n = -1 if cut else FR.readable(real)
+    else:
+        n = -1 if lyr is None else int(lyr.GetFeatureCount())
+    ds = lyr = None
+    if n < (out["n"] if shp else 0):
+        raise RuntimeError(f"bản sao ghi chưa đủ {out['n']} hàng hoặc không đọc lại được — kiểm tra chỗ trống trên đĩa")
+    out["refused"] += max(0, out["n"] - n)
+    out["n"] = min(out["n"], n)
+
+
+def _cut_off(path: str) -> bool:
+    """A .shp that is shorter than its own header says: the last shapes are missing."""
+    if not path.lower().endswith(".shp"):
+        return False
+    with open(path, "rb") as f:
+        return int.from_bytes(f.read(28)[24:], "big") * 2 > os.path.getsize(path)
 
 
 # ---------------------------------------------------------------- sao lưu tệp và lưu lớp
@@ -924,37 +1254,49 @@ def data_files(layer) -> list:
     return out
 
 
-def backup_files(layer, limit_mb: int = 2048) -> str:
-    """Chép tệp của lớp vào thư mục _td_saoluu cạnh dữ liệu trước khi Lưu. Trả thư mục sao lưu ('' nếu không chép)."""
+BACKUP_MB = 2048            # larger data is not copied without asking (see commit)
+
+
+def backup_files(layer, limit_mb: int | None = None) -> str:
+    """Chép tệp của lớp vào thư mục _td_saoluu cạnh dữ liệu trước khi Lưu. Trả thư mục sao lưu ('' nếu lớp không phải tệp).
+    OSError: không chép được, hoặc dữ liệu lớn hơn limit_mb."""
+    limit_mb = BACKUP_MB if limit_mb is None else limit_mb
     files = data_files(layer)
     if not files:
         return ""
     size = sum(os.path.getsize(f) for f in files)
     if size > limit_mb * 1024 * 1024:
-        return ""
+        raise OSError(f"dữ liệu lớn hơn {limit_mb} MB")
     base = os.path.splitext(os.path.basename(files[0]))[0]
     root = os.path.join(os.path.dirname(files[0]), "_td_saoluu", f"{base}_{time.strftime('%Y%m%d_%H%M%S')}")
     d, k = root, 2
     while os.path.exists(d):
         d, k = f"{root}_{k}", k + 1
     os.makedirs(d)
-    for f in files:
-        shutil.copy2(f, os.path.join(d, os.path.basename(f)))
+    try:
+        for f in files:
+            shutil.copy2(f, os.path.join(d, os.path.basename(f)))
+    except OSError:
+        shutil.rmtree(d, ignore_errors=True)     # half a backup looks like a whole one
+        raise
     return d
 
 
-def commit(layer, backup: bool = True) -> dict:
-    """Lưu lớp (commitChanges) sau khi sao lưu tệp. {'ok', 'errors', 'backup'} — lỗi giữ nguyên bộ đệm sửa."""
-    out = {"ok": False, "errors": [], "backup": ""}
+def commit(layer, backup: bool = True, ask=None, limit_mb: int | None = None) -> dict:
+    """Lưu lớp (commitChanges) sau khi sao lưu tệp. {'ok', 'errors', 'backup', 'no_backup'} — lỗi giữ nguyên bộ đệm sửa.
+    ask(lý do) → True: vẫn lưu khi không sao lưu được; không có ask thì không lưu."""
+    out = {"ok": False, "errors": [], "backup": "", "no_backup": False}
     if not layer.isEditable():
         out["ok"] = True
         return out
     if backup:
         try:
-            out["backup"] = backup_files(layer)
+            out["backup"] = backup_files(layer, limit_mb)
         except OSError as e:
-            out["errors"].append(f"Không sao lưu được tệp: {e} — chưa lưu")
-            return out
+            if ask is None or not ask(str(e.strerror or e)):
+                out["errors"].append(f"Không sao lưu được tệp: {e} — chưa lưu")
+                return out
+            out["no_backup"] = True
     ok = layer.commitChanges()
     out["ok"] = bool(ok)
     if not ok:

@@ -15,13 +15,23 @@ import re
 import sys
 from dataclasses import dataclass, field
 from .log import note as _log_note
+from .safe import ext_of
 
 SECRET_KEYS = ("key", "apikey", "api_key", "api-key", "x-api-key", "token", "access_token", "accesstoken", "auth",
                "password", "passwd", "pwd", "pass", "secret", "client_secret", "signature", "sig", "sas", "code",
-               "authcfg_key", "subscription-key", "subscriptionkey", "ak", "app_key", "appkey")
-_QS = re.compile(r"(?i)([?&;\s]|^|%26|%3F)(" + "|".join(re.escape(k) for k in SECRET_KEYS) + r")(=|%3D)([^&;\s'\"]*)")
+               "authcfg_key", "subscription-key", "subscriptionkey", "ak", "app_key", "appkey", "app_code", "appcode",
+               "tk", "jwt", "hmac", "ticket", "policy", "key-pair-id", "googleaccessid", "authorization", "cookie")
+# any name with one of these words in it, and every part of a signed link (Amazon, Google); bounded, so it stays fast
+_ANY = (r"x-(?:amz|goog)-[\w\-]{1,60}|[\w.\-]{0,60}(?:token|secret|passw|signature|credential|api[_\-]?key|"
+        r"access[_\-]?key|subscription[_\-]?key)[\w.\-]{0,60}")
+# name=value in an address, also percent-encoded once or more (%3Fname%3Dvalue%26…): a value written with “=” may hold
+# %26, a value written with “%3D” ends at the %26 of the same level
+_QS = re.compile(r"(?i)([?&;#|:\s]|^|%(?:25)*(?:26|3F|23))(" + "|".join(re.escape(k) for k in SECRET_KEYS) + "|" + _ANY
+                 + r")(?:(=)([^&;|\s'\"]*)|(%(?P<lv>(?:25)*)3D)((?:(?!%(?P=lv)26)[^&;|\s'\"])*))")
 _USERINFO = re.compile(r"(?i)(\b[a-z][a-z0-9+.-]*://)([^/@\s:]+):([^/@\s]+)@")
-_CONN_PW = re.compile(r"(?i)\b(password|pwd)\s*=\s*('(?:[^']|\\')*'|\"[^\"]*\"|[^\s]+)")
+_QUOTED = re.compile(r"(?i)(?<![\w.\-])(pwd|authorization|cookie|" + _ANY + r")\s*=\s*"
+                     r"('(?:\\.|[^'\\])*'|\"[^\"]*\")")
+_CONN_PW = re.compile(r"(?i)\b(password|pwd)\s*=\s*((?<![?&]password=)(?<![?&]pwd=)[^\s]+)")
 MASK = "***"
 
 FILE_PROVIDERS = {"ogr", "gdal", "delimitedtext", "spatialite", "gpx", "mdal", "pdal", "copc", "ept", "vectortile",
@@ -36,7 +46,8 @@ def mask_secrets(text: str) -> str:
     if not text:
         return text or ""
     s = _USERINFO.sub(lambda m: f"{m.group(1)}{m.group(2)}:{MASK}@", str(text))
-    s = _QS.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3)}{MASK if m.group(4) else ''}", s)
+    s = _QUOTED.sub(lambda m: f"{m.group(1)}={MASK}", s)
+    s = _QS.sub(lambda m: f"{m.group(1)}{m.group(2)}{m.group(3) or m.group(5)}{MASK if m.group(4) or m.group(7) else ''}", s)
     s = _CONN_PW.sub(lambda m: f"{m.group(1)}={MASK}", s)
     return s
 
@@ -158,7 +169,7 @@ def share_label(layer) -> str:
         return getattr(info, "detail", "")
     if kind == "web":
         return getattr(info, "url", "")
-    path = getattr(info, "path", "") or ""
+    path = mask_secrets(getattr(info, "path", "") or "")        # /vsicurl?url=…, GeoJSON:https://… count as files
     name = os.path.basename(str(path).replace("\\", "/").rstrip("/")) if path else ""
     sub = getattr(info, "sublayer", "") or ""
     if name and sub and sub != os.path.splitext(name)[0]:
@@ -166,8 +177,20 @@ def share_label(layer) -> str:
     return name or mask_secrets(getattr(info, "url", "") or "")
 
 
+def windows_dir(env=None) -> str:
+    """Folder of Windows. Its programs are started by full path: for a bare name Windows looks in the current folder
+    first, which can be a project folder received from somebody."""
+    env = os.environ if env is None else env
+    for k in ("SystemRoot", "windir"):
+        d = (env.get(k) or "").strip().rstrip("\\/")
+        if re.match(r"[A-Za-z]:\\", d):
+            return d
+    return "C:\\Windows"
+
+
 def open_folder_command(path: str, platform: str | None = None, select: bool = True) -> tuple[str, list]:
     """Lệnh mở thư mục chứa path (chọn sẵn tệp nếu được). Trả (chương trình, [tham số]) cho QProcess.startDetached.
+    select=False chỉ khi path là thư mục: tệp đưa thẳng cho explorer / open / xdg-open thì bị mở (chạy).
 
     Windows: explorer /select, "<tệp>" — "/select," là một tham số riêng để QProcess không bọc chung trong ngoặc kép
     (explorer không nhận "/select,C:\\a b\\c.shp" trong một cặp ngoặc)."""
@@ -175,12 +198,10 @@ def open_folder_command(path: str, platform: str | None = None, select: bool = T
     p = path
     if plat.startswith("win"):
         native = p.replace("/", "\\")
-        if select and os.path.splitext(native)[1]:
-            return "explorer", ["/select,", native]
-        return "explorer", [native]
-    if plat == "darwin":
-        return ("open", ["-R", p]) if select else ("open", [p])
-    d = p if not os.path.splitext(p)[1] or os.path.isdir(p) else os.path.dirname(p)
+        return windows_dir() + "\\explorer.exe", (["/select,", native] if select else [native])
+    if plat == "darwin":     # a folder with an extension may be a program (X.app, X.prefPane…): shown, not opened
+        return ("open", ["-R", p]) if select or ext_of(p.rstrip("/")) else ("open", [p])
+    d = p if not select or os.path.isdir(p) else os.path.dirname(p)
     return "xdg-open", [d or "."]
 
 
@@ -215,7 +236,7 @@ def unique_folders(infos: list, limit: int = 5) -> tuple[list, int]:
 def summary(info: SourceInfo) -> str:
     """Một dòng mô tả nguồn cho thanh thông báo / chú giải."""
     if info.kind in ("file", "folder"):
-        s = info.path + (f" (lớp {info.sublayer})" if info.sublayer else "")
+        s = mask_secrets(info.path) + (f" (lớp {info.sublayer})" if info.sublayer else "")
         return s + ("" if info.exists else " — KHÔNG CÒN TRÊN MÁY")
     if info.kind == "web":
         return "Nguồn mạng: " + info.url

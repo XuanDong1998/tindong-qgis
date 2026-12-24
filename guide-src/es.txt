@@ -59,7 +59,7 @@ Elija los campos que desea ver en el recuadro de información para cada estructu
 @chuyen-ma
 ## Codificación del texto (TCVN3, VNI…) y Guardar como
 **Convertir la codificación del texto y Guardar como…** detecta la codificación de cada campo de texto (TCVN3, VNI, VIQR, Windows-1258, Unicode combinado, UTF-8 mal leído) y la convierte a la forma elegida (Unicode precompuesto, TCVN3, VNI, sin diacríticos…), con cambio opcional de mayúsculas / minúsculas.
-- **Cambiar en el sitio**: un paso de deshacer; usted guarda la capa.
+- **Cambiar en el sitio**: un paso de deshacer; usted guarda la capa. Si la codificación del archivo no admite las letras nuevas, no se cambia nada y el complemento propone Guardar como archivo nuevo.
 - **Guardar como archivo nuevo**: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… La capa original no se toca. Los nombres de campo pueden acortarse para Shapefile.
 - Para solo *mostrar* TCVN3 como Unicode (datos sin cambios), use la casilla **TCVN3 → Unicode** de la tabla de atributos.
 
@@ -117,7 +117,7 @@ Tome un rodal de origen y pegue sus valores (campos elegidos) en otros rodales h
 
 @goi-y-dien
 ## Sugerencias de relleno en formularios
-En los formularios de atributos, un botón ▾ junto a cada casilla sugiere valores: de la lista de códigos, del rodal vecino, de la última entrada, de otras capas abiertas (compartimento, comuna…), valores calculados (superficie, coordenadas). **Rellenar las seguras** rellena las casillas vacías con sugerencia segura. Se activa o desactiva en el menú Capas del mapa.
+En los formularios de atributos, un botón ▾ junto a cada casilla sugiere valores: de la lista de códigos, del rodal vecino, de la última entrada, de otras capas abiertas (compartimento, comuna…), valores calculados (superficie, coordenadas). **Rellenar las seguras** rellena las casillas vacías con sugerencia segura. Con varios rodales seleccionados, solo se rellenan las celdas vacías de cada rodal; **Deshacer** las deja como estaban. Se activa o desactiva en el menú Capas del mapa.
 
 @thuc-dia
 ## Trabajo de campo y coordenadas
@@ -138,6 +138,7 @@ Construya una parcela a partir de una lista de rumbos y distancias (pegada desde
 - **Importar fotos de campo**: lee la posición GPS y la hora de las fotos (EXIF); las fotos sin GPS pueden ubicarse con un track GPX (se admiten el desfase del reloj de la cámara y la zona horaria). Las fotos se vinculan a los rodales en los que caen.
 - **Panel de fotos de campo**: vea las fotos del punto seleccionado, ◀ ▶ por hora de captura, escriba notas, imprima una foto.
 - **Exportar a KMZ** (Google Earth, con miniaturas) y **álbum de fotos (HTML)**; **Corregir rutas de fotos** tras mover la carpeta.
+- Fotos en otro equipo de la red: el complemento pregunta una vez antes de conectarse a ese equipo.
 
 @bat-diem
 ## Autoensamblado
@@ -154,7 +155,7 @@ Construya una parcela a partir de una lista de rumbos y distancias (pegada desde
 @kiem-tra-lop
 ## Comprobación de capas y estadísticas
 **Comprobación completa de la capa…** revisa la geometría (no válida, vacía, picos, vértices duplicados, astillas, huecos, superposiciones, espacios), los atributos (campos vacíos o con un solo valor, códigos fuera de la lista, año de plantación, superficie registrada frente a calculada), el archivo y el formato (límites de Shapefile, codificación, sistema de coordenadas, reglas EUDR) y los datos personales. Cada hallazgo tiene su nivel, una explicación, botones de zoom / selección y una corrección segura cuando es posible. Una puntuación de salud resume la capa; los resultados pueden exportarse.
-**Estadísticas detalladas → Excel** escribe un libro: resumen, rodales, por comuna – aldea, por año de plantación – especie, desviaciones.
+**Estadísticas detalladas → Excel** escribe un libro: resumen, rodales, por comuna – aldea, por año de plantación – especie, desviaciones. Los códigos de miembro (TV0001…) se recuerdan en la carpeta privada de su cuenta en este equipo, sin números de identidad ni nombres.
 Este complemento no incluye límites administrativos, por lo que las comprobaciones que los necesitan se omiten.
 
 @cai-dat

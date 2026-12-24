@@ -59,7 +59,7 @@ Chọn các trường muốn xem trong ô thông tin cho từng cấu trúc lớ
 @chuyen-ma
 ## Chuyển mã chữ (TCVN3, VNI…) và Lưu thành
 **Chuyển mã chữ & Lưu thành…** tự nhận bảng mã của từng trường chữ (TCVN3, VNI, VIQR, Windows-1258, Unicode tổ hợp, UTF-8 đọc nhầm) và đổi sang dạng bạn chọn (Unicode dựng sẵn, TCVN3, VNI, không dấu…), kèm đổi hoa / thường.
-- **Sửa tại chỗ**: một bước hoàn tác; bạn tự Lưu lớp.
+- **Sửa tại chỗ**: một bước hoàn tác; bạn tự Lưu lớp. Nếu bảng mã của tệp không chứa được chữ mới, plugin không sửa gì và nhắc bạn dùng Lưu thành tệp mới.
 - **Lưu thành tệp mới**: GeoPackage, Shapefile, MapInfo TAB, GeoJSON, KML, CSV, Excel, DXF… Lớp gốc giữ nguyên. Tên trường có thể rút gọn cho Shapefile.
 - Chỉ muốn *hiển thị* TCVN3 thành Unicode (dữ liệu không đổi): dùng ô **TCVN3 → Unicode** của bảng thuộc tính.
 
@@ -117,7 +117,7 @@ Lấy một lô nguồn rồi dán giá trị (các trường đã chọn) sang 
 
 @goi-y-dien
 ## Gợi ý điền thuộc tính
-Trên biểu mẫu thuộc tính, nút ▾ cạnh mỗi ô gợi ý giá trị: từ danh mục mã, lô bên cạnh, lần nhập trước, các lớp khác đang mở (tiểu khu, xã…), giá trị tính được (diện tích, tọa độ). **Điền chắc chắn** điền các ô trống có gợi ý chắc chắn. Bật / tắt trong menu Lớp bản đồ.
+Trên biểu mẫu thuộc tính, nút ▾ cạnh mỗi ô gợi ý giá trị: từ danh mục mã, lô bên cạnh, lần nhập trước, các lớp khác đang mở (tiểu khu, xã…), giá trị tính được (diện tích, tọa độ). **Điền chắc chắn** điền các ô trống có gợi ý chắc chắn. Khi sửa nhiều lô cùng lúc, chỉ ô còn trống ở từng lô được điền; **Hoàn lại** trả các ô đó về như trước. Bật / tắt trong menu Lớp bản đồ.
 
 @thuc-dia
 ## Thực địa và tọa độ
@@ -138,6 +138,7 @@ Dựng thửa từ danh sách góc phương vị và chiều dài cạnh (dán t
 - **Nhập ảnh thực địa**: đọc vị trí GPS và thời gian trong ảnh (EXIF); ảnh không có GPS có thể đặt theo vết GPX (hỗ trợ lệch đồng hồ máy ảnh và múi giờ). Ảnh được gắn với lô chứa nó.
 - **Khung ảnh thực địa**: xem ảnh của điểm đang chọn, ◀ ▶ theo thời gian chụp, ghi chú, in ảnh.
 - **Xuất KMZ** (Google Earth, có ảnh thu nhỏ) và **album ảnh (HTML)**; **Sửa đường dẫn ảnh** sau khi chuyển thư mục.
+- Ảnh nằm trên máy khác trong mạng: plugin hỏi một lần trước khi kết nối tới máy đó.
 
 @bat-diem
 ## Bắt điểm
@@ -154,7 +155,7 @@ Dựng thửa từ danh sách góc phương vị và chiều dài cạnh (dán t
 @kiem-tra-lop
 ## Kiểm tra lớp và thống kê
 **Kiểm tra toàn diện lớp…** kiểm hình học (hình lỗi, rỗng, gai nhọn, đỉnh trùng, mảnh vụn, lỗ thủng, chồng lấn, khe hở), thuộc tính (trường trống hoặc một giá trị, mã ngoài danh mục, năm trồng, diện tích hồ sơ so với tính), tệp và định dạng (giới hạn Shapefile, bảng mã, hệ tọa độ, quy định EUDR) và dữ liệu cá nhân. Mỗi lỗi có mức, giải thích, nút phóng tới / chọn và cách sửa an toàn khi có thể. Điểm sức khỏe tóm tắt lớp; xuất được kết quả.
-**Thống kê chi tiết → Excel** ghi sổ: tổng quan, lô, theo xã – thôn, theo năm trồng – loài, sai lệch.
+**Thống kê chi tiết → Excel** ghi sổ: tổng quan, lô, theo xã – thôn, theo năm trồng – loài, sai lệch. Mã thành viên (TV0001…) được nhớ trong thư mục riêng của tài khoản máy tính này, không ghi số giấy tờ hay họ tên.
 Plugin không kèm ranh giới hành chính nên các mục cần ranh giới sẽ bỏ qua.
 
 @cai-dat
